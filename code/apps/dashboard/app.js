@@ -46,17 +46,17 @@ saltos.dashboard = {};
  */
 saltos.dashboard.initialize = () => {
     saltos.tabs.set_listener('saltos.customers.update', event => {
-        saltos.ajax({
+        saltos.core.ajax({
             url: 'index.php?list/customers/widget/table1',
             method: 'get',
             success: response => {
-                if (!saltos.check_response(response)) {
+                if (!saltos.app.check_response(response)) {
                     return;
                 }
                 document.querySelector('table').replaceWith(saltos.bootstrap.field(response));
             },
             error: request => {
-                saltos.show_error({
+                saltos.app.show_error({
                     text: request.statusText,
                     code: request.status,
                 });
