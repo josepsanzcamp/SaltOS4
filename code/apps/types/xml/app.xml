@@ -116,12 +116,11 @@
             <inline>saltos.app.__form.fields = [];</inline>
         </javascript>
         <layout>
-            <row auto="true" col_class="col-md-10 mb-3 offset-md-1" eval="true">xmlfile2array("apps/types/xml/app.xml")["form"]</row>
+            <row auto="true" col_class="col-md-12 mb-3" eval="true">xmlfile2array("apps/types/xml/app.xml")["form"]</row>
             <row auto="true" row_class="row g-1" col_class="col-auto">
                 <div col_class="col"/>
                 <button onclick="saltos.types.insert('#app/types/insert')" value="Crear" tooltip="Para crear el nuevo tipo" icon="check-lg"/>
                 <button onclick="saltos.types.default()" value="Cancelar" tooltip="Para cancelar la creación del nuevo tipo" icon="x-lg"/>
-                <div col_class="col-md-1"/>
             </row>
         </layout>
     </create>
@@ -132,7 +131,7 @@
             <inline>saltos.app.__form.fields = [];</inline>
         </javascript>
         <layout>
-            <row auto="true" col_class="col-md-10 mb-3 offset-md-1" eval="true">xmlfile2array("apps/types/xml/app.xml")["form"]</row>
+            <row auto="true" col_class="col-md-12 mb-3" eval="true">xmlfile2array("apps/types/xml/app.xml")["form"]</row>
             <row auto="true" row_class="row g-1" col_class="col-auto">
                 <div col_class="col"/>
                 <button value="Editar" tooltip="Para editar el tipo" icon="pencil">
@@ -141,7 +140,7 @@
                 <button color="danger" value="Borrar" tooltip="Para borrar el tipo" icon="trash" accesskey="ctrl+delete">
                     <onclick eval="true">"saltos.types.delete('#app/types/delete/".intval(get_data("rest/3"))."')"</onclick>
                 </button>
-                <div col_class="col-md-1"/>
+                <button onclick="saltos.types.default()" value="Cerrar" tooltip="Para cerrar el detalle del cliente" icon="x-lg"/>
             </row>
         </layout>
          <data eval="true">xmlfile2array("apps/types/xml/app.xml")["data"]</data>
@@ -156,16 +155,13 @@
             <inline>saltos.app.__form.fields = [];</inline>
         </javascript>
         <layout>
-            <row auto="true" col_class="col-md-10 mb-3 offset-md-1" eval="true">xmlfile2array("apps/types/xml/app.xml")["form"]</row>
+            <row auto="true" col_class="col-md-12 mb-3" eval="true">xmlfile2array("apps/types/xml/app.xml")["form"]</row>
             <row auto="true" row_class="row g-1" col_class="col-auto">
                 <div col_class="col"/>
                 <button value="Guardar" tooltip="Para guardar los cambios del tipo" icon="check-lg">
                     <onclick eval="true">"saltos.types.update('#app/types/update/".intval(get_data("rest/3"))."')"</onclick>
                 </button>
-                <button value="Cancelar" tooltip="Para cancelar la edición del tipo" icon="x-lg">
-                    <onclick eval="true">"saltos.types.open('#app/types/view/".intval(get_data("rest/3"))."')"</onclick>
-                </button>
-                <div col_class="col-md-1"/>
+                <button onclick="saltos.types.default()" value="Cancelar" tooltip="Para cancelar la edición del tipo" icon="x-lg"/>
             </row>
         </layout>
         <data eval="true">xmlfile2array("apps/types/xml/app.xml")["data"]</data>

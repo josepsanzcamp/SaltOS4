@@ -242,15 +242,20 @@ saltos.types.__open_helper = arg => {
  * TODO
  */
 saltos.types.default = () => {
-    //~ document.getElementById('form').innerHTML = '';
-    var interval = setInterval(() => {
-        var obj = document.querySelector('#list input[type=checkbox][value]');
-        if (obj) {
-            saltos.types.__open_helper(`#app/types/view/${obj.value}`);
-            saltos.hash.add('app/types');
-            clearInterval(interval);
-        }
-    }, 1);
+    document.getElementById('form').innerHTML = '';
+    document.getElementById('form').append(saltos.bootstrap.field({
+        'type': 'div',
+        'class': 'bg-primary-subtle h-100',
+    }));
+    saltos.hash.add('app/types');
+    //~ var interval = setInterval(() => {
+        //~ var obj = document.querySelector('#list input[type=checkbox][value]');
+        //~ if (obj) {
+            //~ saltos.types.__open_helper(`#app/types/view/${obj.value}`);
+            //~ saltos.hash.add('app/types');
+            //~ clearInterval(interval);
+        //~ }
+    //~ }, 1);
 };
 
 /**
