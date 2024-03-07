@@ -143,7 +143,7 @@
                 <button onclick="saltos.types.default()" value="Cerrar" tooltip="Para cerrar el detalle del cliente" icon="x-lg"/>
             </row>
         </layout>
-         <data eval="true">xmlfile2array("apps/types/xml/app.xml")["data"]</data>
+        <data eval="true">xmlfile2array("apps/types/xml/app.xml")["data"]</data>
         <javascript>
             <inline>saltos.app.form_disabled(true)</inline>
         </javascript>

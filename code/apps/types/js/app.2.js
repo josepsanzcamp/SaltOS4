@@ -165,7 +165,7 @@ saltos.types.more = () => {
  */
 saltos.types.insert = () => {
     if (!saltos.app.check_required()) {
-        saltos.app.alert('Warning', 'Required fields not found', {color: 'danger'});
+        saltos.app.modal('Warning', 'Required fields not found', {color: 'danger'});
         return;
     }
     var data = saltos.app.get_data();
@@ -208,12 +208,12 @@ saltos.types.insert = () => {
  */
 saltos.types.update = () => {
     if (!saltos.app.check_required()) {
-        saltos.app.alert('Warning', 'Required fields not found', {color: 'danger'});
+        saltos.app.modal('Warning', 'Required fields not found', {color: 'danger'});
         return;
     }
     var data = saltos.app.get_data();
     if (!Object.keys(data).length) {
-        saltos.app.alert('Warning', 'No changes detected', {color: 'danger'});
+        saltos.app.modal('Warning', 'No changes detected', {color: 'danger'});
         return;
     }
     saltos.core.ajax({
@@ -255,7 +255,7 @@ saltos.types.update = () => {
  * TODO
  */
 saltos.types.delete1 = arg => {
-    saltos.app.alert('Delete this type???', 'Do you want to delete this type???', {
+    saltos.app.modal('Delete this type???', 'Do you want to delete this type???', {
         buttons: [{
             label: 'Yes',
             color: 'success',
@@ -309,7 +309,7 @@ saltos.types.delete1 = arg => {
  * TODO
  */
 saltos.types.delete2 = () => {
-    saltos.app.alert('Delete this register???', 'Do you want to delete this register???', {
+    saltos.app.modal('Delete this register???', 'Do you want to delete this register???', {
         buttons: [{
             label: 'Yes',
             color: 'success',
