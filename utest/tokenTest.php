@@ -39,14 +39,14 @@ final class tokenTest extends TestCase
     public function test_authtoken(): array
     {
         $response = __url_get_contents("https://127.0.0.1/saltos/code4/api/index.php?authtoken", [
-            "method" => "post",
-            "headers" => [
-                "Content-Type" => "application/json",
-            ],
             "body" => json_encode([
                 "user" => "admin",
                 "pass" => "admin",
             ]),
+            "method" => "post",
+            "headers" => [
+                "Content-Type" => "application/json",
+            ],
         ]);
         $json = json_decode($response["body"], true);
         $this->assertSame($json["status"], "ok");
