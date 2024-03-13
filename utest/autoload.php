@@ -37,3 +37,5 @@ foreach (glob("php/autoload/*.php") as $file) {
 init_timer();
 init_random();
 check_system();
+
+require "functions.php";
