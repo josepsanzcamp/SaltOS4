@@ -55,10 +55,10 @@ final class test_ids extends TestCase
 {
     #[testdox('IDs functions')]
     /**
-     * Tokens test
+     * IDs test
      *
-     * This function performs some tests to validate the correctness
-     * of the token generator and the token format checker
+     * This test performs some tests to validate the correctness
+     * of the check_ids feature
      */
     public function test_ids(): void
     {
