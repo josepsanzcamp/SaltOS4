@@ -63,7 +63,9 @@ final class test_score extends TestCase
     public function test_score(): void
     {
         $img = __score_image(50, 60, 16, 8);
+        $this->assertStringContainsString("PNG image data", get_mime($img));
         $gd = @imagecreatefromstring($img);
         $this->assertInstanceOf(GdImage::class, $gd);
+        imagedestroy($gd);
     }
 }
