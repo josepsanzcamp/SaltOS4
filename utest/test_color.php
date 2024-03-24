@@ -70,5 +70,14 @@ final class test_color extends TestCase
 
         $b = color2dec("#336699", "B");
         $this->assertSame($b, 153);
+
+        $r = color2dec("#369", "R");
+        $this->assertSame($r, 51);
+
+        $g = color2dec("#369", "G");
+        $this->assertSame($g, 102);
+
+        $b = color2dec("#369", "B");
+        $this->assertSame($b, 153);
     }
 }
