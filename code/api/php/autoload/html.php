@@ -58,13 +58,3 @@ function remove_style_tag($temp)
     $temp = preg_replace("@<style[^>]*?.*?</style>@siu", "", $temp);
     return $temp;
 }
-
-/**
- * TODO
- *
- * TODO
- */
-function href_replace($temp)
-{
-    return $temp;
-}
