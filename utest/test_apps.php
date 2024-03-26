@@ -47,6 +47,13 @@ use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\Attributes\Depends;
 
 /**
+ * Loading helper function
+ *
+ * This file contains the needed function used by the unit tests
+ */
+require_once "lib/utestlib.php";
+
+/**
  * Main class of this unit test
  */
 final class test_apps extends TestCase
@@ -72,5 +79,41 @@ final class test_apps extends TestCase
         $this->assertSame(count(table2subtables("app_invoices")), 2);
         $this->assertSame(app_exists("invoices"), true);
         $this->assertSame(count(detect_apps_files("xml/dbschema.xml")) > 1, true);
+    }
+
+    #[testdox('app functions')]
+    /**
+     * app test
+     *
+     * This test performs some tests to validate the correctness
+     * of the app functions
+     */
+    public function test_app(): void
+    {
+        $json = test_web_helper("app", null, "");
+        $this->assertArrayHasKey("error", $json);
+
+        $json = test_web_helper("app/nada", "", "");
+        $this->assertArrayHasKey("error", $json);
+
+        $json = test_web_helper("app/customers/nada", "", "");
+        $this->assertArrayHasKey("error", $json);
+
+        $json = test_web_helper("app/customers", "", "");
+        $this->assertArrayHasKey("error", $json);
+
+        $json2 = test_web_helper("authtoken", [
+            "user" => "admin",
+            "pass" => "admin",
+        ], "");
+        $this->assertSame($json2["status"], "ok");
+        $this->assertSame(count($json2), 4);
+        $this->assertArrayHasKey("token", $json2);
+
+        $json = test_web_helper("app/customers", "", $json2["token"]);
+        $this->assertArrayHasKey("layout", $json);
+
+        $json = test_web_helper("app/customers/widget/table1", "", $json2["token"]);
+        $this->assertArrayHasKey("error", $json);
     }
 }
