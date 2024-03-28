@@ -62,9 +62,28 @@ final class test_semaphore extends TestCase
     {
         $this->assertSame(__semaphore_usleep(1) < 100, true);
         $this->assertSame(semaphore_acquire(), true);
+        $this->assertSame(semaphore_acquire(), false);
         $this->assertSame(semaphore_release(), true);
+        $this->assertSame(semaphore_release(), false);
         $this->assertSame(semaphore_acquire(), true);
         $this->assertStringContainsString(".sem", semaphore_file());
         $this->assertSame(semaphore_shutdown(), true);
+
+        $dir = "data/cache";
+        chmod($dir, 0555);
+        $this->assertSame(semaphore_acquire(), false);
+        chmod($dir, 0777);
+
+        $file = semaphore_file();
+        chmod($file, 0444);
+        $this->assertSame(semaphore_acquire(), false);
+        chmod($file, 0666);
+
+        $fd = @fopen($file, "a");
+        $result = flock($fd, LOCK_EX | LOCK_NB);
+        $this->assertSame(semaphore_acquire(null, 1), false);
+        flock($fd, LOCK_UN);
+        fclose($fd);
+        $fd = null;
     }
 }
