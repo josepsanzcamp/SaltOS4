@@ -47,6 +47,13 @@ use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\Attributes\Depends;
 
 /**
+ * Loading helper function
+ *
+ * This file contains the needed function used by the unit tests
+ */
+require_once "lib/utestlib.php";
+
+/**
  * Main class of this unit test
  */
 final class test_error extends TestCase
@@ -70,8 +77,27 @@ final class test_error extends TestCase
         ]);
         $this->assertSame(is_array($buffer), true);
 
-        $this->assertSame(__get_code_from_trace(0), "test_error:73");
+        $this->assertSame(__get_code_from_trace(0), __FUNCTION__ . ":" . __LINE__);
 
         $this->assertSame(detect_recursion("test_error,test_error.php"), 2);
+
+        $files = glob("../../utest/php/error*.php");
+        foreach ($files as $file) {
+            $file2 = "data/logs/phperror.log";
+            if (basename($file) == "error5.php") {
+                $file2 = "data/logs/deprecated.log";
+            }
+            //~ if (file_exists($file2)) {
+                //~ unlink($file2);
+            //~ }
+            $this->assertFileDoesNotExist($file2);
+
+            test_pcov_start();
+            ob_passthru("php $file");
+            test_pcov_stop();
+
+            $this->assertFileExists($file2);
+            unlink($file2);
+        }
     }
 }
