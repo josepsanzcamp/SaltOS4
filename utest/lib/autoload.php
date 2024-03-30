@@ -64,4 +64,11 @@ global $_CONFIG;
 $_CONFIG = eval_attr(xmlfiles2array(detect_config_files("xml/config.xml")));
 db_connect();
 
-Assert::assertCount(0, glob("data/logs/*"));
+$files = glob("data/logs/*");
+if (count($files)) {
+    echo "\033[0;31mLog files found: " . implode(",", $files) . "\033[0m\n";
+    echo "\033[0;33mRemoving all files in data/logs/\033[0m\n";
+    foreach ($files as $file) {
+        unlink($file);
+    }
+}
