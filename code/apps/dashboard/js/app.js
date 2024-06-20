@@ -62,6 +62,7 @@ saltos.dashboard.init = () => {
                 });
             },
             token: saltos.token.get(),
+            lang: saltos.gettext.get(),
         });
     });
 
