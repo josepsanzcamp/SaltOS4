@@ -28,8 +28,8 @@
 <root>
     <email>Correu</email>
     <customers>Clients</customers>
-    <providers>Proveïdors</providers>
     <invoices>Factures</invoices>
-    <login>Login</login>
-    <tester>Tester</tester>
+    <types>Tipus</types>
+    <old_tester>Antic Tester</old_tester>
+    <new_tester>Nou tester</new_tester>
 </root>
