@@ -1,0 +1,167 @@
+<?php
+
+/**
+ *  ____        _ _    ___  ____    _  _    ___
+ * / ___|  __ _| | |_ / _ \/ ___|  | || |  / _ \
+ * \___ \ / _` | | __| | | \___ \  | || |_| | | |
+ *  ___) | (_| | | |_| |_| |___) | |__   _| |_| |
+ * |____/ \__,_|_|\__|\___/|____/     |_|(_)___/
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (C) 2007-2024 by Josep Sanz Campderrós
+ * More information in https://www.saltos.org or info@saltos.org
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Groups functions
+ *
+ * This file contain all functions needed by the groups app
+ */
+
+/**
+ * Insert group action
+ *
+ * This action allow to insert registers in the database associated to
+ * the groups app and only requires the data.
+ *
+ * TODO
+ */
+function insert_group($data)
+{
+    require_once "php/lib/actions.php";
+
+    if (!is_array($data) || !count($data)) {
+        return [
+            "status" => "ko",
+            "text" => "Data not found",
+            "code" => __get_code_from_trace(),
+        ];
+    }
+
+    $perms = $data["perms"] ?? null;
+    unset($data["perms"]);
+
+    // Real insert using general insert action
+    $array = insert("groups", $data);
+    if ($array["status"] == "ko") {
+        return $array;
+    }
+    $group_id = $array["created_id"];
+
+    // Create the perms entries
+    if ($perms) {
+        foreach ($perms as $perm) {
+            $query = make_insert_query("tbl_groups_apps_perms", [
+                "group_id" => $group_id,
+                "app_id" => $perm["app_id"],
+                "perm_id" => $perm["perm_id"],
+                "allow" => $perm["allow"],
+                "deny" => $perm["deny"],
+            ]);
+            db_query($query);
+        }
+    }
+
+    return [
+        "status" => "ok",
+        "created_id" => $group_id,
+    ];
+}
+
+/**
+ * Update group action
+ *
+ * This action allow to update registers in the database associated to
+ * the groups app and requires the group_id and data.
+ *
+ * TODO
+ */
+function update_group($group_id, $data)
+{
+    require_once "php/lib/actions.php";
+
+    if (!is_array($data) || !count($data)) {
+        return [
+            "status" => "ko",
+            "text" => "Data not found",
+            "code" => __get_code_from_trace(),
+        ];
+    }
+
+    $perms = $data["perms"] ?? null;
+    unset($data["perms"]);
+
+    // Real update using general update action
+    if (count($data)) {
+        $array = update("groups", $group_id, $data);
+        if ($array["status"] == "ko") {
+            return $array;
+        }
+    }
+
+    if ($perms) {
+        // Delete the old perms entries
+        $query = "DELETE FROM tbl_groups_apps_perms WHERE group_id=$group_id";
+        db_query($query);
+
+        // Create the perms entries
+        foreach ($perms as $perm) {
+            $query = make_insert_query("tbl_groups_apps_perms", [
+                "group_id" => $group_id,
+                "app_id" => $perm["app_id"],
+                "perm_id" => $perm["perm_id"],
+                "allow" => $perm["allow"],
+                "deny" => $perm["deny"],
+            ]);
+            db_query($query);
+        }
+    }
+
+    return [
+        "status" => "ok",
+        "updated_id" => $group_id,
+    ];
+}
+
+/**
+ * Delete group action
+ *
+ * This action allow to delete registers in the database associated to
+ * the groups app and only requires the group_id.
+ *
+ * TODO
+ */
+function delete_group($group_id)
+{
+    require_once "php/lib/actions.php";
+
+    // Real delete using general delete action
+    $array = delete("groups", $group_id);
+    if ($array["status"] == "ko") {
+        return $array;
+    }
+
+    // Continue removing the perms entries
+    $query = "DELETE FROM tbl_groups_apps_perms WHERE group_id=$group_id";
+    db_query($query);
+
+    return [
+        "status" => "ok",
+        "deleted_id" => $group_id,
+    ];
+}

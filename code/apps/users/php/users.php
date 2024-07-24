@@ -54,42 +54,33 @@ function insert_user($data)
         ];
     }
 
-    // Check parameters
-    foreach (["newpass", "renewpass"] as $key) {
-        if (!isset($data[$key]) || $data[$key] == "") {
+    $newpass = $data["newpass"] ?? null;
+    $renewpass = $data["renewpass"] ?? null;
+    $perms = $data["perms"] ?? null;
+    unset($data["newpass"]);
+    unset($data["renewpass"]);
+    unset($data["perms"]);
+
+    if ($newpass || $renewpass) {
+        // Password checks
+        if ($newpass != $renewpass) {
             return [
                 "status" => "ko",
-                "text" => "$key not found or void",
+                "text" => "New password differs",
+                "code" => __get_code_from_trace(),
+            ];
+        }
+
+        if (!score_check($newpass)) {
+            return [
+                "status" => "ko",
+                "text" => "New password strength error",
                 "code" => __get_code_from_trace(),
             ];
         }
     }
-    $newpass = $data["newpass"];
-    $renewpass = $data["renewpass"];
-
-    // Password checks
-    if ($newpass != $renewpass) {
-        return [
-            "status" => "ko",
-            "text" => "New password differs",
-            "code" => __get_code_from_trace(),
-        ];
-    }
-
-    if (!score_check($newpass)) {
-        return [
-            "status" => "ko",
-            "text" => "New password strength error",
-            "code" => __get_code_from_trace(),
-        ];
-    }
-
-    // Fix for days
-    $data["days"] = days2bin($data["days"] ?? "");
 
     // Real insert using general insert action
-    unset($data["newpass"]);
-    unset($data["renewpass"]);
     $array = insert("users", $data);
     if ($array["status"] == "ko") {
         return $array;
@@ -97,7 +88,23 @@ function insert_user($data)
     $user_id = $array["created_id"];
 
     // Continue creating the password entry
-    newpass_insert($user_id, $newpass);
+    if ($newpass || $renewpass) {
+        newpass_insert($user_id, $newpass);
+    }
+
+    // Create the perms entries
+    if ($perms) {
+        foreach ($perms as $perm) {
+            $query = make_insert_query("tbl_users_apps_perms", [
+                "user_id" => $user_id,
+                "app_id" => $perm["app_id"],
+                "perm_id" => $perm["perm_id"],
+                "allow" => $perm["allow"],
+                "deny" => $perm["deny"],
+            ]);
+            db_query($query);
+        }
+    }
 
     return [
         "status" => "ok",
@@ -126,8 +133,12 @@ function update_user($user_id, $data)
         ];
     }
 
-    $newpass = $data["newpass"] ?? "";
-    $renewpass = $data["renewpass"] ?? "";
+    $newpass = $data["newpass"] ?? null;
+    $renewpass = $data["renewpass"] ?? null;
+    $perms = $data["perms"] ?? null;
+    unset($data["newpass"]);
+    unset($data["renewpass"]);
+    unset($data["perms"]);
 
     if ($newpass || $renewpass) {
         // Password checks
@@ -156,14 +167,7 @@ function update_user($user_id, $data)
         }
     }
 
-    if (isset($data["days"])) {
-        // Fix for days
-        $data["days"] = days2bin($data["days"]);
-    }
-
     // Real update using general update action
-    unset($data["newpass"]);
-    unset($data["renewpass"]);
     if (count($data)) {
         $array = update("users", $user_id, $data);
         if ($array["status"] == "ko") {
@@ -175,6 +179,24 @@ function update_user($user_id, $data)
     if ($newpass || $renewpass) {
         oldpass_disable($user_id);
         newpass_insert($user_id, $newpass);
+    }
+
+    if ($perms) {
+        // Delete the old perms entries
+        $query = "DELETE FROM tbl_users_apps_perms WHERE user_id=$user_id";
+        db_query($query);
+
+        // Create the perms entries
+        foreach ($perms as $perm) {
+            $query = make_insert_query("tbl_users_apps_perms", [
+                "user_id" => $user_id,
+                "app_id" => $perm["app_id"],
+                "perm_id" => $perm["perm_id"],
+                "allow" => $perm["allow"],
+                "deny" => $perm["deny"],
+            ]);
+            db_query($query);
+        }
     }
 
     return [
@@ -201,192 +223,16 @@ function delete_user($user_id)
         return $array;
     }
 
-    // Continue removing the password entry
+    // Continue removing the passwords entries
     $query = "DELETE FROM tbl_users_passwords WHERE user_id = $user_id";
+    db_query($query);
+
+    // Continue removing the perms entries
+    $query = "DELETE FROM tbl_users_apps_perms WHERE user_id=$user_id";
     db_query($query);
 
     return [
         "status" => "ok",
         "deleted_id" => $user_id,
     ];
-}
-
-/**
- * Days to bin
- *
- * This function tries to convert the days format used by the multiselect
- * to the string expected by the database formed by ones and zeroes to
- * represent if a day is operative for the user or not, for example, the
- * selection 64,32,16,8,4 is returned like from monday to friday (1111100)
- *
- * @days => the string containing the days in power of two separated by comma
- */
-function days2bin($days)
-{
-    $days = array_diff(explode(",", $days), [""]);
-    $days = decbin(array_sum($days));
-    $days = str_pad($days, 7, "0", STR_PAD_LEFT);
-    return $days;
-}
-
-/**
- * Bin to days
- *
- * This function tries to do the reverse action that the previous function,
- * is able to get an string like 1111100 and returns the list of all bits in
- * decimal like 64,32,16,8,4.
- *
- * @days => the string containing the days in binary format
- */
-function bin2days($days)
-{
-    $days = str_split($days);
-    $days = array_reverse($days);
-    foreach ($days as $key => $val) {
-        $days[$key] = 2 ** $key * $val;
-    }
-    $days = array_diff($days, [0]);
-    $days = implode(",", $days);
-    return $days;
-}
-
-/**
- * Fix for days
- *
- * This function is intended to be used as wrapper in the result of the query
- * that contains an element called days, in the database the days is stored
- * using the binary notation like 1111100, and for the user interface, is needed
- * to translate this string into a decimal string like 64,32,16,8,4.
- *
- * @data => the data obtained from an execute_query, for example, they must contain
- *          an entry called days.
- */
-function fix4days($data)
-{
-    $data["days"] = bin2days($data["days"]);
-    return $data;
-}
-
-/**
- * Make matrix
- *
- * TODO
- */
-function make_matrix_data($perms, $apps, $main, $user)
-{
-    $perms = array_flip($perms);
-    $apps = array_flip($apps);
-
-    $matrix = [];
-    foreach ($apps as $app_id => $app_pos) {
-        foreach ($perms as $perm_id => $perm_pos) {
-            $matrix[$app_pos][$perm_pos] = "";
-        }
-    }
-    //~ print_r($matrix);
-    //~ die();
-
-    $main = array_protected($main);
-    foreach ($main as $cell) {
-        if ($cell["deny"]) {
-            $value = "Deny";
-        } elseif ($cell["allow"]) {
-            $value = "Allow";
-        } else {
-            $value = "";
-        }
-        $app_pos = $apps[$cell["app_id"]];
-        $perm_pos = $perms[$cell["perm_id"]];
-        $matrix[$app_pos][$perm_pos] = $value;
-        //~ print_r($cell);
-        //~ die();
-    }
-
-    $user = array_protected($user);
-    foreach ($user as $cell) {
-        if ($cell["deny"]) {
-            $value = "Deny";
-        } elseif ($cell["allow"]) {
-            $value = "Allow";
-        } else {
-            $value = "";
-        }
-        $app_pos = $apps[$cell["app_id"]];
-        $perm_pos = $perms[$cell["perm_id"]];
-        $matrix[$app_pos][$perm_pos] = $value;
-        //~ print_r($cell);
-        //~ die();
-    }
-
-    //~ print_r($matrix);
-    //~ die();
-    return $matrix;
-}
-
-/**
- * Make matrix
- *
- * TODO
- */
-function make_matrix_cell($perms, $apps, $main, $user)
-{
-    $perms = array_flip($perms);
-    $apps = array_flip($apps);
-
-    $matrix = [];
-    foreach ($apps as $app_id => $app_pos) {
-        foreach ($perms as $perm_id => $perm_pos) {
-            $matrix[] = [
-                "col" => $perm_pos,
-                "row" => $app_pos,
-                "readOnly" => true,
-            ];
-        }
-    }
-    //~ print_r($matrix);
-    //~ die();
-
-    $main = array_protected($main);
-    foreach ($main as $cell) {
-        $perm_pos = $perms[$cell["perm_id"]];
-        $app_pos = $apps[$cell["app_id"]];
-        if ($cell["deny"]) {
-            $matrix[] = [
-                "col" => $perm_pos,
-                "row" => $app_pos,
-                "type" => "dropdown",
-                "source" => ["Allow", "Deny"],
-                "readOnly" => true,
-            ];
-        } else {
-            $matrix[] = [
-                "col" => $perm_pos,
-                "row" => $app_pos,
-                "type" => "dropdown",
-                "source" => ["Allow", "Deny"],
-                "readOnly" => false,
-            ];
-        }
-        //~ print_r($cell);
-        //~ die();
-    }
-
-    $user = array_protected($user);
-    foreach ($user as $cell) {
-        $perm_pos = $perms[$cell["perm_id"]];
-        $app_pos = $apps[$cell["app_id"]];
-        $matrix[] = [
-            "col" => $perm_pos,
-            "row" => $app_pos,
-            "type" => "dropdown",
-            "source" => ["Allow", "Deny"],
-            "readOnly" => false,
-        ];
-        //~ print_r($cell);
-        //~ die();
-    }
-
-    //~ print_r($matrix);
-    //~ die();
-    return $matrix;
 }
