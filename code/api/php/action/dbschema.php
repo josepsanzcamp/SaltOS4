@@ -54,7 +54,7 @@ $output1 = db_schema();
 $time2 = microtime(true);
 $output2 = db_static();
 $time3 = microtime(true);
-$output3 = __setup();
+$output3 = setup();
 $time4 = microtime(true);
 semaphore_release('dbschema');
 output_handler([
@@ -69,7 +69,7 @@ output_handler([
             'check' => $dbstatic_check,
             'hash' => $dbstatic_hash,
         ], $output2),
-        '__setup' => array_merge([
+        'setup' => array_merge([
             'time' => sprintf('%f', $time4 - $time3),
         ], $output3),
     ], JSON_PRETTY_PRINT) . PHP_EOL,
