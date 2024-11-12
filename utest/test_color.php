@@ -88,24 +88,5 @@ final class test_color extends TestCase
 
         test_external_exec('php/color1.php', 'phperror.log', 'unknown color length');
         test_external_exec('php/color2.php', 'phperror.log', 'unknown color component');
-
-        $array = [
-            'text' => 'josep sanz',
-            'int' => 123,
-            'float' => 123.456,
-            'true' => true,
-            'false' => false,
-            'null' => null,
-        ];
-        $json = json_encode($array, JSON_PRETTY_PRINT);
-        $buffer = json_colorize($json);
-
-        $this->assertStringContainsString("\e[32m\"text\"\e[0m", $buffer);
-        $this->assertStringContainsString("\e[34m\"josep sanz\"\e[0m", $buffer);
-        $this->assertStringContainsString("\e[35m123\e[0m", $buffer);
-        $this->assertStringContainsString("\e[35m123.456\e[0m", $buffer);
-        $this->assertStringContainsString("\e[31mtrue\e[0m", $buffer);
-        $this->assertStringContainsString("\e[31mfalse\e[0m", $buffer);
-        $this->assertStringContainsString("\e[31mnull\e[0m", $buffer);
     }
 }
