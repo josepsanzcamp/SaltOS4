@@ -70,5 +70,26 @@ final class test_math extends TestCase
         $this->assertSame(sign(3), 1);
         $this->assertSame(sign(0), 0);
         $this->assertSame(sign(-7), -1);
+
+        $this->assertSame(is_prime(1), false);
+        $this->assertSame(is_prime(4), false);
+        $this->assertSame(is_prime(9), false);
+        $this->assertSame(is_prime(25), false);
+        $this->assertSame(is_prime(49), false);
+        $this->assertSame(is_prime(2), true);
+        $this->assertSame(is_prime(121), false);
+        $this->assertSame(is_prime(67), true);
+        $this->assertSame(is_prime(169), false);
+        $this->assertSame(is_prime(149), true);
+        $this->assertSame(is_prime(289), false);
+        $this->assertSame(is_prime(197), true);
+        $this->assertSame(is_prime(361), false);
+        $this->assertSame(is_prime(331), true);
+        $this->assertSame(is_prime(529), false);
+        $this->assertSame(is_prime(401), true);
+        $this->assertSame(is_prime(841), false);
+        $this->assertSame(is_prime(577), true);
+        $this->assertSame(is_prime(961), false);
+        $this->assertSame(is_prime(907), true);
     }
 }
