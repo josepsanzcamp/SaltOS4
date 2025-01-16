@@ -43,14 +43,17 @@ if (!semaphore_acquire('gc')) {
 }
 
 db_connect();
-require_once 'php/lib/gc.php';
 require_once 'php/lib/upload.php';
+require_once 'php/lib/trash.php';
+require_once 'php/lib/gc.php';
 
 $time1 = microtime(true);
 $output1 = gc_upload();
 $time2 = microtime(true);
-$output2 = gc_exec();
+$output2 = gc_trash();
 $time3 = microtime(true);
+$output3 = gc_exec();
+$time4 = microtime(true);
 
 semaphore_release('gc');
 output_handler_json([
@@ -59,9 +62,14 @@ output_handler_json([
         'deleted' => $output1,
         'count' => count($output1),
     ],
-    'gc_exec' => [
+    'gc_trash' => [
         'time' => round($time3 - $time2, 6),
         'deleted' => $output2,
         'count' => count($output2),
+    ],
+    'gc_exec' => [
+        'time' => round($time4 - $time3, 6),
+        'deleted' => $output3,
+        'count' => count($output3),
     ],
 ]);
