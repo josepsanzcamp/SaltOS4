@@ -33,94 +33,18 @@
         <title>Dashboard</title>
         <screen>type1</screen>
         <navbar eval="true">xmlfile2array("apps/common/xml/navbar.xml")["navbar"]</navbar>
-        <layout append="one">
-            <row auto="true" col_class="col-xl-4 col-md-6 mb-3">
-                <button ifeval="check_user('customers', 'menu')" onclick="saltos.window.open('app/customers')" class="fs-1 w-100 h-100" label="Customers"/>
-                <button ifeval="check_user('invoices', 'menu')" onclick="saltos.window.open('app/invoices')" class="fs-1 w-100 h-100" label="Invoices"/>
-                <button ifeval="check_user('emails', 'menu')" onclick="saltos.window.open('app/emails')" color="success" class="fs-1 w-100 h-100" label="Emails"/>
-                <button ifeval="check_user('users', 'menu')" onclick="saltos.window.open('app/users')" color="warning" class="fs-1 w-100 h-100" label="Users"/>
-                <button ifeval="check_user('groups', 'menu')" onclick="saltos.window.open('app/groups')" color="warning" class="fs-1 w-100 h-100" label="Groups"/>
-                <button ifeval="check_user('types', 'menu')" onclick="saltos.window.open('app/types')" color="info" class="fs-1 w-100 h-100" label="Types"/>
-                <div col_class="col-12"/><!-- this act as break line -->
-                <table id="table1" ifeval="check_user('customers', 'widget')" source="app/customers/widget/table1" col_class="col-xl-6 col-md-12 mb-3" nodata="Data not found"/>
-                <table id="table2" ifeval="check_user('customers', 'widget')" source="app/customers/widget/table2" col_class="col-xl-6 col-md-12 mb-3" nodata="Data not found"/>
-                <div col_class="col-12"/><!-- this act as break line -->
-                <button ifeval="check_user('configlog', 'menu')" onclick="saltos.window.open('app/configlog')" color="dark" class="fs-1 w-100 h-100" label="Config"/>
-                <button ifeval="check_user('cronlog', 'menu')" onclick="saltos.window.open('app/cronlog')" color="dark" class="fs-1 w-100 h-100" label="Cron"/>
-                <button ifeval="check_user('pushlog', 'menu')" onclick="saltos.window.open('app/pushlog')" color="dark" class="fs-1 w-100 h-100" label="Push"/>
-                <button ifeval="check_user('trashlog', 'menu')" onclick="saltos.window.open('app/trashlog')" color="dark" class="fs-1 w-100 h-100" label="Trash"/>
-                <button ifeval="check_user('uploadlog', 'menu')" onclick="saltos.window.open('app/uploadlog')" color="dark" class="fs-1 w-100 h-100" label="Upload"/>
-                <button ifeval="check_user('tokenslog', 'menu')" onclick="saltos.window.open('app/tokenslog')" color="dark" class="fs-1 w-100 h-100" label="Tokens"/>
-                <div col_class="col-12"/><!-- this act as break line -->
-                <chartjs ifeval="check_user('customers', 'widget')" source="app/customers/widget/plot2" mode="pie"/>
-                <chartjs ifeval="check_user('customers', 'widget')" source="app/customers/widget/plot1" mode="bar"/>
-                <chartjs ifeval="check_user('customers', 'widget')" source="app/customers/widget/plot1" mode="line"/>
-                <div col_class="col-12"/><!-- this act as break line -->
-                <button ifeval="check_user('tester', 'menu')" onclick="saltos.window.open('app/tester')" color="danger" class="fs-1 w-100 h-100" label="Tester"/>
+        <layout append="top">
+            <row auto="true" row_class="row position-absolute end-0 me-0 mt-3">
+                <button onclick="saltos.window.open('app/dashboard_widgets')" tooltip="To configure the dashboard widgets" icon="gear"/>
             </row>
         </layout>
         <javascript>
             <file eval="true">file_with_hash(file_with_min("apps/dashboard/js/dashboard.js"))</file>
             <inline>saltos.driver.init("menu")</inline>
-            <inline>saltos.dashboard.init("menu")</inline>
+            <inline eval="true">"saltos.dashboard.init(" . json_encode([
+                'catalog' => xpath_search_first_value("menu/layout[append=one]", xmlfile2array("apps/dashboard/xml/dashboard_widgets.xml")),
+                'config' => get_config_array("app/dashboard/widgets/", current_user()),
+            ]) . ")"</inline>
         </javascript>
     </menu>
-
-    <config>
-        <check eval="true" logout="true">current_user()</check>
-        <check eval="true">check_app_perm_id(get_data("rest/1"), get_data("rest/2"))</check>
-        <gettext eval="true">T()</gettext>
-        <title append="offcanvas">Profile</title>
-        <layout append="right">
-            <row auto="true" col_class="col-md-12 mb-3">
-                <select id="bs_theme" label="Color mode" onchange="saltos.bootstrap.set_bs_theme(this.value)">
-                    <rows eval="true">xmlfile2array("xml/bs_theme.xml")["rows"]</rows>
-                </select>
-                <select id="css_theme" label="Theme style" onchange="saltos.bootstrap.set_css_theme(this.value)">
-                    <rows eval="true">xmlfile2array("xml/css_theme.xml")["rows"]</rows>
-                </select>
-                <select id="lang" label="Language" onchange="saltos.gettext.set(this.value);saltos.hash.trigger()">
-                    <rows eval="true">xmlfile2array("xml/locale.xml")["rows"]</rows>
-                </select>
-            </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
-                <button onclick="saltos.app.profile()" label="Close" tooltip="Close this screen" icon="x-lg"/>
-            </row>
-            <hr/>
-            <row auto="true" col_class="col-md-12 mb-3">
-                <password id="oldpass" label="Old password" required="true" onenter="document.getElementById('newpass').focus()" autocomplete="false"/>
-                <password id="newpass" label="New password" required="true" onenter="document.getElementById('renewpass').focus()" autocomplete="false"/>
-                <password id="renewpass" label="Retype password" required="true" onenter="saltos.dashboard.authupdate()" autocomplete="false"/>
-            </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
-                <button onclick="saltos.dashboard.authupdate()" label="Update" tooltip="Update the password" icon="check-lg"/>
-                <button onclick="saltos.app.profile()" label="Close" tooltip="Close this screen" icon="x-lg"/>
-            </row>
-        </layout>
-        <javascript>
-            <file eval="true">file_with_hash(file_with_min("apps/dashboard/js/dashboard.js"))</file>
-            <inline>saltos.dashboard.init("config")</inline>
-        </javascript>
-    </config>
-
-    <help>
-        <check eval="true" logout="true">current_user()</check>
-        <check eval="true">check_app_perm_id(get_data("rest/3"), get_data("rest/2"))</check>
-        <gettext eval="true">T()</gettext>
-        <title append="modal">Help</title>
-        <layout append="four">
-            <row auto="true" col_class="col-12 mb-3">
-                <pdfjs id="pdfjs">
-                    <src require="php/lib/help.php" eval="true">detect_help_file(get_data("rest/3"), current_lang())</src>
-                </pdfjs>
-            </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
-                <button onclick="saltos.window.open(document.getElementById('pdfjs').src);saltos.app.help()" label="Open" tooltip="To open this help in an external window" icon="box-arrow-up-right"/>
-                <button onclick="saltos.app.help()" label="Close" tooltip="To close this help" icon="x-lg"/>
-            </row>
-        </layout>
-    </help>
 </root>
