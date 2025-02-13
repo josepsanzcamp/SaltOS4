@@ -38,7 +38,7 @@ declare(strict_types=1);
  *
  * This function gets the browser, platform and device_type form the user_agent header
  */
-function get_browser_platform_device_type($user_agent = null)
+function get_browser_array($user_agent = null)
 {
     require_once 'lib/browscap/vendor/autoload.php';
     $file = 'lib/browscap/vendor/browscap/browscap-php/resources/cache.sqlite';
@@ -56,4 +56,17 @@ function get_browser_platform_device_type($user_agent = null)
         'platform' => $result->platform,
         'device_type' => $result->device_type,
     ];
+}
+
+/**
+ * Get Browser Platform Device Type
+ *
+ * This function gets the browser, platform and device_type form the user_agent header
+ */
+function get_browser_string($user_agent = null)
+{
+    $str = T('$browser browser, $platform platform, and a $device_type device type');
+    extract(get_browser_array($user_agent));
+    $str = eval("return \"$str\";");
+    return $str;
 }
