@@ -42,3 +42,5 @@ init_timer();
 init_random();
 
 current_app();
+
+pcov_stop();
