@@ -38,5 +38,5 @@
 if (!('fetch' in global)) {
     require('./jsdom.setup.js');
 } else {
-    //~ require('node.setup.js');
+    require('./node.setup.js');
 }
