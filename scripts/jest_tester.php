@@ -24,10 +24,23 @@ $dest = '/tmp/tester.json';
 $array = xmlfile2array($orig);
 $array = xpath_search_first_value($path, $array);
 $array = eval_attr($array);
+$label = [];
 foreach ($array as $key => $val) {
     $val = join_attr_value($val);
     $val['type'] = fix_key($key);
+    if ($val['type'] == 'hidden') {
+        unset($array[$key]);
+        continue;
+    }
+    if (!isset($val['id'])) {
+        unset($array[$key]);
+        continue;
+    }
     $array[$key] = $val;
+    if (isset($label[$val['label']])) {
+        echo "WARNING: {$val['label']} FOUND!!!\n";
+    }
+    $label[$val['label']] = $val['label'];
 }
 $array = array_values($array);
 $json = json_encode($array);
