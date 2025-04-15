@@ -30,16 +30,22 @@ col_class: col-md-6 mb-3
 list:
     # [id, type, label]
     - [name, text, Name]
+    - [description, text, Description]
     - [value, text, Value]
     - [active, boolean, Active]
+    - [default, boolean, Default]
 form:
     # [id, type, label]
     - [active, switch, Active]
     - [default, switch, Default]
     - [name, text, Name]
+    - [description, textarea, Description]
     - [value, float, Value]
 attr:
     # field:
     #     attr: value
     name:
         required: true
+    description:
+        col_class: col-md-12 mb-3
+        height: 5em
