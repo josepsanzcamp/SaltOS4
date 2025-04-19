@@ -1,0 +1,62 @@
+#  ____        _ _    ___  ____    _  _    ___
+# / ___|  __ _| | |_ / _ \/ ___|  | || |  / _ \
+# \___ \ / _` | | __| | | \___ \  | || |_| | | |
+#  ___) | (_| | | |_| |_| |___) | |__   _| |_| |
+# |____/ \__,_|_|\__|\___/|____/     |_|(_)___/
+#
+# SaltOS: Framework to develop Rich Internet Applications
+# Copyright (C) 2007-2025 by Josep Sanz Campderrós
+# More information in https://www.saltos.org or info@saltos.org
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+id: Id
+client: Client
+hours: Hours
+workorder: Workorder
+worker: Worker
+workorders: Workorders
+workorder_report: Workorder Report
+payment_methods: Payment methods
+categories_of_products: Categories of products
+types_of_products: Types of products
+status_values_for_invoices: Status values for invoices
+invoice_status: Invoice Status
+products: Products
+product_types: Product Types
+taxes_management: Taxes management
+products_management: Products management
+product_categories: Product Categories
+sales_billing_management: Sales & Billing Management
+payment_methods_management: Payment methods management
+invoices_management: Invoices management
+sales: Sales
+workorders_management: Workorders management
+proforma: Proforma
+to_see_the_invoice: To see the invoice
+closed: Closed
+to_download_the_invoice: To download the invoice
+due_date: Due date
+value: Value
+measure_unit: Measure unit
+brand: Brand
+stock: Stock
+cost: Cost
+margin: Margin
+model: Model
+min_stock: Min stock
+image_url: Image Url
+category: Category
+barcode: Barcode
+max_stock: Max stock
