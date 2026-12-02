@@ -68,7 +68,7 @@ final class test_authupdate extends TestCase
         ], '', '');
         $this->assertArrayHasKey('status', $json2);
         $this->assertSame($json2['status'], 'ok');
-        $this->assertSame(count($json2), 4);
+        $this->assertSame(count($json2), 5);
         $this->assertArrayHasKey('token', $json2);
 
         $json = test_web_helper('auth/update', [], $json2['token'], '');
@@ -145,7 +145,7 @@ final class test_authupdate extends TestCase
         ], $json2['token'], '');
         $this->assertArrayHasKey('status', $json);
         $this->assertSame($json['status'], 'ok');
-        $this->assertSame(count($json), 4);
+        $this->assertSame(count($json), 5);
         $this->assertArrayHasKey('token', $json);
 
         // The old token must not to work anymore, as it was revoked by the previous update
@@ -179,7 +179,7 @@ final class test_authupdate extends TestCase
             'pass' => 'admin',
         ], '', '');
         $this->assertSame($json2['status'], 'ok');
-        $this->assertSame(count($json2), 4);
+        $this->assertSame(count($json2), 5);
         $this->assertArrayHasKey('token', $json2);
 
         // Check for old SHA1
@@ -193,7 +193,7 @@ final class test_authupdate extends TestCase
             'pass' => 'admin',
         ], '', '');
         $this->assertSame($json2['status'], 'ok');
-        $this->assertSame(count($json2), 4);
+        $this->assertSame(count($json2), 5);
         $this->assertArrayHasKey('token', $json2);
 
         // Check for old PHPASS
@@ -210,7 +210,7 @@ final class test_authupdate extends TestCase
             'pass' => 'admin',
         ], '', '');
         $this->assertSame($json2['status'], 'ok');
-        $this->assertSame(count($json2), 4);
+        $this->assertSame(count($json2), 5);
         $this->assertArrayHasKey('token', $json2);
 
         // Continue
