@@ -104,14 +104,14 @@ final class test_cli_tokens extends TestCase
         ], '', '', '');
         $this->assertArrayHasKey('status', $json);
         $this->assertSame($json['status'], 'ok');
-        $this->assertSame(count($json), 4);
+        $this->assertSame(count($json), 5);
 
         $json = test_cli_helper('auth/login', [
             'user' => 'admin',
             'pass' => 'admin',
         ], '', '', '');
         $this->assertSame($json['status'], 'ok');
-        $this->assertSame(count($json), 4);
+        $this->assertSame(count($json), 5);
         $this->assertArrayHasKey('token', $json);
         return $json;
     }
@@ -128,7 +128,7 @@ final class test_cli_tokens extends TestCase
     {
         $json = test_cli_helper('auth/check', '', $json['token'], '', '');
         $this->assertSame($json['status'], 'ok');
-        $this->assertSame(count($json), 5);
+        $this->assertSame(count($json), 6);
         $this->assertArrayHasKey('token', $json);
         return $json;
     }

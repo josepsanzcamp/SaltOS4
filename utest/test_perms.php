@@ -61,7 +61,7 @@ final class test_perms extends TestCase
             'pass' => 'admin',
         ], '', '');
         $this->assertSame($json['status'], 'ok');
-        $this->assertSame(count($json), 4);
+        $this->assertSame(count($json), 5);
         $this->assertArrayHasKey('token', $json);
         return $json;
     }

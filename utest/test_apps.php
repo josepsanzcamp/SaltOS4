@@ -152,7 +152,7 @@ final class test_apps extends TestCase
             'pass' => 'admin',
         ], '', '');
         $this->assertSame($json2['status'], 'ok');
-        $this->assertSame(count($json2), 4);
+        $this->assertSame(count($json2), 5);
         $this->assertArrayHasKey('token', $json2);
 
         $json = test_web_helper('app/customers', '', $json2['token'], '');

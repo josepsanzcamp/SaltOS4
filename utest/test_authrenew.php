@@ -171,7 +171,7 @@ final class test_authrenew extends TestCase
         ], '', '');
         $this->assertArrayHasKey('status', $json);
         $this->assertSame($json['status'], 'ok');
-        $this->assertSame(count($json), 4);
+        $this->assertSame(count($json), 5);
         $this->assertArrayHasKey('token', $json);
 
         // The old (expired) password must not to work anymore
@@ -190,7 +190,7 @@ final class test_authrenew extends TestCase
         ], '', '');
         $this->assertArrayHasKey('status', $json);
         $this->assertSame($json['status'], 'ok');
-        $this->assertSame(count($json), 4);
+        $this->assertSame(count($json), 5);
 
         // Check for internal error
         $file = 'data/logs/phperror.log';
@@ -207,6 +207,6 @@ final class test_authrenew extends TestCase
             'pass' => 'admin',
         ], '', '');
         $this->assertSame($json['status'], 'ok');
-        $this->assertSame(count($json), 4);
+        $this->assertSame(count($json), 5);
     }
 }
