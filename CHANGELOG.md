@@ -21,7 +21,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 
 ### Changed
 - The incoming and SMTP servers of the email accounts validate the certificate, unless the Insecure option of the account is enabled.
-- Updated libraries: tcpdf, tc-lib-pdf, joditeditor, md5, gridstack, phpspreadsheet, interactjs, symfony/yaml, mroonga.
+- Updated libraries: tcpdf, tc-lib-pdf, joditeditor, md5, gridstack, phpspreadsheet, interactjs, symfony/yaml, mroonga, phpmailer.
 - The web client reads and builds the hash with `saltos.hash.decode` and `saltos.hash.encode` instead of positions; unknown hashes throw an error.
 - The API decodes the app requests with `decode_route()` and `encode_route()`, and the XML files read `route/*` instead of `rest/*` positions; unknown routes return an error.
 
