@@ -44,10 +44,10 @@ jscs|https://github.com/jscs-dev/node-jscs/tags.atom|<title>|PHRpdGxlPjMuMC43PC9
 libreoffice|https://www.libreoffice.org/download/|latest|PG9wdGlvbiB2YWx1ZT0ibGF0ZXN0IiBkYXRhLXZlcnNpb24tZGlyPSIyNi44LjMiIGRhdGEtdmVyc2lvbi1maWxlPSIyNi44LjMiPkxpYnI=
 mariadb|https://github.com/MariaDB/server/tags.atom|<title>|PHRpdGxlPk1hcmlhREIgQ29tbXVuaXR5IFNlcnZlciAxMy4yLjE8L3RpdGxlPg==
 minify|https://github.com/coderaiser/minify/tags.atom|<title>|PHRpdGxlPm1pbmlmeSB2MTUuMy4xPC90aXRsZT4=
-mroonga|https://github.com/mroonga/mroonga/tags.atom|<title>|PHRpdGxlPnYxNi4xNjwvdGl0bGU+
-node|https://github.com/nodejs/node/tags.atom|<title>|PHRpdGxlPjIwMjYtMTEtMjYsIFZlcnNpb24gMjcuMC4wLWFscGhhLjAuMi4wIChBbHBoYSksIEBhZHVoOTU8L3RpdGxlPg==
+mroonga|https://github.com/mroonga/mroonga/tags.atom|<title>|PHRpdGxlPk1yb29uZ2EgMTYuMTggLSAyMDI2LTEyLTAyPC90aXRsZT4=
+node|https://github.com/nodejs/node/tags.atom|<title>|PHRpdGxlPjIwMjYtMTEtMzAsIFZlcnNpb24gMjYuMTQuMCAmIzM5O0xpdGhpdW0mIzM5OyAoTFRTKSwgQGFkdWg5NTwvdGl0bGU+
 pcov|https://github.com/krakjoe/pcov/tags.atom|<title>|PHRpdGxlPnYxLjAuMTI8L3RpdGxlPg==
-php|https://github.com/php/php-src/tags.atom|<title>|PHRpdGxlPlBIUCA4LjYuMDwvdGl0bGU+
+php|https://github.com/php/php-src/tags.atom|<title>|PHRpdGxlPnBocC04LjYuMVJDMTwvdGl0bGU+
 phpcs|https://github.com/PHPCSStandards/PHP_CodeSniffer/tags.atom|<title>|PHRpdGxlPjQuMC40IC0gMjAyNi0wOC0wNjwvdGl0bGU+
 phpstan|https://github.com/phpstan/phpstan/tags.atom|<title>|PHRpdGxlPjIuMy43PC90aXRsZT4=
 phpunit|https://github.com/sebastianbergmann/phpunit/tags.atom|<title>|PHRpdGxlPlBIUFVuaXQgMTMuNC44PC90aXRsZT4=
