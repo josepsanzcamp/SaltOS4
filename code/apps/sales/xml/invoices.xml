@@ -38,14 +38,14 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache eval="true">'app/' . get_data('route/app') . '/main'</cache>
         <title eval="true">T('List') . ' - ' . T(app2name(get_data('route/app')))</title>
-        <layout append="one">
-            <row auto="true" row_class="row g-1 mb-3" col_class="col-auto">
-                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_class="col-auto"/>
+        <layout append="list">
+            <row auto="true" type="toolbar" col_size="auto">
+                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
                 <button onclick="saltos.common.create()" label="New" tooltip="To create a new register" icon="plus-lg" color="success" ifeval="check_user(get_data('route/app'), 'create')"/>
-                <div col_class="col"/>
+                <div col_size="fill"/>
                 <hidden id="page" value="0"/>
                 <hidden id="order" value="id DESC" onchange="saltos.driver.search();"/>
-                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="rounded-pill"
+                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="document.getElementById('search_extra').value=this.value;saltos.driver.search()" onchange="document.getElementById('search_extra').value=this.value"/>
                 <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
                 <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options">
@@ -57,7 +57,7 @@
                 <button onclick="saltos.driver.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-12">
+            <row auto="true" type="form" col_size="12">
                 <table id="list" nodata="Data not found" checkbox="true">
                     <header>
                         <customer_name label="Customer" order="true"/>
@@ -65,8 +65,8 @@
                         <code label="Invoice" order="true"/>
                         <date label="Date" order="true"/>
                         <total label="Total" order="true"/>
-                        <is_closed label="Closed" type="icon" align="center"/>
-                        <is_paid label="Paid" type="icon" align="center"/>
+                        <is_closed label="Closed" type="boolean" align="center"/>
+                        <is_paid label="Paid" type="boolean" align="center"/>
                     </header>
                     <actions>
                         <view label="View" icon="search" tooltip="To view the register" onclick="saltos.driver.open"/>
@@ -75,8 +75,8 @@
                     </actions>
                 </table>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button id="more" onclick="saltos.driver.more()" label="Load more" tooltip="To load more registers to the list" icon="plus-lg"/>
             </row>
         </layout>
@@ -101,8 +101,8 @@
                 SELECT id, customer_name, customer_code, total,
                 IF(is_closed, invoice_code, proforma_code) code,
                 IF(is_closed, invoice_date, proforma_date) date,
-                IF(is_closed, 'check-lg text-success', 'x-lg text-danger') is_closed,
-                IF(is_paid, 'check-lg text-success', 'x-lg text-danger') is_paid
+                IF(is_closed, 1, 0) is_closed,
+                IF(is_paid, 1, 0) is_paid
                 FROM ".app2table(get_data('route/app')).'
                 WHERE 1 = 1
                 AND '.make_fulltext_query(get_data('json/search'), get_data('route/app')).'
@@ -136,37 +136,37 @@
 
     <!-- Form part -->
     <_form>
-        <switch id="is_closed" label="Closed" col_class="col-md-3"/>
-        <div col_class="col-3"/>
-        <switch id="is_paid" label="Paid" col_class="col-md-3"/>
-        <div col_class="col-3"/>
+        <switch id="is_closed" label="Closed" col_size="3"/>
+        <div col_size="xs:3"/>
+        <switch id="is_paid" label="Paid" col_size="3"/>
+        <div col_size="xs:3"/>
 
-        <text id="proforma_code" label="Proforma" col_class="col-md-3" disabled="true"/>
-        <date id="proforma_date" label="Date" col_class="col-md-3" disabled="true"/>
-        <text id="invoice_code" label="Invoice" col_class="col-md-3" disabled="true"/>
-        <date id="invoice_date" label="Date" col_class="col-md-3" disabled="true"/>
+        <text id="proforma_code" label="Proforma" col_size="3" disabled="true"/>
+        <date id="proforma_date" label="Date" col_size="3" disabled="true"/>
+        <text id="invoice_code" label="Invoice" col_size="3" disabled="true"/>
+        <date id="invoice_date" label="Date" col_size="3" disabled="true"/>
 
-        <text id="customer_name" label="Customer" col_class="col-md-6" required="true" autofocus="true"/>
-        <text id="customer_code" label="CIF" col_class="col-md-3" required="true"/>
+        <text id="customer_name" label="Customer" col_size="6" required="true" autofocus="true"/>
+        <text id="customer_code" label="CIF" col_size="3" required="true"/>
 
-        <text id="customer_address" label="Address" col_class="col-md-6" required="true"/>
-        <text id="customer_city" label="City" col_class="col-md-3" required="true"/>
-        <text id="customer_province" label="Province / State" col_class="col-md-3" required="true"/>
-        <text id="customer_zip" label="Zip" col_class="col-md-3" required="true"/>
-        <text id="customer_country" label="Country" col_class="col-md-3" required="true"/>
+        <text id="customer_address" label="Address" col_size="6" required="true"/>
+        <text id="customer_city" label="City" col_size="3" required="true"/>
+        <text id="customer_province" label="Province / State" col_size="3" required="true"/>
+        <text id="customer_zip" label="Zip" col_size="3" required="true"/>
+        <text id="customer_country" label="Country" col_size="3" required="true"/>
 
-        <textarea id="description" label="Notes" height="5em" col_class="col-md-12"/>
+        <textarea id="description" label="Notes" height="5em" col_size="12"/>
 
-        <select id="tax_document" label="Tax" col_class="col-md-3" onchange="saltos.invoices.onselect('tax')" require="apps/sales/php/taxes.php" ifeval="get_taxes_modes()['tax'] === 1">
+        <select id="tax_document" label="Tax" col_size="3" onchange="saltos.invoices.onselect('tax')" require="apps/sales/php/taxes.php" ifeval="get_taxes_modes()['tax'] === 1">
             <rows eval="true">get_taxes_rows('tax')</rows>
             <value eval="true">get_taxes_default('tax')</value>
         </select>
-        <select id="withholding_document" label="Withholding" col_class="col-md-3" onchange="saltos.invoices.onselect('withholding')" require="apps/sales/php/taxes.php" ifeval="get_taxes_modes()['withholding'] === 1">
+        <select id="withholding_document" label="Withholding" col_size="3" onchange="saltos.invoices.onselect('withholding')" require="apps/sales/php/taxes.php" ifeval="get_taxes_modes()['withholding'] === 1">
             <rows eval="true">get_taxes_rows('withholding')</rows>
             <value eval="true">get_taxes_default('withholding')</value>
         </select>
 
-        <jspreadsheet id="lines" label="Concepts" col_class="col-md-12" required="true" rowHeaders="false" numcols="7" numrows="5" minSpareRows="1" fitWidth="true">
+        <jspreadsheet id="lines" label="Concepts" col_size="12" required="true" rowHeaders="false" numcols="7" numrows="5" minSpareRows="1" fitWidth="true" scroll="false">
             <columns require="apps/sales/php/taxes.php" eval="true">[[
                 'title' => 'Description',
                 'align' => 'left',
@@ -191,11 +191,10 @@
                 'align' => 'right',
                 'readOnly' => true,
             ]]</columns>
-            <onload>saltos.invoices.onload</onload>
             <onchange>saltos.invoices.onchange</onchange>
         </jspreadsheet>
 
-        <jspreadsheet id="taxes" label="Taxes" col_class="col-md-6" rowHeaders="false" numcols="4" numrows="1" fitWidth="true" require="apps/sales/php/taxes.php" ifeval="array_sum(get_taxes_modes())">
+        <jspreadsheet id="taxes" label="Taxes" col_size="6" rowHeaders="false" numcols="4" numrows="1" fitWidth="true" require="apps/sales/php/taxes.php" ifeval="array_sum(get_taxes_modes())">
             <columns eval="true">[[
                 'title' => 'Type',
                 'width' => 100,
@@ -224,9 +223,9 @@
             <data require="apps/sales/php/taxes.php" eval="true">get_taxes_modes()</data>
         </hidden>
 
-        <div col_class="col-6 m-0" require="apps/sales/php/taxes.php" ifeval="!array_sum(get_taxes_modes())"/><!-- this act as horizontal spacer -->
+        <div col_size="xs:6" col_type="empty" require="apps/sales/php/taxes.php" ifeval="!array_sum(get_taxes_modes())"/><!-- this act as horizontal spacer -->
 
-        <jspreadsheet id="totals" label="Totals" col_class="col-md-6" rowHeaders="false" numcols="4" numrows="1" fitWidth="true">
+        <jspreadsheet id="totals" label="Totals" col_size="6" rowHeaders="false" numcols="4" numrows="1" fitWidth="true">
             <columns require="apps/sales/php/taxes.php" eval="true">[
                 get_taxes_subtotal_column('Subtotal'),
                 get_taxes_total_column('tax', 'Tax'),
@@ -238,18 +237,18 @@
             ]]</columns>
         </jspreadsheet>
 
-        <select id="payment_method_id" label="Payment method" col_class="col-md-3">
+        <select id="payment_method_id" label="Payment method" col_size="3">
             <rows eval="true">execute_query_array("
                     SELECT '' label, '0' value UNION
                     SELECT name label, id value FROM app_payment_methods
                     WHERE active = 1")</rows>
         </select>
 
-        <date id="due_date" label="Due date" col_class="col-md-3"/>
-        <float id="paid" label="Paid" col_class="col-md-3"/>
-        <date id="paid_date" label="Paid date" col_class="col-md-3"/>
+        <date id="due_date" label="Due date" col_size="3"/>
+        <float id="paid" label="Paid" col_size="3"/>
+        <date id="paid_date" label="Paid date" col_size="3"/>
 
-        <select id="status_id" label="Status" col_class="col-md-3">
+        <select id="status_id" label="Status" col_size="3">
             <rows eval="true">execute_query_array("
                     SELECT '' label, '0' value UNION
                     SELECT name label, id value FROM app_invoices_status")</rows>
@@ -283,12 +282,12 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache eval="true">'app/' . get_data('route/app') . '/main'</cache>
         <title eval="true">T('New') . ' - ' . T(app2name(get_data('route/app')))</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+        <layout append="detail">
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.insert()" label="Create" tooltip="To create the new register" icon="check-lg" color="success"/>
                 <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the new register creation" icon="x-lg" autoclose="true" color="danger"/>
             </row>
@@ -325,11 +324,11 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache eval="true">'app/' . get_data('route/app') . '/main'</cache>
         <title eval="true">T('Detail') . ' - ' . T(app2name(get_data('route/app')))</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
+        <layout append="detail">
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
                 <dropdown label="Info" icon="file-text" tooltip="Information of this register" ifeval="check_user(get_data('route/app'), 'info')">
                     <menu>
                         <button onclick="saltos.common.version()" label="History" tooltip="To see the history of the changes" icon="file-text" ifeval="app2version(get_data('route/app'))"/>
@@ -342,11 +341,11 @@
                         <button onclick="saltos.common.download()" label="Download" tooltip="To download the invoice" icon="save"/>
                     </menu>
                 </dropdown>
-                <div col_class="col"/>
+                <div col_size="fill"/>
                 <button onclick="saltos.common.edit()" label="Edit" tooltip="To edit this register" icon="pencil" ifeval="check_user(get_data('route/app'), 'edit')"/>
                 <button onclick="saltos.driver.delete()" color="danger" label="Delete" tooltip="To delete this register" icon="trash" ifeval="check_user(get_data('route/app'), 'delete')"/>
                 <button onclick="saltos.driver.close()" label="Close" tooltip="To close the detail of this register" icon="x-lg" autoclose="true"/>
-                <button onclick="saltos.driver.close(true)" col_class="d-none" accesskey="escape"/>
+                <button onclick="saltos.driver.close(true)" col_type="none" accesskey="escape"/>
             </row>
         </layout>
     </view>
@@ -375,12 +374,12 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache eval="true">'app/' . get_data('route/app') . '/main'</cache>
         <title eval="true">T('Modify') . ' - ' . T(app2name(get_data('route/app')))</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+        <layout append="detail">
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.update()" label="Save" tooltip="To save the changes of this register" icon="check-lg" color="success"/>
                 <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the register modification" icon="x-lg" autoclose="true" color="danger"/>
             </row>
@@ -411,8 +410,8 @@
                     <customer_name label="Customer"/>
                     <date label="Date"/>
                     <total label="Total"/>
-                    <is_closed label="Closed" type="icon" align="center"/>
-                    <is_paid label="Paid" type="icon" align="center"/>
+                    <is_closed label="Closed" type="boolean" align="center"/>
+                    <is_paid label="Paid" type="boolean" align="center"/>
                 </header>
                 <actions>
                     <view icon="search" tooltip="To view the register" onclick="saltos.driver.open"/>
@@ -421,8 +420,8 @@
                     make_log_bypass(get_data('route/app'), get_data('route/node'), execute_query_array("
                         SELECT id, customer_name, total,
                         IF(is_closed, invoice_date, proforma_date) date,
-                        IF(is_closed, 'check-lg text-success', 'x-lg text-danger') is_closed,
-                        IF(is_paid, 'check-lg text-success', 'x-lg text-danger') is_paid
+                        IF(is_closed, 1, 0) is_closed,
+                        IF(is_paid, 1, 0) is_paid
                         FROM ".app2table(get_data('route/app')).'
                         WHERE 1 = 1
                         AND '.check_sql(get_data('route/app'), 'list').'

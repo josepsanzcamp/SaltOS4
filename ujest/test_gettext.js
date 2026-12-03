@@ -24,7 +24,7 @@
 /**
  * Load all needed files of the project
  */
-const files = `bootstrap,core,gettext,storage`.split(',');
+const files = `bootstrap/bootstrap,core,gettext,storage`.split(',');
 for (const file of files) {
     require(`../code/web/js/${file}.js`);
 }
@@ -49,7 +49,7 @@ afterEach(() => {
 });
 
 /**
- * saltos.gettext.bootstrap.set/get/get_short/unset
+ * saltos.gettext.render.set/get/get_short/unset
  *
  * This function performs the tests of the set/get/get_short and unset functions
  */
@@ -106,11 +106,11 @@ test('saltos.gettext.set/get/get_short/unset', () => {
 });
 
 /**
- * saltos.gettext.bootstrap.field
+ * saltos.gettext.render.field
  *
  * This function performs the tests of the field function
  */
-test('saltos.gettext.bootstrap.field', () => {
+test('saltos.gettext.render.field', () => {
     saltos.gettext.cache = {
         app: 'testApp',
         lang: 'en_US',
@@ -129,8 +129,7 @@ test('saltos.gettext.bootstrap.field', () => {
         }
     };
 
-    let html = saltos.gettext.bootstrap.field({
-        type: 'text',
+    let html = saltos.gettext.render.field('text', {
         label: 'text1',
         tooltip: 'text2',
         placeholder: 'text3'
@@ -142,8 +141,7 @@ test('saltos.gettext.bootstrap.field', () => {
     expect(html).toContain('translated2');
     expect(html).toContain('translated3');
 
-    html = saltos.gettext.bootstrap.field({
-        type: 'table',
+    html = saltos.gettext.render.field('table', {
         header: {
             'field1': 'text1',
             'field2': {label: 'text2'},
@@ -178,8 +176,7 @@ test('saltos.gettext.bootstrap.field', () => {
     expect(html).toContain('translated8');
     expect(html).toContain('translated9');
 
-    html = saltos.gettext.bootstrap.field({
-        type: 'table',
+    html = saltos.gettext.render.field('table', {
         header: {
             'field1': 'text1',
             'field2': {label: 'text2'},
@@ -201,8 +198,7 @@ test('saltos.gettext.bootstrap.field', () => {
     expect(html).toContain('translated4');
     expect(html).toContain('translated5');
 
-    html = saltos.gettext.bootstrap.field({
-        type: 'select',
+    html = saltos.gettext.render.field('select', {
         rows: {
             'row1': {label: 'text1', value: 'text2'},
             'row3': {label: 'text3', value: 'text4'},
@@ -217,8 +213,7 @@ test('saltos.gettext.bootstrap.field', () => {
     expect(html).toContain('translated3');
     expect(html).not.toContain('translated4');
 
-    html = saltos.gettext.bootstrap.field({
-        type: 'alert',
+    html = saltos.gettext.render.field('alert', {
         title: 'text1',
         text: 'text2',
         body: 'text3',
@@ -230,8 +225,7 @@ test('saltos.gettext.bootstrap.field', () => {
     expect(html).toContain('translated2');
     expect(html).toContain('translated3');
 
-    html = saltos.gettext.bootstrap.field({
-        type: 'dropdown',
+    html = saltos.gettext.render.field('dropdown', {
         menu: [
             {label: 'text1', tooltip: 'text2'},
             {label: 'text3', tooltip: 'text4'},
@@ -248,11 +242,11 @@ test('saltos.gettext.bootstrap.field', () => {
 });
 
 /**
- * saltos.gettext.bootstrap.modal
+ * saltos.gettext.render.modal
  *
  * This function performs the tests of the modal function
  */
-test('saltos.gettext.bootstrap.modal', () => {
+test('saltos.gettext.render.modal', () => {
     saltos.gettext.cache = {
         app: 'testApp',
         lang: 'en_US',
@@ -265,7 +259,7 @@ test('saltos.gettext.bootstrap.modal', () => {
     };
 
     document.body.innerHTML = '';
-    saltos.gettext.bootstrap.modal({
+    saltos.gettext.render.modal({
         id: 'modalTest',
         title: 'text1',
         body: 'text2',
@@ -280,11 +274,11 @@ test('saltos.gettext.bootstrap.modal', () => {
 });
 
 /**
- * saltos.gettext.bootstrap.toast
+ * saltos.gettext.render.toast
  *
  * This function performs the tests of the toast function
  */
-test('saltos.gettext.bootstrap.toast', () => {
+test('saltos.gettext.render.toast', () => {
     saltos.gettext.cache = {
         app: 'testApp',
         lang: 'en_US',
@@ -297,7 +291,7 @@ test('saltos.gettext.bootstrap.toast', () => {
     };
 
     document.body.innerHTML = '';
-    saltos.gettext.bootstrap.toast({
+    saltos.gettext.render.toast({
         id: 'toastTest',
         title: 'text1',
         subtitle: 'text2',
@@ -312,11 +306,11 @@ test('saltos.gettext.bootstrap.toast', () => {
 });
 
 /**
- * saltos.gettext.bootstrap.menu
+ * saltos.gettext.render.menu
  *
  * This function performs the tests of the menu function
  */
-test('saltos.gettext.bootstrap.menu', () => {
+test('saltos.gettext.render.menu', () => {
     saltos.gettext.cache = {
         app: 'testApp',
         lang: 'en_US',
@@ -330,7 +324,7 @@ test('saltos.gettext.bootstrap.menu', () => {
         }
     };
 
-    const html = saltos.gettext.bootstrap.menu({
+    const html = saltos.gettext.render.menu({
         menu: [
             {label: 'text1'},
             {label: 'text2'},
@@ -351,15 +345,15 @@ test('saltos.gettext.bootstrap.menu', () => {
     expect(html).toContain('translated3');
     expect(html).toContain('translated4');
 
-    expect(saltos.gettext.bootstrap.menu({}).innerHTML).toContain('<style>');
+    expect(saltos.gettext.render.menu({}).innerHTML).toContain('<style>');
 });
 
 /**
- * saltos.gettext.bootstrap.offcanvas
+ * saltos.gettext.render.offcanvas
  *
  * This function performs the tests of the offcanvas function
  */
-test('saltos.gettext.bootstrap.offcanvas', () => {
+test('saltos.gettext.render.offcanvas', () => {
     saltos.gettext.cache = {
         app: 'testApp',
         lang: 'en_US',
@@ -371,7 +365,7 @@ test('saltos.gettext.bootstrap.offcanvas', () => {
     };
 
     document.body.innerHTML = '';
-    saltos.gettext.bootstrap.offcanvas({
+    saltos.gettext.render.offcanvas({
         id: 'offcanvasTest',
         title: 'text1',
         body: null,

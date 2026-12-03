@@ -53,8 +53,8 @@ saltos.login.authenticate = async () => {
         return;
     }
     if (response && 'expired' in response && saltos.core.eval_bool(response.expired)) {
-        document.getElementById('login-box').classList.add('d-none');
-        document.getElementById('renew-box').classList.remove('d-none');
+        saltos.render.set_visible(document.getElementById('login-box'), false);
+        saltos.render.set_visible(document.getElementById('renew-box'), true);
         document.getElementById('newpass').focus();
         return;
     }

@@ -31,41 +31,38 @@
  * @brand => contains an object with the label, image, width, height and onclick to be used
  * @color => the color of the widget (primary, secondary, success, danger, warning, info, none)
  * @pos   => position of the navbar, can be fixed-top, fixed-bottom, sticky-top, sticky-bottom
- * @class => class added to the navbar item
+ * @shadow => the shadow of the navbar, a neutral value
  *
  * @label  => text used in the brand
  * @image  => filename of the brand image
  * @alt    => alt text used in the brand image
  * @width  => width of the brand image
  * @height => height of the brand image
- * @class  => class added to the navbar-brand item
  * @onclick   => callback function that is executed when the button is pressed
  *
  * @items => contains an array with the objects that will be added to the collapse
  *
- * Notes:
- *
- * If you want to use an image that uses all height of the navbar, you can set the class and
- * brand.class to py-0, the main idea is to use a combination of paddings with a brand to
- * gets a navbar of 56px of height
+ * The class and style arguments are not allowed, an error is thrown if they are found.
  */
 saltos.bootstrap.navbar = args => {
-    saltos.core.check_params(args, ['id', 'color', 'pos', 'class', 'shadow']);
     saltos.core.check_params(args, ['brand'], {});
-    saltos.core.check_params(args.brand, ['label', 'image', 'alt', 'width', 'height', 'class', 'onclick']);
+    saltos.bootstrap.__reject_class_style(args, 'navbar');
+    saltos.bootstrap.__reject_class_style(args.brand, 'navbar brand');
+    saltos.core.check_params(args, ['id', 'color', 'pos', 'shadow']);
+    saltos.core.check_params(args.brand, ['label', 'image', 'alt', 'width', 'height', 'onclick']);
     saltos.core.check_params(args, ['items'], []);
     if (!args.color) {
         args.color = 'primary';
     }
     let shadow = 'shadow-sm';
     if (args.shadow) {
-        shadow = args.shadow;
+        shadow = saltos.bootstrap.__widget_class('shadow', args.shadow);
     }
     const obj = saltos.core.html(`
         <nav class="navbar navbar-expand-md ${shadow} py-0
-            bg-${args.color}-subtle ${args.pos} ${args.class}">
+            bg-${args.color}-subtle ${args.pos}">
             <div class="container-fluid ps-0">
-                <div class="navbar-brand py-0 me-1 ${args.brand.class}"></div>
+                <div class="navbar-brand py-0 me-1"></div>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#${args.id}" aria-controls="${args.id}"
                     aria-expanded="false" aria-label="Toggle navigation">
@@ -105,8 +102,8 @@ saltos.bootstrap.navbar = args => {
  *
  * This function creates a menu intended to be used in navbar, nabs and tabs
  *
- * @class => the class used in the main ul element
- * @menu  => an array with the follow elements:
+ * @type      => the type of the menu, used to get the class of the main ul element
+ * @menu      => an array with the follow elements:
  *
  * @label             => label of the menu
  * @id                => id used in the button element
@@ -126,9 +123,11 @@ saltos.bootstrap.navbar = args => {
  * @divider  => you can set this boolean to true to convert the element into a divider
  */
 saltos.bootstrap.menu = args => {
-    saltos.core.check_params(args, ['class', 'shadow', 'rounded']);
+    saltos.bootstrap.__reject_class_style(args, 'menu');
+    saltos.core.check_params(args, ['type', 'shadow', 'rounded']);
     saltos.core.check_params(args, ['menu'], []);
-    const obj = saltos.core.html(`<ul class="${args.class}"></ul>`);
+    const type = saltos.bootstrap.__widget_class('menu', args.type);
+    const obj = saltos.core.html(`<ul class="${type}"></ul>`);
     obj.append(saltos.core.html(`
         <style>
             .dropdown-menu-scroll {
@@ -139,11 +138,11 @@ saltos.bootstrap.menu = args => {
     `));
     let shadow = 'shadow-sm';
     if (args.shadow) {
-        shadow = args.shadow;
+        shadow = saltos.bootstrap.__widget_class('shadow', args.shadow);
     }
     let rounded = 'rounded';
     if (args.rounded) {
-        rounded = args.rounded;
+        rounded = saltos.bootstrap.__widget_class('rounded', args.rounded);
     }
     for (const key in args.menu) {
         const val = args.menu[key];
@@ -232,4 +231,46 @@ saltos.bootstrap.menu = args => {
         }
     }
     return obj;
+};
+
+/**
+ * Navbar title
+ *
+ * This function sets the title of the screen in the navbar, the title is added in the middle
+ * of the navbar using different sizes depending on the size of the screen, returns false if
+ * the navbar is not found.
+ *
+ * @title => the text of the title, already translated
+ */
+saltos.bootstrap.navbar_title = title => {
+    const navbar = document.getElementById('navbar');
+    if (!navbar) {
+        return false;
+    }
+    const obj = document.getElementById('title1');
+    if (!obj) {
+        const container = navbar.closest('.container-fluid');
+        const brand = container.querySelector('.navbar-brand');
+        const collapse = container.querySelector('.navbar-collapse');
+        const extra = 'position-absolute top-50 start-50 translate-middle';
+        const title1 = saltos.core.html(`
+            <h4 id="title1" class="d-none d-xl-block ${extra} my-auto"/>
+        `);
+        const title2 = saltos.core.html(`
+            <h5 id="title2" class="d-none d-md-block d-xl-none my-auto"/>
+        `);
+        const title3 = saltos.core.html(`
+            <h6 id="title3" class="d-none d-sm-block d-md-none my-auto"/>
+        `);
+        container.insertBefore(title1, brand.nextSibling);
+        collapse.insertBefore(title2, collapse.lastChild);
+        container.insertBefore(title3, brand.nextSibling);
+    }
+    for (let i = 1; i <= 3; i++) {
+        const obj = document.getElementById(`title${i}`);
+        if (obj) {
+            obj.innerHTML = title;
+        }
+    }
+    return true;
 };

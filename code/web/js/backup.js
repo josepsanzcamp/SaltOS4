@@ -77,39 +77,26 @@ saltos.backup.restore = key => {
 /**
  * Selector helper
  *
- * This function allow to search the forms contexts stored in the backup, allow to
- * do queries like two,one or top+one, in each case, the result will be an array
- * with the ids of the found items uwing the selector trick.
+ * This function allow to search the forms contexts stored in the backup, the contexts are
+ * the categories of contents used by the layouts (list, detail, extra, toolbar, panel, ...),
+ * the result will be an array with the found contexts.
  *
- * All actions that uses this selector, are able to understand some expressions like comma
- * and plus, the follow examples shown how runs the selector in the restore feature:
+ * The selector can join contexts using the plus, for example:
  *
- * @two,one => this example is intended to restore the two context if it is found, otherwise
- * tries to restore the one context, otherwise a void context is set.
- *
- * @top+one => this example is intended to restore two contexts in one context, intender to
- * load the context of the search list that can be contained in the top and one containers.
+ * @toolbar+list => restores the toolbar and list contexts in one context, intended to load
+ * the fields of the search engine that can be contained in the toolbar and in the list.
  *
  * @key => the key selector that you want to use.
  */
 saltos.backup.__selector_helper = key => {
-    if (key.includes('+')) {
-        key = key.split('+');
-        let result = [];
-        for (const i in key) {
-            if (key[i] in saltos.backup.__forms) {
-                result.push(key[i]);
-            }
-        }
-        return result;
-    }
-    key = key.split(',');
+    key = key.split('+');
+    const result = [];
     for (const i in key) {
         if (key[i] in saltos.backup.__forms) {
-            return [key[i]];
+            result.push(key[i]);
         }
     }
-    return [];
+    return result;
 };
 
 /**

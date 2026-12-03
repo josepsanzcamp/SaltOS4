@@ -22,14 +22,14 @@
         <output ifeval="get_data('server/request_method')=='POST'" eval="true">set_config('app/'.get_data('route/app').'/filter/'.get_data('json/name'), get_data('json/val'), current_user())</output>
     </list>
 
-    <div id="filter" class="d-none" title="Search form">
+    <div id="filter" type="panel" title="Search form">
         <!-- Begin of the search form -->
         <div id="search_form">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-6">
-                <text id="search_extra" ignore="true" label="Search" col_class="col-12" onchange="document.getElementById('search').value=this.value" autofocus="true" onenter="document.getElementById('search').value=this.value;saltos.driver.search()"/>
+            <row auto="true" type="form" col_size="xs:6">
+                <text id="search_extra" ignore="true" label="Search" col_size="xs:12" onchange="document.getElementById('search').value=this.value" autofocus="true" onenter="document.getElementById('search').value=this.value;saltos.driver.search()"/>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
                 <button onclick="saltos.driver.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
                 <button onclick="saltos.common.filter()" label="Close" tooltip="To close this search form" icon="x-lg"/>
@@ -39,21 +39,21 @@
         <hr/>
         <!-- Begin of the filter form -->
         <div id="filter_form">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-6">
-                <jstree id="jstree" label="Old filters" col_class="col-12" onclick="saltos.filter.load(this)" nodata="Filters not found"/>
-                <select label="Manage filters" col_class="col-12" ignore="true"/>
+            <row auto="true" type="form" col_size="xs:6">
+                <jstree id="jstree" label="Old filters" col_size="xs:12" onclick="saltos.filter.load(this)" nodata="Filters not found"/>
+                <select label="Manage filters" col_size="xs:12" ignore="true"/>
             </row>
-            <row auto="true" row_class="row g-1 mb-3" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="toolbar" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.filter.button('load')" label="Load" tooltip="To load the selected filter" icon="bookmark"/>
                 <button onclick="saltos.filter.button('update')" label="Update" tooltip="To update the selected filter" icon="bookmark-check"/>
                 <button onclick="saltos.filter.button('delete')" label="Delete" tooltip="To delete the selected filter" icon="bookmark-x"/>
             </row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-6">
-                <text label="New filter name" col_class="col-12" ignore="true"/>
+            <row auto="true" type="form" col_size="xs:6">
+                <text label="New filter name" col_size="xs:12" ignore="true"/>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.filter.button('create')" label="Create" tooltip="To create a new filter" icon="bookmark-plus"/>
                 <button onclick="saltos.filter.button('rename')" label="Rename" tooltip="To rename the selected filter with the new name" icon="bookmarks"/>
             </row>

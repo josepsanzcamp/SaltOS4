@@ -21,7 +21,7 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @alert       => id, class, title, text, body, value, label, color
+ * @alert       => id, type, title, text, body, value, label, color
  */
 
 /**
@@ -30,7 +30,7 @@
  * This component allow to set boxes type alert in the contents, only requires:
  *
  * @id    => the id used to set the reference for to the object
- * @class => allow to add more classes to the default alert
+ * @type  => the type of the alert, used to get the extra classes of the alert
  * @title => title used in the body of the card, not used if void
  * @text  => text used in the body of the card, not used if void
  * @body  => this option allow to specify an specific html to the body of the card, intended
@@ -46,7 +46,7 @@
  * know if I maintain this or I remove it, but at the moment, this is added by default
  */
 saltos.bootstrap.__field.alert = field => {
-    saltos.core.check_params(field, ['class', 'id', 'title', 'text', 'body',
+    saltos.core.check_params(field, ['type', 'id', 'title', 'text', 'body',
                                      'close', 'color', 'shadow', 'rounded']);
     let color = 'primary';
     if (field.color !== '') {
@@ -60,8 +60,9 @@ saltos.bootstrap.__field.alert = field => {
     if (field.rounded !== '') {
         rounded = field.rounded;
     }
+    const type = saltos.bootstrap.__widget_class('alert', field.type);
     let obj = saltos.core.html(`
-        <div class="alert alert-${color} ${rounded} ${shadow} ${field.class} mb-0 border-0"
+        <div class="alert alert-${color} ${rounded} ${shadow} ${type} mb-0 border-0"
             role="alert" id="${field.id}"></div>
     `);
     if (field.title !== '') {

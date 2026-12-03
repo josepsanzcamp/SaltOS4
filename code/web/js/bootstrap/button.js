@@ -21,17 +21,34 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @button      => id, class, DS, AF, AK, label, onclick, tooltip, color, autoclose
+ * @button      => id, type, DS, AF, AK, label, onclick, tooltip, color, autoclose
  * @link        => id, DS, AK, value, onclick, tooltip, label, color
  */
 
 /**
  * Button constructor helper
  *
- * This function returns a button object, you can pass the follow arguments:
+ * This function returns a button object, the extra classes of the button are computed by the
+ * render using the type argument, the other arguments are the same of the button helper.
+ *
+ * @type => the type of the button, used to get the extra classes
+ *
+ * The class and style arguments are not allowed, an error is thrown if they are found.
+ */
+saltos.bootstrap.__field.button = field => {
+    saltos.core.check_params(field, ['type']);
+    field.class = saltos.bootstrap.__widget_class('button', field.type);
+    return saltos.bootstrap.__button_helper(field);
+};
+
+/**
+ * Button helper
+ *
+ * This function returns a button object, it is used by the render to construct the buttons
+ * of the widgets using the class argument, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => allow to add more classes to the default form-select
+ * @class     => internal use of the render, allow to add more classes to the default btn class
  * @disabled  => this parameter raise the disabled flag
  * @autofocus => this parameter raise the autofocus flag
  * @label     => label to be used as text in the contents of the buttons
@@ -49,7 +66,7 @@
  * The buttons adds the focus-ring classes to use this new feature that solves issues suck as
  * hidden focus when you try to focus a button inside a modal, for example.
  */
-saltos.bootstrap.__field.button = field => {
+saltos.bootstrap.__button_helper = field => {
     saltos.core.check_params(field, ['class', 'id', 'disabled', 'autofocus', 'autoclose',
                                      'onclick', 'tooltip', 'icon', 'label', 'accesskey',
                                      'color', 'collapse', 'target', 'addbr', 'shadow', 'rounded']);
@@ -144,7 +161,7 @@ saltos.bootstrap.__field.button = field => {
  * the object can receive the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => allow to add more classes to the default form-select
+ * @class     => internal use of the render, allow to add more classes to the default form-select
  * @disabled  => this parameter raise the disabled flag
  * @autofocus => this parameter raise the autofocus flag
  * @label     => label to be used as text in the contents of the buttons
@@ -164,6 +181,6 @@ saltos.bootstrap.__field.button = field => {
  */
 saltos.bootstrap.__field.link = field => {
     field.color = 'link';
-    const obj = saltos.bootstrap.__field.button(field).querySelector('button');
+    const obj = saltos.bootstrap.__button_helper(field).querySelector('button');
     return obj;
 };

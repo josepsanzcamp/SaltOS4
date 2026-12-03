@@ -35,14 +35,14 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache eval="true">'app/' . get_data('route/app') . '/main'</cache>
         <title eval="true">T('List') . ' - ' . T(app2name(get_data('route/app')))</title>
-        <layout append="one">
-            <row auto="true" row_class="row g-1 mb-3" col_class="col-auto">
-                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_class="col-auto"/>
+        <layout append="list">
+            <row auto="true" type="toolbar" col_size="auto">
+                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
                 <button onclick="saltos.common.create()" label="New" tooltip="To create a new register" icon="plus-lg" color="success" ifeval="check_user(get_data('route/app'), 'create')"/>
-                <div col_class="col"/>
+                <div col_size="fill"/>
                 <hidden id="page" value="0"/>
                 <hidden id="order" value="id DESC" onchange="saltos.driver.search();"/>
-                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="rounded-pill"
+                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="document.getElementById('search_extra').value=this.value;saltos.driver.search()" onchange="document.getElementById('search_extra').value=this.value"/>
                 <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
                 <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options" require="apps/common/php/pdf.php" ifeval="exists_pdf_file(get_data('route/app'))">
@@ -54,7 +54,7 @@
                 <button onclick="saltos.driver.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-12">
+            <row auto="true" type="form" col_size="12">
                 <table id="list" nodata="Data not found" dropdown="TODO">
                     <checkbox require="apps/common/php/pdf.php" eval="true">exists_pdf_file(get_data('route/app'))</checkbox>
                     <header>TODO</header>
@@ -65,8 +65,8 @@
                     </actions>
                 </table>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button id="more" onclick="saltos.driver.more()" label="Load more" tooltip="To load more registers to the list" icon="plus-lg"/>
             </row>
         </layout>
@@ -138,12 +138,12 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache eval="true">'app/' . get_data('route/app') . '/main'</cache>
         <title eval="true">T('New') . ' - ' . T(app2name(get_data('route/app')))</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="TODO" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+        <layout append="detail">
+            <row auto="true" type="form" col_size="TODO" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.insert()" label="Create" tooltip="To create the new register" icon="check-lg" color="success"/>
                 <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the new register creation" icon="x-lg" autoclose="true" color="danger"/>
             </row>
@@ -178,11 +178,11 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache eval="true">'app/' . get_data('route/app') . '/main'</cache>
         <title eval="true">T('Detail') . ' - ' . T(app2name(get_data('route/app')))</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="TODO" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
+        <layout append="detail">
+            <row auto="true" type="form" col_size="TODO" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
                 <dropdown label="Info" icon="file-text" tooltip="Information of this register" ifeval="check_user(get_data('route/app'), 'info')">
                     <menu>
                         <button onclick="saltos.common.version()" label="History" tooltip="To see the history of the changes" icon="file-text" ifeval="app2version(get_data('route/app'))"/>
@@ -195,11 +195,11 @@
                         <button onclick="saltos.common.download()" label="Download" tooltip="To download the pdf" icon="save"/>
                     </menu>
                 </dropdown>
-                <div col_class="col"/>
+                <div col_size="fill"/>
                 <button onclick="saltos.common.edit()" label="Edit" tooltip="To edit this register" icon="pencil" ifeval="check_user(get_data('route/app'), 'edit')"/>
                 <button onclick="saltos.driver.delete()" color="danger" label="Delete" tooltip="To delete this register" icon="trash" ifeval="check_user(get_data('route/app'), 'delete')"/>
                 <button onclick="saltos.driver.close()" label="Close" tooltip="To close the detail of this register" icon="x-lg" autoclose="true"/>
-                <button onclick="saltos.driver.close(true)" col_class="d-none" accesskey="escape"/>
+                <button onclick="saltos.driver.close(true)" col_type="none" accesskey="escape"/>
             </row>
         </layout>
     </view>
@@ -228,12 +228,12 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache eval="true">'app/' . get_data('route/app') . '/main'</cache>
         <title eval="true">T('Modify') . ' - ' . T(app2name(get_data('route/app')))</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="TODO" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+        <layout append="detail">
+            <row auto="true" type="form" col_size="TODO" eval="true">xmlfile2array(detect_app_file(get_data('route/app')))['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.update()" label="Save" tooltip="To save the changes of this register" icon="check-lg" color="success"/>
                 <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the register modification" icon="x-lg" autoclose="true" color="danger"/>
             </row>

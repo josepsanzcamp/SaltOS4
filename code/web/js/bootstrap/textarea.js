@@ -21,7 +21,7 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @textarea    => id, class, PL, value, DS, RO, RQ, AF, AK, rows, tooltip, label, color, height, OC
+ * @textarea    => id, PL, value, DS, RO, RQ, AF, AK, rows, tooltip, label, color, height, OC
  */
 
 /**
@@ -30,7 +30,7 @@
  * This function returns a textarea object with the autogrow plugin enabled
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -75,7 +75,7 @@ saltos.bootstrap.__field.textarea = field => {
  * This function returns a textarea object, you can pass the follow arguments:
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag

@@ -15,7 +15,7 @@ require: apps/common/php/default.php
 template: apps/common/xml/default.xml
 indent: true
 screen: type2modal
-col_class: col-md-6
+col_size: 6
 dropdown: true
 list:
     # [id, type, label]
@@ -55,29 +55,29 @@ attr:
         required: true
         autofocus: true
     notes:
-        col_class: col-md-12
+        col_size: 12
         height: 5em
     city:
-        col_class: col-md-3
+        col_size: 3
     province:
-        col_class: col-md-3
+        col_size: 3
     zip:
-        col_class: col-md-3
+        col_size: 3
     country:
-        col_class: col-md-3
+        col_size: 3
     code:
-        col_class: col-md-3
+        col_size: 3
     email:
-        col_class: col-md-4
+        col_size: 4
     phone:
-        col_class: col-md-4
+        col_size: 4
     website:
-        col_class: col-md-4
+        col_size: 4
     contact:
-        col_class: col-md-3
+        col_size: 3
     source:
-        col_class: col-md-3
+        col_size: 3
     status_id:
-        col_class: col-md-3
+        col_size: 3
     assigned_to:
-        col_class: col-md-3
+        col_size: 3

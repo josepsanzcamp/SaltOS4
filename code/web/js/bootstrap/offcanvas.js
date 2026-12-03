@@ -38,6 +38,12 @@ saltos.bootstrap.__offcanvas = {};
  *
  * @close  => this string close the current offcanvas
  * @isopen => this string is used to check if some offcanvas is open at the moment
+ * @body   => this string returns the body element of the current offcanvas, or null
+ * @title  => this string returns the title element of the current offcanvas, or null
+ * @onhide => this string, with a callback as second argument, executes the callback when
+ *            the current offcanvas starts to close
+ * @onhidden => this string, with a callback as second argument, executes the callback when
+ *              the current offcanvas is closed and removed
  *
  * 2) you can pass an object with the follow items, intended to open a new offcanvas
  *
@@ -60,8 +66,10 @@ saltos.bootstrap.__offcanvas = {};
  * to undestand that only one offcanvas is allowed at each moment.
  *
  * Body allow to use a string containing a html fragment or an object, as the modal body.
+ *
+ * The class and style arguments are not allowed, an error is thrown if they are found.
  */
-saltos.bootstrap.offcanvas = args => {
+saltos.bootstrap.offcanvas = (args, callback) => {
     // Helper actions
     if (args === 'close') {
         const bool = typeof saltos.bootstrap.__offcanvas.instance === 'object';
@@ -73,11 +81,25 @@ saltos.bootstrap.offcanvas = args => {
     if (args === 'isopen') {
         return typeof saltos.bootstrap.__offcanvas.instance === 'object';
     }
+    if (['body', 'title'].includes(args)) {
+        if (typeof saltos.bootstrap.__offcanvas.obj !== 'object') {
+            return null;
+        }
+        return saltos.bootstrap.__offcanvas.obj.querySelector(`.offcanvas-${args}`);
+    }
+    if (['onhide', 'onhidden'].includes(args)) {
+        if (typeof saltos.bootstrap.__offcanvas.obj === 'object') {
+            const event = args === 'onhide' ? 'hide.bs.offcanvas' : 'hidden.bs.offcanvas';
+            saltos.bootstrap.__offcanvas.obj.addEventListener(event, callback);
+        }
+        return;
+    }
     // Additional check
     if (typeof saltos.bootstrap.__offcanvas.instance === 'object') {
         return false;
     }
     // Normal operation
+    saltos.bootstrap.__reject_class_style(args, 'offcanvas');
     saltos.core.check_params(args, ['id', 'pos', 'title', 'close', 'body',
                                     'color', 'static', 'backdrop', 'keyboard']);
     let temp = [];

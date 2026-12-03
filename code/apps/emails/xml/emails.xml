@@ -19,7 +19,6 @@
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <javascript>
-            <file eval="true">file_with_hash(file_with_min('apps/emails/js/driver.js'))</file>
             <file eval="true">file_with_hash(file_with_min('apps/emails/js/emails.js'))</file>
         </javascript>
         <screen>type2emails</screen>
@@ -39,14 +38,14 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/emails/main</cache>
         <title>Email's list</title>
-        <layout append="top">
-            <row auto="true" row_class="row g-1 py-3" col_class="col-auto">
-                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_class="col-auto"/>
-                <button onclick="saltos.emails.folders_panel()" tooltip="Show and hide the folders" icon="folder" col_class="col-auto"/>
+        <layout append="toolbar">
+            <row auto="true" type="toolbar-top" col_size="auto">
+                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
+                <button onclick="saltos.emails.folders_panel()" tooltip="Show and hide the folders" icon="folder" col_size="auto"/>
                 <button ifeval="check_user('emails', 'create')" onclick="saltos.common.create()" label="New email" tooltip="To send a new email" icon="plus-lg" color="success"/>
-                <div col_class="col"/>
+                <div col_size="fill"/>
                 <hidden id="page" value="0"/>
-                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="rounded-pill"
+                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="document.getElementById('search_extra').value=this.value;saltos.driver.search()" onchange="document.getElementById('search_extra').value=this.value"/>
                 <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
                 <button onclick="saltos.emails.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
@@ -62,13 +61,13 @@
                 <button onclick="saltos.window.open('app/emails_accounts')" tooltip="To manage emails accounts" icon="gear"/>
             </row>
         </layout>
-        <layout append="one">
-            <div id="filter" class="d-none" title="Search form">
+        <layout append="list">
+            <div id="filter" type="panel" title="Search form">
                 <!-- Begin of the search form -->
                 <div id="search_form">
-                    <row auto="true" row_class="row g-3 mb-3" col_class="col-6">
-                        <text id="search_extra" ignore="true" label="Search" col_class="col-12" onchange="document.getElementById('search').value=this.value" onenter="document.getElementById('search').value=this.value;saltos.driver.search()"/>
-                        <select id="account_id" label="Emails accounts" col_class="col-12">
+                    <row auto="true" type="form" col_size="xs:6">
+                        <text id="search_extra" ignore="true" label="Search" col_size="xs:12" onchange="document.getElementById('search').value=this.value" onenter="document.getElementById('search').value=this.value;saltos.driver.search()"/>
+                        <select id="account_id" label="Emails accounts" col_size="xs:12">
                             <rows eval="true">execute_query_array("
                                 SELECT '' value, '[All accounts]' label
                                 UNION
@@ -101,8 +100,8 @@
                         <switch id="withfiles" label="With files" onchange="document.getElementById('withoutfiles').saltos.set_value(false)"/>
                         <switch id="withoutfiles" label="Without files" onchange="document.getElementById('withfiles').saltos.set_value(false)"/>
                     </row>
-                    <row auto="true" row_class="row g-1" col_class="col-auto">
-                        <div col_class="col"/>
+                    <row auto="true" type="buttons" col_size="auto">
+                        <div col_size="fill"/>
                         <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
                         <button onclick="saltos.emails.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
                         <button onclick="saltos.common.filter()" label="Close" tooltip="To close this search form" icon="x-lg"/>
@@ -112,13 +111,13 @@
                 <hr/>
                 <div id="filter_form" eval="true">xpath_search_first_value('div/div[id=filter_form]', xmlfile2array('apps/common/xml/filter.xml'))</div>
             </div>
-            <div id="folders_panel" class="d-none" title="Folders">
-                <row auto="true" row_class="row g-3 mb-3" col_class="col-6">
-                    <jstree id="folders" nodata="Folders not found" onclick="saltos.emails.folder(this)" col_class="col-12"/>
+            <div id="folders_panel" type="panel" title="Folders">
+                <row auto="true" type="form" col_size="xs:6">
+                    <jstree id="folders" nodata="Folders not found" onclick="saltos.emails.folder(this)" col_size="xs:12"/>
                     <hidden id="folder_id" value="0"/>
                 </row>
-                <row auto="true" row_class="row g-1 mb-3" col_class="col-auto">
-                    <div col_class="col"/>
+                <row auto="true" type="toolbar" col_size="auto">
+                    <div col_size="fill"/>
                     <button onclick="saltos.emails.folder_all()" label="All" tooltip="To see the emails of all the accounts together in the same list, except the trash and the junk" icon="collection"/>
                     <dropdown label="Options" icon="folder">
                         <menu>
@@ -137,15 +136,15 @@
                     </dropdown>
                 </row>
             </div>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-12">
+            <row auto="true" type="form" col_size="xs:12">
                 <list id="list" nodata="Data not found" onclick="true" truncate="true" checkbox="true">
                     <actions>
                         <view onclick="saltos.driver.open"/>
                     </actions>
                 </list>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button id="more" onclick="saltos.driver.more()" label="See more emails" tooltip="To load more emails in the list" icon="plus-lg"/>
             </row>
         </layout>
@@ -192,7 +191,7 @@
                     SUBSTR(IF(body != '', body, '-'),1,250) footer,
                     CASE WHEN files THEN files ELSE '' END footer_text,
                     CASE WHEN files THEN 'paperclip' ELSE '' END footer_icon,
-                    CASE WHEN state_new=1 THEN 'fw-bold' ELSE '' END class
+                    CASE WHEN state_new=1 THEN 1 ELSE 0 END highlight
                 FROM app_emails
                 WHERE 1 = 1
                 AND ".make_fulltext_query(get_data('json/search'), 'emails').'
@@ -232,9 +231,9 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/emails/main</cache>
         <title>New email</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-12">
-                <select id="from" label="From" required="true" onchange="saltos.emails.signature('update')" autofocus="true" col_class="col">
+        <layout append="detail">
+            <row auto="true" type="form" col_size="xs:12">
+                <select id="from" label="From" required="true" onchange="saltos.emails.signature('update')" autofocus="true" col_size="fill">
                     <rows eval="true">execute_query_array("
                         SELECT CONCAT(email_name,' &lt;',email_from,'&gt;') label, id value, email_default,
                             (SELECT COUNT(*) FROM app_emails WHERE account_id = a.id AND is_outbox = 1) counter
@@ -246,15 +245,15 @@
                 <tags id="to" label="To" separator=";" datalist="app/emails/create/emails" required="true"/>
                 <tags id="cc" label="CC" separator=";" datalist="app/emails/create/emails"/>
                 <tags id="bcc" label="BCC" separator=";" datalist="app/emails/create/emails"/>
-                <switch id="state_crt" label="Request confirmation of receipt" col_class="col-sm-12 col-md-4 col-lg-6"/>
-                <select id="priority" label="Priority" value="0" col_class="col-sm-6 col-md-4 col-lg-3">
+                <switch id="state_crt" label="Request confirmation of receipt" col_size="sm:12 md:4 lg:6"/>
+                <select id="priority" label="Priority" value="0" col_size="sm:6 md:4 lg:3">
                     <rows eval="true">[
                         ['label' => T('Low'), 'value' => -1],
                         ['label' => T('Normal'), 'value' => 0],
                         ['label' => T('High'), 'value' => 1],
                     ]</rows>
                 </select>
-                <select id="sensitivity" label="Sensitivity" value="0" col_class="col-sm-6 col-md-4 col-lg-3">
+                <select id="sensitivity" label="Sensitivity" value="0" col_size="sm:6 md:4 lg:3">
                     <rows eval="true">[
                         ['label' => T('Normal'), 'value' => 0],
                         ['label' => T('Personal'), 'value' => 1],
@@ -266,8 +265,8 @@
                 <joditeditor id="body" label="Body" height="5em" required="true"/>
                 <file id="files" label="Attachments" multiple="true"/>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.emails.send()" label="Send" tooltip="To send the email" icon="check-lg" color="success"/>
                 <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the email" icon="x-lg" autoclose="true" color="danger"/>
             </row>
@@ -347,24 +346,24 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/emails/main</cache>
         <title>Detail of the email</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-12">
+        <layout append="detail">
+            <row auto="true" type="form" col_size="xs:12">
                 <hidden id="is_outbox"/>
                 <hidden id="num_files"/>
-                <text id="from" label="From" col_class="col"/>
+                <text id="from" label="From" col_size="fill"/>
                 <text id="to" label="To"/>
                 <text id="cc" label="CC"/>
                 <text id="bcc" label="BCC"/>
-                <datetime id="datetime" label="Datetime" col_class="col-sm-6 col-md-4 col-lg-3"/>
-                <text id="uidl" label="UIDL" col_class="col-sm-6 col-md-4 col-lg-3"/>
-                <select id="priority" label="Priority" col_class="col-sm-6 col-md-2 col-lg-3">
+                <datetime id="datetime" label="Datetime" col_size="sm:6 md:4 lg:3"/>
+                <text id="uidl" label="UIDL" col_size="sm:6 md:4 lg:3"/>
+                <select id="priority" label="Priority" col_size="sm:6 md:2 lg:3">
                     <rows eval="true">[
                         ["label"=>"Low","value"=>-1],
                         ["label"=>"Normal","value"=>0],
                         ["label"=>"High","value"=>1],
                     ]</rows>
                 </select>
-                <select id="sensitivity" label="Sensitivity" col_class="col-sm-6 col-md-2 col-lg-3">
+                <select id="sensitivity" label="Sensitivity" col_size="sm:6 md:2 lg:3">
                     <rows eval="true">[
                         ["label"=>"Normal","value"=>0],
                         ["label"=>"Personal","value"=>1],
@@ -372,16 +371,16 @@
                         ["label"=>"Confidential","value"=>3],
                     ]</rows>
                 </select>
-                <switch id="state_sent" label="Sent" col_class="col-sm-3 col-md-2 col-lg-2"/>
-                <switch id="state_new" label="New" col_class="col-sm-3 col-md-2 col-lg-2" color="success"/>
-                <switch id="state_reply" label="Reply" col_class="col-sm-3 col-md-2 col-lg-2"/>
-                <switch id="state_forward" label="Forward" col_class="col-sm-3 col-md-2 col-lg-2"/>
-                <switch id="state_wait" label="Wait" col_class="col-sm-3 col-md-2 col-lg-2"/>
-                <switch id="state_crt" label="Request confirmation of receipt" col_class="col-sm-9 col-md-4 col-lg-4"/>
+                <switch id="state_sent" label="Sent" col_size="sm:3 md:2 lg:2"/>
+                <switch id="state_new" label="New" col_size="sm:3 md:2 lg:2" color="success"/>
+                <switch id="state_reply" label="Reply" col_size="sm:3 md:2 lg:2"/>
+                <switch id="state_forward" label="Forward" col_size="sm:3 md:2 lg:2"/>
+                <switch id="state_wait" label="Wait" col_size="sm:3 md:2 lg:2"/>
+                <switch id="state_crt" label="Request confirmation of receipt" col_size="sm:9 md:4 lg:4"/>
                 <text id="state_error" label="Error" color="danger"/>
                 <text id="subject" label="Subject"/>
                 <iframe id="body" label="Body" height="5em" srcdoc="Loading..." invert="true"/>
-                <table id="files" label="Attachments" col_class="col-12" dropdown="false">
+                <table id="files" label="Attachments" col_size="xs:12" dropdown="false">
                     <header>
                         <name>Filename</name>
                         <size>Size</size>
@@ -392,7 +391,7 @@
                     </actions>
                 </table>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
+            <row auto="true" type="buttons" col_size="auto">
                 <button onclick="saltos.emails.source()" label="Source" tooltip="To see the source of this email" icon="file-text"/>
                 <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options">
                     <menu>
@@ -408,7 +407,7 @@
                         <button id="wait0" onclick="saltos.emails.setter('wait=0')" color="primary" label="No wait" tooltip="To unmark this email as wait" icon="patch-question"/>
                     </menu>
                 </dropdown>
-                <div col_class="col"/>
+                <div col_size="fill"/>
                 <dropdown id="reply" onclick="saltos.emails.reply()" label="Reply" tooltip="To reply this email" icon="reply" split="true">
                     <menu>
                         <button onclick="saltos.emails.replyall()" label="Reply all" tooltip="To reply all this email" icon="reply-all"/>
@@ -419,7 +418,7 @@
                 <button onclick="saltos.emails.move2()" label="Move" tooltip="To move this email to another folder" icon="folder-symlink"/>
                 <button onclick="saltos.emails.delete2()" color="danger" label="Delete" tooltip="To delete this email" icon="trash"/>
                 <button onclick="saltos.driver.close()" label="Close" tooltip="To close this email" icon="x-lg" autoclose="true"/>
-                <button onclick="saltos.emails.init('close');saltos.driver.close(true)" col_class="d-none" accesskey="escape"/>
+                <button onclick="saltos.emails.init('close');saltos.driver.close(true)" col_type="none" accesskey="escape"/>
             </row>
         </layout>
     </view>
@@ -440,15 +439,15 @@
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'), get_data('route/id'))</check>
         <cache>app/emails/main</cache>
-        <title append="modal">Source of the email</title>
-        <layout append="three,two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-12">
+        <title append="extra">Source of the email</title>
+        <layout append="extra">
+            <row auto="true" type="form" col_size="xs:12">
                 <iframe id="iframe" invert="true">
                     <srcdoc require="apps/emails/php/getmail.php" eval="true">getmail_source(intval(get_data('route/id')))</srcdoc>
                 </iframe>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.close()" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
             </row>
         </layout>
@@ -461,17 +460,17 @@
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'), get_data('route/id'))</check>
         <cache>app/emails/main</cache>
-        <title append="modal" ifeval="get_data('route/sub_id')" require="apps/emails/php/getmail.php" eval="true">getmail_cid(intval(get_data('route/id')),get_data('route/sub_id'))['name']</title>
-        <title append="modal" ifeval="!get_data('route/sub_id')" require="apps/emails/php/getmail.php" eval="true">getmail_pdf(check_ids(get_data('route/id')))['name']</title>
-        <layout append="three,two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-12">
+        <title append="extra" ifeval="get_data('route/sub_id')" require="apps/emails/php/getmail.php" eval="true">getmail_cid(intval(get_data('route/id')),get_data('route/sub_id'))['name']</title>
+        <title append="extra" ifeval="!get_data('route/sub_id')" require="apps/emails/php/getmail.php" eval="true">getmail_pdf(check_ids(get_data('route/id')))['name']</title>
+        <layout append="extra">
+            <row auto="true" type="form" col_size="xs:12">
                 <pdfjs id="pdfjs" invert="true">
                     <srcdoc ifeval="get_data('route/sub_id')" require="apps/emails/php/getmail.php" eval="true">getmail_viewpdf(intval(get_data('route/id')),get_data('route/sub_id'))</srcdoc>
                     <srcdoc ifeval="!get_data('route/sub_id')" require="apps/emails/php/getmail.php" eval="true">getmail_pdf(check_ids(get_data('route/id')))['data']</srcdoc>
                 </pdfjs>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button label="Download" tooltip="To download the email" icon="save">
                     <onclick ifeval="get_data('route/sub_id')" eval="true">"saltos.common.download('".encode_route([
                         'app' => 'emails',
@@ -582,7 +581,7 @@
                             SUBSTR(IF(body != '', body, '-'),1,250) footer,
                             CASE WHEN files THEN files ELSE '' END footer_text,
                             CASE WHEN files THEN 'paperclip' ELSE '' END footer_icon,
-                            CASE WHEN state_new=1 THEN 'fw-bold' ELSE '' END class
+                            CASE WHEN state_new=1 THEN 1 ELSE 0 END highlight
                         FROM app_emails
                         WHERE 1 = 1
                         AND ".check_sql('emails', 'list').'

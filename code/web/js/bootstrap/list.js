@@ -21,7 +21,7 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @list        => id, class, header, extra, data, footer, onclick, active, disabled, label
+ * @list        => id, header, extra, data, footer, onclick, active, disabled, label
  */
 
 /**
@@ -30,7 +30,7 @@
  * Returns a list widget using the follow params:
  *
  * @id       => the id used to set the reference for to the object
- * @class    => allow to add more classes to the default list-group
+ * @class    => internal use of the render, allow to add more classes to the default list-group
  * @onclick  => this parameter allow to enable or disable the buttons in the list
  * @data     => 2D array with the data used to mount the list
  * @truncate => this parameter add the text-truncate to all texts of the items
@@ -45,10 +45,11 @@
  * @footer   => string with the footer to use
  * @onclick  => the onclick function that receives as argument the url to access the action
  * @url      => this parameter is used as argument for the onclick function
- * @active   => this parameter raise the active flag
- * @disabled => this parameter raise the disabled flag
- * @actions  => this parameter allow to recicle the actions feature of the list action
- * @id       => the id used to set the reference for each checkbox
+ * @active    => this parameter raise the active flag
+ * @disabled  => this parameter raise the disabled flag
+ * @highlight => this parameter highlights the item, for example the unread emails
+ * @actions   => this parameter allow to recicle the actions feature of the list action
+ * @id        => the id used to set the reference for each checkbox
  *
  * As an extra fields, the widget allow to provide multiple texts and icons
  *
@@ -66,6 +67,10 @@
  *
  * The first onclick parameter is used to raise the construction of the widget and items,
  * depending of this parameter, the function uses a dir or an ul element to do the list
+ *
+ * When the items use the checkbox feature, the list provides the set_active(id), get_item(id)
+ * and update_item(id, changes) features, to mark an item as active, to get the data of an item
+ * and to paint again an item with some changes, without accessing the elements of the list
  */
 saltos.bootstrap.__field.list = field => {
     saltos.core.check_params(field, ['class', 'id', 'onclick', 'truncate',
@@ -112,182 +117,66 @@ saltos.bootstrap.__field.list = field => {
         `);
     }
     obj.saltos = {};
+    const items = {};
     for (const key in field.data) {
         const val = field.data[key];
-        saltos.core.check_params(val, ['header', 'body', 'footer', 'class',
+        saltos.core.check_params(val, ['header', 'body', 'footer', 'highlight',
             'header_text', 'header_icon', 'header_color',
             'body_text', 'body_icon', 'body_color',
             'footer_text', 'footer_icon', 'footer_color',
             'onclick', 'arg', 'active', 'disabled', 'actions', 'id']);
-        let item;
-        if (saltos.core.eval_bool(field.onclick)) {
-            item = saltos.core.html(`<button
-                class="list-group-item list-group-item-action border-0 ${val.class}"></button>`);
-            if (Object.keys(field.actions).length) {
-                if (!('actions' in val)) {
-                    val.actions = {};
-                }
-                const action = {
-                    ...saltos.core.join_attr_value(Object.values(field.actions)[0]),
-                    ...Object.values(val.actions)[0],
-                };
-                if ('onclick' in action && 'arg' in action) {
-                    val.onclick = action.onclick;
-                    val.arg = action.arg;
-                }
-            }
-            if (val.arg !== '') {
-                val.onclick = `${val.onclick}("${val.arg}")`;
-            }
-            saltos.bootstrap.__onclick_helper(item, val.onclick);
-            if (saltos.core.eval_bool(field.checkbox)) {
-                if (val.id === '') {
-                    val.id = saltos.core.uniqid();
-                }
-                item.setAttribute('id', `button_${val.id}`);
-            }
-        } else {
-            item = saltos.core.html(`<li class="list-group-item border-0 ${val.class}"></li>`);
+        // The id is needed to identify the item in the checkbox and update_item features
+        if (saltos.core.eval_bool(field.onclick) && saltos.core.eval_bool(field.checkbox) && val.id === '') {
+            val.id = saltos.core.uniqid();
         }
-        if (val.header !== '') {
-            const temp = saltos.core.html(`
-                <div class="d-flex w-100 justify-content-between">
-                    <h5 class="mb-1 fw-normal ${val.class}"></h5>
-                </div>
-            `);
-            temp.querySelector('h5').append(val.header);
-            if (saltos.core.eval_bool(field.truncate)) {
-                temp.querySelector('h5').classList.add('text-truncate');
-            }
-            let color = 'bg-secondary-subtle text-secondary-emphasis fw-normal';
-            if (val.header_color !== '') {
-                color = `text-bg-${val.header_color}`;
-            }
-            if (val.header_text !== '' && val.header_icon !== '') {
-                temp.append(saltos.core.html(`
-                    <div class="text-nowrap ms-1">
-                        <span class="badge rounded-pill ${color}">
-                            ${val.header_text}
-                            <i class="bi bi-${val.header_icon}"></i>
-                        </span>
-                    </div>
-                `));
-            } else if (val.header_text !== '') {
-                temp.append(saltos.core.html(`
-                    <div class="text-nowrap ms-1">
-                        <span class="badge rounded-pill ${color}">
-                            ${val.header_text}
-                        </span>
-                    </div>
-                `));
-            } else if (val.header_icon !== '') {
-                temp.append(saltos.core.html(`
-                    <div class="text-nowrap ms-1">
-                        <span class="badge rounded-pill ${color}">
-                            <i class="bi bi-${val.header_icon}"></i>
-                        </span>
-                    </div>
-                `));
-            }
-            item.append(temp);
-        }
-        if (val.body !== '') {
-            const temp = saltos.core.html(`
-                <div class="d-flex w-100 justify-content-between">
-                    <p class="mb-1"></p>
-                </div>
-            `);
-            temp.querySelector('p').append(val.body);
-            if (saltos.core.eval_bool(field.truncate)) {
-                temp.querySelector('p').classList.add('text-truncate');
-            }
-            let color = 'bg-secondary-subtle text-secondary-emphasis fw-normal';
-            if (val.body_color !== '') {
-                color = `text-bg-${val.body_color}`;
-            }
-            if (val.body_text !== '' && val.body_icon !== '') {
-                temp.append(saltos.core.html(`
-                    <div class="text-nowrap ms-1">
-                        <span class="badge rounded-pill ${color}">
-                            ${val.body_text}
-                            <i class="bi bi-${val.body_icon}"></i>
-                        </span>
-                    </div>
-                `));
-            } else if (val.body_text !== '') {
-                temp.append(saltos.core.html(`
-                    <div class="text-nowrap ms-1">
-                        <span class="badge rounded-pill ${color}">
-                            ${val.body_text}
-                        </span>
-                    </div>
-                `));
-            } else if (val.body_icon !== '') {
-                temp.append(saltos.core.html(`
-                    <div class="text-nowrap ms-1">
-                        <span class="badge rounded-pill ${color}">
-                            <i class="bi bi-${val.body_icon}"></i>
-                        </span>
-                    </div>
-                `));
-            }
-            item.append(temp);
-        }
-        if (val.footer !== '') {
-            const temp = saltos.core.html(`
-                <div class="d-flex w-100 justify-content-between">
-                    <small></small>
-                </div>
-            `);
-            temp.querySelector('small').append(val.footer);
-            if (saltos.core.eval_bool(field.truncate)) {
-                temp.querySelector('small').classList.add('text-truncate');
-            }
-            let color = 'bg-secondary-subtle text-secondary-emphasis fw-normal';
-            if (val.footer_color !== '') {
-                color = `text-bg-${val.footer_color}`;
-            }
-            if (val.footer_text !== '' && val.footer_icon !== '') {
-                temp.append(saltos.core.html(`
-                    <div class="text-nowrap ms-1">
-                        <span class="badge rounded-pill ${color}">
-                            ${val.footer_text}
-                            <i class="bi bi-${val.footer_icon}"></i>
-                        </span>
-                    </div>
-                `));
-            } else if (val.footer_text !== '') {
-                temp.append(saltos.core.html(`
-                    <div class="text-nowrap ms-1">
-                        <span class="badge rounded-pill ${color}">
-                            ${val.footer_text}
-                        </span>
-                    </div>
-                `));
-            } else if (val.footer_icon !== '') {
-                temp.append(saltos.core.html(`
-                    <div class="text-nowrap ms-1">
-                        <span class="badge rounded-pill ${color}">
-                            <i class="bi bi-${val.footer_icon}"></i>
-                        </span>
-                    </div>
-                `));
-            }
-            item.append(temp);
-        }
-        if (saltos.core.eval_bool(val.active)) {
-            item.classList.add('active');
-            item.setAttribute('aria-current', 'true');
-        }
-        if (saltos.core.eval_bool(val.disabled)) {
-            item.classList.add('disabled');
-            item.setAttribute('aria-disabled', 'true');
-        }
+        // Store a copy of the original data, the item helper modifies some data like the onclick
+        items[val.id] = saltos.core.copy_object(val);
+        const item = saltos.bootstrap.__list_item(field, val);
         obj.append(item);
     }
     if (obj.lastElementChild) {
         obj.lastElementChild.classList.add(rounded_bottom);
     }
+    // Mark the item with the id as active, a void id unmark all the items
+    obj.saltos.set_active = id => {
+        obj.querySelectorAll('.list-group-item').forEach(item => {
+            item.classList.remove('active');
+            item.removeAttribute('aria-current');
+        });
+        const item = obj.querySelector(`#button_${id}`);
+        if (id !== '' && item) {
+            item.classList.add('active');
+            item.setAttribute('aria-current', 'true');
+        }
+    };
+    // Returns a copy of the data of the item with the id, or null if not found
+    obj.saltos.get_item = id => {
+        if (!(id in items)) {
+            return null;
+        }
+        return saltos.core.copy_object(items[id]);
+    };
+    // Paint again the item with the id using the data of the item and the changes, preserving
+    // the active state, the position and the style added by the checkbox feature
+    obj.saltos.update_item = (id, changes) => {
+        const old = obj.querySelector(`#button_${id}`);
+        if (!(id in items) || !old) {
+            return;
+        }
+        items[id] = {...items[id], ...changes};
+        const item = saltos.bootstrap.__list_item(field, saltos.core.copy_object(items[id]));
+        if (old.hasAttribute('style')) {
+            item.setAttribute('style', old.getAttribute('style'));
+        }
+        if (old.classList.contains('active')) {
+            item.classList.add('active');
+            item.setAttribute('aria-current', 'true');
+        }
+        if (old.classList.contains(rounded_bottom)) {
+            item.classList.add(rounded_bottom);
+        }
+        old.replaceWith(item);
+    };
     // The follow code allow to colorize the hover and active rows of the list
     // The --bs-body-color is used as main color here from bootstrap 5.3.5
     obj.append(saltos.core.html(`
@@ -425,4 +314,180 @@ saltos.bootstrap.__field.list = field => {
     // Continue
     obj = saltos.bootstrap.__label_combine(field, obj);
     return obj;
+};
+
+/**
+ * List item helper
+ *
+ * This function returns an item of the list widget using the field of the list and the data
+ * of the item, it is used to construct the items and to paint them again when the data of an
+ * item changes using the update_item feature of the list.
+ *
+ * @field => the field of the list
+ * @val   => the data of the item
+ */
+saltos.bootstrap.__list_item = (field, val) => {
+    const highlight = saltos.core.eval_bool(val.highlight) ? 'fw-bold' : '';
+    let item;
+    if (saltos.core.eval_bool(field.onclick)) {
+        item = saltos.core.html(`<button
+            class="list-group-item list-group-item-action border-0 ${highlight}"></button>`);
+        if (Object.keys(field.actions).length) {
+            if (!('actions' in val)) {
+                val.actions = {};
+            }
+            const action = {
+                ...saltos.core.join_attr_value(Object.values(field.actions)[0]),
+                ...Object.values(val.actions)[0],
+            };
+            if ('onclick' in action && 'arg' in action) {
+                val.onclick = action.onclick;
+                val.arg = action.arg;
+            }
+        }
+        if (val.arg !== '') {
+            val.onclick = `${val.onclick}("${val.arg}")`;
+        }
+        saltos.bootstrap.__onclick_helper(item, val.onclick);
+        if (saltos.core.eval_bool(field.checkbox)) {
+            item.setAttribute('id', `button_${val.id}`);
+        }
+    } else {
+        item = saltos.core.html(`<li class="list-group-item border-0 ${highlight}"></li>`);
+    }
+    if (val.header !== '') {
+        const temp = saltos.core.html(`
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1 fw-normal ${highlight}"></h5>
+            </div>
+        `);
+        temp.querySelector('h5').append(val.header);
+        if (saltos.core.eval_bool(field.truncate)) {
+            temp.querySelector('h5').classList.add('text-truncate');
+        }
+        let color = 'bg-secondary-subtle text-secondary-emphasis fw-normal';
+        if (val.header_color !== '') {
+            color = `text-bg-${val.header_color}`;
+        }
+        if (val.header_text !== '' && val.header_icon !== '') {
+            temp.append(saltos.core.html(`
+                <div class="text-nowrap ms-1">
+                    <span class="badge rounded-pill ${color}">
+                        ${val.header_text}
+                        <i class="bi bi-${val.header_icon}"></i>
+                    </span>
+                </div>
+            `));
+        } else if (val.header_text !== '') {
+            temp.append(saltos.core.html(`
+                <div class="text-nowrap ms-1">
+                    <span class="badge rounded-pill ${color}">
+                        ${val.header_text}
+                    </span>
+                </div>
+            `));
+        } else if (val.header_icon !== '') {
+            temp.append(saltos.core.html(`
+                <div class="text-nowrap ms-1">
+                    <span class="badge rounded-pill ${color}">
+                        <i class="bi bi-${val.header_icon}"></i>
+                    </span>
+                </div>
+            `));
+        }
+        item.append(temp);
+    }
+    if (val.body !== '') {
+        const temp = saltos.core.html(`
+            <div class="d-flex w-100 justify-content-between">
+                <p class="mb-1"></p>
+            </div>
+        `);
+        temp.querySelector('p').append(val.body);
+        if (saltos.core.eval_bool(field.truncate)) {
+            temp.querySelector('p').classList.add('text-truncate');
+        }
+        let color = 'bg-secondary-subtle text-secondary-emphasis fw-normal';
+        if (val.body_color !== '') {
+            color = `text-bg-${val.body_color}`;
+        }
+        if (val.body_text !== '' && val.body_icon !== '') {
+            temp.append(saltos.core.html(`
+                <div class="text-nowrap ms-1">
+                    <span class="badge rounded-pill ${color}">
+                        ${val.body_text}
+                        <i class="bi bi-${val.body_icon}"></i>
+                    </span>
+                </div>
+            `));
+        } else if (val.body_text !== '') {
+            temp.append(saltos.core.html(`
+                <div class="text-nowrap ms-1">
+                    <span class="badge rounded-pill ${color}">
+                        ${val.body_text}
+                    </span>
+                </div>
+            `));
+        } else if (val.body_icon !== '') {
+            temp.append(saltos.core.html(`
+                <div class="text-nowrap ms-1">
+                    <span class="badge rounded-pill ${color}">
+                        <i class="bi bi-${val.body_icon}"></i>
+                    </span>
+                </div>
+            `));
+        }
+        item.append(temp);
+    }
+    if (val.footer !== '') {
+        const temp = saltos.core.html(`
+            <div class="d-flex w-100 justify-content-between">
+                <small></small>
+            </div>
+        `);
+        temp.querySelector('small').append(val.footer);
+        if (saltos.core.eval_bool(field.truncate)) {
+            temp.querySelector('small').classList.add('text-truncate');
+        }
+        let color = 'bg-secondary-subtle text-secondary-emphasis fw-normal';
+        if (val.footer_color !== '') {
+            color = `text-bg-${val.footer_color}`;
+        }
+        if (val.footer_text !== '' && val.footer_icon !== '') {
+            temp.append(saltos.core.html(`
+                <div class="text-nowrap ms-1">
+                    <span class="badge rounded-pill ${color}">
+                        ${val.footer_text}
+                        <i class="bi bi-${val.footer_icon}"></i>
+                    </span>
+                </div>
+            `));
+        } else if (val.footer_text !== '') {
+            temp.append(saltos.core.html(`
+                <div class="text-nowrap ms-1">
+                    <span class="badge rounded-pill ${color}">
+                        ${val.footer_text}
+                    </span>
+                </div>
+            `));
+        } else if (val.footer_icon !== '') {
+            temp.append(saltos.core.html(`
+                <div class="text-nowrap ms-1">
+                    <span class="badge rounded-pill ${color}">
+                        <i class="bi bi-${val.footer_icon}"></i>
+                    </span>
+                </div>
+            `));
+        }
+        item.append(temp);
+    }
+    if (saltos.core.eval_bool(val.active)) {
+        item.classList.add('active');
+        item.setAttribute('aria-current', 'true');
+    }
+    if (saltos.core.eval_bool(val.disabled)) {
+        item.classList.add('disabled');
+        item.setAttribute('aria-disabled', 'true');
+    }
+    return item;
 };

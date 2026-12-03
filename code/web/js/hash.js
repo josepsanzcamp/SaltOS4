@@ -505,17 +505,17 @@ window.addEventListener('hashchange', event => {
     }
     if (event.oldURL !== '') {
         const hash = saltos.hash.url2hash(event.oldURL);
-        saltos.autosave.save('two,one', hash);
-        saltos.autosave.purge('two,one', hash);
+        saltos.autosave.save('detail', hash);
+        saltos.autosave.purge('detail', hash);
     }
     // Ajax part
     saltos.core.__abort_all_ajax();
     // Autoclose part
     saltos.driver.__disable_all_autoclose();
     // Modal and offcanvas part
-    saltos.bootstrap.modal('close');
-    saltos.bootstrap.offcanvas('close');
-    saltos.bootstrap.__tooltip_hide();
+    saltos.render.modal('close');
+    saltos.render.offcanvas('close');
+    saltos.render.tooltip_hide();
     // Token part
     if (!saltos.token.get()) {
         saltos.app.send_request('app/login');
@@ -548,6 +548,6 @@ window.addEventListener('hashchange', event => {
  * This function allow to SaltOS to update the contents when hash change
  */
 window.addEventListener('beforeunload', event => {
-    saltos.autosave.save('two,one');
-    saltos.autosave.purge('two,one');
+    saltos.autosave.save('detail');
+    saltos.autosave.purge('detail');
 });

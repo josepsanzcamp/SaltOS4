@@ -92,7 +92,7 @@ function __dashboard_helper()
     // Add the alert
     foreach ($groups as $row) {
         $app = $group2app[$row['code']] ?? '';
-        $xml = '<alert id="alert_{$code}" title="{$name}" text="{$description}" class="h-100"
+        $xml = '<alert id="alert_{$code}" title="{$name}" text="{$description}" type="dashboard"
             color="{$color}" x="{$x}" y="{$y}" w="{$w}" h="{$h}"/>';
         $xml = str_replace_assoc([
             '{$code}' => $row['code'],
@@ -111,7 +111,7 @@ function __dashboard_helper()
     // Add the buttons
     foreach ($apps as $row) {
         $xml = '<button id="button_{$code}" onclick="saltos.window.open(\'app/{$code}\')"
-            class="w-100 h-100" label="{$name}" tooltip="{$description}"
+            type="dashboard" label="{$name}" tooltip="{$description}"
             color="{$color}" x="{$x}" y="{$y}" w="{$w}" h="{$h}"/>';
         $xml = str_replace_assoc([
             '{$code}' => $row['code'],

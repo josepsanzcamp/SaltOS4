@@ -38,11 +38,17 @@ saltos.bootstrap.__modal = {};
  *
  * @close   => this string close the current modal
  * @isopen  => this string is used to check if some modal is open at the moment
+ * @body    => this string returns the body element of the current modal, or null
+ * @title   => this string returns the title element of the current modal, or null
+ * @onhide  => this string, with a callback as second argument, executes the callback when
+ *             the current modal starts to close
+ * @onhidden => this string, with a callback as second argument, executes the callback when
+ *              the current modal is closed and removed
  *
  * 2) you can pass an object with the follow items, intended to open a new modal
  *
  * @id      => the id used by the object
- * @class   => allow to add more classes to the default dialog
+ * @modal_size => the size of the modal, xl for the extra large modals, void for the default
  * @title   => title used by the modal
  * @close   => text used in the close button for aria purposes
  * @body    => the content used in the modal's body
@@ -64,8 +70,10 @@ saltos.bootstrap.__modal = {};
  *
  * As an extra bonus, this widget has some tricks to improve the style of the footer, as
  * you can see in the modal-footer part by removing the border and the top padding.
+ *
+ * The class and style arguments are not allowed, an error is thrown if they are found.
  */
-saltos.bootstrap.modal = args => {
+saltos.bootstrap.modal = (args, callback) => {
     // Helper actions
     if (args === 'close') {
         const bool = typeof saltos.bootstrap.__modal.instance === 'object';
@@ -77,13 +85,28 @@ saltos.bootstrap.modal = args => {
     if (args === 'isopen') {
         return typeof saltos.bootstrap.__modal.instance === 'object';
     }
+    if (['onhide', 'onhidden'].includes(args)) {
+        if (typeof saltos.bootstrap.__modal.obj === 'object') {
+            const event = args === 'onhide' ? 'hide.bs.modal' : 'hidden.bs.modal';
+            saltos.bootstrap.__modal.obj.addEventListener(event, callback);
+        }
+        return;
+    }
+    if (['body', 'title'].includes(args)) {
+        if (typeof saltos.bootstrap.__modal.obj !== 'object') {
+            return null;
+        }
+        return saltos.bootstrap.__modal.obj.querySelector(`.modal-${args}`);
+    }
     // Additional check
     if (typeof saltos.bootstrap.__modal.instance === 'object') {
         return false;
     }
     // Normal operation
-    saltos.core.check_params(args, ['id', 'class', 'title', 'close', 'body',
+    saltos.bootstrap.__reject_class_style(args, 'modal');
+    saltos.core.check_params(args, ['id', 'modal_size', 'title', 'close', 'body',
                                     'footer', 'static', 'color', 'shadow', 'rounded']);
+    const size = saltos.bootstrap.__widget_class('modal', args.modal_size);
     let temp = '';
     if (saltos.core.eval_bool(args.static)) {
         temp = `data-bs-backdrop="static" data-bs-keyboard="false"`;
@@ -93,19 +116,19 @@ saltos.bootstrap.modal = args => {
     }
     let shadow = 'shadow-sm';
     if (args.shadow) {
-        shadow = args.shadow;
+        shadow = saltos.bootstrap.__widget_class('shadow', args.shadow);
     }
     let rounded = 'rounded';
     let rounded_top = 'rounded-top';
     if (args.rounded) {
-        rounded = args.rounded;
-        rounded_top = args.rounded.replace('rounded', 'rounded-top');
+        rounded = saltos.bootstrap.__widget_class('rounded', args.rounded);
+        rounded_top = rounded.replace('rounded', 'rounded-top');
     }
     // Note: removed the fade class in the first div, the old class was "modal fade"
     const obj = saltos.core.html(`
         <div class="modal" id="${args.id}" tabindex="-1"
             aria-labelledby="${args.id}_label" aria-hidden="true" ${temp}>
-            <div class="modal-dialog ${shadow} ${rounded} ${args.class}">
+            <div class="modal-dialog ${shadow} ${rounded} ${size}">
                 <div class="modal-content ${rounded}">
                     <div class="modal-header bg-${args.color}-subtle ${rounded_top}">
                         <h1 class="modal-title fs-5" id="${args.id}_label">${args.title}</h1>

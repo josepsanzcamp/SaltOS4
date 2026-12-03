@@ -18,13 +18,13 @@
     <navbar id="navbar" append="header">
         <brand eval="true">get_config('brand')</brand>
         <items>
-            <menu class="navbar-nav me-auto">
+            <menu type="left">
                 <item label="Dashboard" onclick="saltos.window.open('app/dashboard')"/>
                 <item label="Applications">
                     <menu require="apps/dashboard/php/dashboard.php" eval="true">__navbar_helper()</menu>
                 </item>
             </menu>
-            <menu class="navbar-nav ms-auto">
+            <menu type="right">
                 <item id="username" dropdown_menu_end="true" icon="person">
                     <label eval="true">execute_query('SELECT name FROM tbl_users WHERE id = ?', [current_user()])</label>
                     <menu>

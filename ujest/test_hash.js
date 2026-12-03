@@ -860,7 +860,7 @@ describe('hashchange listener', () => {
         saltos.autosave = {save: jest.fn(), purge: jest.fn()};
         saltos.core = {__abort_all_ajax: jest.fn()};
         saltos.driver = {__disable_all_autoclose: jest.fn(), params: jest.fn()};
-        saltos.bootstrap = {modal: jest.fn(), offcanvas: jest.fn(), __tooltip_hide: jest.fn()};
+        saltos.render = {modal: jest.fn(), offcanvas: jest.fn(), tooltip_hide: jest.fn()};
         saltos.token = {get: jest.fn(() => 'token')};
         saltos.app = {send_request: jest.fn()};
         saltos.form = {screen: jest.fn()};
@@ -892,7 +892,7 @@ describe('hashchange listener', () => {
             oldURL: 'http://localhost/#/app/customers/?/search/foo',
             newURL: 'http://localhost/#/app/customers/edit/1',
         }));
-        expect(saltos.autosave.save).toHaveBeenCalledWith('two,one', 'app/customers');
+        expect(saltos.autosave.save).toHaveBeenCalledWith('detail', 'app/customers');
         expect(saltos.form.screen).not.toHaveBeenCalled();
         expect(saltos.app.send_request).toHaveBeenCalledWith('app/customers/edit/1');
     });

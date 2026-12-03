@@ -43,11 +43,8 @@ saltos.emails.init = arg => {
     // Handle list visibility and reset button states
     if (['create', 'view', 'close'].includes(arg)) {
         const obj = document.getElementById('list');
-        if (obj) {
-            obj.querySelectorAll('button').forEach(item => {
-                item.classList.remove('active');
-                item.removeAttribute('aria-current');
-            });
+        if (obj && 'set_active' in obj.saltos) {
+            obj.saltos.set_active('');
         }
     }
 
@@ -70,19 +67,16 @@ saltos.emails.init = arg => {
     // Handle state changes for list and view
     if (['list', 'view'].includes(arg)) {
         const id = saltos.hash.decode.public(saltos.hash.get()).id;
-        const button = document.getElementById(`button_${id}`);
-        if (button) {
-            button.classList.add('active');
-            button.setAttribute('aria-current', 'true');
-            button.classList.remove('fw-bold');
-            button.querySelector('h5').classList.remove('fw-bold');
-            const is_new = button.querySelector('span.text-bg-success');
-            if (is_new && ['New', T('New')].includes(is_new.innerHTML.trim())) {
-                is_new.classList.remove('text-bg-success');
-                is_new.classList.add('bg-secondary-subtle', 'text-secondary-emphasis', 'fw-normal');
-                is_new.innerHTML = T('Read');
+        const obj = document.getElementById('list');
+        const item = obj && 'get_item' in obj.saltos ? obj.saltos.get_item(id) : null;
+        if (item) {
+            obj.saltos.set_active(id);
+            const changes = {highlight: 0};
+            if (['New', T('New')].includes(item.body_text.trim())) {
+                changes.body_text = T('Read');
+                changes.body_color = '';
             }
-            button.blur();
+            obj.saltos.update_item(id, changes);
         }
     }
 
@@ -97,40 +91,40 @@ saltos.emails.init = arg => {
     if (['view'].includes(arg)) {
         // Remove unnecessary fields
         if (document.getElementById('cc').value === '') {
-            document.getElementById('cc').closest('.col-12').remove();
+            saltos.render.get_wrapper(document.getElementById('cc')).remove();
         }
         if (document.getElementById('bcc').value === '') {
-            document.getElementById('bcc').closest('.col-12').remove();
+            saltos.render.get_wrapper(document.getElementById('bcc')).remove();
         }
         if (document.getElementById('state_error').value === '') {
-            document.getElementById('state_error').closest('.col-12').remove();
+            saltos.render.get_wrapper(document.getElementById('state_error')).remove();
         }
 
         // Remove unnecessary switches and buttons
         if (document.getElementById('is_outbox').value === '1') {
-            document.getElementById('state_new').closest('.col-md-2').remove();
-            document.getElementById('state_reply').closest('.col-md-2').remove();
-            document.getElementById('reply').closest('.col-auto').remove();
-            document.getElementById('new0').closest('li').remove();
-            document.getElementById('new1').closest('li').remove();
+            saltos.render.get_wrapper(document.getElementById('state_new')).remove();
+            saltos.render.get_wrapper(document.getElementById('state_reply')).remove();
+            saltos.render.get_wrapper(document.getElementById('reply')).remove();
+            saltos.render.get_wrapper(document.getElementById('new0')).remove();
+            saltos.render.get_wrapper(document.getElementById('new1')).remove();
         } else {
-            document.getElementById('state_sent').closest('.col-md-2').remove();
-            document.getElementById('forward').closest('.col-auto').remove();
+            saltos.render.get_wrapper(document.getElementById('state_sent')).remove();
+            saltos.render.get_wrapper(document.getElementById('forward')).remove();
             if (document.getElementById('state_new').value === '1') {
-                document.getElementById('new1').closest('li').remove();
+                saltos.render.get_wrapper(document.getElementById('new1')).remove();
             } else {
-                document.getElementById('new0').closest('li').remove();
+                saltos.render.get_wrapper(document.getElementById('new0')).remove();
             }
         }
         if (document.getElementById('state_wait').value === '1') {
-            document.getElementById('wait1').closest('li').remove();
+            saltos.render.get_wrapper(document.getElementById('wait1')).remove();
         } else {
-            document.getElementById('wait0').closest('li').remove();
+            saltos.render.get_wrapper(document.getElementById('wait0')).remove();
         }
 
         // Remove unnecessary table if no files exist
         if (document.getElementById('num_files').value === '0') {
-            document.getElementById('files').closest('.col-12').remove();
+            saltos.render.get_wrapper(document.getElementById('files')).remove();
         }
 
         // Load the email body with images
@@ -163,7 +157,7 @@ saltos.emails.init = arg => {
                     if (!iframe) {
                         return;
                     }
-                    iframe.srcdoc = saltos.bootstrap.__iframe_srcdoc_helper(response.srcdoc);
+                    iframe.saltos.set_value({srcdoc: response.srcdoc});
                 },
                 loading: false,
             });
@@ -333,27 +327,26 @@ saltos.emails.__folder_action = data => {
  * contents of the folders_panel div are moved to the offcanvas while it is open
  */
 saltos.emails.folders_panel = () => {
-    if (saltos.bootstrap.offcanvas('isopen')) {
-        saltos.bootstrap.offcanvas('close');
+    if (saltos.render.offcanvas('isopen')) {
+        saltos.render.offcanvas('close');
         return;
     }
-    saltos.gettext.bootstrap.offcanvas({
+    saltos.gettext.render.offcanvas({
         pos: 'left',
         close: 'Close',
     });
     saltos.common.__panel_open('folders', 'offcanvas');
     const panel = document.getElementById('folders_panel');
-    if ('data-bs-title' in panel) {
-        document.querySelector('.offcanvas-title').innerHTML = T(panel['data-bs-title']);
+    if (saltos.render.get_attr(panel, 'title') !== null) {
+        saltos.render.offcanvas('title').innerHTML = T(saltos.render.get_attr(panel, 'title'));
     }
     const items = Array.prototype.slice.call(panel.childNodes);
     const parents = [];
     for (const i in items) {
         parents[i] = items[i].parentElement;
-        document.querySelector('.offcanvas-body').append(items[i]);
+        saltos.render.offcanvas('body').append(items[i]);
     }
-    const obj = saltos.bootstrap.__offcanvas.obj;
-    obj.addEventListener('hide.bs.offcanvas', event => {
+    saltos.render.offcanvas('onhide', event => {
         for (const i in items) {
             parents[i].append(items[i]);
         }
@@ -375,14 +368,14 @@ saltos.common.__panels.folders = () => saltos.emails.folders_panel();
  * form, that contains the folders tree, is closed
  */
 saltos.emails.__folder_modal = () => {
-    if (!saltos.bootstrap.offcanvas('isopen')) {
+    if (!saltos.render.offcanvas('isopen')) {
         return;
     }
-    saltos.bootstrap.__offcanvas.obj.addEventListener('hide.bs.offcanvas', event => {
-        if (saltos.bootstrap.modal('isopen')) {
-            saltos.bootstrap.modal('close');
+    saltos.render.offcanvas('onhide', event => {
+        if (saltos.render.modal('isopen')) {
+            saltos.render.modal('close');
         }
-    }, {once: true});
+    });
 };
 
 /**
@@ -402,20 +395,17 @@ saltos.emails.folder_create = () => {
     }];
     saltos.emails.__move_rows(selected.account.children, rows, '');
     const body = saltos.core.html('<div></div>');
-    const parent = saltos.gettext.bootstrap.field({
-        type: 'select',
+    const parent = saltos.gettext.render.field('select', {
         id: 'folder_parent_id',
         label: 'Parent folder',
         rows: rows,
         value: selected.folder_id,
     });
-    const label = saltos.gettext.bootstrap.field({
-        type: 'text',
+    const label = saltos.gettext.render.field('text', {
         id: 'folder_label',
         label: 'Name',
     });
-    label.classList.add('mt-3');
-    body.append(parent, label);
+    body.append(parent, saltos.gettext.render.field('div', {type: 'spacer'}), label);
     saltos.app.modal('New folder', body, {
         buttons: [{
             label: 'Create',
@@ -425,8 +415,8 @@ saltos.emails.folder_create = () => {
                 saltos.emails.__folder_action({
                     action: 'create',
                     account_id: selected.account_id,
-                    parent_id: parent.querySelector('select').value,
-                    label: label.querySelector('input').value,
+                    parent_id: document.getElementById('folder_parent_id').value,
+                    label: document.getElementById('folder_label').value,
                 });
             },
         },{
@@ -470,8 +460,7 @@ saltos.emails.folder_server = () => {
             body.append(help);
             const fields = [];
             for (const folder of response.folders) {
-                const field = saltos.gettext.bootstrap.field({
-                    type: 'switch',
+                const field = saltos.gettext.render.field('switch', {
                     id: `server_folder_${folder.id}`,
                     label: folder.name,
                     value: folder.subscribed,
@@ -487,7 +476,7 @@ saltos.emails.folder_server = () => {
                     icon: 'check-lg',
                     onclick: () => {
                         const ids = fields.filter(([id, field]) => {
-                            return field.querySelector('input').checked;
+                            return document.getElementById(`server_folder_${id}`).checked;
                         }).map(([id, field]) => id);
                         saltos.emails.__folder_action({
                             action: 'subscribe',
@@ -527,8 +516,7 @@ saltos.emails.folder_rename = () => {
         );
         return;
     }
-    const label = saltos.gettext.bootstrap.field({
-        type: 'text',
+    const label = saltos.gettext.render.field('text', {
         id: 'folder_label',
         label: 'Name',
         value: selected.folder.text,
@@ -542,7 +530,7 @@ saltos.emails.folder_rename = () => {
                 saltos.emails.__folder_action({
                     action: 'rename',
                     folder_id: selected.folder_id,
-                    label: label.querySelector('input').value,
+                    label: document.getElementById('folder_label').value,
                 });
             },
         },{
@@ -581,8 +569,7 @@ saltos.emails.folder_move = () => {
         value: '0',
     }];
     saltos.emails.__move_rows(selected.account.children, rows, '', selected.folder.id);
-    const parent = saltos.gettext.bootstrap.field({
-        type: 'select',
+    const parent = saltos.gettext.render.field('select', {
         id: 'folder_parent_id',
         label: 'Parent folder',
         rows: rows,
@@ -596,7 +583,7 @@ saltos.emails.folder_move = () => {
                 saltos.emails.__folder_action({
                     action: 'move',
                     folder_id: selected.folder_id,
-                    parent_id: parent.querySelector('select').value,
+                    parent_id: document.getElementById('folder_parent_id').value,
                 });
             },
         },{
@@ -774,8 +761,7 @@ saltos.emails.__move = ids => {
             }
             const rows = [];
             saltos.emails.__move_rows(response.data[0].children, rows, '');
-            const field = saltos.gettext.bootstrap.field({
-                type: 'select',
+            const field = saltos.gettext.render.field('select', {
                 id: 'move_folder_id',
                 label: 'Folder',
                 rows: rows,
@@ -792,7 +778,7 @@ saltos.emails.__move = ids => {
                             proxy: 'network',
                             data: {
                                 ids: ids,
-                                folder_id: field.querySelector('select').value,
+                                folder_id: document.getElementById('move_folder_id').value,
                             },
                             success: response => {
                                 saltos.app.toast('Response', response.text);
@@ -949,7 +935,7 @@ saltos.emails.delete2 = () => {
  * It handles responses and clears unsaved data on success.
  */
 saltos.emails.send = () => {
-    saltos.backup.restore('two,one');
+    saltos.backup.restore('detail');
     if (!saltos.app.check_required()) {
         saltos.app.toast('Warning', 'Required fields not found', {color: 'danger'});
         return;
@@ -969,7 +955,7 @@ saltos.emails.send = () => {
             if (response.status === 'ok') {
                 saltos.app.toast('Response', response.text);
                 saltos.window.send('saltos.emails.update');
-                saltos.autosave.clear('two,one');
+                saltos.autosave.clear('detail');
                 saltos.driver.close();
                 return;
             }
@@ -1112,7 +1098,7 @@ saltos.emails.forward = () => {
  */
 saltos.driver.search = arg => {
     document.getElementById('page').value = '0';
-    saltos.backup.restore('top+one');
+    saltos.backup.restore('toolbar+list');
     const data = saltos.app.get_data(true);
     saltos.filter.update('last', data);
     const fn = arg === 'params' ? saltos.hash.set : saltos.hash.add;
@@ -1141,7 +1127,7 @@ saltos.driver.search = arg => {
                 }
             }
             document.getElementById('list').saltos.set_value(response);
-            document.getElementById('one').scrollTop = 0;
+            saltos.render.zone('list').scrollTop = 0;
         },
     });
 };

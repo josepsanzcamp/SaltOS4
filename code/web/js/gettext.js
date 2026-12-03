@@ -131,18 +131,19 @@ window.T = saltos.gettext.T;
  * access to the bootstrap modules using the gettext feature and translating
  * texts.
  */
-saltos.gettext.bootstrap = {};
+saltos.gettext.render = {};
 
 /**
  * Bootstrap field overload
  *
- * This function overload the saltos.bootstrap.field funtion to add gettext
- * features to the arguments depending the type of field.
+ * This function overload the saltos.render.field funtion to add gettext
+ * features to the arguments depending the widget.
  *
- * @field => the argument passed to the original bootstrap function
+ * @widget => the name of the widget passed to the original render function
+ * @field  => the specification of the widget passed to the original render function
  */
-saltos.gettext.bootstrap.field = field => {
-    // The follow fix was copied from saltos.bootstrap.field
+saltos.gettext.render.field = (widget, field) => {
+    // The follow fix was copied from saltos.render.field
     // Fix when some attributes need the fix_key feature
     for (const key in field) {
         const new_key = saltos.core.fix_key(key);
@@ -159,7 +160,7 @@ saltos.gettext.bootstrap.field = field => {
         }
     }
     // Only for table widgets
-    if ('type' in field && field.type === 'table') {
+    if (widget === 'table') {
         if ('header' in field) {
             for (const key in field.header) {
                 field.header[key] = saltos.core.join_attr_value(field.header[key]);
@@ -218,7 +219,7 @@ saltos.gettext.bootstrap.field = field => {
         }
     }
     // Only for table and list widgets
-    if ('type' in field && ['table', 'list', 'jstree'].includes(field.type)) {
+    if (['table', 'list', 'jstree'].includes(widget)) {
         const props = ['nodata'];
         for (const i in props) {
             if (props[i] in field) {
@@ -227,7 +228,7 @@ saltos.gettext.bootstrap.field = field => {
         }
     }
     // Only for select and multiselect widgets
-    if ('type' in field && ['select', 'multiselect'].includes(field.type)) {
+    if (['select', 'multiselect'].includes(widget)) {
         if ('rows' in field) {
             for (const key in field.rows) {
                 field.rows[key] = saltos.core.join_attr_value(field.rows[key]);
@@ -239,7 +240,7 @@ saltos.gettext.bootstrap.field = field => {
         }
     }
     // Only for jspreadsheet widgets
-    if ('type' in field && field.type === 'jspreadsheet') {
+    if (widget === 'jspreadsheet') {
         if ('columns' in field) {
             for (const key in field.columns) {
                 const val = field.columns[key];
@@ -250,7 +251,7 @@ saltos.gettext.bootstrap.field = field => {
         }
     }
     // Only for alert widgets
-    if ('type' in field && field.type === 'alert') {
+    if (widget === 'alert') {
         const props = ['title', 'text', 'body'];
         for (const i in props) {
             if (props[i] in field) {
@@ -259,7 +260,7 @@ saltos.gettext.bootstrap.field = field => {
         }
     }
     // Only for dropdown widgets
-    if ('type' in field && field.type === 'dropdown') {
+    if (widget === 'dropdown') {
         if ('menu' in field) {
             for (const key in field.menu) {
                 field.menu[key] = saltos.core.join_attr_value(field.menu[key]);
@@ -273,18 +274,18 @@ saltos.gettext.bootstrap.field = field => {
             }
         }
     }
-    return saltos.bootstrap.field(field);
+    return saltos.render.field(widget, field);
 };
 
 /**
  * Bootstrap modal overload
  *
- * This function overload the saltos.bootstrap.modal funtion to add gettext
+ * This function overload the saltos.render.modal funtion to add gettext
  * features to the arguments
  *
  * @arg => the argument passed to the original bootstrap function
  */
-saltos.gettext.bootstrap.modal = args => {
+saltos.gettext.render.modal = args => {
     const props = ['title', 'close', 'body', 'footer'];
     for (const i in props) {
         if (props[i] in args) {
@@ -293,18 +294,34 @@ saltos.gettext.bootstrap.modal = args => {
             }
         }
     }
-    return saltos.bootstrap.modal(args);
+    return saltos.render.modal(args);
+};
+
+/**
+ * Bootstrap zone show overload
+ *
+ * This function overload the saltos.render.zone_show funtion to add gettext
+ * features to the arguments
+ *
+ * @category => the category of contents
+ * @args     => the texts used by the dialog, as the close text
+ */
+saltos.gettext.render.zone_show = (category, args = {}) => {
+    if ('close' in args && typeof args.close === 'string') {
+        args.close = T(args.close);
+    }
+    return saltos.render.zone_show(category, args);
 };
 
 /**
  * Bootstrap toast overload
  *
- * This function overload the saltos.bootstrap.toast funtion to add gettext
+ * This function overload the saltos.render.toast funtion to add gettext
  * features to the arguments
  *
  * @arg => the argument passed to the original bootstrap function
  */
-saltos.gettext.bootstrap.toast = args => {
+saltos.gettext.render.toast = args => {
     const props = ['title', 'subtitle', 'close', 'body'];
     for (const i in props) {
         if (props[i] in args) {
@@ -313,18 +330,18 @@ saltos.gettext.bootstrap.toast = args => {
             }
         }
     }
-    return saltos.bootstrap.toast(args);
+    return saltos.render.toast(args);
 };
 
 /**
  * Bootstrap menu overload
  *
- * This function overload the saltos.bootstrap.menu funtion to add gettext
+ * This function overload the saltos.render.menu funtion to add gettext
  * features to the arguments
  *
  * @arg => the argument passed to the original bootstrap function
  */
-saltos.gettext.bootstrap.menu = args => {
+saltos.gettext.render.menu = args => {
     if ('menu' in args) {
         for (const key in args.menu) {
             const val = args.menu[key];
@@ -341,18 +358,18 @@ saltos.gettext.bootstrap.menu = args => {
             }
         }
     }
-    return saltos.bootstrap.menu(args);
+    return saltos.render.menu(args);
 };
 
 /**
  * Bootstrap offcanvas overload
  *
- * This function overload the saltos.bootstrap.offcanvas funtion to add gettext
+ * This function overload the saltos.render.offcanvas funtion to add gettext
  * features to the arguments
  *
  * @arg => the argument passed to the original bootstrap function
  */
-saltos.gettext.bootstrap.offcanvas = args => {
+saltos.gettext.render.offcanvas = args => {
     const props = ['title', 'close', 'body'];
     for (const i in props) {
         if (props[i] in args) {
@@ -361,5 +378,5 @@ saltos.gettext.bootstrap.offcanvas = args => {
             }
         }
     }
-    return saltos.bootstrap.offcanvas(args);
+    return saltos.render.offcanvas(args);
 };

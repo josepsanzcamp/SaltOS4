@@ -1,6 +1,6 @@
 Devel Documentation
-SaltOS 4.2 r2819
-November 2026
+SaltOS 4.2 r2829
+December 2026
 
 
 
@@ -663,6 +663,7 @@ Frontend is a JavaScript SPA in the `web/` folder.
 
 - `index.html`: loads Bootstrap, SaltOS scripts
 - `web/js/`: client-side modules
+- `web/js/bootstrap/`: the render, see the Render Interface section
 - `web/lib/`: JS libraries
 
 
@@ -671,7 +672,6 @@ JavaScript Modules:
 - `app.js`: * Application helper module
 - `auth.js`: * Authentication helper module
 - `backup.js`: * Backup & Autosave helper module
-- `bootstrap.js`: * Bootstrap helper module
 - `common.js`: * Common helper module
 - `core.js`: * Core helper module
 - `driver.js`: * Driver module
@@ -742,11 +742,11 @@ These two modules form the base platform for all SaltOS4 frontend applications.
 ++Custom Widgets++
 
 Each widget of the web client is a constructor registered in `saltos.bootstrap.__field` using
-the name of its type, and `saltos.bootstrap.field()` only dispatches each field of the layout
-to the constructor of its type. For this reason, any application can provide its own widgets
-library: it only needs to register the new constructors in a javascript file loaded using the
-`<javascript>` node before the `<layout>` node, and since then, the new types can be used in
-the layouts as any other widget of SaltOS.
+the name of the widget, and `saltos.bootstrap.field(widget, field)` only dispatches each field
+of the layout to the constructor of its widget, that is the name of the node. For this reason,
+any application can provide its own widgets library: it only needs to register the new
+constructors in a javascript file loaded using the `<javascript>` node before the `<layout>`
+node, and since then, the new widgets can be used in the layouts as any other widget of SaltOS.
 
 The framework does not know anything about the types of the widgets, the functions that work
 with the fields of the form (`saltos.app.get_data`, `saltos.app.check_required`,
@@ -887,7 +887,7 @@ saltos.bootstrap.__field.rating = field => {
 ```
 
 The rating widget is used in the layout of the tester screen as any other widget, the
-javascript file is loaded before the layout to register the new type before the creation of
+javascript file is loaded before the layout to register the new widget before the creation of
 the fields:
 
 ```
@@ -896,7 +896,7 @@ the fields:
         <file eval="true">file_with_hash(file_with_min('apps/tester/js/tester.js'))</file>
         <file eval="true">file_with_hash(file_with_min('apps/tester/js/rating.js'))</file>
     </javascript>
-    <layout append="one">
+    <layout append="list">
         <row auto="true">
             <rating id="campo47" label="Campo 47 (rating)" required="true"/>
             <rating id="campo47a" label="Campo 47 (rating with value and color)" value="3" color="danger"/>
@@ -1395,7 +1395,7 @@ require: apps/common/php/default.php
 template: apps/common/xml/default.xml
 indent: true
 screen: type2
-col_class: col-md-6
+col_size: 6
 dropdown: false
 list:
     # [id, type, label]
@@ -1421,7 +1421,7 @@ attr:
     # field:
     #     attr: value
     user_agent:
-        col_class: col-md-12
+        col_size: 12
 ```
 
 +++configlog.yaml+++
@@ -1432,7 +1432,7 @@ require: apps/common/php/default.php
 template: apps/common/xml/default.xml
 indent: true
 screen: type2
-col_class: col-md-6
+col_size: 6
 dropdown: false
 list:
     # [id, type, label]
@@ -1456,7 +1456,7 @@ attr:
         required: true
         mode: json
         indent: true
-        col_class: col-md-12
+        col_size: 12
         height: 5em
 ```
 
@@ -1468,7 +1468,7 @@ require: apps/common/php/default.php
 template: apps/common/xml/default.xml
 indent: true
 screen: type2modal
-col_class: col-md-6
+col_size: 6
 dropdown: false
 list:
     # [id, type, label]
@@ -1491,7 +1491,7 @@ attr:
         required: true
         autofocus: true
     description:
-        col_class: col-md-12
+        col_size: 12
         height: 5em
 ```
 
@@ -1509,7 +1509,7 @@ When a YAML-defined app is loaded, SaltOS4 uses the `require` and `template` key
 
 This comment traces the XML back to its original YAML source.
 
-The `indent` key controls whether indentation is applied when generating the XML output. The `col_class` key sets a default Bootstrap class for all form fields in the app, unless overridden at the field level via `attr`.
+The `indent` key controls whether indentation is applied when generating the XML output. The `col_size` key sets the default width of all form fields in the app, as columns of a 12 columns row from the md breakpoint, unless overridden at the field level via `attr`.
 
 The `dropdown` key controls whether action icons are displayed inline or inside a dropdown menu when multiple actions exist for a record.
 
@@ -1525,7 +1525,7 @@ require: apps/common/php/default.php
 template: apps/common/xml/default.xml
 indent: true
 screen: type2modal
-col_class: col-md-6
+col_size: 6
 dropdown: false
 list:
     - [name, text, Name]
@@ -1542,26 +1542,26 @@ attr:
         required: true
         autofocus: true
     notes:
-        col_class: col-md-12
+        col_size: 12
         height: 5em
     city:
-        col_class: col-md-3
+        col_size: 3
     province:
-        col_class: col-md-3
+        col_size: 3
     zip:
-        col_class: col-md-3
+        col_size: 3
     country:
-        col_class: col-md-3
+        col_size: 3
     code:
-        col_class: col-md-3
+        col_size: 3
     email:
-        col_class: col-md-4
+        col_size: 4
     phone:
-        col_class: col-md-4
+        col_size: 4
     website:
-        col_class: col-md-4
+        col_size: 4
     type_id:
-        col_class: col-md-3
+        col_size: 3
 ```
 
 +++Explanation of YAML fields+++
@@ -1571,7 +1571,7 @@ attr:
 - `template`: XML template used as a base for the interface
 - `indent`: whether to apply indentation (boolean)
 - `screen`: type of layout to use (type1, type2, type3, type1modal, type1fluid, type1full, type2modal)
-- `col_class`: default Bootstrap class applied to all form fields
+- `col_size`: default width of all form fields, as columns of a 12 columns row (6 if omitted)
 - `dropdown`: whether to force inline icons or use a dropdown menu
 - `list`: defines the list columns; each entry is [field, type, label]
 - `form`: defines the form fields; each entry is [field, type, label]
@@ -1596,7 +1596,7 @@ For `form`, supported `type` values are:
 - `text`, `date`, `time`, `datetime`, `checkbox`, `switch`, `integer`, `float`, `color`, `textarea`, `joditeditor`, `codemirror`, `select`, `multiselect`, `newline`, `hrline`
 
 
-All these types correspond to widgets provided by SaltOS4, **except `newline` and `hrline`**, which are special cases. The `newline` type injects a `<div>` with `col_class="col-12"` in the XML, effectively creating a line break in the form layout for grouping fields visually, and the `hrline` type does the same with an `<hr>`, that adds a visible horizontal line.
+All these types correspond to widgets provided by SaltOS4, **except `newline` and `hrline`**, which are special cases. The `newline` type injects a `<div>` with `col_type="newline"` in the XML, an empty col that uses all the row without adding vertical space, effectively creating a line break in the form layout for grouping fields visually, and the `hrline` type injects an `<hr>` with `col_size="xs:12"` and `type="form"`, that adds a visible horizontal line.
 
 +++Select section+++
 
@@ -1604,7 +1604,7 @@ The `select` section allows mapping form fields to other tables. Each entry is `
 
 +++Attr section+++
 
-The `attr` section adds custom attributes per form field in the XML widget, such as `required="true"`, `autofocus="true"`, `height="5em"`, or overrides like `col_class`.
+The `attr` section adds custom attributes per form field in the XML widget, such as `required="true"`, `autofocus="true"`, `height="5em"`, or overrides like `col_size`.
 
 +++Summary+++
 
@@ -1674,39 +1674,242 @@ This file contains the following important nodes:
 - `<action id="xxx">`: Defines a call to app/customers/xxx that allows to execute the xxx action for this application
 
 
+++Layout of the Screens++
+
+The screens of the apps are built using the `container`, `row` and `col` nodes, and the widgets placed inside them. The XML only defines the intention of each node using the `type` attribute, and the `size` attribute in the cols, and the render translates them into the classes used by the user interface. The `class` and `style` attributes are not allowed in these nodes, and an error is thrown if they are found.
+
+
++++Auto mode+++
+
+The `auto="true"` attribute creates the needed nodes automatically. A `row` with auto mode creates one `col` for each widget, and a `container` with auto mode creates the `row` and the cols. The attributes of the node are applied as follows:
+
+- `type`: used by the node itself, the container or the row.
+- `row_type`: used by the row created by a container.
+- `col_size` and `col_type`: used as the default `size` and `type` of all the cols.
+
+
+Each widget can define its own `col_size` or `col_type`, in this case, the col of the widget does not use the `col_size` and the `col_type` of the row, to prevent mixing sizes with types that already imply a size, such as `newline`. The `hidden` widgets are hidden automatically.
+
+```
+<row auto="true" type="form" col_size="6">
+    <text id="name" label="Name"/>
+    <text id="code" label="Code" col_size="3"/>
+    <div col_type="newline"/>
+    <textarea id="notes" label="Notes" col_size="12"/>
+</row>
+```
+
+
++++Container types+++
+
+|| Value | Usage |
+| (void) | Default container that uses all the width |
+| `login` | Box used by the login screens |
+| `none` | Hidden container |
+
+The values can be combined using spaces, for example `login none`.
+
+
++++Row types+++
+
+|| Value | Usage |
+| (void) | Default row without gutters configuration |
+| `form` | Rows that contain the fields of the forms, the lists and other contents |
+| `toolbar` | Rows that contain the toolbars of the lists |
+| `toolbar-top` | Rows that contain the toolbars placed in the top region of the screen |
+| `buttons` | Rows that contain the buttons of the forms |
+| `form-tester` | First row of the tester screen |
+
+
++++Col sizes+++
+
+The `size` attribute of the col, `col_size` in the widgets and in the auto mode, defines the width of the col, as a list of tokens separated by spaces, each token can be a value or a breakpoint and a value separated by a colon:
+
+|| Value | Usage |
+| `1` to `12` | Number of columns of the 12 columns of the row |
+| `auto` | Uses the width of its contents |
+| `fill` | Uses the available space |
+
+The breakpoints are `xs`, `sm`, `md`, `lg`, `xl` and `xxl`. The numbers without breakpoint start at `md`, below it the cols are stacked, and `auto` and `fill` without breakpoint apply to all the sizes. Some examples:
+
+|| col_size | Meaning |
+| `3` | A quarter of the row from the md breakpoint |
+| `xs:12` | All the row in all the sizes |
+| `sm:6 md:4 lg:3` | A half from sm, a third from md and a quarter from lg |
+| `md:auto` | The width of its contents from the md breakpoint |
+
+
++++Col types+++
+
+The `type` attribute of the col, `col_type` in the widgets and in the auto mode, defines the role of the col, as a list of tokens separated by spaces, without breakpoints:
+
+|| Value | Usage |
+| `none` | Hidden col |
+| `empty` | Empty col that does not add vertical space, used with a size as spacer |
+| `newline` | Empty col that uses all the row to break the line |
+| `bottom` | Col aligned to the bottom of the row |
+| `login` | Col used by the fields of the login box |
+| `login-image` | Col used by the image of the login box |
+| `login-button` | Col used by the button of the login box |
+
+The size and the type can be combined, for example `col_size="xs:6" col_type="empty"` defines a spacer of the half of the row, and `col_size="md:auto" col_type="bottom"` defines a col with the width of its contents aligned to the bottom of the row.
+
+A type without size uses the automatic width of the cols, unless the type already defines its own width, as `newline` or the login types, for example `col_type="bottom"` defines a col with the automatic width aligned to the bottom of the row.
+
+
 ++Available Layouts++
 
-The interface engine (driver.js) in SaltOS4 supports multiple layout types depending on the application's needs. Layout types are named following this pattern:
+The contents of the apps are typified using categories, the `append` attribute of the layouts and titles defines the category of the contents, and the render decides where each category is shown depending on the screen used by the app:
+
+|| Category | Contents |
+| `main` | The only contents of the screens without list, as the dashboard |
+| `list` | The list of the app |
+| `detail` | The register opened in the app (create, view and edit) |
+| `extra` | The secondary contents of the register (pdf viewer, history, log, files) |
+| `toolbar` | The toolbar of the top of the screen |
+| `header` | The header of the screen, used by the navbar |
+| `help` | The contents of the help |
+| `panel` | The contents of the side panel, as the profile |
+
+```
+<layout append="detail">
+    ...
+</layout>
+<title append="extra">History of changes</title>
+```
+
+The screen is selected by the app using the `screen` node, and the render uses a preset for each screen. Screens are named following this pattern:
 
 type[N][variant]
 
 Where:
 - N defines the number of main zones (1, 2, or 3).
-- Variants (modal, fluid, full) specify additional layout behavior.
+- Variants (modal, fluid, full, emails) specify additional layout behavior.
 
+|| Screen | list | detail | extra |
+| type1 | Main zone | Main zone of a new window | Main zone of a new window |
+| type1fluid | Main zone, all the width | Main zone of a new window | Main zone of a new window |
+| type1modal | Main zone | Modal | Modal |
+| type1full | Main zone, all the width | Modal | Modal |
+| type2 | Left column | Right column | Right column |
+| type2modal | Left column | Right column | Modal |
+| type2emails | Left column (narrow) | Right column (wide) | Modal |
+| type3 | Left column | Center column | Right column |
 
-+++Type1 based layouts+++
+When the screen can not show a category at the same time than the list, the register is opened in a new window.
 
-- type1: Simple layout with a single zone (#one), using Bootstrap's fixed-width container.
-- type1fluid: Same as type1 but using a full-width Bootstrap container-fluid.
-- type1modal: Extends type1 by adding #two as a modal to show detail views, still using fixed-width container.
-- type1full: Extends type1fluid by adding #two as a modal for detail views while keeping the full-width container-fluid.
-
-
-+++Type2 based layouts+++
-
-- type2: Two zones layout - #one for the list and #two for details and attachments. Always uses container-fluid.
-- type2modal: Extends type2 by adding #three as a modal for attachments.
-
-
-+++Type3 layout+++
-
-- type3: Three zones layout - #one, #two, and #three - allowing all views at once. Always uses container-fluid.
+When the user closes a category shown as a dialog, the render clicks the elements of the contents that contain the `autoclose` attribute, as the close and cancel buttons, to execute the close action of the driver.
 
 
 +++Mobile adaptation+++
 
-If the window.innerWidth is less than 1200 pixels, the system automatically switches to type1, regardless of the layout configured by the app. This improves usability on mobile devices by simplifying the workflow and avoiding cluttered interfaces.
+If the window is not wide enough for the screens with more than one column (less than 1200 pixels in the current render), the render automatically uses type1, regardless of the layout configured by the app. This improves usability on mobile devices by simplifying the workflow and avoiding cluttered interfaces.
+
+
+++Render Interface++
+
+The specification of the screens (XML, YAML and PHP of the apps) and the frontend code (form.js, app.js, driver.js, common.js and the JavaScript of the apps) never use the classes or the DOM structure of Bootstrap. Everything goes through the render using the `saltos.render` object, and the translations of the arguments go through the `saltos.gettext.render` overloads. This section is the dictionary of everything that the rest of the system asks to the render, and it is the contract that another render must implement to replace the current one.
+
+The current render is the `saltos.bootstrap` object, all its code is in the web/js/bootstrap/ folder (bootstrap.js contains the core and it is loaded before the other files), and it defines `saltos.render` as an alias of `saltos.bootstrap`. To replace the render, another folder must provide another object with the same interface and define `saltos.render` as an alias of it.
+
+The complete list of widgets and their arguments is in the web documentation (web.pdf), generated from the code of the render.
+
+
++++Common attributes+++
+
+|| Attribute | Values |
+| `color` | `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `none`, the buttons also accept an opacity suffix such as `danger-75` |
+| `shadow` | (void) for the default shadow, `none` |
+| `rounded` | (void) for the default corners of each widget, `pill`, `top` |
+| `class`, `style` | Not allowed, an error is thrown if they are found |
+
+The layout attributes `type`, `size`, `row_type`, `col_size` and `col_type` are explained in the previous section.
+
+
++++Widget types+++
+
+The `type` attribute contains the variant of each widget, the widget itself is the name of the node.
+
+|| Attribute | Widget | Values |
+| `type` | div | `panel` (hidden content moved to a panel), `spacer` (vertical space), `login` (background of the login screen) |
+| `type` | hr | `form` (separator between the groups of fields) |
+| `type` | label | `login-title`, `login-text` |
+| `type` | image | (void) for a responsive image, `login` |
+| `image_size` | gallery | The size of each image, using the values of `col_size` |
+| `type` | button | `login`, `modal` (buttons of the modal footer), `dashboard` (buttons that fill the cell) |
+| `type` | alert | `dashboard` (alerts that fill the cell) |
+| `type` | table | `small` |
+| `type` | menu | `left`, `right` |
+| `modal_size` | modal | `xl` |
+| `scroll` | jspreadsheet | `true` (default, the widget uses its own scroll), `false` (the widget grows with its contents and the dropdowns of the cells are shown outside of it) |
+
+The values of each attribute can be extended by adding entries to the `__widget_class` table of the render.
+
+
++++Data semantics+++
+
+Some data returned by the backend has a meaning that the render must paint:
+
+- The `type` of a column in the header of a table can be `text` (default), `icon` (the value is the name of an icon), `boolean` (1 is true and other values are false), `html` and `link`.
+- The `color` of a column in the header of a table is the name of the data field that contains the background color of the cell.
+- Each item of a list can use `active`, `disabled` and `highlight` (for example, the unread emails), and the small texts and icons `header_text`, `header_icon`, `header_color`, `body_text`, `body_icon`, `body_color`, `footer_text`, `footer_icon` and `footer_color`.
+- The cells of a jspreadsheet can use `color`, `strong` (intense color), `wrap` (break the long words) and `readOnly`.
+- The names of the icons follow the Bootstrap Icons set, another render must map them to its own icons.
+
+
++++Constructors+++
+
+|| Function | Usage |
+| `field(spec)` | Creates the widget defined by `spec.type` using the arguments of the spec |
+| `modal(args)` | Opens a modal, with a string: `close`, `isopen`, `body` and `title` return the action or the part of the open modal, and `onhide` or `onhidden` with a callback as second argument |
+| `offcanvas(args)` | Opens a panel, with a string: `close`, `isopen`, `body`, `title`, and `onhide` or `onhidden` with a callback as second argument |
+| `toast(args)` | Shows a notification |
+| `menu(args)` | Creates a menu, used by the navbar |
+| `navbar(args)` | Creates the navbar of the top of the screen |
+| `navbar_title(title)` | Sets the title of the screen in the navbar |
+| `icon(name)` | Returns an icon element |
+| `screen(type)` | Adds the screen to the document using the preset of the type, returns false if a screen already exists |
+| `zone(category)` | Returns the element used by a category of contents in the current screen, or null |
+| `zone_inline(category)` | Returns true if the category can be shown at the same time than the list |
+| `zone_empty(category)` | Returns true if the zone of the category does not contain contents |
+| `zone_title(category)` | Returns the element used by the title of a category, or null if the category has no title in the current screen |
+| `screen_update(key)` | Updates the screen after loading contents (heights, paddings and resizable columns, whose sizes are stored using the key) |
+| `screen_clear()` | Removes the current screen |
+| `zone_show(category, args)` | Shows the contents loaded in the zone of a category, for example moving them to a modal, `args` contains the texts of the dialog |
+| `zone_close(category)` | Closes the contents of a category, for example closing the modal or painting a placeholder |
+| `dashboard_cell(element, type)` | Decorates a cell of the dashboard depending on the widget that contains |
+
+
++++Helpers+++
+
+|| Function | Usage |
+| `set_visible(element, visible)` | Shows or hides an element |
+| `get_wrapper(element)` | Returns the element that wraps a widget in the layout (its col, or the item of the menu) |
+| `get_attr(element, key)` | Returns an attribute of the spec stored in a container, such as the title of a panel |
+| `checkbox_ids(obj)` | Returns the ids of the checked items of a table or list |
+| `set_valid(color, focus, valid)` | Marks a field as valid or invalid, used by the required checks |
+| `loading(action)` | Shows or hides the loading indicator: `show`, `hide`, `isshown` |
+| `tooltip_hide()` | Hides all the tooltips, used when the screen changes |
+| `raw_error(text)` | Returns the element that shows an error that is not a JSON response, such as the raw output of a fatal error of the server |
+| `get_bs_theme()`, `set_bs_theme(theme)`, `check_bs_theme(theme)` | Light, dark or auto mode |
+| `get_css_theme()`, `set_css_theme(theme)`, `check_css_theme(theme)` | Color theme of the interface |
+
+
++++Interface of the widgets+++
+
+Each widget stores in its main element an object called `saltos` with the functions used by the frontend:
+
+|| Member | Usage |
+| `is_input` | True for the widgets that contain a value of the form |
+| `old_value` | The initial value, used to detect the changes |
+| `set_value(value)` | Sets the value of the widget |
+| `get_data()` | Returns an array with the current and the initial values |
+| `set_disabled(bool)` | Enables or disables the widget |
+| `check_required()` | Returns the value and the elements used by `set_valid` |
+| `add_value(value)` | Adds data to a table or a list |
+| `set_active(id)` | Marks the active row of a table or item of a list |
+| `is_empty()` | Returns true if a table does not contain data |
+| `get_item(id)`, `update_item(id, changes)` | Gets or updates the data of an item of a list |
 
 ++Data Model using dbschema.xml++
 
@@ -1893,7 +2096,7 @@ require: apps/common/php/default.php
 template: apps/common/xml/default.xml
 indent: true
 screen: type2modal
-col_class: col-md-6
+col_size: 6
 dropdown: false
 list:
     - [name, text, Name]

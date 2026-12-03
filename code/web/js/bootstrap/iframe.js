@@ -21,7 +21,7 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @iframe      => id, class, src, srcdoc, height, label, color
+ * @iframe      => id, src, srcdoc, height, label, color
  */
 
 /**
@@ -32,7 +32,7 @@
  * @id     => the id used by the object
  * @src    => the value used as src parameter
  * @srcdoc => the value used as srcdoc parameter
- * @class  => allow to add more classes to the default form-control
+ * @class  => internal use of the render, allow to add more classes to the default form-control
  * @height => the height used as style.minHeight parameter
  * @label  => this parameter is used as text for the label
  * @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
@@ -152,9 +152,8 @@ saltos.bootstrap.__field.iframe = field => {
             element.style.background = '#fff';
             element.style.filter = 'invert(.9) hue-rotate(180deg)';
         }
-        const button = saltos.bootstrap.field({
+        const button = saltos.bootstrap.__field.switch({
             id: button_id,
-            type: 'switch',
             class: 'float-end',
             color: color,
             value: button_value,

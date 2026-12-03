@@ -30,16 +30,6 @@
 saltos.quotes = {};
 
 /**
- * Fix tax dropdown visibility.
- *
- * Reset the parent's overflow property to prevent the tax dropdown
- * from being clipped or hidden inside the container.
- */
-saltos.quotes.onload = instance => {
-    instance.element.parentElement.style.overflow = '';
-};
-
-/**
  * Lines columns
  *
  * This object defines the position of each column in the lines matrix, the tax and the
