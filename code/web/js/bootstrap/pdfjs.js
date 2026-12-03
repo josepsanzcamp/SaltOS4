@@ -21,7 +21,7 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @pdfjs       => id, class, value, label, color
+ * @pdfjs       => id, value, label, color
  */
 
 /**
@@ -164,9 +164,8 @@ saltos.bootstrap.__field.pdfjs = field => {
         if (button_value) {
             element.style.filter = 'invert(.9) hue-rotate(180deg)';
         }
-        const button = saltos.bootstrap.field({
+        const button = saltos.bootstrap.__field.switch({
             id: button_id,
-            type: 'switch',
             class: 'float-end',
             color: color,
             value: button_value,

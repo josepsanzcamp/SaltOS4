@@ -57,7 +57,7 @@ saltos.common.__panel_open = (name, type) => {
     });
     saltos.common.__panel_status = {name, type};
     // Cleanup when the panel is closed: removes the status and the panel param of the hash
-    saltos.bootstrap[`__${type}`].obj.addEventListener(`hidden.bs.${type}`, event => {
+    saltos.render[type]('onhidden', event => {
         delete saltos.common.__panel_status;
         const params = saltos.hash.get(true).params;
         if (params.panel === name) {
@@ -83,16 +83,16 @@ saltos.common.__panel_restore = name => {
     }
     if (status) {
         // Chain when the panel is closed: opens the new panel after the cleanup of the old one
-        saltos.bootstrap[`__${status.type}`].obj.addEventListener(`hidden.bs.${status.type}`, event => {
+        saltos.render[status.type]('onhidden', event => {
             saltos.common.__panel_restore(name);
-        }, {once: true});
-        saltos.bootstrap[status.type]('close');
+        });
+        saltos.render[status.type]('close');
         return;
     }
     if (!(name in saltos.common.__panels)) {
         return;
     }
-    if (saltos.bootstrap.modal('isopen') || saltos.bootstrap.offcanvas('isopen')) {
+    if (saltos.render.modal('isopen') || saltos.render.offcanvas('isopen')) {
         return;
     }
     saltos.common.__panels[name]();
@@ -104,16 +104,15 @@ saltos.common.__panel_restore = name => {
  * This function allow to open the profile screen in a offcanvas widget
  */
 saltos.common.profile = () => {
-    if (saltos.bootstrap.offcanvas('isopen')) {
-        saltos.bootstrap.offcanvas('close');
+    if (saltos.render.offcanvas('isopen')) {
+        saltos.render.offcanvas('close');
         return;
     }
-    saltos.gettext.bootstrap.offcanvas({
+    saltos.gettext.render.offcanvas({
         pos: 'right',
         close: 'Close',
     });
     saltos.common.__panel_open('profile', 'offcanvas');
-    document.querySelector('.offcanvas-body').setAttribute('id', 'right');
     saltos.app.send_request('app/widgets/profile');
 };
 
@@ -123,16 +122,15 @@ saltos.common.profile = () => {
  * This function allow to open the help screen in a modal widget
  */
 saltos.common.help = () => {
-    if (saltos.bootstrap.modal('isopen')) {
-        saltos.bootstrap.modal('close');
+    if (saltos.render.modal('isopen')) {
+        saltos.render.modal('close');
         return;
     }
-    saltos.gettext.bootstrap.modal({
+    saltos.gettext.render.modal({
         close: 'Close',
-        class: 'modal-xl',
+        modal_size: 'xl',
     });
     saltos.common.__panel_open('help', 'modal');
-    document.querySelector('.modal-body').setAttribute('id', 'four');
     const app = saltos.hash.decode.public(saltos.hash.get()).app;
     saltos.app.send_request(saltos.hash.encode.private({
         app: 'widgets',
@@ -147,35 +145,33 @@ saltos.common.help = () => {
  * This function allow to open the about screen in a modal widget
  */
 saltos.common.about = () => {
-    if (saltos.bootstrap.modal('isopen')) {
-        saltos.bootstrap.modal('close');
+    if (saltos.render.modal('isopen')) {
+        saltos.render.modal('close');
         return;
     }
-    saltos.gettext.bootstrap.modal({
+    saltos.gettext.render.modal({
         close: 'Close',
-        class: 'modal-xl',
+        modal_size: 'xl',
     });
     saltos.common.__panel_open('about', 'modal');
     saltos.core.ajax({
         url: 'api/?/about',
         success: response => {
-            if (!saltos.bootstrap.modal('isopen')) {
+            if (!saltos.render.modal('isopen')) {
                 return;
             }
-            const title = document.querySelector('.modal-title');
+            const title = saltos.render.modal('title');
             title.innerHTML = [
                 T('About'),
                 response.about,
             ].join(' - ');
-            const body = document.querySelector('.modal-body');
-            body.append(saltos.gettext.bootstrap.field({
+            const body = saltos.render.modal('body');
+            body.append(saltos.gettext.render.field('codemirror', {
                 id: 'header',
-                type: 'codemirror',
                 value: response.header.join('\n'),
             }));
-            body.append(saltos.gettext.bootstrap.field({
-                type: 'div',
-                class: 'mb-3',
+            body.append(saltos.gettext.render.field('div', {
+                type: 'spacer',
             }));
             const header = {
                 name: {
@@ -196,42 +192,35 @@ saltos.common.about = () => {
                     width: '45%',
                 },
             };
-            body.append(saltos.gettext.bootstrap.field({
+            body.append(saltos.gettext.render.field('table', {
                 id: 'web-libs',
-                type: 'table',
                 label: 'WEB libraries',
                 header: header,
                 data: Object.values(response.libraries.web),
             }));
-            body.append(saltos.gettext.bootstrap.field({
-                type: 'div',
-                class: 'mb-3',
+            body.append(saltos.gettext.render.field('div', {
+                type: 'spacer',
             }));
-            body.append(saltos.gettext.bootstrap.field({
+            body.append(saltos.gettext.render.field('table', {
                 id: 'api-libs',
-                type: 'table',
                 label: 'API libraries',
                 header: header,
                 data: Object.values(response.libraries.api),
             }));
-            body.append(saltos.gettext.bootstrap.field({
-                type: 'div',
-                class: 'mb-3',
+            body.append(saltos.gettext.render.field('div', {
+                type: 'spacer',
             }));
-            body.append(saltos.gettext.bootstrap.field({
+            body.append(saltos.gettext.render.field('table', {
                 id: 'apps-libs',
-                type: 'table',
                 label: 'APPS libraries',
                 header: header,
                 data: Object.values(response.libraries.apps),
             }));
-            body.append(saltos.gettext.bootstrap.field({
-                type: 'div',
-                class: 'mb-3',
+            body.append(saltos.gettext.render.field('div', {
+                type: 'spacer',
             }));
-            body.append(saltos.gettext.bootstrap.field({
+            body.append(saltos.gettext.render.field('codemirror', {
                 id: 'legal',
-                type: 'codemirror',
                 label: 'Legal',
                 value: response.legal.join('\n'),
             }));
@@ -295,11 +284,11 @@ saltos.common.logout = async () => {
  * This function allow to open the filter screen in a offcanvas widget
  */
 saltos.common.filter = () => {
-    if (saltos.bootstrap.offcanvas('isopen')) {
-        saltos.bootstrap.offcanvas('close');
+    if (saltos.render.offcanvas('isopen')) {
+        saltos.render.offcanvas('close');
         return;
     }
-    saltos.gettext.bootstrap.offcanvas({
+    saltos.gettext.render.offcanvas({
         pos: 'left',
         close: 'Close',
     });
@@ -311,17 +300,16 @@ saltos.common.filter = () => {
         search_extra.value = search.value;
     }
     const filter = document.getElementById('filter');
-    if ('data-bs-title' in filter) {
-        document.querySelector('.offcanvas-title').innerHTML = T(filter['data-bs-title']);
+    if (saltos.render.get_attr(filter, 'title') !== null) {
+        saltos.render.offcanvas('title').innerHTML = T(saltos.render.get_attr(filter, 'title'));
     }
     const items = Array.prototype.slice.call(filter.childNodes);
     const parents = [];
     for (const i in items) {
         parents[i] = items[i].parentElement;
-        document.querySelector('.offcanvas-body').append(items[i]);
+        saltos.render.offcanvas('body').append(items[i]);
     }
-    const obj = saltos.bootstrap.__offcanvas.obj;
-    obj.addEventListener('hide.bs.offcanvas', event => {
+    saltos.render.offcanvas('onhide', event => {
         for (const i in items) {
             parents[i].append(items[i]);
         }
@@ -466,9 +454,8 @@ saltos.common.viewpdf = file => {
 saltos.common.__remove_helper = id => {
     const obj = document.getElementById(id);
     if (obj) {
-        const len = obj.querySelector('tbody').innerText.trim().length;
-        if (!len) {
-            const row = obj.closest('.col-12');
+        if (obj.saltos.is_empty()) {
+            const row = saltos.render.get_wrapper(obj);
             if (row) {
                 row.remove();
             }

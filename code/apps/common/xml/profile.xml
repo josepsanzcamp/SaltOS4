@@ -19,31 +19,31 @@
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <gettext eval="true">T()</gettext>
-        <title append="offcanvas">Profile</title>
-        <layout append="right">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-12">
-                <select id="bs_theme" label="Color mode" onchange="saltos.bootstrap.set_bs_theme(this.value)">
+        <title append="panel">Profile</title>
+        <layout append="panel">
+            <row auto="true" type="form" col_size="12">
+                <select id="bs_theme" label="Color mode" onchange="saltos.render.set_bs_theme(this.value)">
                     <rows eval="true">xmlfile2array('xml/bs_theme.xml')['rows']</rows>
                 </select>
-                <select id="css_theme" label="Theme style" onchange="saltos.bootstrap.set_css_theme(this.value)">
+                <select id="css_theme" label="Theme style" onchange="saltos.render.set_css_theme(this.value)">
                     <rows eval="true">xmlfile2array('xml/css_theme.xml')['rows']</rows>
                 </select>
                 <select id="lang" label="Language" onchange="saltos.gettext.set(this.value);window.location.reload()">
                     <rows eval="true">xmlfile2array('xml/locale.xml')['rows']</rows>
                 </select>
             </row>
-            <row auto="true" row_class="row g-1 mb-3" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="toolbar" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.common.profile()" label="Close" tooltip="Close this screen" icon="x-lg"/>
             </row>
             <hr/>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-12">
+            <row auto="true" type="form" col_size="12">
                 <password id="oldpass" label="Old password" required="true" onenter="document.getElementById('newpass').focus()" autocomplete="false"/>
                 <password id="newpass" label="New password" required="true" onenter="document.getElementById('renewpass').focus()" autocomplete="false"/>
                 <password id="renewpass" label="Retype password" required="true" onenter="saltos.dashboard.authupdate()" autocomplete="false"/>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.profile.authupdate()" label="Update" tooltip="Update the password" icon="check-lg"/>
                 <button onclick="saltos.common.profile()" label="Close" tooltip="Close this screen" icon="x-lg"/>
             </row>

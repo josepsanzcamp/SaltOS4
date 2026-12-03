@@ -77,7 +77,8 @@ $jsonfile = array_shift($argv);
 $json = json_decode(file_get_contents($jsonfile), true);
 $images = [];
 foreach ($json as $item) {
-    $type = $item['type'];
+    $type = array_key_first($item);
+    $item = $item[$type];
     if (isset($images[$type])) {
         continue;
     }

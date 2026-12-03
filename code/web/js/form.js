@@ -38,7 +38,6 @@ saltos.form.__form = {
     fields: [],
     loading: 0,
     timer: null,
-    init: false,
 };
 
 /**
@@ -142,21 +141,13 @@ saltos.form.layout = (layout, return_as_array) => {
     if (!return_as_array) {
         saltos.form.__form.fields = [];
     }
-    // This code fix a problem when layout contains the append element
+    // The append element contains the category of the contents, the render decides where
+    // the contents are shown using the zone of the category
     let append = '';
     if (saltos.core.is_attr_value(layout) && 'append' in layout['#attr']) {
         append = layout['#attr'].append;
         layout = layout.value;
-        const temp = append.split(',');
-        let obj = null;
-        for (const i in temp) {
-            obj = document.getElementById(temp[i]);
-            if (obj) {
-                append = temp[i];
-                break;
-            }
-        }
-        if (!obj) {
+        if (!saltos.render.zone(append)) {
             throw new Error(`Layout append ${append} not found`);
         }
     }
@@ -171,9 +162,6 @@ saltos.form.layout = (layout, return_as_array) => {
             attr = val['#attr'];
             value = val.value;
         }
-        if (!('type' in attr)) {
-            attr.type = key;
-        }
         if (
             ['container', 'col', 'row'].includes(key) &&
             'auto' in attr && saltos.core.eval_bool(attr.auto)
@@ -181,7 +169,7 @@ saltos.form.layout = (layout, return_as_array) => {
             val = saltos.form.__layout_auto_helper[key](val);
             arr.push(...saltos.form.layout(val, true));
         } else if (['container', 'col', 'row', 'div'].includes(key)) {
-            const obj = saltos.gettext.bootstrap.field(attr);
+            const obj = saltos.gettext.render.field(key, attr);
             obj.append(...saltos.form.layout(value, true));
             arr.push(obj);
         } else if (key === 'widget') {
@@ -202,7 +190,7 @@ saltos.form.layout = (layout, return_as_array) => {
                 attr.id = saltos.core.uniqid();
             }
             saltos.form.__form.fields.push(attr);
-            const obj = saltos.gettext.bootstrap.field(attr);
+            const obj = saltos.gettext.render.field(key, attr);
             arr.push(obj);
         }
     }
@@ -215,7 +203,7 @@ saltos.form.layout = (layout, return_as_array) => {
     if (append !== '') {
         // Do a backup of the fields using the append key
         saltos.backup.save(append);
-        obj = document.getElementById(append);
+        obj = saltos.render.zone(append);
         obj.replaceChildren(...arr);
     } else {
         obj = document.body;
@@ -239,21 +227,22 @@ saltos.form.__layout_auto_helper = {};
  * This functions implements the auto feature used by the layout function, allow to specify the
  * follow arguments:
  *
- * @id              => defines the id used by the container element
- * @container_class => defines the class used by the container element
- * @container_style => defines the style used by the container element
- * @row_class       => defines the class used by the row element
- * @row_style       => defines the style used by the row element
- * @col_class       => defines the class used by the col element
- * @col_style       => defines the style used by the col element
+ * @id       => defines the id used by the container element
+ * @type     => defines the type of the container, translated by the render
+ * @row_type => defines the type of the row, translated by the render
+ * @col_size => defines the default size of the cols, translated by the render
+ * @col_type => defines the default type of the cols, translated by the render
  */
 saltos.form.__layout_auto_helper.container = layout => {
     const attr = layout['#attr'];
-    saltos.core.check_params(attr, ['id', 'container_class', 'container_style',
-        'row_class', 'row_style', 'col_class', 'col_style']);
+    saltos.core.check_params(attr, ['id', 'type', 'row_type']);
     // Store and delete to prevent the id propagation to the next childrens
     const id = layout['#attr'].id;
     delete layout['#attr'].id;
+    // Store and replace to use the row_type as the type of the row
+    const type = layout['#attr'].type;
+    layout['#attr'].type = layout['#attr'].row_type;
+    delete layout['#attr'].row_type;
     const temp = saltos.form.__layout_auto_helper.row(layout);
     // This is the new layout object created with one container and the row inside
     layout = {
@@ -261,8 +250,7 @@ saltos.form.__layout_auto_helper.container = layout => {
             value: {},
             '#attr': {
                 id: id,
-                class: attr.container_class,
-                style: attr.container_style,
+                type: type,
             }
         }
     };
@@ -278,15 +266,14 @@ saltos.form.__layout_auto_helper.container = layout => {
  * This functions implements the auto feature used by the layout function, allow to specify the
  * follow arguments:
  *
- * @id              => defines the id used by the container element
- * @row_class       => defines the class used by the row element
- * @row_style       => defines the style used by the row element
- * @col_class       => defines the class used by the col element
- * @col_style       => defines the style used by the col element
+ * @id       => defines the id used by the row element
+ * @type     => defines the type of the row, translated by the render
+ * @col_size => defines the default size of the cols, translated by the render
+ * @col_type => defines the default type of the cols, translated by the render
  */
 saltos.form.__layout_auto_helper.row = layout => {
     const attr = layout['#attr'];
-    saltos.core.check_params(attr, ['id', 'row_class', 'row_style', 'col_class', 'col_style']);
+    saltos.core.check_params(attr, ['id', 'type', 'col_size', 'col_type']);
     // Store and delete to prevent the id propagation to the next childrens
     const id = layout['#attr'].id;
     delete layout['#attr'].id;
@@ -297,8 +284,7 @@ saltos.form.__layout_auto_helper.row = layout => {
             value: {},
             '#attr': {
                 id: id,
-                class: attr.row_class,
-                style: attr.row_style,
+                type: attr.type,
             }
         }
     };
@@ -314,8 +300,12 @@ saltos.form.__layout_auto_helper.row = layout => {
  * This functions implements the auto feature used by the layout function, allow to specify the
  * follow arguments:
  *
- * @col_class       => defines the class used by the col element
- * @col_style       => defines the style used by the col element
+ * @col_size => defines the size of the col, translated by the render
+ * @col_type => defines the type of the col, translated by the render
+ *
+ * Each field can define its own col_size or col_type, in this case, the field does not use
+ * the col_size and the col_type of the row, to prevent mixing sizes and types that imply
+ * a size, for example, a newline type with the size of the row.
  *
  * Notes:
  *
@@ -326,7 +316,7 @@ saltos.form.__layout_auto_helper.row = layout => {
 saltos.form.__layout_auto_helper.col = layout => {
     const attr = layout['#attr'];
     const value = layout.value;
-    saltos.core.check_params(attr, ['col_class', 'col_style']);
+    saltos.core.check_params(attr, ['col_size', 'col_type']);
     // This trick convert all entries of the object in an array with the keys and values
     const temp = [];
     for (const key in value) {
@@ -337,26 +327,25 @@ saltos.form.__layout_auto_helper.col = layout => {
     let numcol = 0;
     while (temp.length) {
         const item = temp.shift();
-        let col_class = attr.col_class;
-        let col_style = attr.col_style;
+        let col_size = attr.col_size;
+        let col_type = attr.col_type;
         if (saltos.core.is_attr_value(item[1])) {
-            if ('col_class' in item[1]['#attr']) {
-                col_class = item[1]['#attr'].col_class;
-            }
-            if ('col_style' in item[1]['#attr']) {
-                col_style = item[1]['#attr'].col_style;
+            const temp = item[1]['#attr'];
+            if ('col_size' in temp || 'col_type' in temp) {
+                col_size = 'col_size' in temp ? temp.col_size : '';
+                col_type = 'col_type' in temp ? temp.col_type : '';
             }
         }
         // This trick allow to hide the hidden fields
         if (saltos.core.fix_key(item[0]) === 'hidden') {
-            col_class = 'col d-none';
-            col_style = '';
+            col_size = 'fill';
+            col_type = 'none';
         }
         layout['col#' + numcol] = {
             value: {},
             '#attr': {
-                class: col_class,
-                style: col_style,
+                size: col_size,
+                type: col_type,
             }
         };
         layout['col#' + numcol].value[item[0]] = item[1];
@@ -412,8 +401,7 @@ saltos.form.__widget_helper = field => {
         },
     });
     // Create the placeholder object with label
-    const obj = saltos.gettext.bootstrap.field({
-        type: 'placeholder',
+    const obj = saltos.gettext.render.field('placeholder', {
         id: field.id,
         height: field.height,
         label: field.label,
@@ -534,26 +522,8 @@ saltos.form.title = title => {
     if (saltos.core.is_attr_value(title)) {
         const attr = title['#attr'];
         if ('append' in attr) {
-            const append = attr.append.split(',');
-            const find = () => {
-                let obj = null;
-                for (const i in append) {
-                    if (append[i] === 'modal') {
-                        // Try for modal
-                        obj = document.querySelector('.modal-title');
-                    } else if (append[i] === 'offcanvas') {
-                        // Try for offcanvas
-                        obj = document.querySelector('.offcanvas-title');
-                    } else {
-                        // Try for element id
-                        obj = document.getElementById(append[i]);
-                    }
-                    if (obj) {
-                        return obj;
-                    }
-                }
-                return null;
-            };
+            // The title of the category, the render decides where it is shown
+            const find = () => saltos.render.zone_title(attr.append);
             const obj = find();
             if (obj) {
                 obj.innerHTML = T(title.value);
@@ -570,35 +540,8 @@ saltos.form.title = title => {
         throw new Error(`Unknown attr`);
     }
 
-    // Trick for the title in the navbar
-    const navbar = document.getElementById('navbar');
-    if (navbar) {
-        const obj = document.getElementById('title1');
-        if (!obj) {
-            const container = navbar.closest('.container-fluid');
-            const brand = container.querySelector('.navbar-brand');
-            const collapse = container.querySelector('.navbar-collapse');
-            const extra = 'position-absolute top-50 start-50 translate-middle';
-            const title1 = saltos.core.html(`
-                <h4 id="title1" class="d-none d-xl-block ${extra} my-auto"/>
-            `);
-            const title2 = saltos.core.html(`
-                <h5 id="title2" class="d-none d-md-block d-xl-none my-auto"/>
-            `);
-            const title3 = saltos.core.html(`
-                <h6 id="title3" class="d-none d-sm-block d-md-none my-auto"/>
-            `);
-            container.insertBefore(title1, brand.nextSibling);
-            collapse.insertBefore(title2, collapse.lastChild);
-            container.insertBefore(title3, brand.nextSibling);
-        }
-        for (let i = 1; i <= 3; i++) {
-            const obj = document.getElementById(`title${i}`);
-            if (obj) {
-                obj.innerHTML = T(title);
-            }
-        }
-    }
+    // The title in the navbar
+    saltos.render.navbar_title(T(title));
 
     // Continue with default behaviour
     if ('about' in saltos.core) {
@@ -621,25 +564,7 @@ saltos.form.screen = action => {
         case 'loading': {
             clearTimeout(saltos.form.__form.timer);
             saltos.form.__form.loading++;
-            if (!saltos.form.__form.init) {
-                topbar.config({
-                    barColors: {
-                        '0.0': '#0d6efd', // blue
-                        '0.1': '#6610f2', // indigo
-                        '0.2': '#6f42c1', // purple
-                        '0.3': '#d63384', // pink
-                        '0.4': '#dc3545', // red
-                        '0.5': '#fd7e14', // orange
-                        '0.6': '#ffc107', // yellow
-                        '0.7': '#198754', // green
-                        '0.8': '#20c997', // teal
-                        '0.9': '#0dcaf0', // cyan
-                    },
-                    className: 'topbar',
-                });
-                saltos.form.__form.init = true;
-            }
-            topbar.show();
+            saltos.render.loading('show');
             return true;
         }
         case 'unloading': {
@@ -655,38 +580,18 @@ saltos.form.screen = action => {
             // consecutives loadings and unloadings by adding a delay in the
             // real unloading code
             saltos.form.__form.timer = setTimeout(() => {
-                topbar.hide();
+                saltos.render.loading('hide');
             }, 300);
             return true;
         }
         case 'isloading': {
-            const _topbar = document.querySelector('.topbar');
-            return _topbar && _topbar.style.opacity > 0.05;
+            return saltos.render.loading('isshown');
         }
         case 'clear':
-            const obj = document.getElementById('screen');
-            if (!obj) {
-                return false;
-            }
-            obj.remove();
-            return true;
+            return saltos.render.screen_clear();
     }
-    if ('__types' in saltos.driver) {
-        const width = window.innerWidth;
-        if (width < 1200) {
-            action = 'type1';
-        }
-        if (action in saltos.driver.__types) {
-            const obj = document.getElementById('screen');
-            if (obj) {
-                return false;
-            }
-            document.body.append(saltos.driver.__types[action].template());
-            saltos.driver.resizable();
-            return true;
-        }
-    }
-    throw new Error(`Screen action ${action} not found`);
+    // The screens are built by the render using the action as preset
+    return saltos.render.screen(action);
 };
 
 /**
@@ -707,11 +612,11 @@ saltos.form.navbar = navbar => {
         for (const key in navbar.items) {
             let val = navbar.items[key];
             if (saltos.core.fix_key(key) === 'menu') {
-                let _class = '';
+                let type = '';
                 const menu = [];
                 if (saltos.core.is_attr_value(val)) {
-                    if ('class' in val['#attr']) {
-                        _class = val['#attr'].class;
+                    if ('type' in val['#attr']) {
+                        type = val['#attr'].type;
                     }
                     val = val.value;
                 }
@@ -756,31 +661,26 @@ saltos.form.navbar = navbar => {
                         });
                     }
                 }
-                navbar.items[key] = saltos.gettext.bootstrap.menu({
-                    class: _class,
+                navbar.items[key] = saltos.gettext.render.menu({
+                    type: type,
                     menu: menu,
                 });
             } else if (saltos.core.fix_key(key) === 'form') {
-                let _class = '';
                 if (saltos.core.is_attr_value(val)) {
-                    if ('class' in val['#attr']) {
-                        _class = val['#attr'].class;
-                    }
                     val = val.value;
                 }
-                const obj = saltos.core.html(`<form class='${_class}' onsubmit='return false'></form>`);
+                const obj = saltos.core.html(`<form onsubmit='return false'></form>`);
                 for (const key2 in val) {
                     const val2 = val[key2];
-                    val2['#attr'].type = saltos.core.fix_key(key2);
-                    obj.append(saltos.gettext.bootstrap.field(val2['#attr']));
+                    obj.append(saltos.gettext.render.field(saltos.core.fix_key(key2), val2['#attr']));
                 }
                 navbar.items[key] = obj;
             }
         }
     }
-    const obj = saltos.bootstrap.navbar(navbar);
+    const obj = saltos.render.navbar(navbar);
     if ('append' in navbar) {
-        const obj2 = document.getElementById(navbar.append);
+        const obj2 = saltos.render.zone(navbar.append);
         if (!obj2) {
             throw new Error(`Navbar append ${navbar.append} not found`);
         }

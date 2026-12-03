@@ -21,19 +21,51 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @jspreadsheet => id, class, label, required, disabled, height, color, shadow, rounded,
+ * @jspreadsheet => id, label, required, disabled, height, scroll, color, shadow, rounded,
  *                  data, numcols, numrows, autoWidth, fitWidth, rowHeaders, rowHeaderWidth,
  *                  columns, rows, cells, minSpareRows, minSpareCols, onload, onchange, onselection
  */
 
 /**
- * TODO
+ * Jspreadsheet constructor helper
+ *
+ * This function returns a spreadsheet object using the jspreadsheet library, the value of the
+ * widget is stored in a hidden input that uses the original id, you can pass the follow
+ * arguments:
+ *
+ * @id             => the id used by the object
+ * @label          => this parameter is used as text for the label
+ * @required       => this parameter raise the required flag
+ * @disabled       => this parameter raise the disabled flag
+ * @height         => the height of the widget, 100% as default
+ * @scroll         => the widget uses its own scroll, true as default, use false to allow that
+ *                    the dropdowns of the cells are shown outside of the widget
+ * @color          => the color of the widget (primary, secondary, success, danger, warning, info, none)
+ * @data           => 2D array with the data of the spreadsheet
+ * @numcols        => number of cols used when data is void, 26 as default
+ * @numrows        => number of rows used when data is void, 20 as default
+ * @autoWidth      => computes the width of each col using its contents
+ * @fitWidth       => adjusts the width of the cols to use all the width of the widget
+ * @rowHeaders     => shows the headers of the rows, true as default
+ * @rowHeaderWidth => the width of the headers of the rows, 50 as default
+ * @columns        => the columns specification passed to the library
+ * @rows           => the rows specification passed to the library
+ * @cells          => array of cells, each cell contains the col and the row, and can contain
+ *                    readOnly to protect the cell, color to paint the cell using a subtle color,
+ *                    strong to use the intense version of the color and wrap to break the long
+ *                    words, the className attribute is not allowed
+ * @minSpareRows   => number of void rows added at the end of the data
+ * @minSpareCols   => number of void cols added at the end of the data
+ * @onload         => the function executed when the spreadsheet is loaded
+ * @onchange       => the function executed when some cell is changed
+ * @onselection    => the function executed when some cells are selected
  */
 saltos.bootstrap.__field.jspreadsheet = field => {
     saltos.core.check_params(field, ['id', 'class', 'data', 'required', 'disabled', 'columns', 'rows',
                                      'color', 'height', 'shadow', 'rounded', 'numcols', 'numrows',
                                      'autoWidth', 'fitWidth', 'rowHeaders', 'rowHeaderWidth', 'cells',
-                                     'minSpareRows', 'minSpareCols', 'onload', 'onchange', 'onselection']);
+                                     'minSpareRows', 'minSpareCols', 'onload', 'onchange', 'onselection',
+                                     'scroll']);
     let color = 'primary';
     if (field.color !== '') {
         color = field.color;
@@ -203,20 +235,32 @@ saltos.bootstrap.__field.jspreadsheet = field => {
         }
     };
 
+    // Apply the cells, each cell contains the col and the row, and can contain readOnly to
+    // protect the cell, color to paint the cell using a subtle color, strong to use the
+    // intense version of the color and wrap to break the long words
     const _cells_helper = cells => {
         for (const i in cells) {
             const cell = cells[i];
             const coord = input.saltos.jspreadsheet[0].getCellFromCoords(cell.col, cell.row);
             delete cell.col;
             delete cell.row;
-            for (const j in cell) {
-                if (j === 'readOnly') {
-                    input.saltos.jspreadsheet[0].setReadOnly(coord, true);
-                    coord.classList.remove('jss_dropdown');
+            if ('className' in cell) {
+                throw new Error('ClassName is not allowed in a cell, ' +
+                    'use the color, strong and wrap attributes');
+            }
+            if ('readOnly' in cell) {
+                input.saltos.jspreadsheet[0].setReadOnly(coord, true);
+                coord.classList.remove('jss_dropdown');
+            }
+            if ('color' in cell) {
+                if (saltos.core.eval_bool(cell.strong)) {
+                    coord.classList.add(`bg-${cell.color}`, 'text-white');
+                } else {
+                    coord.classList.add(`bg-${cell.color}-subtle`, `text-${cell.color}-emphasis`);
                 }
-                if (j === 'className') {
-                    coord.classList.add(...cell[j].split(' '));
-                }
+            }
+            if (saltos.core.eval_bool(cell.wrap)) {
+                coord.classList.add('text-break');
             }
         }
     };
@@ -233,7 +277,9 @@ saltos.bootstrap.__field.jspreadsheet = field => {
         placeholder.remove();
         element.parentElement.classList.add('form-control', 'p-0', shadow, rounded, ...border);
         element.parentElement.style.height = height;
-        element.parentElement.style.overflow = 'auto';
+        if (field.scroll === '' || saltos.core.eval_bool(field.scroll)) {
+            element.parentElement.style.overflow = 'auto';
+        }
         const _jspreadsheet = jspreadsheet(element, {
             tabs: false,
             toolbar: false,

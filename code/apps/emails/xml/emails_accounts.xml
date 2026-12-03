@@ -38,26 +38,26 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/emails_accounts/main</cache>
         <title>Emails accounts list</title>
-        <layout append="one">
-            <row auto="true" row_class="row g-1 mb-3" col_class="col-auto">
-                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_class="col-auto"/>
+        <layout append="list">
+            <row auto="true" type="toolbar" col_size="auto">
+                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
                 <button ifeval="check_user('emails_accounts', 'create')" onclick="saltos.common.create()" label="New email account" tooltip="To create a new email account" icon="plus-lg" color="success"/>
-                <div col_class="col"/>
+                <div col_size="fill"/>
                 <hidden id="page" value="0"/>
                 <hidden id="order" value="id DESC" onchange="saltos.driver.search();"/>
-                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="rounded-pill"
+                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="document.getElementById('search_extra').value=this.value;saltos.driver.search()" onchange="document.getElementById('search_extra').value=this.value"/>
                 <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
                 <button onclick="saltos.driver.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-12">
+            <row auto="true" type="form" col_size="xs:12">
                 <table id="list" nodata="Data not found" checkbox="true" dropdown="false" >
                     <header>
                         <user label="User" ifeval="__user_is_admin(get_data('route/app'))" order="true"/>
                         <email_name label="Name" order="true"/>
                         <email_from label="Email" order="true"/>
-                        <email_disabled label="Enabled" type="icon"/>
+                        <email_disabled label="Enabled" type="boolean"/>
                     </header>
                     <actions>
                         <view icon="search" tooltip="View" onclick="saltos.driver.open"/>
@@ -66,8 +66,8 @@
                     </actions>
                 </table>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button id="more" onclick="saltos.driver.more()" label="More emails accounts" tooltip="To see more emails accounts in the list" icon="plus-lg"/>
             </row>
         </layout>
@@ -90,7 +90,7 @@
         <data require="php/lib/log.php" eval="true">merge_data_actions(
             make_log_bypass(get_data('route/app'), get_data('route/node'), execute_query_array("
                 SELECT id, email_name, email_from,
-                CASE email_disabled WHEN 1 THEN 'x-lg text-danger' ELSE 'check-lg text-success' END email_disabled,
+                CASE email_disabled WHEN 1 THEN 0 ELSE 1 END email_disabled,
                 (SELECT CONCAT(name,' (',login,')') FROM tbl_users a WHERE a.id=user_id) user
                 FROM app_emails_accounts
                 WHERE 1 = 1
@@ -119,7 +119,7 @@
 
     <!-- Form part -->
     <_form>
-        <alert title="Main configuration" col_class="col-12"/>
+        <alert title="Main configuration" col_size="xs:12"/>
         <select id="user_id" label="User" required="true" autofocus="true" ifeval="__user_is_admin(get_data('route/app'))">
             <rows eval="true">execute_query_array("
                 SELECT CONCAT(name,' (',login,')') label, id value
@@ -128,83 +128,83 @@
                 ORDER BY login ASC')</rows>
             <value eval="true">current_user()</value>
         </select>
-        <div col_class="col-12 m-0"/><!-- this act as break line -->
+        <div col_type="newline"/>
         <text id="email_name" label="Name" required="true"/>
         <text id="email_from" label="Email" required="true"/>
-        <joditeditor id="email_signature" label="Signature" height="5em" col_class="col-12"/>
+        <joditeditor id="email_signature" label="Signature" height="5em" col_size="xs:12"/>
 
-        <alert title="Incoming server configuration" col_class="col-12"/>
+        <alert title="Incoming server configuration" col_size="xs:12"/>
         <text id="pop3_host" label="Host"/>
-        <onetag id="pop3_port" label="Port" col_class="col-md-2">
+        <onetag id="pop3_port" label="Port" col_size="2">
             <datalist eval="true">['110','995','143','993']</datalist>
         </onetag>
-        <select id="pop3_extra" label="Extra" col_class="col-md-2">
+        <select id="pop3_extra" label="Extra" col_size="2">
             <rows>
                 <row label="" value=""/>
                 <row label="SSL" value="ssl"/>
                 <row label="TLS" value="tls"/>
             </rows>
         </select>
-        <switch id="pop3_insecure" label="Insecure" value="0" col_class="col-md-2" tooltip="To skip the validation of the certificate of the server"/>
-        <div col_class="col-12 m-0"/><!-- this act as break line -->
+        <switch id="pop3_insecure" label="Insecure" value="0" col_size="2" tooltip="To skip the validation of the certificate of the server"/>
+        <div col_type="newline"/>
         <text id="pop3_user" label="User"/>
         <password id="pop3_pass" label="Password" autocomplete="false"/>
-        <div col_class="col-12 m-0"/><!-- this act as break line -->
-        <select id="protocol" label="Protocol" value="pop3" col_class="col-md-2">
+        <div col_type="newline"/>
+        <select id="protocol" label="Protocol" value="pop3" col_size="2">
             <rows>
                 <row label="POP3" value="pop3"/>
                 <row label="IMAP" value="imap"/>
             </rows>
         </select>
-        <select id="imap_append_sent" label="Copy in Sent" value="1" col_class="col-md-2" tooltip="IMAP only">
+        <select id="imap_append_sent" label="Copy in Sent" value="1" col_size="2" tooltip="IMAP only">
             <rows>
                 <row label="No" value="0"/>
                 <row label="Yes" value="1"/>
             </rows>
         </select>
-        <select id="pop3_delete" label="Delete" value="0" col_class="col-md-2" tooltip="POP3 only">
+        <select id="pop3_delete" label="Delete" value="0" col_size="2" tooltip="POP3 only">
             <rows>
                 <row label="No" value="0"/>
                 <row label="Yes" value="1"/>
             </rows>
         </select>
-        <integer id="pop3_days" label="Days" col_class="col-md-2" tooltip="POP3 only"/>
-        <button onclick="saltos.emails_accounts.test('incoming')" label="Test" tooltip="To test the connection with the incoming server" icon="plug" col_class="col-md-auto align-self-end"/>
+        <integer id="pop3_days" label="Days" col_size="2" tooltip="POP3 only"/>
+        <button onclick="saltos.emails_accounts.test('incoming')" label="Test" tooltip="To test the connection with the incoming server" icon="plug" col_size="md:auto" col_type="bottom"/>
 
-        <alert title="SMTP server configuration" col_class="col-12"/>
+        <alert title="SMTP server configuration" col_size="xs:12"/>
         <text id="smtp_host" label="Host"/>
-        <onetag id="smtp_port" label="Port" col_class="col-md-2">
+        <onetag id="smtp_port" label="Port" col_size="2">
             <datalist eval="true">['25','465','587']</datalist>
         </onetag>
-        <select id="smtp_extra" label="Extra" col_class="col-md-2">
+        <select id="smtp_extra" label="Extra" col_size="2">
             <rows>
                 <row label="" value=""/>
                 <row label="SSL" value="ssl"/>
                 <row label="TLS" value="tls"/>
             </rows>
         </select>
-        <switch id="smtp_insecure" label="Insecure" value="0" col_class="col-md-2" tooltip="To skip the validation of the certificate of the server"/>
-        <div col_class="col-12 m-0"/><!-- this act as break line -->
+        <switch id="smtp_insecure" label="Insecure" value="0" col_size="2" tooltip="To skip the validation of the certificate of the server"/>
+        <div col_type="newline"/>
         <text id="smtp_user" label="User"/>
         <password id="smtp_pass" label="Password" autocomplete="false"/>
-        <button onclick="saltos.emails_accounts.test('outgoing')" label="Test" tooltip="To test the connection with the outgoing server" icon="plug" col_class="col-md-auto align-self-end"/>
+        <button onclick="saltos.emails_accounts.test('outgoing')" label="Test" tooltip="To test the connection with the outgoing server" icon="plug" col_size="md:auto" col_type="bottom"/>
 
-        <alert title="Extra configuration" col_class="col-12"/>
-        <select id="trash_delete" label="Empty trash" value="0" col_class="col-md-2">
+        <alert title="Extra configuration" col_size="xs:12"/>
+        <select id="trash_delete" label="Empty trash" value="0" col_size="2">
             <rows>
                 <row label="No" value="0"/>
                 <row label="Yes" value="1"/>
             </rows>
         </select>
-        <integer id="trash_days" label="Days" col_class="col-md-2"/>
-        <select id="junk_delete" label="Empty junk" value="0" col_class="col-md-2">
+        <integer id="trash_days" label="Days" col_size="2"/>
+        <select id="junk_delete" label="Empty junk" value="0" col_size="2">
             <rows>
                 <row label="No" value="0"/>
                 <row label="Yes" value="1"/>
             </rows>
         </select>
-        <integer id="junk_days" label="Days" col_class="col-md-2"/>
-        <div col_class="col-12 m-0"/><!-- this act as break line -->
+        <integer id="junk_days" label="Days" col_size="2"/>
+        <div col_type="newline"/>
         <switch id="email_disabled" label="Disabled"/>
         <switch id="email_privated" label="Privated"/>
         <switch id="email_default" label="Default"/>
@@ -227,12 +227,12 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/emails_accounts/main</cache>
         <title>New email account</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-4" eval="true">xmlfile2array('apps/emails/xml/emails_accounts.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+        <layout append="detail">
+            <row auto="true" type="form" col_size="4" eval="true">xmlfile2array('apps/emails/xml/emails_accounts.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.insert()" label="Create" tooltip="To create the new email account" icon="check-lg" color="success"/>
                 <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the new email account" icon="x-lg" autoclose="true" color="danger"/>
             </row>
@@ -269,22 +269,22 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/emails_accounts/main</cache>
         <title>Detail of the email account</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-4" eval="true">xmlfile2array('apps/emails/xml/emails_accounts.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
+        <layout append="detail">
+            <row auto="true" type="form" col_size="4" eval="true">xmlfile2array('apps/emails/xml/emails_accounts.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
                 <dropdown label="Info" icon="file-text" tooltip="Information of this register" ifeval="check_user(get_data('route/app'), 'info')">
                     <menu>
                         <button onclick="saltos.common.version()" label="History" tooltip="To see the history of the changes" icon="file-text" ifeval="app2version(get_data('route/app'))"/>
                         <button onclick="saltos.common.log()" label="Log" tooltip="To see the history of the changes" icon="file-text" ifeval="app2log(get_data('route/app'))"/>
                     </menu>
                 </dropdown>
-                <div col_class="col"/>
+                <div col_size="fill"/>
                 <button onclick="saltos.common.edit()" label="Edit" tooltip="To modify this email account" icon="pencil"/>
                 <button onclick="saltos.driver.delete()" color="danger" label="Delete" tooltip="To delete this email account" icon="trash"/>
                 <button onclick="saltos.driver.close()" label="Close" tooltip="To close this window" icon="x-lg" autoclose="true"/>
-                <button onclick="saltos.driver.close(true)" col_class="d-none" accesskey="escape"/>
+                <button onclick="saltos.driver.close(true)" col_type="none" accesskey="escape"/>
             </row>
         </layout>
     </view>
@@ -314,12 +314,12 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/emails_accounts/main</cache>
         <title>Modify this email account</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-4" eval="true">xmlfile2array('apps/emails/xml/emails_accounts.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+        <layout append="detail">
+            <row auto="true" type="form" col_size="4" eval="true">xmlfile2array('apps/emails/xml/emails_accounts.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.update()" label="Save" tooltip="To save the email account changes" icon="check-lg" color="success"/>
                 <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the email account modification" icon="x-lg" autoclose="true" color="danger"/>
             </row>

@@ -21,7 +21,7 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @image       => id, class, value, alt, tooltip, width, height, label, color
+ * @image       => id, type, value, alt, tooltip, width, height, label, color
  */
 
 /**
@@ -30,7 +30,7 @@
  * This function returns an image object, you can pass some arguments as:
  *
  * @id      => the id used to set the reference for to the object
- * @class   => allow to add more classes to the default img-fluid
+ * @type    => the type of the image, used to get the classes of the img element
  * @value   => the value used as src parameter
  * @alt     => this parameter is used as text for the alt parameter
  * @tooltip => this parameter raise the title flag
@@ -42,12 +42,9 @@
  * @onclick   => callback function that is executed when the button is pressed
  */
 saltos.bootstrap.__field.image = field => {
-    saltos.core.check_params(field, ['id', 'class', 'value', 'alt', 'tooltip', 'invert',
+    saltos.core.check_params(field, ['id', 'type', 'value', 'alt', 'tooltip', 'invert',
                                      'width', 'height', 'color', 'shadow', 'rounded', 'onclick']);
-    let _class = 'img-fluid';
-    if (field.class !== '') {
-        _class = field.class;
-    }
+    const _class = saltos.bootstrap.__widget_class('image', field.type);
     let color = 'primary';
     if (field.color !== '') {
         color = field.color;
@@ -94,9 +91,8 @@ saltos.bootstrap.__field.image = field => {
         if (button_value) {
             element.style.filter = 'invert(.9) hue-rotate(180deg)';
         }
-        const button = saltos.bootstrap.field({
+        const button = saltos.bootstrap.__field.switch({
             id: button_id,
-            type: 'switch',
             class: 'float-end',
             color: color,
             value: button_value,

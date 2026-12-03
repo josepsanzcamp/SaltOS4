@@ -16,7 +16,8 @@ JS_OBJ   := code/web/js/object.js
 JS_APP   := code/web/js/app.js
 JS_PROXY := code/web/js/proxy.js
 JS_ROOT  := $(filter-out $(JS_PROXY) $(JS_OBJ) $(JS_APP),$(wildcard code/web/js/*.js))
-JS_BOOT  := $(wildcard code/web/js/bootstrap/*.js)
+JS_CORE  := code/web/js/bootstrap/bootstrap.js
+JS_BOOT  := $(JS_CORE) $(filter-out $(JS_CORE),$(wildcard code/web/js/bootstrap/*.js))
 
 export NODE_PATH := $(shell npm -g root 2>/dev/null)
 export NODE_OPTIONS := --no-deprecation --experimental-vm-modules

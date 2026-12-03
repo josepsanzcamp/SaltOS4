@@ -119,16 +119,7 @@ function make_matrix_version($app, $id)
 
     // Apply color schemes to matrix cells based on ranges
     $matrix = [];
-    $colors = [
-        'bg-primary-subtle text-primary-emphasis',
-        //~ 'bg-secondary-subtle text-black',
-        'bg-success-subtle text-success-emphasis',
-        'bg-danger-subtle text-danger-emphasis',
-        'bg-warning-subtle text-warning-emphasis',
-        'bg-info-subtle text-info-emphasis',
-        //~ 'bg-light-subtle text-black',
-        //~ 'bg-dark-subtle text-black',
-    ];
+    $colors = ['primary', 'success', 'danger', 'warning', 'info'];
     foreach ($ranges as $key => $val) {
         $color = $colors[$key % count($colors)];
         for ($i = $val[0]; $i <= $val[1]; $i++) {
@@ -136,7 +127,7 @@ function make_matrix_version($app, $id)
                 $matrix[$i][$j] = [
                     'col' => $j,
                     'row' => $i,
-                    'className' => $color,
+                    'color' => $color,
                 ];
             }
         }
@@ -153,24 +144,25 @@ function make_matrix_version($app, $id)
             }
             if ($val2 !== $val0) {
                 if ($val2 !== '') {
-                    $color = 'bg-success text-white';
+                    $color = 'success';
                 } else {
-                    $color = 'bg-danger text-white';
+                    $color = 'danger';
                 }
                 $matrix[$key][$key2] = [
                     'col' => $key2,
                     'row' => $key,
-                    'className' => $color,
+                    'color' => $color,
+                    'strong' => true,
                 ];
             }
             $val0 = $val2;
         }
     }
 
-    // Add text-break class to all cells for improved readability
+    // Break the long words of all cells for improved readability
     foreach ($data as $key => $val) {
         foreach ($val as $key2 => $val2) {
-            $matrix[$key][$key2]['className'] .= ' text-break';
+            $matrix[$key][$key2]['wrap'] = true;
         }
     }
 

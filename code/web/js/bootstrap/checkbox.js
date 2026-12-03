@@ -21,8 +21,8 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @checkbox    => id, class, DS, RO, AK, label, value, tooltip, color, OC
- * @switch      => id, class, DS, RO, AK, label, value, tooltip, color, OC
+ * @checkbox    => id, DS, RO, AK, label, value, tooltip, color, OC
+ * @switch      => id, DS, RO, AK, label, value, tooltip, color, OC
  */
 
 /**
@@ -31,7 +31,7 @@
  * This function returns a checkbox object, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => allow to add more classes to the default form-check
+ * @class     => internal use of the render, allow to add more classes to the default form-check
  * @disabled  => this parameter raise the disabled flag
  * @readonly  => this parameter raise the readonly flag
  * @required  => this parameter raise the required flag
@@ -165,7 +165,8 @@ saltos.bootstrap.__field.checkbox = field => {
  * This function returns a switch object, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => allow to add more classes to the default form-check and form-switch
+ * @class     => internal use of the render, allow to add more classes to the default
+ *               form-check and form-switch
  * @disabled  => this parameter raise the disabled flag
  * @readonly  => this parameter raise the readonly flag
  * @label     => this parameter is used as label for the switch

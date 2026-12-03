@@ -53,7 +53,7 @@
                 }
             </inline>
         </style>
-        <dashboard append="one">
+        <dashboard append="main">
             <widgets require="apps/dashboard/php/dashboard.php" eval="true">__dashboard_helper()</widgets>
             <configs eval="true">get_config_array('app/dashboard/widgets/', current_user())</configs>
         </dashboard>

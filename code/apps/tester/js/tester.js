@@ -40,6 +40,36 @@ saltos.tester.campo8 = () => {
 };
 
 /**
+ * Body helper
+ *
+ * This function returns the body used by the modal and offcanvas examples, it contains a text
+ * as placeholder and a dropdown menu.
+ */
+saltos.tester.__body_helper = () => {
+    const obj = saltos.core.html(`
+        <div>
+            <div>
+                Some text as placeholder. In real life you can have the elements you have
+                chosen. Like, text, images, lists, etc.
+            </div>
+        </div>
+    `);
+    obj.append(saltos.render.field('div', {
+        type: 'spacer',
+    }));
+    obj.append(saltos.render.field('dropdown', {
+        label: 'Dropdown button',
+        color: 'secondary',
+        menu: [
+            {label: 'Action', onclick: () => console.log('Action')},
+            {label: 'Another action', onclick: () => console.log('Another action')},
+            {label: 'Something else here', onclick: () => console.log('Something else here')},
+        ],
+    }));
+    return obj;
+};
+
+/**
  * Campo 9: Modal functionality
  *
  * This function displays a Bootstrap modal with a title, body, and footer. The modal includes:
@@ -48,44 +78,26 @@ saltos.tester.campo8 = () => {
  * - Footer buttons to accept or cancel actions, with corresponding console logs.
  */
 saltos.tester.campo9 = () => {
-    saltos.bootstrap.modal({
+    saltos.render.modal({
         static: false,
         title: 'Title',
         close: 'Close',
-        body: `
-            <div>
-                Some text as placeholder. In real life you can have the elements you have
-                chosen. Like, text, images, lists, etc.
-            </div>
-            <div class='dropdown mt-3'>
-                <button class='btn btn-secondary dropdown-toggle' type='button'
-                data-bs-toggle='dropdown'>
-                    Dropdown button
-                </button>
-                <ul class='dropdown-menu'>
-                    <li><a class='dropdown-item' href='#'>Action</a></li>
-                    <li><a class='dropdown-item' href='#'>Another action</a></li>
-                    <li><a class='dropdown-item' href='#'>Something else here</a></li>
-                </ul>
-            </div>
-        `,
+        body: saltos.tester.__body_helper(),
         footer: (() => {
             const obj = saltos.core.html('<div></div>');
-            obj.append(saltos.bootstrap.field({
-                type: 'button',
+            obj.append(saltos.render.field('button', {
                 label: 'Accept',
                 onclick: () => {
                     console.log('OK');
-                    saltos.bootstrap.modal('close');
+                    saltos.render.modal('close');
                 }
             }));
-            obj.append(saltos.bootstrap.field({
-                type: 'button',
+            obj.append(saltos.render.field('button', {
                 label: 'Cancel',
-                class: 'ms-1',
+                type: 'modal',
                 onclick: () => {
                     console.log('KO');
-                    saltos.bootstrap.modal('close');
+                    saltos.render.modal('close');
                 },
             }));
             return obj;
@@ -102,28 +114,12 @@ saltos.tester.campo9 = () => {
  * - A dropdown menu for additional options.
  */
 saltos.tester.campo10 = () => {
-    saltos.bootstrap.offcanvas({
+    saltos.render.offcanvas({
         static: false,
-        //class: 'offcanvas-start',
+        //pos: 'start',
         title: 'Title',
         close: 'Close',
-        body: `
-            <div>
-                Some text as placeholder. In real life you can have the elements you have
-                chosen. Like, text, images, lists, etc.
-            </div>
-            <div class='dropdown mt-3'>
-                <button class='btn btn-secondary dropdown-toggle' type='button'
-                data-bs-toggle='dropdown'>
-                    Dropdown button
-                </button>
-                <ul class='dropdown-menu'>
-                    <li><a class='dropdown-item' href='#'>Action</a></li>
-                    <li><a class='dropdown-item' href='#'>Another action</a></li>
-                    <li><a class='dropdown-item' href='#'>Something else here</a></li>
-                </ul>
-            </div>
-        `,
+        body: saltos.tester.__body_helper(),
     });
 };
 
@@ -135,7 +131,7 @@ saltos.tester.campo10 = () => {
  * - Body content with dynamic timestamp information.
  */
 saltos.tester.campo11 = () => {
-    saltos.bootstrap.toast({
+    saltos.render.toast({
         //color: 'primary',
         close: 'Close',
         title: 'Hello World',

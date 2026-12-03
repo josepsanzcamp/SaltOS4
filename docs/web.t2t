@@ -1,6 +1,6 @@
 Web Client Documentation
-SaltOS 4.2 r2819
-November 2026
+SaltOS 4.2 r2829
+December 2026
 
 
 
@@ -384,19 +384,14 @@ key is not found, then empty fields are used for the restoration
 saltos.backup.__selector_helper = key
 ```
 
-This function allow to search the forms contexts stored in the backup, allow to
-do queries like two,one or top+one, in each case, the result will be an array
-with the ids of the found items uwing the selector trick.
+This function allow to search the forms contexts stored in the backup, the contexts are
+the categories of contents used by the layouts (list, detail, extra, toolbar, panel, ...),
+the result will be an array with the found contexts.
 
-All actions that uses this selector, are able to understand some expressions like comma
-and plus, the follow examples shown how runs the selector in the restore feature:
+The selector can join contexts using the plus, for example:
 
-- @two,one => this example is intended to restore the two context if it is found, otherwise
-tries to restore the one context, otherwise a void context is set.
-
-
-- @top+one => this example is intended to restore two contexts in one context, intender to
-load the context of the search list that can be contained in the top and one containers.
+- @toolbar+list => restores the toolbar and list contexts in one context, intended to load
+the fields of the search engine that can be contained in the toolbar and in the list.
 
 
 - @key => the key selector that you want to use.
@@ -492,7 +487,83 @@ clean the localStorage by purging old entries.
 ++Bootstrap helper module++
 
 ```
-web/js/bootstrap.js
+web/js/bootstrap/accordion.js
+```
+
+This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
+other plugins suck as plots or rich editors
+
+- @accordion   => id, flush, multiple, items, label
+
+
++++Accordion widget constructor helper+++
+
+```
+saltos.bootstrap.__field.accordion = field
+```
+
+[../code/data/cache/926ef84717b05a4bbf0c4b77d392e779.png]
+
+Returns an accordion widget using the follow params:
+
+- @id       => the id used to set the reference for to the object
+- @flush    => if true, add the accordion-flush to the widget
+- @multiple => if true, allow to have open multiple items at same time
+- @items    => 2D array with the data used to mount the accordion and content
+- @label    => this parameter is used as text for the label
+
+
+Each item in the tabs can contain:
+
+- @label    => string with the text label to use in the tab button
+- @content  => string with the content to be used in the content area
+- @active   => this parameter raise the active flag
+
+
+++Bootstrap helper module++
+
+```
+web/js/bootstrap/alert.js
+```
+
+This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
+other plugins suck as plots or rich editors
+
+- @alert       => id, type, title, text, body, value, label, color
+
+
++++Alert constructor helper+++
+
+```
+saltos.bootstrap.__field.alert = field
+```
+
+[../code/data/cache/ef1c4666740269f5c93976bc6da9e096.png]
+
+This component allow to set boxes type alert in the contents, only requires:
+
+- @id    => the id used to set the reference for to the object
+- @type  => the type of the alert, used to get the extra classes of the alert
+- @title => title used in the body of the card, not used if void
+- @text  => text used in the body of the card, not used if void
+- @body  => this option allow to specify an specific html to the body of the card, intended
+          to personalize the body's card
+- @close => boolean to specify if you want to add the dismissible option to the alert
+- @label => this parameter is used as text for the label
+- @color => the color of the widget (primary, secondary, success, danger, warning, info, none)
+
+
+Note:
+
+I have added the dismissible option using the close attribute, too I have added a modification
+for the style to allow the content to use the original size of the alert, in a future, I don't
+know if I maintain this or I remove it, but at the moment, this is added by default
+
+
+++Bootstrap helper module++
+
+```
+web/js/bootstrap/bootstrap.js
 ```
 
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
@@ -508,21 +579,33 @@ saltos.bootstrap = {};
 This object stores all bootstrap functions and data
 
 
++++Render object+++
+
+```
+saltos.render = saltos.bootstrap;
+```
+
+The rest of the system (the frontend logic and the apps) uses the render through this object,
+this render defines it as an alias of saltos.bootstrap, to replace the render, another render
+must define the saltos.render object with the same interface.
+
+
 +++Form fields constructor+++
 
 ```
-saltos.bootstrap.field = field
+saltos.bootstrap.field = (widget, field)
 ```
 
 This function and their helpers, allow the creation of the interface using the bootstrap
-widgets, the types that can be called are the follow:
+widgets, the widget argument is the name of the widget and the field argument contains the
+specification of the widget, the widgets that can be called are the follow:
 
-- @div         => id, class, style
-- @container   => id, class, style
-- @row         => id, class, style
-- @col         => id, class, style
-- @hr          => id, class, style
-- @label       => id, class, label, tooltip
+- @div         => id, type
+- @container   => id, type
+- @row         => id, type
+- @col         => id, size, type
+- @hr          => id, type
+- @label       => id, type, label, tooltip
 - @placeholder => id, color, height, label
 
 
@@ -544,6 +627,24 @@ The saltos.bootstrap.__field object is part of this constructor and act with the
 as a helper, the idea is that the user must to call the constructor and the helpers are
 only for internal use.
 
+The class and style arguments are reserved to the render, the constructor throws an error if
+they are found, the class arguments documented in the helpers are only used internally when
+a widget is constructed by other widget of the render.
+
+
++++Reject class and style helper+++
+
+```
+saltos.bootstrap.__reject_class_style = (args, name)
+```
+
+This function throws an error if the arguments contain the class or the style attributes,
+these attributes are reserved to the render, the apps and the frontend must use the neutral
+attributes, as the *_type attributes, that are translated by the render.
+
+- @args => the arguments of the widget or component
+- @name => the name of the widget or component, used in the error message
+
 
 +++Form_field constructor helper object+++
 
@@ -560,8 +661,24 @@ This object allow to the constructor to use a rational structure for a quick acc
 saltos.bootstrap.__field.div = field
 ```
 
-This function returns an object of the type class by default, you can pass the class
-argument in the field object to specify what kind of class do you want to use.
+This function returns a div object, the class of the div is computed by the render using the
+type argument.
+
+- @id   => the id used by the object
+- @type => the type of the div, used to get the class
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Div helper+++
+
+```
+saltos.bootstrap.__div_helper = field
+```
+
+This function returns a div object using the class and style arguments, it is used by the
+render to construct the div, container, row and col objects.
 
 - @id    => the id used by the object
 - @class => the class used in the div object
@@ -581,12 +698,19 @@ example the data-bs-title or other parameter in a div container to be used futhe
 saltos.bootstrap.__field.container = field
 ```
 
-This function returns an object of the container-fluid class by default, you can pass the class
-argument in the field object to specify what kind of container do you want to do.
+This function returns a container object, the class and the style of the container are
+computed by the render using the type argument.
 
-- @id    => the id used by the object
-- @class => the class used in the div object
-- @style => the style used in the div object
+- @id   => the id used by the object
+- @type => the type of the container, a list of the follow tokens separated by spaces:
+
+
+- @(void) => default container that uses all the width
+- @login  => box used by the login screens
+- @none   => the container is hidden
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
 
 
 +++Row constructor helper+++
@@ -595,12 +719,22 @@ argument in the field object to specify what kind of container do you want to do
 saltos.bootstrap.__field.row = field
 ```
 
-This function returns an object of the row class by default, you can pass the class argument
-in the field object to specify what kind of row do you want to do.
+This function returns a row object, the class of the row is computed by the render using
+the type argument.
 
-- @id    => the id used by the object
-- @class => the class used in the div object
-- @style => the style used in the div object
+- @id   => the id used by the object
+- @type => the type of the row, one of the follow values:
+
+
+- @(void)      => default row without gutters configuration
+- @form        => row used by the fields of the forms
+- @form-tester => row used by the first fields of the tester screen
+- @toolbar     => row used by the toolbars of the lists
+- @toolbar-top => row used by the toolbars placed in the top region of the screen
+- @buttons     => row used by the buttons of the forms
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
 
 
 +++Col constructor helper+++
@@ -609,12 +743,57 @@ in the field object to specify what kind of row do you want to do.
 saltos.bootstrap.__field.col = field
 ```
 
-This function returns an object of the col class by default, you can pass the class argument
-in the field object to specify what kind of col do you want to do.
+This function returns a col object, the class of the col is computed by the render using
+the size and type arguments.
 
-- @id    => the id used by the object
-- @class => the class used in the div object
-- @style => the style used in the div object
+- @id   => the id used by the object
+- @size => the size of the col, used to get the class
+- @type => the type of the col, used to get the class
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Col class helper+++
+
+```
+saltos.bootstrap.__col_class = (size, type)
+```
+
+This function translates the size and type attributes of a col into the classes used by the
+col element, if both are void, the default col class is used, it is used by the col widget
+and by the widgets that use the sizes of the cols, as the images of the gallery.
+
+- @size => the size of the col, a list of tokens separated by spaces, each token can be a
+         value or a breakpoint and a value separated by a colon, the breakpoints are xs, sm,
+         md, lg, xl and xxl, the default breakpoint is md for the numbers and xs for the
+         words, the values are:
+
+
+- @1..12 => the number of columns of the 12 columns of the row
+- @auto  => the col uses the width of its contents
+- @fill  => the col uses the available space
+
+
+- @type => the type of the col, a list of tokens separated by spaces, without breakpoints,
+         the values are:
+
+
+- @none         => the col is hidden
+- @empty        => the col does not add vertical space, used with empty cols
+- @newline      => an empty col that uses all the row to break the line
+- @bottom       => the col is aligned to the bottom of the row
+- @login        => col used by the fields of the login box
+- @login-image  => col used by the image of the login box
+- @login-button => col used by the button of the login box
+
+
+Examples: size 3 => col-md-3, size xs:6 => col-6, size auto => col-auto,
+size sm:6 md:4 lg:3 => col-sm-6 col-md-4 col-lg-3, type newline => col-12 m-0,
+size xs:6 and type empty => col-6 m-0, size md:auto and type bottom => col-md-auto align-self-end
+
+A type without size and without its own width uses the automatic width, for example, type
+bottom => col align-self-end.
 
 
 +++HR constructor helper+++
@@ -623,12 +802,166 @@ in the field object to specify what kind of col do you want to do.
 saltos.bootstrap.__field.hr = field
 ```
 
-This function returns an object of the type class by default, you can pass the class
-argument in the field object to specify what kind of class do you want to use.
+This function returns a hr object, the class of the hr is computed by the render using the
+type argument.
 
-- @id    => the id used by the object
-- @class => the class used in the div object
-- @style => the style used in the div object
+- @id   => the id used by the object
+- @type => the type of the hr, used to get the class
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Set visible+++
+
+```
+saltos.bootstrap.set_visible = (element, visible)
+```
+
+This function shows or hides an element of the user interface, it is intended to be used by
+the apps to change the visibility of the elements without knowing how the render does it.
+
+- @element => the element to show or hide
+- @visible => true to show the element and false to hide it
+
+
++++Get wrapper+++
+
+```
+saltos.bootstrap.get_wrapper = element
+```
+
+This function returns the element that wraps a widget, the col of the layout for the widgets
+placed in a row, or the item of the menu for the options of a menu, it is intended to be used
+by the apps to remove or hide a widget with its wrapper without knowing the structure used by
+the render, returns null if the widget is not wrapped.
+
+- @element => the element of the widget
+
+
++++Checkbox ids+++
+
+```
+saltos.bootstrap.checkbox_ids = obj
+```
+
+This function returns the values of the selected checkboxes of the widgets that contain
+checkboxes, like the list and the table widgets.
+
+- @obj => the widget that contains the checkboxes
+
+
++++Set valid+++
+
+```
+saltos.bootstrap.set_valid = (color, focus, valid)
+```
+
+This function paints an element as valid or invalid, it is used by the check required feature
+to show the state of the required fields.
+
+- @color => the element to colorize
+- @focus => the element that receives the focus, if it is the same that the color element, the
+          validation state of the input is used, otherwise a colored border is used
+- @valid => true for a valid field and false for an invalid field
+
+
++++Get attr+++
+
+```
+saltos.bootstrap.get_attr = (element, key)
+```
+
+This function returns an attribute of the specification of a container element, like the
+title of a div used as panel, these attributes are stored by the render in the element when
+it is created, returns null if the attribute is not found.
+
+- @element => the element that contains the attribute
+- @key     => the name of the attribute
+
+
++++Raw error+++
+
+```
+saltos.bootstrap.raw_error = text
+```
+
+This function returns the element used to show an error that is not a JSON response, for
+example, the raw output of a fatal error of the server, the text is painted as html.
+
+- @text => the text of the error
+
+
++++Loading+++
+
+```
+saltos.bootstrap.loading = action
+```
+
+This function shows and hides the loading indicator of the user interface, the actions are:
+
+- @show    => shows the loading indicator
+- @hide    => hides the loading indicator
+- @isshown => returns true if the loading indicator is shown
+
+
+- @action => the desired action
+
+
++++Icon+++
+
+```
+saltos.bootstrap.icon = name
+```
+
+This function returns an icon element using the name of the icon.
+
+- @name => the name of the icon
+
+
++++Dashboard cell+++
+
+```
+saltos.bootstrap.dashboard_cell = (element, type)
+```
+
+This function decorates a cell of the dashboard depending on the type of its contents.
+
+- @element => the element of the cell
+- @type    => the type of the widget contained in the cell
+
+
++++Widget class helper+++
+
+```
+saltos.bootstrap.__widget_class = (widget, type)
+```
+
+This function translates the type attribute of a widget, for example the type attribute
+of the hr widget, and the neutral values of the rounded and shadow arguments of all the
+widgets, into the classes used by the widgets, the void value always means the default
+of the widget, the types are:
+
+- @hr      => form for the separators placed inside the rows of the forms, without margins
+            because the row already adds the space
+- @table   => small for the compact tables
+- @menu    => left for the navbar menu placed at the left and right for the navbar menu
+            placed at the right
+- @div     => panel for the hidden divs that contain the contents of a panel, spacer for the
+            divs that add vertical space between blocks and login for the background of the
+            login screen
+- @image   => login for the image of the login box
+- @label   => login-title and login-text for the title and the text of the login box
+- @button  => login for the button of the login box, modal for the buttons of the modals and
+            dashboard for the buttons of the dashboard
+- @alert   => dashboard for the alerts of the dashboard, that use all the height of the cell
+- @modal   => xl for the extra large modals, used by the modal_size argument
+- @rounded => pill for the fully rounded corners and top for the rounded top corners
+- @shadow  => none to remove the default shadow of the widget
+
+
+- @widget => the name of the widget or the argument
+- @type   => the type or the neutral value
 
 
 +++Label constructor helper+++
@@ -642,7 +975,7 @@ saltos.bootstrap.__field.label = field
 This function returns a label object, you can pass some arguments as:
 
 - @id       => the id used to set the reference for to the object
-- @class    => allow to add more classes to the default form-label
+- @type     => the type of the label, used to get the extra classes of the label
 - @label    => this parameter is used as text for the label
 - @tooltip  => this parameter raise the title flag
 - @required => this parameter add a red bold asterisk to the end of the label
@@ -714,10 +1047,10 @@ the focus or get the click event
 - @obj => the object that you want to enable the tooltip feature
 
 
-+++Private tooltip hide helper+++
++++Tooltip hide+++
 
 ```
-saltos.bootstrap.__tooltip_hide = ()
+saltos.bootstrap.tooltip_hide = ()
 ```
 
 This function is intended to hide all running tooltips, it's used when some widgets
@@ -857,89 +1190,13 @@ The returned object contains:
 ++Bootstrap helper module++
 
 ```
-web/js/bootstrap/accordion.js
-```
-
-This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
-other plugins suck as plots or rich editors
-
-- @accordion   => id, flush, multiple, items, label
-
-
-+++Accordion widget constructor helper+++
-
-```
-saltos.bootstrap.__field.accordion = field
-```
-
-[../code/data/cache/926ef84717b05a4bbf0c4b77d392e779.png]
-
-Returns an accordion widget using the follow params:
-
-- @id       => the id used to set the reference for to the object
-- @flush    => if true, add the accordion-flush to the widget
-- @multiple => if true, allow to have open multiple items at same time
-- @items    => 2D array with the data used to mount the accordion and content
-- @label    => this parameter is used as text for the label
-
-
-Each item in the tabs can contain:
-
-- @label    => string with the text label to use in the tab button
-- @content  => string with the content to be used in the content area
-- @active   => this parameter raise the active flag
-
-
-++Bootstrap helper module++
-
-```
-web/js/bootstrap/alert.js
-```
-
-This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
-other plugins suck as plots or rich editors
-
-- @alert       => id, class, title, text, body, value, label, color
-
-
-+++Alert constructor helper+++
-
-```
-saltos.bootstrap.__field.alert = field
-```
-
-[../code/data/cache/ef1c4666740269f5c93976bc6da9e096.png]
-
-This component allow to set boxes type alert in the contents, only requires:
-
-- @id    => the id used to set the reference for to the object
-- @class => allow to add more classes to the default alert
-- @title => title used in the body of the card, not used if void
-- @text  => text used in the body of the card, not used if void
-- @body  => this option allow to specify an specific html to the body of the card, intended
-          to personalize the body's card
-- @close => boolean to specify if you want to add the dismissible option to the alert
-- @label => this parameter is used as text for the label
-- @color => the color of the widget (primary, secondary, success, danger, warning, info, none)
-
-
-Note:
-
-I have added the dismissible option using the close attribute, too I have added a modification
-for the style to allow the content to use the original size of the alert, in a future, I don't
-know if I maintain this or I remove it, but at the moment, this is added by default
-
-
-++Bootstrap helper module++
-
-```
 web/js/bootstrap/button.js
 ```
 
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @button      => id, class, DS, AF, AK, label, onclick, tooltip, color, autoclose
+- @button      => id, type, DS, AF, AK, label, onclick, tooltip, color, autoclose
 - @link        => id, DS, AK, value, onclick, tooltip, label, color
 
 
@@ -951,10 +1208,26 @@ saltos.bootstrap.__field.button = field
 
 [../code/data/cache/9c019e76085e613bd7d6835f94fee2a4.png]
 
-This function returns a button object, you can pass the follow arguments:
+This function returns a button object, the extra classes of the button are computed by the
+render using the type argument, the other arguments are the same of the button helper.
+
+- @type => the type of the button, used to get the extra classes
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Button helper+++
+
+```
+saltos.bootstrap.__button_helper = field
+```
+
+This function returns a button object, it is used by the render to construct the buttons
+of the widgets using the class argument, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => allow to add more classes to the default form-select
+- @class     => internal use of the render, allow to add more classes to the default btn class
 - @disabled  => this parameter raise the disabled flag
 - @autofocus => this parameter raise the autofocus flag
 - @label     => label to be used as text in the contents of the buttons
@@ -986,7 +1259,7 @@ This function creates a field similar of text but with the appearance of a link 
 the object can receive the follow arguments:
 
 - @id        => the id used by the object
-- @class     => allow to add more classes to the default form-select
+- @class     => internal use of the render, allow to add more classes to the default form-select
 - @disabled  => this parameter raise the disabled flag
 - @autofocus => this parameter raise the autofocus flag
 - @label     => label to be used as text in the contents of the buttons
@@ -1050,8 +1323,8 @@ web/js/bootstrap/checkbox.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @checkbox    => id, class, DS, RO, AK, label, value, tooltip, color, OC
-- @switch      => id, class, DS, RO, AK, label, value, tooltip, color, OC
+- @checkbox    => id, DS, RO, AK, label, value, tooltip, color, OC
+- @switch      => id, DS, RO, AK, label, value, tooltip, color, OC
 
 
 +++Checkbox constructor helper+++
@@ -1065,7 +1338,7 @@ saltos.bootstrap.__field.checkbox = field
 This function returns a checkbox object, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => allow to add more classes to the default form-check
+- @class     => internal use of the render, allow to add more classes to the default form-check
 - @disabled  => this parameter raise the disabled flag
 - @readonly  => this parameter raise the readonly flag
 - @required  => this parameter raise the required flag
@@ -1094,7 +1367,8 @@ saltos.bootstrap.__field.switch = field
 This function returns a switch object, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => allow to add more classes to the default form-check and form-switch
+- @class     => internal use of the render, allow to add more classes to the default
+              form-check and form-switch
 - @disabled  => this parameter raise the disabled flag
 - @readonly  => this parameter raise the readonly flag
 - @label     => this parameter is used as label for the switch
@@ -1120,7 +1394,7 @@ web/js/bootstrap/codemirror.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @codemirror  => id, class, PL, value, DS, RO, RQ, AF, AK, rows, mode, label, color, height, OC
+- @codemirror  => id, PL, value, DS, RO, RQ, AF, AK, rows, mode, label, color, height, OC
 
 
 +++Codemirror constructor helper+++
@@ -1135,7 +1409,7 @@ This function returns a textarea object with the codemirror plugin enabled
 
 - @mode        => used to define the mode parameter of the codemirror
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1200,7 +1474,7 @@ saltos.bootstrap.__field.dropdown = field
 This function returns a dropdown object, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => allow to add more classes to the default btn-group
+- @class     => internal use of the render, allow to add more classes to the default btn-group
 - @disabled  => this parameter raise the disabled flag
 - @label     => label to be used as text in the contents of the buttons
 - @onclick   => callback function that is executed when the button is pressed
@@ -1276,7 +1550,7 @@ web/js/bootstrap/file.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @file        => id, class, DS, RQ, AF, AK, multiple, tooltip, label, color, OC
+- @file        => id, DS, RQ, AF, AK, multiple, tooltip, label, color, OC
 
 
 +++File constructor helper+++
@@ -1290,7 +1564,7 @@ saltos.bootstrap.__field.file = field
 This function returns an input object of type password, you can pass some arguments as:
 
 - @id        => the id used by the object
-- @class     => allow to add more classes to the default form-control
+- @class     => internal use of the render, allow to add more classes to the default form-control
 - @disabled  => this parameter raise the disabled flag
 - @required  => this parameter raise the required flag
 - @autofocus => this parameter raise the autofocus flag
@@ -1325,7 +1599,7 @@ web/js/bootstrap/gallery.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @gallery     => id, class, label, images, color
+- @gallery     => id, image_size, label, images, color
 
 
 +++Gallery constructor helper+++
@@ -1339,7 +1613,8 @@ saltos.bootstrap.__field.gallery = field
 This function returns a gallery object, you can pass some arguments as:
 
 - @id     => the id used to set the reference for to the object
-- @class  => allow to add more classes to the default img-fluid
+- @image_size => the size of the col of each image, using the same values of the col_size
+              attribute of the cols, the default is to use the available space
 - @label  => this parameter is used as text for the label
 - @images => the array with images, each image can be a string or object
 - @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
@@ -1365,7 +1640,7 @@ web/js/bootstrap/iframe.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @iframe      => id, class, src, srcdoc, height, label, color
+- @iframe      => id, src, srcdoc, height, label, color
 
 
 +++Iframe constructor helper+++
@@ -1381,7 +1656,7 @@ This function returns an iframe object, you can pass the follow arguments:
 - @id     => the id used by the object
 - @src    => the value used as src parameter
 - @srcdoc => the value used as srcdoc parameter
-- @class  => allow to add more classes to the default form-control
+- @class  => internal use of the render, allow to add more classes to the default form-control
 - @height => the height used as style.minHeight parameter
 - @label  => this parameter is used as text for the label
 - @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
@@ -1421,7 +1696,7 @@ web/js/bootstrap/image.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @image       => id, class, value, alt, tooltip, width, height, label, color
+- @image       => id, type, value, alt, tooltip, width, height, label, color
 
 
 +++Image constructor helper+++
@@ -1435,7 +1710,7 @@ saltos.bootstrap.__field.image = field
 This function returns an image object, you can pass some arguments as:
 
 - @id      => the id used to set the reference for to the object
-- @class   => allow to add more classes to the default img-fluid
+- @type    => the type of the image, used to get the classes of the img element
 - @value   => the value used as src parameter
 - @alt     => this parameter is used as text for the alt parameter
 - @tooltip => this parameter raise the title flag
@@ -1456,14 +1731,14 @@ web/js/bootstrap/input.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @text        => id, class, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OE, OC
-- @hidden      => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, color, OE, OC
-- @integer     => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
-- @float       => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
-- @color       => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
-- @date        => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
-- @time        => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
-- @datetime    => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @text        => id, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OE, OC
+- @hidden      => id, PL, value, DS, RO, RQ, AF, AK, tooltip, color, OE, OC
+- @integer     => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @float       => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @color       => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @date        => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @time        => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @datetime    => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
 
 
 +++Text constructor helper+++
@@ -1478,7 +1753,7 @@ This function returns an input object of type text, you can pass the same argume
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1504,7 +1779,7 @@ This function returns an input object of type hidden, you can pass the same argu
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1540,7 +1815,7 @@ This function returns an input object of type integer, you can pass the same arg
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1575,7 +1850,7 @@ This function returns an input object of type float, you can pass the same argum
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1610,7 +1885,7 @@ This function returns an input object of type color, you can pass the same
 arguments that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1643,7 +1918,7 @@ This function returns an input object of type date, you can pass the same argume
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1670,7 +1945,7 @@ This function returns an input object of type time, you can pass the same argume
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1697,7 +1972,7 @@ This function returns an input object of type datetime, you can pass the same ar
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1721,7 +1996,7 @@ saltos.bootstrap.__text_helper = field
 This function returns an input object of type text, you can pass some arguments as:
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1749,7 +2024,7 @@ web/js/bootstrap/joditeditor.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @joditeditor => id, class, PL, value, DS, RO, RQ, AF, AK, rows, label, color, height, OC
+- @joditeditor => id, PL, value, DS, RO, RQ, AF, AK, rows, label, color, height, OC
 
 
 +++Joditeditor constructor helper+++
@@ -1763,7 +2038,7 @@ saltos.bootstrap.__field.joditeditor = field
 This function returns a textarea object with the joditeditor plugin enabled
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -1801,18 +2076,49 @@ web/js/bootstrap/jspreadsheet.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @jspreadsheet => id, class, label, required, disabled, height, color, shadow, rounded,
+- @jspreadsheet => id, label, required, disabled, height, scroll, color, shadow, rounded,
                  data, numcols, numrows, autoWidth, fitWidth, rowHeaders, rowHeaderWidth,
                  columns, rows, cells, minSpareRows, minSpareCols, onload, onchange, onselection
 
 
-+++TODO+++
++++Jspreadsheet constructor helper+++
 
 ```
 saltos.bootstrap.__field.jspreadsheet = field
 ```
 
 [../code/data/cache/8405a5cfed05054c87fa669035134459.png]
+
+This function returns a spreadsheet object using the jspreadsheet library, the value of the
+widget is stored in a hidden input that uses the original id, you can pass the follow
+arguments:
+
+- @id             => the id used by the object
+- @label          => this parameter is used as text for the label
+- @required       => this parameter raise the required flag
+- @disabled       => this parameter raise the disabled flag
+- @height         => the height of the widget, 100% as default
+- @scroll         => the widget uses its own scroll, true as default, use false to allow that
+                   the dropdowns of the cells are shown outside of the widget
+- @color          => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @data           => 2D array with the data of the spreadsheet
+- @numcols        => number of cols used when data is void, 26 as default
+- @numrows        => number of rows used when data is void, 20 as default
+- @autoWidth      => computes the width of each col using its contents
+- @fitWidth       => adjusts the width of the cols to use all the width of the widget
+- @rowHeaders     => shows the headers of the rows, true as default
+- @rowHeaderWidth => the width of the headers of the rows, 50 as default
+- @columns        => the columns specification passed to the library
+- @rows           => the rows specification passed to the library
+- @cells          => array of cells, each cell contains the col and the row, and can contain
+                   readOnly to protect the cell, color to paint the cell using a subtle color,
+                   strong to use the intense version of the color and wrap to break the long
+                   words, the className attribute is not allowed
+- @minSpareRows   => number of void rows added at the end of the data
+- @minSpareCols   => number of void cols added at the end of the data
+- @onload         => the function executed when the spreadsheet is loaded
+- @onchange       => the function executed when some cell is changed
+- @onselection    => the function executed when some cells are selected
 
 
 ++Bootstrap helper module++
@@ -1838,7 +2144,8 @@ saltos.bootstrap.__field.jstree = field
 This function returns a jstree object using the follow parameters:
 
 - @id      => the id used to set the reference for to the object
-- @class    => allow to add more classes to the default table table-striped table-hover
+- @class    => internal use of the render, allow to add more classes to the default
+             table table-striped table-hover
 - @open    => the open boolean that open all nodes
 - @onclick => the callback that receives the id as argument of the selected item
 - @nodata   => text used when no data is found
@@ -1862,7 +2169,7 @@ web/js/bootstrap/list.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @list        => id, class, header, extra, data, footer, onclick, active, disabled, label
+- @list        => id, header, extra, data, footer, onclick, active, disabled, label
 
 
 +++List widget constructor helper+++
@@ -1876,7 +2183,7 @@ saltos.bootstrap.__field.list = field
 Returns a list widget using the follow params:
 
 - @id       => the id used to set the reference for to the object
-- @class    => allow to add more classes to the default list-group
+- @class    => internal use of the render, allow to add more classes to the default list-group
 - @onclick  => this parameter allow to enable or disable the buttons in the list
 - @data     => 2D array with the data used to mount the list
 - @truncate => this parameter add the text-truncate to all texts of the items
@@ -1892,10 +2199,11 @@ Each item in the data can contain:
 - @footer   => string with the footer to use
 - @onclick  => the onclick function that receives as argument the url to access the action
 - @url      => this parameter is used as argument for the onclick function
-- @active   => this parameter raise the active flag
-- @disabled => this parameter raise the disabled flag
-- @actions  => this parameter allow to recicle the actions feature of the list action
-- @id       => the id used to set the reference for each checkbox
+- @active    => this parameter raise the active flag
+- @disabled  => this parameter raise the disabled flag
+- @highlight => this parameter highlights the item, for example the unread emails
+- @actions   => this parameter allow to recicle the actions feature of the list action
+- @id        => the id used to set the reference for each checkbox
 
 
 As an extra fields, the widget allow to provide multiple texts and icons
@@ -1915,6 +2223,24 @@ Notes:
 
 The first onclick parameter is used to raise the construction of the widget and items,
 depending of this parameter, the function uses a dir or an ul element to do the list
+
+When the items use the checkbox feature, the list provides the set_active(id), get_item(id)
+and update_item(id, changes) features, to mark an item as active, to get the data of an item
+and to paint again an item with some changes, without accessing the elements of the list
+
+
++++List item helper+++
+
+```
+saltos.bootstrap.__list_item = (field, val)
+```
+
+This function returns an item of the list widget using the field of the list and the data
+of the item, it is used to construct the items and to paint them again when the data of an
+item changes using the update_item feature of the list.
+
+- @field => the field of the list
+- @val   => the data of the item
 
 
 ++Bootstrap helper module++
@@ -1939,7 +2265,7 @@ This object is used to store the element and the instance of the modal
 +++Modal constructor helper+++
 
 ```
-saltos.bootstrap.modal = args
+saltos.bootstrap.modal = (args, callback)
 ```
 
 This function creates a bootstrap modal and open it, offers two ways of usage:
@@ -1948,12 +2274,18 @@ This function creates a bootstrap modal and open it, offers two ways of usage:
 
 - @close   => this string close the current modal
 - @isopen  => this string is used to check if some modal is open at the moment
+- @body    => this string returns the body element of the current modal, or null
+- @title   => this string returns the title element of the current modal, or null
+- @onhide  => this string, with a callback as second argument, executes the callback when
+            the current modal starts to close
+- @onhidden => this string, with a callback as second argument, executes the callback when
+             the current modal is closed and removed
 
 
 2) you can pass an object with the follow items, intended to open a new modal
 
 - @id      => the id used by the object
-- @class   => allow to add more classes to the default dialog
+- @modal_size => the size of the modal, xl for the extra large modals, void for the default
 - @title   => title used by the modal
 - @close   => text used in the close button for aria purposes
 - @body    => the content used in the modal's body
@@ -1976,6 +2308,8 @@ void content is detected, then the footer is removed.
 
 As an extra bonus, this widget has some tricks to improve the style of the footer, as
 you can see in the modal-footer part by removing the border and the top padding.
+
+The class and style arguments are not allowed, an error is thrown if they are found.
 
 
 ++Bootstrap helper module++
@@ -2000,7 +2334,7 @@ This component creates a navbar intended to be used as header
 - @brand => contains an object with the label, image, width, height and onclick to be used
 - @color => the color of the widget (primary, secondary, success, danger, warning, info, none)
 - @pos   => position of the navbar, can be fixed-top, fixed-bottom, sticky-top, sticky-bottom
-- @class => class added to the navbar item
+- @shadow => the shadow of the navbar, a neutral value
 
 
 - @label  => text used in the brand
@@ -2008,18 +2342,13 @@ This component creates a navbar intended to be used as header
 - @alt    => alt text used in the brand image
 - @width  => width of the brand image
 - @height => height of the brand image
-- @class  => class added to the navbar-brand item
 - @onclick   => callback function that is executed when the button is pressed
 
 
 - @items => contains an array with the objects that will be added to the collapse
 
 
-Notes:
-
-If you want to use an image that uses all height of the navbar, you can set the class and
-brand.class to py-0, the main idea is to use a combination of paddings with a brand to
-gets a navbar of 56px of height
+The class and style arguments are not allowed, an error is thrown if they are found.
 
 
 +++Menu constructor helper+++
@@ -2030,8 +2359,8 @@ saltos.bootstrap.menu = args
 
 This function creates a menu intended to be used in navbar, nabs and tabs
 
-- @class => the class used in the main ul element
-- @menu  => an array with the follow elements:
+- @type      => the type of the menu, used to get the class of the main ul element
+- @menu      => an array with the follow elements:
 
 
 - @label             => label of the menu
@@ -2051,6 +2380,19 @@ This function creates a menu intended to be used in navbar, nabs and tabs
 - @active   => this boolean marks the option as active
 - @onclick  => the callback used when the user select the menu
 - @divider  => you can set this boolean to true to convert the element into a divider
+
+
++++Navbar title+++
+
+```
+saltos.bootstrap.navbar_title = title
+```
+
+This function sets the title of the screen in the navbar, the title is added in the middle
+of the navbar using different sizes depending on the size of the screen, returns false if
+the navbar is not found.
+
+- @title => the text of the title, already translated
 
 
 ++Bootstrap helper module++
@@ -2075,7 +2417,7 @@ This object is used to store the element and the instance of the offcanvas
 +++Offcanvas constructor helper+++
 
 ```
-saltos.bootstrap.offcanvas = args
+saltos.bootstrap.offcanvas = (args, callback)
 ```
 
 This function creates a bootstrap offcanvas and open it, offers two ways of usage:
@@ -2084,6 +2426,12 @@ This function creates a bootstrap offcanvas and open it, offers two ways of usag
 
 - @close  => this string close the current offcanvas
 - @isopen => this string is used to check if some offcanvas is open at the moment
+- @body   => this string returns the body element of the current offcanvas, or null
+- @title  => this string returns the title element of the current offcanvas, or null
+- @onhide => this string, with a callback as second argument, executes the callback when
+           the current offcanvas starts to close
+- @onhidden => this string, with a callback as second argument, executes the callback when
+             the current offcanvas is closed and removed
 
 
 2) you can pass an object with the follow items, intended to open a new offcanvas
@@ -2109,6 +2457,8 @@ to undestand that only one offcanvas is allowed at each moment.
 
 Body allow to use a string containing a html fragment or an object, as the modal body.
 
+The class and style arguments are not allowed, an error is thrown if they are found.
+
 
 ++Bootstrap helper module++
 
@@ -2119,7 +2469,7 @@ web/js/bootstrap/password.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @password    => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @password    => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
 
 
 +++Password constructor helper+++
@@ -2133,7 +2483,7 @@ saltos.bootstrap.__field.password = field
 This function returns an input object of type password, you can pass some arguments as:
 
 - @id           => the id used by the object
-- @class        => allow to add more classes to the default form-control
+- @class        => internal use of the render, allow to add more classes to the default form-control
 - @placeholder  => the text used as placeholder parameter
 - @value        => the value used as value parameter
 - @disabled     => this parameter raise the disabled flag
@@ -2168,7 +2518,7 @@ web/js/bootstrap/pdfjs.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @pdfjs       => id, class, value, label, color
+- @pdfjs       => id, value, label, color
 
 
 +++Pdfjs constructor helper+++
@@ -2210,14 +2560,323 @@ that modal scrollTop is the same.
 ++Bootstrap helper module++
 
 ```
+web/js/bootstrap/screen.js
+```
+
+This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
+other plugins suck as plots or rich editors
+
+
++++Screen presets+++
+
+```
+saltos.bootstrap.__screen_presets = {
+```
+
+This object defines the screens that the render can build, each preset contains the widths of
+the columns, the fluid and hidden options used by the skeleton, and the zones, that is, the
+element of the skeleton used by each category of contents:
+
+- @main   => the only contents of the screens without list, as the dashboard
+- @list   => the list of the app
+- @detail => the register opened in the app (create, view and edit)
+- @extra  => the secondary contents of the register (pdf viewer, history, log, ...)
+
+
+The categories that use the same element than the list can not be shown at the same time
+than the list, and the categories of the dialog array are shown using a modal.
+
+
++++Common zones+++
+
+```
+saltos.bootstrap.__screen_zones = {
+```
+
+This object defines the element used by the categories of contents that are the same in all
+the screens:
+
+- @header  => the header of the screen, used by the navbar
+- @toolbar => the toolbar of the top of the screen
+
+
+The help and panel categories use the body of the open modal and offcanvas.
+
+
++++Screen constructor helper+++
+
+```
+saltos.bootstrap.screen = type
+```
+
+This function returns the skeleton of the screen used by the driver using the preset of the
+type, the skeleton contains the header, top, bottom and footer areas and the columns of the
+preset, a screen with one column uses a centered container (all the width if fluid) and
+sticky header and footer, a screen with more columns uses all the width and each column has
+its own vertical scroll.
+
+If the window is not wide enough for the screens with more than one column, the type1 screen
+is used instead.
+
+The screen is added to the body of the document, returns false if a screen already exists.
+
+- @type => the type of the screen, one of the presets
+
+
++++Screen build helper+++
+
+```
+saltos.bootstrap.__screen_build = type
+```
+
+This function returns the skeleton of the screen using the preset of the type.
+
+- @type => the type of the screen, one of the presets
+
+
++++Zone+++
+
+```
+saltos.bootstrap.zone = category
+```
+
+This function returns the element used by a category of contents in the current screen, or
+null if the screen does not contain the category.
+
+- @category => the category of contents (main, list, detail, extra, header, toolbar, help or panel)
+
+
++++Zone title+++
+
+```
+saltos.bootstrap.zone_title = category
+```
+
+This function returns the element used to show the title of a category of contents, or null
+if the category does not have a title in the current screen, as the categories shown in the
+columns of the screen.
+
+- @category => the category of contents (detail, extra, help or panel)
+
+
++++Zone empty+++
+
+```
+saltos.bootstrap.zone_empty = category
+```
+
+This function returns true if the zone of the category does not contain contents, the
+placeholder of the zones is not considered as contents.
+
+- @category => the category of contents
+
+
++++Zone show+++
+
+```
+saltos.bootstrap.zone_show = (category, args = {})
+```
+
+This function shows the contents of a category that are loaded in the zone of the category,
+the categories shown using a dialog are moved to a modal, the other categories are already
+visible in the screen.
+
+- @category => the category of contents (detail or extra)
+- @args     => the texts used by the dialog, as the close text
+
+
++++Zone close+++
+
+```
+saltos.bootstrap.zone_close = category
+```
+
+This function closes the contents of a category, the categories shown using a dialog close
+the modal, the other categories show a placeholder in their zone.
+
+- @category => the category of contents (detail or extra)
+
+
++++Zone inline+++
+
+```
+saltos.bootstrap.zone_inline = category
+```
+
+This function returns true if the category of contents can be shown at the same time than the
+list in the current screen, otherwise, the contents must be opened in a new window.
+
+- @category => the category of contents (detail or extra)
+
+
++++Screen multicol helper+++
+
+```
+saltos.bootstrap.__screen_multicol = ()
+```
+
+This function returns true if the size of the window allows to use the screens with more
+than one column, otherwise the driver must use the screens with one column.
+
+
++++Screen clear+++
+
+```
+saltos.bootstrap.screen_clear = ()
+```
+
+This function removes the current screen, returns false if the screen does not exist.
+
+
++++Screen update+++
+
+```
+saltos.bootstrap.screen_update = key
+```
+
+This function updates the screen after loading contents: the height of the columns with
+vertical scroll, the vertical padding of the columns depending on the contents of the top
+and bottom areas, and the resizable columns.
+
+- @key => the key used to store the sizes of the resizable columns, generally the app
+
+
++++Screen cols helper+++
+
+```
+saltos.bootstrap.__screen_cols = (elements, sizes)
+```
+
+This function gets or sets the widths of the columns of a screen with more than one column,
+without sizes returns an array with the current widths (0 if unknown), with sizes applies them.
+
+- @elements => an array with the elements of the columns
+- @sizes    => an array with the widths of the columns in a 12 grid
+
+
++++Screen padding helper+++
+
+```
+saltos.bootstrap.__screen_padding = (elements, top, bottom)
+```
+
+This function sets the vertical padding of the columns of the screen depending on the
+existence of contents in the top and bottom areas.
+
+- @elements => an array with the elements of the columns
+- @top      => true if the top area has contents
+- @bottom   => true if the bottom area has contents
+
+
++++Screen styles helper+++
+
+```
+saltos.bootstrap.__screen_styles = ()
+```
+
+This function returns the style object that contains the tricks to do that the screen with
+verticals scrolls runs as expected, the height used by the header, top, bottom and footer
+areas is computed using the current elements.
+
+
++++Screen placeholder helper+++
+
+```
+saltos.bootstrap.__screen_placeholder = arg
+```
+
+This function sets a placeholder object in the element identified by the arg
+
+- @id      => the id of the element where do you want to put the placeholder
+- @color   => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @shadow  => the shadow of the widget, a neutral value
+- @rounded => the rounded of the widget, a neutral value
+
+
++++Initializes the column resizing feature for screen layouts with two or three columns.+++
+
+```
+saltos.bootstrap.__screen_resizable = key
+```
+
+- Skips initialization if the resizable styles are already added to the DOM.
+- Only applies to layouts of type `type2` or `type3` (multi-column).
+- Injects a `<style>` element that defines the appearance and behavior of the resizable handles.
+- Delegates the actual resizing logic to internal helper functions:
+  - `saltos.bootstrap.__screen_resizable_2cols()` for two-column layouts
+  - `saltos.bootstrap.__screen_resizable_3cols()` for three-column layouts
+
+
+Notes:
+- The resizable handle is 16px wide and visually centered on the column edge.
+- On hover, the handle shows a dashed border and background highlight.
+
+
+- @key => the key used to store the sizes of the columns, the app as default
+
+
++++Enables dynamic resizing of two-column layouts (type2).+++
+
+```
+saltos.bootstrap.__screen_resizable_2cols = key
+```
+
+- Targets elements with IDs `one` and `two`, assumed to be columns inside a shared parent row.
+- Loads previous column sizes from `saltos.storage`, if available, or infers them from the classes.
+- Applies the column widths using the __screen_cols function.
+- Injects a draggable handle between the two columns using the `interact` library.
+
+
+Behavior:
+- When dragging the handle:
+  - Calculates new column sizes based on pointer position (1–11 for col1, rest for col2).
+  - Enforces a minimum size of 1 column for each.
+  - Updates classes dynamically and saves the result per app hash.
+- Respects window resizes and updates the handle position accordingly.
+
+
+Storage key format: `saltos.driver.resizable/{key}`, where `{key}` is the key passed by the driver.
+
+- @key => the key used to store the sizes of the columns
+
+
++++Enables dynamic resizing of three-column layouts (type3).+++
+
+```
+saltos.bootstrap.__screen_resizable_3cols = key
+```
+
+- Targets elements with IDs `one`, `two`, and `three`, assumed to be columns inside a shared parent row.
+- Loads saved column sizes from `saltos.storage` or infers them from the classes (__screen_cols).
+- Applies calculated column widths via __screen_cols.
+
+
+Behavior:
+- Creates two draggable handles (`handle1` between columns 1 and 2, and `handle2` between columns 2 and 3).
+- When dragging:
+  - `handle1`: adjusts the size of column 1 (`col1`), recalculates `col2` keeping `col3` fixed.
+  - `handle2`: adjusts the size of column 2 (`col2`), recalculates `col3` keeping `col1` fixed.
+- Enforces constraints to ensure each column has at least 1 unit (out of 12 total).
+- Updates handle positions on window resize and after drag end.
+- Saves current sizes per app hash to persistent storage.
+
+
+Storage key format: `saltos.driver.resizable/{key}`, where `{key}` is the key passed by the driver.
+
+- @key => the key used to store the sizes of the columns
+
+
+++Bootstrap helper module++
+
+```
 web/js/bootstrap/select.js
 ```
 
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @select      => id, class, DS, RQ, AF, AK, rows, multiple, size, value, tooltip, label, color, OC
-- @multiselect => id, class, DS, RQ, AF, AK, rows, multiple, size, value, multiple, tooltip, label, color
+- @select      => id, DS, RQ, AF, AK, rows, multiple, size, value, tooltip, label, color, OC
+- @multiselect => id, DS, RQ, AF, AK, rows, multiple, size, value, multiple, tooltip, label, color
 
 
 +++Select constructor helper+++
@@ -2231,7 +2890,7 @@ saltos.bootstrap.__field.select = field
 This function returns a select object, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => allow to add more classes to the default form-select
+- @class     => internal use of the render, allow to add more classes to the default form-select
 - @disabled  => this parameter raise the disabled flag
 - @required  => this parameter raise the required flag
 - @autofocus => this parameter raise the autofocus flag
@@ -2258,7 +2917,7 @@ saltos.bootstrap.__field.multiselect = field
 This function returns a multiselect object, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => allow to add more classes to the default form-select
+- @class     => internal use of the render, allow to add more classes to the default form-select
 - @disabled  => this parameter raise the disabled flag
 - @required  => this parameter raise the required flag
 - @size      => this parameter allow to see the options list opened with n (size) entries
@@ -2292,7 +2951,7 @@ web/js/bootstrap/table.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @table       => id, class, header, data, footer, value, label, color
+- @table       => id, type, header, data, footer, value, label, color
 
 
 +++Table constructor helper+++
@@ -2306,7 +2965,7 @@ saltos.bootstrap.__field.table = field
 Returns a table using the follow params:
 
 - @id       => the id used to set the reference for to the object
-- @class    => allow to add more classes to the default table table-striped table-hover
+- @type     => the type of the table, used to get the extra classes of the table
 - @header   => array with the header to use
 - @data     => 2D array with the data used to mount the body table
 - @footer   => array with the footer to use
@@ -2342,10 +3001,15 @@ the row data, the idea of this feature is to prevent that the icons uses lot of 
 of the row data, and for this reason, it will define the dropdown variable that enables
 or not the contraction feature
 
-The elements of the data cells can contains an object with the field specification used
-to the saltos.bootstrap.field constructor, it is useful to convert some fields to inputs
+The elements of the data cells can contains an object with the widget as key and the field
+specification used by the saltos.bootstrap.field constructor as value, for example
+{text: {id: 'name', value: 'John'}}, it is useful to convert some fields to inputs
 instead of simple text, too is able to use the type attribute in the header specification
-to identify if you want to use a column with some special type as for example, the icons
+to identify if you want to use a column with some special type as for example, the icons,
+the types are text (default), icon (the value is the name of the icon), boolean (the value
+is 1 for true and other values for false, painted as a green check or a red cross), html
+and link, the color attribute in the header specification contains the name of the data
+field that contains the background color of the cell
 
 
 ++Bootstrap helper module++
@@ -2365,7 +3029,7 @@ other plugins suck as plots or rich editors
 +++Tabs widget constructor helper+++
 
 ```
-saltos.bootstrap.__field.tabs = field
+saltos.bootstrap.__field.tabs = (field, nav = 'tabs')
 ```
 
 [../code/data/cache/e984e85701518cb484ccbeda193dd4b1.png]
@@ -2440,8 +3104,8 @@ web/js/bootstrap/tags.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @tags        => id, class, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OC
-- @onetag      => id, class, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OC
+- @tags        => id, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OC
+- @onetag      => id, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OC
 
 
 +++Tags constructor helper+++
@@ -2459,7 +3123,7 @@ and each tag can be deleted, the result is stored in a text using a comma separa
 - @value       => comma separated values
 - @datalist    => array with options for the datalist, used as autocomplete for the text input
 - @label       => this parameter is used as text for the label
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @disabled    => this parameter raise the disabled flag
 - @readonly    => this parameter raise the readonly flag
@@ -2498,7 +3162,7 @@ to create new items writing directly inside of the widget.
 - @value       => the value of this field
 - @datalist    => array with options for the datalist, used as autocomplete for the text input
 - @label       => this parameter is used as text for the label
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @disabled    => this parameter raise the disabled flag
 - @readonly    => this parameter raise the readonly flag
@@ -2555,7 +3219,7 @@ web/js/bootstrap/textarea.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @textarea    => id, class, PL, value, DS, RO, RQ, AF, AK, rows, tooltip, label, color, height, OC
+- @textarea    => id, PL, value, DS, RO, RQ, AF, AK, rows, tooltip, label, color, height, OC
 
 
 +++Textarea constructor helper+++
@@ -2569,7 +3233,7 @@ saltos.bootstrap.__field.textarea = field
 This function returns a textarea object with the autogrow plugin enabled
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -2601,7 +3265,7 @@ saltos.bootstrap.__textarea_helper = field
 This function returns a textarea object, you can pass the follow arguments:
 
 - @id          => the id used by the object
-- @class       => allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default form-control
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -2735,7 +3399,6 @@ saltos.bootstrap.toast = args
 This function creates a bootstrap toast and show it, and can accept the follow params:
 
 - @id       => the id used by the object
-- @class    => allow to add more classes to the default toast
 - @title    => title used by the toast
 - @subtitle => small text used by the toast
 - @close    => text used in the close button for aria purposes
@@ -2755,6 +3418,8 @@ is created automatically if it not exists when the first toast need it.
 Each toast includes a hash to prevent the creation of repeated toasts.
 
 Body allow to use a string containing a html fragment or an object, as the modal body.
+
+The class and style arguments are not allowed, an error is thrown if they are found.
 
 
 ++Common helper module++
@@ -3717,96 +4382,6 @@ This function implement the delete feature associated to the current app registe
 - @arg => this field can contain the hash of the deletion
 
 
-+++Driver placeholder+++
-
-```
-saltos.driver.placeholder = arg
-```
-
-This function sets a placeholder object in the element identified by the arg
-
-- @id     => the id of the element where do you want to put the placeholder
-- @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
-
-
-+++Driver styles+++
-
-```
-saltos.driver.styles = (arg = 'xl')
-```
-
-This function returns the style object that contains the tricks to do
-that the screen with verticals scrolls runs as expected
-
-- @arg => the break-size used in the driver screen, xl as default
-
-
-+++Initializes the column resizing feature for screen layouts with two or three columns.+++
-
-```
-saltos.driver.resizable = ()
-```
-
-- Skips initialization if the resizable styles are already added to the DOM.
-- Only applies to layouts of type `type2` or `type3` (multi-column).
-- Injects a `<style>` element that defines the appearance and behavior of the resizable handles.
-- Delegates the actual resizing logic to internal helper functions:
-  - `saltos.driver.__resizable_2cols()` for two-column layouts
-  - `saltos.driver.__resizable_3cols()` for three-column layouts
-
-
-Notes:
-- The resizable handle is 16px wide and visually centered on the column edge.
-- On hover, the handle shows a dashed border and background highlight.
-
-
-+++Enables dynamic resizing of two-column layouts (type2).+++
-
-```
-saltos.driver.__resizable_2cols = ()
-```
-
-- Targets elements with IDs `one` and `two`, assumed to be columns inside a shared parent row.
-- Loads previous column sizes from `saltos.storage`, if available, or infers them from current CSS classes.
-- Applies Bootstrap `col-xl-*` classes to adjust the column widths.
-- Injects a draggable handle between the two columns using the `interact` library.
-
-
-Behavior:
-- When dragging the handle:
-  - Calculates new column sizes based on pointer position (1–11 for col1, rest for col2).
-  - Enforces a minimum size of 1 column for each.
-  - Updates classes dynamically and saves the result per app hash.
-- Respects window resizes and updates the handle position accordingly.
-
-
-Storage key format: `saltos.driver.resizable/{app}`, where `{app}` is extracted from the hash.
-
-
-+++Enables dynamic resizing of three-column layouts (type3).+++
-
-```
-saltos.driver.__resizable_3cols = ()
-```
-
-- Targets elements with IDs `one`, `two`, and `three`, assumed to be columns inside a shared parent row.
-- Loads saved column sizes from `saltos.storage` or infers them from current Bootstrap `col-xl-*` classes.
-- Applies calculated column widths via Bootstrap classes.
-
-
-Behavior:
-- Creates two draggable handles (`handle1` between columns 1 and 2, and `handle2` between columns 2 and 3).
-- When dragging:
-  - `handle1`: adjusts the size of column 1 (`col1`), recalculates `col2` keeping `col3` fixed.
-  - `handle2`: adjusts the size of column 2 (`col2`), recalculates `col3` keeping `col1` fixed.
-- Enforces constraints to ensure each column has at least 1 unit (out of 12 total).
-- Updates handle positions on window resize and after drag end.
-- Saves current sizes per app hash to persistent storage.
-
-
-Storage key format: `saltos.driver.resizable/{app}`, where `{app}` is extracted from the hash.
-
-
 +++Driver search if needed+++
 
 ```
@@ -3821,336 +4396,55 @@ arg argument.
 - @arg => an array with pairs of actions
 
 
-+++Driver internal object+++
++++Driver category helper+++
 
 ```
-saltos.driver.__types = {};
+saltos.driver.__category = route
 ```
 
-This object stores the functions used by the main driver
+This function returns the category of contents of a route, the routes with an action of a
+register use the detail category, and the routes that view a subaction of the register use
+the extra category, if the extra category shares the zone of the detail category, then the
+detail category is returned, the other routes use the list category.
+
+- @route => the decoded route
 
 
-+++Driver type1 object+++
-
-```
-saltos.driver.__types.type1 = {};
-```
-
-This object stores the functions used by the type1 driver
-
-
-+++Driver type1 template+++
++++Driver init helper+++
 
 ```
-saltos.driver.__types.type1.template = arg
+saltos.driver.__init = arg
 ```
 
-This function returns the type1 template to mount the screen
-
-- @arg => unused at this scope
-
-
-+++Driver type1 init+++
-
-```
-saltos.driver.__types.type1.init = arg
-```
-
-This function initialize the type1 driver screen for the arg requested
+This function initialize the screen for the arg requested, the behaviour depends on the
+capabilities of the screen used by the render: if the detail can be shown at the same time
+than the list, the zones of the list and of the detail are loaded and closed as needed,
+otherwise each register uses its own window.
 
 - @arg => the desired action to do
 
 
-+++Driver type1 open+++
++++Driver open helper+++
 
 ```
-saltos.driver.__types.type1.open = arg
+saltos.driver.__open = arg
 ```
 
-This function open a new window
+This function opens the url in the current screen if the category of the url can be shown at
+the same time than the list, otherwise a new window is opened.
 
 - @arg => the desired url
 
 
-+++Driver type1 close+++
++++Driver close helper+++
 
 ```
-saltos.driver.__types.type1.close = arg
+saltos.driver.__close = arg
 ```
 
-This function close the window
-
-- @arg => unused at this scope
-
-
-+++Driver type2 object+++
-
-```
-saltos.driver.__types.type2 = {};
-```
-
-This object stores the functions used by the type2 driver
-
-
-+++Driver type2 template+++
-
-```
-saltos.driver.__types.type2.template = arg
-```
-
-This function returns the type2 template to mount the screen
-
-- @arg => unused at this scope
-
-
-+++Driver type2 init+++
-
-```
-saltos.driver.__types.type2.init = arg
-```
-
-This function initialize the type2 driver screen for the arg requested
-
-- @arg => the desired action to do
-
-
-+++Driver type2 open+++
-
-```
-saltos.driver.__types.type2.open = arg
-```
-
-This function open a new content
-
-- @arg => the desired url
-
-
-+++Driver type2 close+++
-
-```
-saltos.driver.__types.type2.close = arg
-```
-
-This function close the two zone of the screen
-
-- @arg => unused at this scope
-
-
-+++Driver type3 object+++
-
-```
-saltos.driver.__types.type3 = {};
-```
-
-This object stores the functions used by the type3 driver
-
-
-+++Driver type3 template+++
-
-```
-saltos.driver.__types.type3.template = arg
-```
-
-This function returns the type3 template to mount the screen
-
-- @arg => unused at this scope
-
-
-+++Driver type3 init+++
-
-```
-saltos.driver.__types.type3.init = arg
-```
-
-This function initialize the type3 driver screen for the arg requested
-
-- @arg => the desired action to do
-
-
-+++Driver type3 open+++
-
-```
-saltos.driver.__types.type3.open = saltos.driver.__types.type2.open;
-```
-
-This function bypass to the type2 driver
-
-- @arg => the desired url
-
-
-+++Driver type3 close+++
-
-```
-saltos.driver.__types.type3.close = arg
-```
-
-This function close the three and/or two zone of the screen
-
-- @arg => unused at this scope
-
-
-+++Driver type1modal object+++
-
-```
-saltos.driver.__types.type1modal = {};
-```
-
-This object stores the functions used by the type1modal driver
-
-
-+++Driver type1modal template+++
-
-```
-saltos.driver.__types.type1modal.template = arg
-```
-
-This function returns the type1modal template to mount the screen
-
-- @arg => unused at this scope
-
-
-+++Driver type1modal init+++
-
-```
-saltos.driver.__types.type1modal.init = arg
-```
-
-This function initialize the type1modal driver screen for the arg requested
-
-- @arg => the desired action to do
-
-
-+++Driver type1modal open+++
-
-```
-saltos.driver.__types.type1modal.open = saltos.driver.__types.type2.open;
-```
-
-This function bypass to the type2 driver
-
-- @arg => the desired url
-
-
-+++Driver type1modal close+++
-
-```
-saltos.driver.__types.type1modal.close = arg
-```
-
-This function close the modal
-
-- @arg => unused at this scope
-
-
-+++Driver type1fluid object+++
-
-```
-saltos.driver.__types.type1fluid = {};
-```
-
-This object stores the functions used by the type1modal driver
-
-
-+++Create type1fluid template+++
-
-```
-saltos.driver.__types.type1fluid.template = arg
-```
-
-This function generates a template for the type1fluid driver, configuring specific
-attributes and layout modifications. It sets the 'type' attribute to 'type1fluid'
-and adjusts the layout of the corresponding element for proper display.
-
-
-+++Initialization, open, and close handlers for type1fluid+++
-
-```
-saltos.driver.__types.type1fluid.init = saltos.driver.__types.type1.init; // Inherits initialization
-```
-
-These methods inherit their implementations from the 'type1' driver, allowing
-reuse of core functionality for initializing, opening, and closing type1 resources.
-
-
-+++Driver type1full object+++
-
-```
-saltos.driver.__types.type1full = {};
-```
-
-This object stores the functions used by the type1full driver
-
-
-+++Create type1full template+++
-
-```
-saltos.driver.__types.type1full.template = arg
-```
-
-This function generates a template for the type1full driver, configuring specific
-attributes and layout modifications. It sets the 'type' attribute to 'type1full'
-and adjusts the layout of the corresponding element for proper display.
-
-
-+++Initialization, open, and close handlers for type1full+++
-
-```
-saltos.driver.__types.type1full.init = saltos.driver.__types.type1modal.init; // Inherits initialization
-```
-
-These methods inherit their implementations from the 'type1modal' driver, allowing
-reuse of core functionality for initializing, opening, and closing type1modal resources.
-
-
-+++Driver type2modal object+++
-
-```
-saltos.driver.__types.type2modal = {};
-```
-
-This object stores the functions used by the type2modal driver
-
-
-+++Driver type2modal template+++
-
-```
-saltos.driver.__types.type2modal.template = arg
-```
-
-This function returns the type2modal template to mount the screen
-
-- @arg => unused at this scope
-
-
-+++Driver type2modal init+++
-
-```
-saltos.driver.__types.type2modal.init = arg
-```
-
-This function initialize the type2modal driver screen for the arg requested
-
-- @arg => the desired action to do
-
-
-+++Driver type2modal open+++
-
-```
-saltos.driver.__types.type2modal.open = saltos.driver.__types.type2.open;
-```
-
-This function bypass to the type2 driver
-
-- @arg => the desired url
-
-
-+++Driver type2modal close+++
-
-```
-saltos.driver.__types.type2modal.close = arg
-```
-
-This function close the modal and/or two zone of the screen
+This function closes the deepest category of contents of the current route, and updates the
+hash to the previous level, if the category is not shown at the same time than the list, then
+the window is closed.
 
 - @arg => unused at this scope
 
@@ -4355,13 +4649,11 @@ saltos.form.__layout_auto_helper.container = layout
 This functions implements the auto feature used by the layout function, allow to specify the
 follow arguments:
 
-- @id              => defines the id used by the container element
-- @container_class => defines the class used by the container element
-- @container_style => defines the style used by the container element
-- @row_class       => defines the class used by the row element
-- @row_style       => defines the style used by the row element
-- @col_class       => defines the class used by the col element
-- @col_style       => defines the style used by the col element
+- @id       => defines the id used by the container element
+- @type     => defines the type of the container, translated by the render
+- @row_type => defines the type of the row, translated by the render
+- @col_size => defines the default size of the cols, translated by the render
+- @col_type => defines the default type of the cols, translated by the render
 
 
 +++Form layout auto helper for rows+++
@@ -4373,11 +4665,10 @@ saltos.form.__layout_auto_helper.row = layout
 This functions implements the auto feature used by the layout function, allow to specify the
 follow arguments:
 
-- @id              => defines the id used by the container element
-- @row_class       => defines the class used by the row element
-- @row_style       => defines the style used by the row element
-- @col_class       => defines the class used by the col element
-- @col_style       => defines the style used by the col element
+- @id       => defines the id used by the row element
+- @type     => defines the type of the row, translated by the render
+- @col_size => defines the default size of the cols, translated by the render
+- @col_type => defines the default type of the cols, translated by the render
 
 
 +++Form layout auto helper for cols+++
@@ -4389,9 +4680,13 @@ saltos.form.__layout_auto_helper.col = layout
 This functions implements the auto feature used by the layout function, allow to specify the
 follow arguments:
 
-- @col_class       => defines the class used by the col element
-- @col_style       => defines the style used by the col element
+- @col_size => defines the size of the col, translated by the render
+- @col_type => defines the type of the col, translated by the render
 
+
+Each field can define its own col_size or col_type, in this case, the field does not use
+the col_size and the col_type of the row, to prevent mixing sizes and types that imply
+a size, for example, a newline type with the size of the row.
 
 Notes:
 
@@ -4624,7 +4919,7 @@ This line allow to publish the saltos.gettext.T function in the global scope
 +++Bootstrap gettext object+++
 
 ```
-saltos.gettext.bootstrap = {};
+saltos.gettext.render = {};
 ```
 
 This object stores some bootstrap overloads that allow to other modules to
@@ -4635,34 +4930,48 @@ texts.
 +++Bootstrap field overload+++
 
 ```
-saltos.gettext.bootstrap.field = field
+saltos.gettext.render.field = (widget, field)
 ```
 
-This function overload the saltos.bootstrap.field funtion to add gettext
-features to the arguments depending the type of field.
+This function overload the saltos.render.field funtion to add gettext
+features to the arguments depending the widget.
 
-- @field => the argument passed to the original bootstrap function
+- @widget => the name of the widget passed to the original render function
+- @field  => the specification of the widget passed to the original render function
 
 
 +++Bootstrap modal overload+++
 
 ```
-saltos.gettext.bootstrap.modal = args
+saltos.gettext.render.modal = args
 ```
 
-This function overload the saltos.bootstrap.modal funtion to add gettext
+This function overload the saltos.render.modal funtion to add gettext
 features to the arguments
 
 - @arg => the argument passed to the original bootstrap function
 
 
++++Bootstrap zone show overload+++
+
+```
+saltos.gettext.render.zone_show = (category, args = {})
+```
+
+This function overload the saltos.render.zone_show funtion to add gettext
+features to the arguments
+
+- @category => the category of contents
+- @args     => the texts used by the dialog, as the close text
+
+
 +++Bootstrap toast overload+++
 
 ```
-saltos.gettext.bootstrap.toast = args
+saltos.gettext.render.toast = args
 ```
 
-This function overload the saltos.bootstrap.toast funtion to add gettext
+This function overload the saltos.render.toast funtion to add gettext
 features to the arguments
 
 - @arg => the argument passed to the original bootstrap function
@@ -4671,10 +4980,10 @@ features to the arguments
 +++Bootstrap menu overload+++
 
 ```
-saltos.gettext.bootstrap.menu = args
+saltos.gettext.render.menu = args
 ```
 
-This function overload the saltos.bootstrap.menu funtion to add gettext
+This function overload the saltos.render.menu funtion to add gettext
 features to the arguments
 
 - @arg => the argument passed to the original bootstrap function
@@ -4683,10 +4992,10 @@ features to the arguments
 +++Bootstrap offcanvas overload+++
 
 ```
-saltos.gettext.bootstrap.offcanvas = args
+saltos.gettext.render.offcanvas = args
 ```
 
-This function overload the saltos.bootstrap.offcanvas funtion to add gettext
+This function overload the saltos.render.offcanvas funtion to add gettext
 features to the arguments
 
 - @arg => the argument passed to the original bootstrap function

@@ -36,8 +36,8 @@ saltos.profile = {};
  * custom CSS theme, and language preferences in the respective input fields.
  */
 saltos.profile.init = arg => {
-    document.getElementById('bs_theme').value = saltos.bootstrap.get_bs_theme();
-    document.getElementById('css_theme').value = saltos.bootstrap.get_css_theme();
+    document.getElementById('bs_theme').value = saltos.render.get_bs_theme();
+    document.getElementById('css_theme').value = saltos.render.get_css_theme();
     document.getElementById('lang').value = saltos.gettext.get();
 };
 
@@ -63,7 +63,7 @@ saltos.profile.init = arg => {
  * close itself before ever being seen
  */
 saltos.profile.authupdate = async () => {
-    saltos.backup.restore('right');
+    saltos.backup.restore('panel');
     if (!saltos.app.check_required()) {
         return;
     }

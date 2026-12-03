@@ -21,7 +21,7 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @file        => id, class, DS, RQ, AF, AK, multiple, tooltip, label, color, OC
+ * @file        => id, DS, RQ, AF, AK, multiple, tooltip, label, color, OC
  */
 
 /**
@@ -30,7 +30,7 @@
  * This function returns an input object of type password, you can pass some arguments as:
  *
  * @id        => the id used by the object
- * @class     => allow to add more classes to the default form-control
+ * @class     => internal use of the render, allow to add more classes to the default form-control
  * @disabled  => this parameter raise the disabled flag
  * @required  => this parameter raise the required flag
  * @autofocus => this parameter raise the autofocus flag

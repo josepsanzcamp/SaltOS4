@@ -120,17 +120,17 @@ function make_app_file($data)
         show_php_error(['phperror' => 'form TODO not found']);
     }
 
-    $col_class = [
-        'create' => &$array['create#1']['value']['layout']['value']['row']['#attr']['col_class'],
-        'view' => &$array['view#1']['value']['layout']['value']['row']['#attr']['col_class'],
-        'edit' => &$array['edit#1']['value']['layout']['value']['row']['#attr']['col_class'],
+    $col_size = [
+        'create' => &$array['create#1']['value']['layout']['value']['row']['#attr']['col_size'],
+        'view' => &$array['view#1']['value']['layout']['value']['row']['#attr']['col_size'],
+        'edit' => &$array['edit#1']['value']['layout']['value']['row']['#attr']['col_size'],
     ];
-    foreach ($col_class as $key => $val) {
-        if (!isset($col_class[$key])) {
-            show_php_error(['phperror' => "$key col_class not found"]);
+    foreach ($col_size as $key => $val) {
+        if (!isset($col_size[$key])) {
+            show_php_error(['phperror' => "$key col_size not found"]);
         }
-        if ($col_class[$key] !== 'TODO') {
-            show_php_error(['phperror' => "$key col_class TODO not found"]);
+        if ($col_size[$key] !== 'TODO') {
+            show_php_error(['phperror' => "$key col_size TODO not found"]);
         }
     }
 
@@ -197,7 +197,7 @@ function make_app_file($data)
                 break;
             case 'boolean':
             case 'hastext':
-                $xml[] = "<$id label=\"$label\" type=\"icon\" align=\"center\"/>";
+                $xml[] = "<$id label=\"$label\" type=\"boolean\" align=\"center\"/>";
                 break;
             default:
                 show_php_error(['phperror' => "$type not found"]);
@@ -245,10 +245,10 @@ function make_app_file($data)
                 $fields[] = $fixed;
                 break;
             case 'boolean':
-                $fields[] = "IF($fixed != 0, 'check-lg text-success', 'x-lg text-danger') $fixed";
+                $fields[] = "IF($fixed != 0, 1, 0) $fixed";
                 break;
             case 'hastext':
-                $fields[] = "IF($fixed != '', 'check-lg text-success', 'x-lg text-danger') $fixed";
+                $fields[] = "IF($fixed != '', 1, 0) $fixed";
                 break;
             case 'select':
                 $field2 = $data['select'][$id]['field'];
@@ -337,10 +337,10 @@ function make_app_file($data)
                 $xml[] = '</multiselect>';
                 break;
             case 'newline':
-                $xml[] = "<div col_class='col-12 m-0'/>";
+                $xml[] = "<div col_type='newline'/>";
                 break;
             case 'hrline':
-                $xml[] = "<hr col_class='col-12' class='border-3 m-0'/>";
+                $xml[] = "<hr col_size='xs:12' type='form'/>";
                 break;
             default:
                 show_php_error(['phperror' => "$type not found"]);
@@ -349,9 +349,9 @@ function make_app_file($data)
     $xml = '<root>' . implode('', $xml) . '</root>';
     $form = xml2array($xml)['root'];
 
-    // set the col_class if needed
-    foreach ($col_class as $key => $val) {
-        $col_class[$key] = $data['col_class'] ?? 'col-md-6';
+    // set the col_size if needed
+    foreach ($col_size as $key => $val) {
+        $col_size[$key] = $data['col_size'] ?? '6';
     }
 
     if (isset($data['overload'])) {

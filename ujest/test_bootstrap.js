@@ -97,10 +97,11 @@ describe('Bootstrap', () => {
     const fs = require('fs');
     const json = JSON.parse(fs.readFileSync('/tmp/tester.json', 'utf-8'));
     const modes = ['light', 'dark'];
-    const cases = json.flatMap(field => modes.map(mode => ({
+    const cases = json.flatMap(item => modes.map(mode => ({
         mode: mode,
-        field: field,
-        label: `${field.label} [${mode}]`,
+        widget: Object.keys(item)[0],
+        field: Object.values(item)[0],
+        label: `${Object.values(item)[0].label} [${mode}]`,
     })));
 
     /**
@@ -110,45 +111,45 @@ describe('Bootstrap', () => {
      * create a widget and validate the correctness of the widget comparing
      * the new widget screenshot to the backup widget screenshot
      */
-    test.each(cases)('$label', async ({mode, field, label}) => {
-        await page.evaluate(({mode, field}) => {
+    test.each(cases)('$label', async ({mode, widget, field, label}) => {
+        await page.evaluate(({mode, widget, field}) => {
             saltos.bootstrap.set_bs_theme(mode);
-            const obj = saltos.bootstrap.field(field);
+            const obj = saltos.bootstrap.field(widget, field);
             const div = saltos.core.html('<div id="widget" style="width:600px; padding:1rem;" />');
             div.append(obj);
             document.body.innerHTML = '';
             document.body.append(div);
-        }, {mode, field});
+        }, {mode, widget, field});
 
         const id = field.id;
-        if (field.type === 'joditeditor') {
+        if (widget === 'joditeditor') {
             await page.waitForFunction(id => document.getElementById(id).saltos.joditeditor, timeout, id);
             await mypause(page, 100);
-        } else if (field.type === 'codemirror') {
+        } else if (widget === 'codemirror') {
             await page.waitForFunction(id => document.getElementById(id).saltos.codemirror, timeout, id);
             await mypause(page, 100);
-        } else if (['tags', 'onetag'].includes(field.type)) {
+        } else if (['tags', 'onetag'].includes(widget)) {
             await page.waitForFunction(id => document.getElementById(id).saltos.tomselect, timeout, id);
-        } else if (field.type === 'jstree') {
+        } else if (widget === 'jstree') {
             await page.waitForFunction(id => document.getElementById(id).saltos.instance, timeout, id);
-        } else if (field.type === 'jspreadsheet') {
+        } else if (widget === 'jspreadsheet') {
             await page.waitForFunction(id => document.getElementById(id).saltos.jspreadsheet, timeout, id);
             await mypause(page, 100);
-        } else if (field.type === 'echarts') {
+        } else if (widget === 'echarts') {
             await mypause(page, 1000);
-        } else if (field.type === 'gallery') {
+        } else if (widget === 'gallery') {
             await mypause(page, 500);
-        } else if (field.type === 'image') {
+        } else if (widget === 'image') {
             await mypause(page, 100);
-        } else if (field.type === 'pdfjs') {
+        } else if (widget === 'pdfjs') {
             await page.waitForFunction(() => { return typeof pdfjsLib === 'object'; }, timeout);
             await mypause(page, 500);
         } else {
             await mypause(page, 1);
         }
 
-        const widget = await page.$('#widget');
-        const screenshot = await sharp(await widget.screenshot()).png({
+        const element = await page.$('#widget');
+        const screenshot = await sharp(await element.screenshot()).png({
             compressionLevel: 9,
             palette: true,
         }).toBuffer();

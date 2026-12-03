@@ -28,7 +28,6 @@
  * This function creates a bootstrap toast and show it, and can accept the follow params:
  *
  * @id       => the id used by the object
- * @class    => allow to add more classes to the default toast
  * @title    => title used by the toast
  * @subtitle => small text used by the toast
  * @close    => text used in the close button for aria purposes
@@ -47,9 +46,12 @@
  * Each toast includes a hash to prevent the creation of repeated toasts.
  *
  * Body allow to use a string containing a html fragment or an object, as the modal body.
+ *
+ * The class and style arguments are not allowed, an error is thrown if they are found.
  */
 saltos.bootstrap.toast = args => {
-    saltos.core.check_params(args, ['id', 'class', 'close', 'title', 'subtitle', 'body', 'color', 'timeout']);
+    saltos.bootstrap.__reject_class_style(args, 'toast');
+    saltos.core.check_params(args, ['id', 'close', 'title', 'subtitle', 'body', 'color', 'timeout']);
     if (document.querySelectorAll('.toast-container').length === 0) {
         // Remove border only for light mode
         document.body.append(saltos.core.html(`
@@ -76,7 +78,7 @@ saltos.bootstrap.toast = args => {
         args.timeout = 5000;
     }
     const obj = saltos.core.html(`
-        <div id="${args.id}" class="toast ${args.class}" role="alert" aria-live="assertive"
+        <div id="${args.id}" class="toast" role="alert" aria-live="assertive"
             aria-atomic="true" hash="x${hash}">
             <div class="toast-header bg-${args.color}-subtle">
                 <strong class="me-auto">${args.title}</strong>

@@ -30,7 +30,8 @@
  * This function returns a jstree object using the follow parameters:
  *
  * @id      => the id used to set the reference for to the object
- * @class    => allow to add more classes to the default table table-striped table-hover
+ * @class    => internal use of the render, allow to add more classes to the default
+ *              table table-striped table-hover
  * @open    => the open boolean that open all nodes
  * @onclick => the callback that receives the id as argument of the selected item
  * @nodata   => text used when no data is found

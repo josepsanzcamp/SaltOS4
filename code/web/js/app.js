@@ -53,7 +53,7 @@ saltos.app.modal = (title, message, extra = {}) => {
     if (!('color' in extra)) {
         extra.color = 'primary';
     }
-    return saltos.gettext.bootstrap.modal({
+    return saltos.gettext.render.modal({
         title: title,
         close: 'Close',
         body: message,
@@ -61,18 +61,17 @@ saltos.app.modal = (title, message, extra = {}) => {
             const obj = saltos.core.html('<div></div>');
             for (const key in extra.buttons) {
                 (button => {
-                    saltos.core.check_params(button, ['label', 'class',
+                    saltos.core.check_params(button, ['label',
                         'color', 'icon', 'autofocus', 'onclick']);
-                    obj.append(saltos.gettext.bootstrap.field({
-                        type: 'button',
+                    obj.append(saltos.gettext.render.field('button', {
                         label: button.label,
-                        class: `${button.class} ms-1`,
+                        type: 'modal',
                         color: button.color,
                         icon: button.icon,
                         autofocus: button.autofocus,
                         onclick: () => {
                             button.onclick();
-                            saltos.bootstrap.modal('close');
+                            saltos.render.modal('close');
                         }
                     }));
                 })(extra.buttons[key]);
@@ -96,7 +95,7 @@ saltos.app.toast = (title, message, extra = {}) => {
     if (!('color' in extra)) {
         extra.color = 'success';
     }
-    return saltos.gettext.bootstrap.toast({
+    return saltos.gettext.render.toast({
         title: title,
         body: message,
         color: extra.color,
@@ -110,7 +109,7 @@ saltos.app.toast = (title, message, extra = {}) => {
  */
 saltos.app.show_error = error => {
     if (typeof error !== 'object') {
-        document.body.append(saltos.core.html(`<pre class="m-3">${error}</pre>`));
+        document.body.append(saltos.render.raw_error(error));
         return;
     }
     if (!saltos.app.modal('Error', error.text, {color: 'danger'})) {
@@ -325,11 +324,7 @@ saltos.app.__get_data_parser_helper = data => {
  * @obj => the object that contains the checkboxes, generally the table widget
  */
 saltos.app.checkbox_ids = obj => {
-    const values = [];
-    obj.querySelectorAll('input[type=checkbox]:checked[value]').forEach(item => {
-        values.push(item.value);
-    });
-    return values;
+    return saltos.render.checkbox_ids(obj);
 };
 
 /**
@@ -356,31 +351,9 @@ saltos.app.check_required = () => {
         const obj_color = check.color;
         const obj_focus = check.focus;
         // continue;
-        obj_color.classList.remove('is-valid');
-        obj_color.classList.remove('is-invalid');
-        obj_color.classList.remove('border');
-        obj_color.classList.forEach(item2 => {
-            if (item2.substr(0, 7) === 'border-') {
-                obj_color.classList.remove(item2);
-            }
-        });
-        if (value === '') {
-            if (obj_color === obj_focus) {
-                obj_color.classList.add('is-invalid');
-            } else {
-                obj_color.classList.add('border');
-                obj_color.classList.add('border-danger');
-            }
-            if (!obj) {
-                obj = obj_focus;
-            }
-        } else {
-            if (obj_color === obj_focus) {
-                obj_color.classList.add('is-valid');
-            } else {
-                obj_color.classList.add('border');
-                obj_color.classList.add('border-success');
-            }
+        saltos.render.set_valid(obj_color, obj_focus, value !== '');
+        if (value === '' && !obj) {
+            obj = obj_focus;
         }
         // The extra feature allow to the widgets to colorize other elements
         if ('extra' in check) {
@@ -537,15 +510,15 @@ window.addEventListener('offline', event => {
  */
 window.addEventListener('load', async event => {
     // Theme part
-    if (!saltos.bootstrap.check_bs_theme(saltos.bootstrap.get_bs_theme())) {
-        saltos.bootstrap.set_bs_theme('auto');
+    if (!saltos.render.check_bs_theme(saltos.render.get_bs_theme())) {
+        saltos.render.set_bs_theme('auto');
     } else {
-        saltos.bootstrap.set_bs_theme(saltos.bootstrap.get_bs_theme());
+        saltos.render.set_bs_theme(saltos.render.get_bs_theme());
     }
-    if (!saltos.bootstrap.check_css_theme(saltos.bootstrap.get_css_theme())) {
-        saltos.bootstrap.set_css_theme('blue');
+    if (!saltos.render.check_css_theme(saltos.render.get_css_theme())) {
+        saltos.render.set_css_theme('blue');
     } else {
-        saltos.bootstrap.set_css_theme(saltos.bootstrap.get_css_theme());
+        saltos.render.set_css_theme(saltos.render.get_css_theme());
     }
     // Lang part
     if (!saltos.gettext.get()) {
@@ -559,8 +532,8 @@ window.addEventListener('load', async event => {
     }
     // Add the auto logout feature
     saltos.window.set_listener('saltos.app.logout', event => {
-        saltos.autosave.save('two,one');
-        saltos.autosave.purge('two,one');
+        saltos.autosave.save('detail');
+        saltos.autosave.purge('detail');
         saltos.token.unset();
         saltos.app.send_request('app/login');
         saltos.favicon.run();

@@ -42,11 +42,11 @@
  * @active   => this parameter raise the active flag
  * @disabled => this parameter raise the disabled flag
  */
-saltos.bootstrap.__field.tabs = field => {
-    saltos.core.check_params(field, ['id', 'type']);
+saltos.bootstrap.__field.tabs = (field, nav = 'tabs') => {
+    saltos.core.check_params(field, ['id']);
     saltos.core.check_params(field, ['items'], []);
     let obj = saltos.core.html(`
-        <ul class="nav nav-${field.type}" id="${field.id}-tab" role="tablist"></ul>
+        <ul class="nav nav-${nav}" id="${field.id}-tab" role="tablist"></ul>
         <div class="tab-content" id="${field.id}-content"></div>
     `);
     for (const key in field.items) {
@@ -103,7 +103,7 @@ saltos.bootstrap.__field.tabs = field => {
  * @disabled => this parameter raise the disabled flag
  */
 saltos.bootstrap.__field.pills = field => {
-    return saltos.bootstrap.__field.tabs(field);
+    return saltos.bootstrap.__field.tabs(field, 'pills');
 };
 
 /**

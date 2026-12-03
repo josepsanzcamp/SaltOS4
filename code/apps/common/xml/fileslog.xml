@@ -35,19 +35,19 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/fileslog/main</cache>
         <title eval="true">T('List') . ' - ' . T(app2name(get_data('route/app')))</title>
-        <layout append="one">
-            <row auto="true" row_class="row g-1 mb-3" col_class="col-auto">
-                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_class="col-auto"/>
-                <div col_class="col"/>
+        <layout append="list">
+            <row auto="true" type="toolbar" col_size="auto">
+                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
+                <div col_size="fill"/>
                 <hidden id="page" value="0"/>
                 <hidden id="order" value="id DESC" onchange="saltos.driver.search();"/>
-                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="rounded-pill"
+                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="document.getElementById('search_extra').value=this.value;saltos.driver.search()" onchange="document.getElementById('search_extra').value=this.value"/>
                 <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
                 <button onclick="saltos.driver.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-12">
+            <row auto="true" type="form" col_size="12">
                 <table id="list" nodata="There are no files logs available" dropdown="false">
                     <header>
                         <name label="Name" order="true"/>
@@ -60,8 +60,8 @@
                     </actions>
                 </table>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button id="more" onclick="saltos.driver.more()" label="Load more" tooltip="To load more registers to the list" icon="plus-lg"/>
             </row>
         </layout>
@@ -114,17 +114,17 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/fileslog/main</cache>
         <title eval="true">T('Detail') . ' - ' . T(app2name(get_data('route/app')))</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-4">
+        <layout append="detail">
+            <row auto="true" type="form" col_size="4">
                 <text id="name" label="Name"/>
                 <text id="type" label="Type"/>
                 <text id="size" label="Size"/>
-                <textarea id="data" label="Data" height="5em" col_class="col-md-12"/>
+                <textarea id="data" label="Data" height="5em" col_size="12"/>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.close()" label="Close" tooltip="To close the detail of this register" icon="x-lg" autoclose="true"/>
-                <button onclick="saltos.driver.close(true)" col_class="d-none" accesskey="escape"/>
+                <button onclick="saltos.driver.close(true)" col_type="none" accesskey="escape"/>
             </row>
         </layout>
     </view>

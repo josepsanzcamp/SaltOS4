@@ -34,7 +34,7 @@ saltos.form.dashboard = data => {
     const _configs = data.value.configs;
 
     const div = saltos.core.html(`<div class="grid-stack"></div>`);
-    document.getElementById(_append).append(div);
+    saltos.render.zone(_append).append(div);
 
     const extra = {};
     const key = 'app/dashboard/widgets/default';
@@ -137,20 +137,12 @@ saltos.form.dashboard = data => {
 
         const content = widget.querySelector('.grid-stack-item-content');
         content.append(...saltos.form.layout({[i]: _widgets[i]}, true));
-        content.classList.add('shadow-sm', 'rounded');
-
-        // Trick to improve the visual effect caused by rounded-pill buttons
-        // Also replaces rounded with rounded-pill, which is the default style used by buttons
-        if (saltos.core.fix_key(i) === 'button') {
-            content.style.marginLeft = '-3px';
-            content.style.marginRight = '-3px';
-            content.classList.replace('rounded', 'rounded-pill');
-        }
+        saltos.render.dashboard_cell(content, saltos.core.fix_key(i));
 
         if (grid.getColumn() === 12) {
             const handle = document.createElement('div');
             handle.className = 'widget-drag-handle';
-            handle.innerHTML = '<i class="bi bi-arrows-move"></i>';
+            handle.append(saltos.render.icon('arrows-move'));
             widget.append(handle);
         }
     }

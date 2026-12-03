@@ -35,27 +35,27 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/users/main</cache>
         <title>Users list</title>
-        <layout append="one">
-            <row auto="true" row_class="row g-1 mb-3" col_class="col-auto">
-                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_class="col-auto"/>
+        <layout append="list">
+            <row auto="true" type="toolbar" col_size="auto">
+                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
                 <button ifeval="check_user('users', 'create')" onclick="saltos.common.create()" label="New user" tooltip="To create a new user" icon="plus-lg" color="success"/>
-                <div col_class="col"/>
+                <div col_size="fill"/>
                 <hidden id="page" value="0"/>
                 <hidden id="order" value="id DESC" onchange="saltos.driver.search();"/>
-                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="rounded-pill"
+                <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="document.getElementById('search_extra').value=this.value;saltos.driver.search()" onchange="document.getElementById('search_extra').value=this.value"/>
                 <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
                 <button onclick="saltos.driver.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-12">
+            <row auto="true" type="form" col_size="xs:12">
                 <table id="list" nodata="Data not found" dropdown="false">
                     <header>
                         <login label="Username" order="true"/>
                         <name label="Name" order="true"/>
                         <description label="Description" order="true"/>
                         <group label="Group" order="true"/>
-                        <active label="Active" type="icon"/>
+                        <active label="Active" type="boolean"/>
                     </header>
                     <actions>
                         <view icon="search" tooltip="View" onclick="saltos.driver.open"/>
@@ -64,8 +64,8 @@
                     </actions>
                 </table>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button id="more" onclick="saltos.driver.more()" label="More users" tooltip="To see more users in the list" icon="plus-lg"/>
             </row>
         </layout>
@@ -89,7 +89,7 @@
             make_log_bypass(get_data('route/app'), get_data('route/node'), execute_query_array("
                 SELECT id, login, name, description,
                 (SELECT CONCAT(name,' (',code,')') FROM tbl_groups a WHERE a.id=group_id) `group`,
-                CASE active WHEN 1 THEN 'check-lg text-success' ELSE 'x-lg text-danger' END active
+                CASE active WHEN 1 THEN 1 ELSE 0 END active
                 FROM tbl_users
                 WHERE 1 = 1
                 AND ".make_fulltext_query(get_data('json/search'), 'users').'
@@ -118,26 +118,26 @@
     <!-- Form part -->
     <_form>
         <switch id="active" label="Active"/>
-        <div col_class="col-12 m-0"/><!-- this act as break line -->
+        <div col_type="newline"/>
 
         <text id="login" label="Username" required="true" autofocus="true"/>
         <select id="group_id" label="Group" required="true">
             <rows eval="true">execute_query_array("SELECT CONCAT(name,' (',code,')') label, id value
                 FROM tbl_groups WHERE active = 1 ORDER BY code ASC")</rows>
         </select>
-        <div col_class="col-12 m-0"/><!-- this act as break line -->
+        <div col_type="newline"/>
 
         <text id="name" label="Name" required="true"/>
         <password id="newpass" label="New password" autocomplete="false"/>
         <password id="renewpass" label="Retype password" autocomplete="false"/>
 
-        <textarea id="description" label="Description" required="true" height="5em" col_class="col-12"/>
+        <textarea id="description" label="Description" required="true" height="5em" col_size="xs:12"/>
 
         <time id="start" label="Start" required="true"/>
         <time id="end" label="End" required="true"/>
-        <div col_class="col-12 m-0"/><!-- this act as break line -->
+        <div col_type="newline"/>
 
-        <multiselect id="days" label="Days" size="7" col_class="col-md-6">
+        <multiselect id="days" label="Days" size="7" col_size="6">
             <rows>
                 <row label="Monday" value="64"></row>
                 <row label="Tuesday" value="32"></row>
@@ -148,22 +148,22 @@
                 <row label="Sunday" value="1"></row>
             </rows>
         </multiselect>
-        <multiselect id="groups_id" label="Groups" size="7" col_class="col-md-6">
+        <multiselect id="groups_id" label="Groups" size="7" col_size="6">
             <rows eval="true">execute_query_array("SELECT CONCAT(name,' (',code,')') label, id value
                 FROM tbl_groups WHERE active = 1 ORDER BY code ASC")</rows>
         </multiselect>
 
-        <jspreadsheet id="perms" label="Applications and permissions" col_class="col-12" rowHeaderWidth="200">
+        <jspreadsheet id="perms" label="Applications and permissions" col_size="xs:12" rowHeaderWidth="200">
             <columns require="apps/users/php/matrix.php" eval="true">make_matrix_columns()</columns>
             <rows require="apps/users/php/matrix.php" eval="true">make_matrix_rows()</rows>
             <data eval="true">[]</data>
         </jspreadsheet>
 
-        <table id="passwords" label="Passwords history" col_class="col-12" ifeval="get_data('route/node')=='view'">
+        <table id="passwords" label="Passwords history" col_size="xs:12" ifeval="get_data('route/node')=='view'">
             <header>
                 <created_at label="Created at"/>
                 <expires_at label="Expires at"/>
-                <active label="Active" type="icon"/>
+                <active label="Active" type="boolean"/>
             </header>
         </table>
     </_form>
@@ -174,7 +174,7 @@
     <_perms require="apps/users/php/matrix.php" eval="true">make_matrix_perms('tbl_users_apps_perms', 'user_id', intval(get_data('route/id')))</_perms>
     <_passwords eval="true">execute_query_array("
         SELECT created_at, expires_at,
-        CASE active WHEN 1 THEN 'check-lg text-success' ELSE 'x-lg text-danger' END active
+        CASE active WHEN 1 THEN 1 ELSE 0 END active
         FROM tbl_users_passwords
         WHERE user_id = ?
         ORDER BY id DESC", [intval(get_data('route/id'))])</_passwords>
@@ -194,12 +194,12 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/users/main</cache>
         <title>New user</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-4" eval="true">xmlfile2array('apps/users/xml/users.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+        <layout append="detail">
+            <row auto="true" type="form" col_size="4" eval="true">xmlfile2array('apps/users/xml/users.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.insert()" label="Create" tooltip="To create the new user" icon="check-lg" color="success"/>
                 <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the new user" icon="x-lg" autoclose="true" color="danger"/>
             </row>
@@ -241,22 +241,22 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/users/main</cache>
         <title>Detail of the user</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-4" eval="true">xmlfile2array('apps/users/xml/users.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
+        <layout append="detail">
+            <row auto="true" type="form" col_size="4" eval="true">xmlfile2array('apps/users/xml/users.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
                 <dropdown label="Info" icon="file-text" tooltip="Information of this register" ifeval="check_user(get_data('route/app'), 'info')">
                     <menu>
                         <button onclick="saltos.common.version()" label="History" tooltip="To see the history of the changes" icon="file-text" ifeval="app2version(get_data('route/app'))"/>
                         <button onclick="saltos.common.log()" label="Log" tooltip="To see the history of the changes" icon="file-text" ifeval="app2log(get_data('route/app'))"/>
                     </menu>
                 </dropdown>
-                <div col_class="col"/>
+                <div col_size="fill"/>
                 <button onclick="saltos.common.edit()" label="Edit" tooltip="To modify this user" icon="pencil"/>
                 <button onclick="saltos.driver.delete()" color="danger" label="Delete" tooltip="To delete this user" icon="trash"/>
                 <button onclick="saltos.driver.close()" label="Close" tooltip="To close this window" icon="x-lg" autoclose="true"/>
-                <button onclick="saltos.driver.close(true)" col_class="d-none" accesskey="escape"/>
+                <button onclick="saltos.driver.close(true)" col_type="none" accesskey="escape"/>
             </row>
         </layout>
     </view>
@@ -286,12 +286,12 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/users/main</cache>
         <title>Modify this user</title>
-        <layout append="two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-4" eval="true">xmlfile2array('apps/users/xml/users.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-md-6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+        <layout append="detail">
+            <row auto="true" type="form" col_size="4" eval="true">xmlfile2array('apps/users/xml/users.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
+            <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button onclick="saltos.driver.update()" label="Save" tooltip="To save the user changes" icon="check-lg" color="success"/>
                 <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the user modification" icon="x-lg" autoclose="true" color="danger"/>
             </row>

@@ -21,7 +21,7 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @gallery     => id, class, label, images, color
+ * @gallery     => id, image_size, label, images, color
  */
 
 /**
@@ -30,7 +30,8 @@
  * This function returns a gallery object, you can pass some arguments as:
  *
  * @id     => the id used to set the reference for to the object
- * @class  => allow to add more classes to the default img-fluid
+ * @image_size => the size of the col of each image, using the same values of the col_size
+ *               attribute of the cols, the default is to use the available space
  * @label  => this parameter is used as text for the label
  * @images => the array with images, each image can be a string or object
  * @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
@@ -46,11 +47,8 @@
  * @lib/imagesloaded/imagesloaded.pkgd.min.js
  */
 saltos.bootstrap.__field.gallery = field => {
-    saltos.core.check_params(field, ['id', 'class', 'images', 'color', 'shadow', 'rounded']);
-    let _class = 'col';
-    if (field.class !== '') {
-        _class = field.class;
-    }
+    saltos.core.check_params(field, ['id', 'image_size', 'images', 'color', 'shadow', 'rounded']);
+    const _class = saltos.bootstrap.__col_class(field.image_size, '');
     let color = 'primary';
     if (field.color !== '') {
         color = field.color;

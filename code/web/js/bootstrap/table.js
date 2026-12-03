@@ -21,7 +21,7 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @table       => id, class, header, data, footer, value, label, color
+ * @table       => id, type, header, data, footer, value, label, color
  */
 
 /**
@@ -30,7 +30,7 @@
  * Returns a table using the follow params:
  *
  * @id       => the id used to set the reference for to the object
- * @class    => allow to add more classes to the default table table-striped table-hover
+ * @type     => the type of the table, used to get the extra classes of the table
  * @header   => array with the header to use
  * @data     => 2D array with the data used to mount the body table
  * @footer   => array with the footer to use
@@ -64,13 +64,18 @@
  * of the row data, and for this reason, it will define the dropdown variable that enables
  * or not the contraction feature
  *
- * The elements of the data cells can contains an object with the field specification used
- * to the saltos.bootstrap.field constructor, it is useful to convert some fields to inputs
+ * The elements of the data cells can contains an object with the widget as key and the field
+ * specification used by the saltos.bootstrap.field constructor as value, for example
+ * {text: {id: 'name', value: 'John'}}, it is useful to convert some fields to inputs
  * instead of simple text, too is able to use the type attribute in the header specification
- * to identify if you want to use a column with some special type as for example, the icons
+ * to identify if you want to use a column with some special type as for example, the icons,
+ * the types are text (default), icon (the value is the name of the icon), boolean (the value
+ * is 1 for true and other values for false, painted as a green check or a red cross), html
+ * and link, the color attribute in the header specification contains the name of the data
+ * field that contains the background color of the cell
  */
 saltos.bootstrap.__field.table = field => {
-    saltos.core.check_params(field, ['class', 'id', 'checkbox', 'dropdown',
+    saltos.core.check_params(field, ['type', 'id', 'checkbox', 'dropdown',
                                      'color', 'nodata', 'shadow', 'rounded']);
     saltos.core.check_params(field, ['header', 'data', 'footer', 'actions'], []);
     saltos.core.check_params(field, ['first_action'], true);
@@ -81,6 +86,7 @@ saltos.bootstrap.__field.table = field => {
     if (field.color !== '') {
         color = field.color;
     }
+    const type = saltos.bootstrap.__widget_class('table', field.type);
     // This creates a responsive table (a table inside a div with table-responsive class)
     // We are using the same div to put inside the overlodaded styles of the table
     let shadow = 'shadow-sm';
@@ -93,7 +99,7 @@ saltos.bootstrap.__field.table = field => {
     }
     let obj = saltos.core.html(`
         <div id="${field.id}" class="form-control ${rounded} p-0 border-0 ${shadow} table-responsive">
-            <table class="table table-striped table-hover border-${color}-subtle ${field.class} mb-0">
+            <table class="table table-striped table-hover border-${color}-subtle ${type} mb-0">
             </table>
         </div>
     `);
@@ -301,11 +307,12 @@ saltos.bootstrap.__field.table = field => {
                 let val2 = val[key2];
                 const td = saltos.core.html('tr', `<td></td>`);
                 if (typeof val2 === 'object' && val2 !== null) {
-                    if ('type' in val2) {
-                        const temp = saltos.bootstrap.field(val2);
+                    const widget = Object.keys(val2)[0];
+                    if (Object.keys(val2).length === 1) {
+                        const temp = saltos.bootstrap.field(widget, val2[widget]);
                         td.append(temp);
                     } else {
-                        const temp = `object without type`;
+                        const temp = `object without widget`;
                         td.append(temp);
                     }
                 } else {
@@ -321,6 +328,13 @@ saltos.bootstrap.__field.table = field => {
                             if (val2) {
                                 const temp = saltos.core.html(`<i class="bi bi-${val2}"></i>`);
                                 td.append(temp);
+                            }
+                            break;
+                        case 'boolean':
+                            if (val2 === '1') {
+                                td.append(saltos.core.html(`<i class="bi bi-check-lg text-success"></i>`));
+                            } else {
+                                td.append(saltos.core.html(`<i class="bi bi-x-lg text-danger"></i>`));
                             }
                             break;
                         case 'html':
@@ -350,10 +364,10 @@ saltos.bootstrap.__field.table = field => {
                 if (typeof iterator[key2] === 'object' && 'align' in iterator[key2]) {
                     td.classList.add('text-' + iterator[key2].align);
                 }
-                if (typeof iterator[key2] === 'object' && 'class' in iterator[key2]) {
-                    if (iterator[key2].class in val) {
-                        if (val[iterator[key2].class] !== '') {
-                            td.classList.add('bg-' + val[iterator[key2].class] + '-subtle');
+                if (typeof iterator[key2] === 'object' && 'color' in iterator[key2]) {
+                    if (iterator[key2].color in val) {
+                        if (val[iterator[key2].color] !== '') {
+                            td.classList.add('bg-' + val[iterator[key2].color] + '-subtle');
                         }
                     }
                 }
@@ -414,7 +428,7 @@ saltos.bootstrap.__field.table = field => {
                     }
                     val2.color = 'none';
                     val2.rounded = 'rounded-0';
-                    const button = saltos.bootstrap.__field.button(val2).querySelector('button');
+                    const button = saltos.bootstrap.__button_helper(val2).querySelector('button');
                     if (dropdown) {
                         button.classList.replace('btn', 'dropdown-item');
                         // This close all dropdowns when click an option inside a dropdown
@@ -532,6 +546,22 @@ saltos.bootstrap.__field.table = field => {
         </style>
     `));
     // Program the set_value and the add_value in the table
+    // Mark the row with the id as active, a void id unmark all the rows
+    obj.saltos.set_active = id => {
+        obj.querySelectorAll('td').forEach(item => {
+            item.classList.remove('table-active');
+        });
+        const row = document.getElementById(`${field.id}_${id}`.replaceAll('/', '_'));
+        if (id !== '' && row) {
+            row.querySelectorAll('td').forEach(item => {
+                item.classList.add('table-active');
+            });
+        }
+    };
+    // Returns true if the table does not contain any text in the body
+    obj.saltos.is_empty = () => {
+        return !obj.querySelector('tbody').innerText.trim().length;
+    };
     obj.saltos.set_value = value => {
         const temp = saltos.bootstrap.__field.table({...field, ...value});
         obj.replaceWith(temp);

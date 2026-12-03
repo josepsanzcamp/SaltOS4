@@ -30,8 +30,8 @@ $array = eval_attr($array);
 $label = [];
 foreach ($array as $key => $val) {
     $val = join_attr_value($val);
-    $val['type'] = fix_key($key);
-    if ($val['type'] === 'hidden') {
+    $widget = fix_key($key);
+    if ($widget === 'hidden') {
         unset($array[$key]);
         continue;
     }
@@ -39,7 +39,7 @@ foreach ($array as $key => $val) {
         unset($array[$key]);
         continue;
     }
-    $array[$key] = $val;
+    $array[$key] = [$widget => $val];
     if (isset($label[$val['label']])) {
         echo "{$red}Error: repeated {$val['label']} found!!!{$reset}\n";
         exit(1);

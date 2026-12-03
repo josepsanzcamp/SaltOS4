@@ -17,7 +17,7 @@
 <root>
     <_form>
         <hidden id="delfiles" require="php/lib/files.php" ifeval="check_files_old(get_data('route/app'), get_data('route/node'))" autosave="false"/>
-        <table id="allfiles" label="Files" col_class="col-12" require="php/lib/files.php" ifeval="check_files_old(get_data('route/app'), get_data('route/node'))" dropdown="false" >
+        <table id="allfiles" label="Files" col_size="xs:12" require="php/lib/files.php" ifeval="check_files_old(get_data('route/app'), get_data('route/node'))" dropdown="false" >
             <header>
                 <name>Filename</name>
                 <size>Size</size>
@@ -31,7 +31,7 @@
             </actions>
             <first_action eval="true">get_data('route/node') == 'view'</first_action>
         </table>
-        <file id="addfiles" label="New files" col_class="col-12" multiple="true" require="php/lib/files.php" ifeval="check_files_new(get_data('route/app'), get_data('route/node'))"/>
+        <file id="addfiles" label="New files" col_size="xs:12" multiple="true" require="php/lib/files.php" ifeval="check_files_new(get_data('route/app'), get_data('route/node'))"/>
     </_form>
 
     <_data>
@@ -60,12 +60,12 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'), get_data('route/id'))</check>
         <temp require="php/lib/log.php" eval="true">make_log(get_data('route/app'), get_data('route/subaction'), get_data('route/id'), get_data('route/sub_id'))</temp>
         <cache eval="true">'app/'.get_data('route/app').'/main'</cache>
-        <title append="modal" ifeval="get_data('route/sub_id')" require="php/lib/files.php" eval="true">files_cid(get_data('route/app'), intval(get_data('route/id')), intval(get_data('route/sub_id')))['name']</title>
-        <title append="modal" ifeval="!get_data('route/sub_id')" require="php/lib/pdf.php,apps/common/php/pdf.php" eval="true">pdf(detect_pdf_file(get_data('route/app')), [
+        <title append="extra" ifeval="get_data('route/sub_id')" require="php/lib/files.php" eval="true">files_cid(get_data('route/app'), intval(get_data('route/id')), intval(get_data('route/sub_id')))['name']</title>
+        <title append="extra" ifeval="!get_data('route/sub_id')" require="php/lib/pdf.php,apps/common/php/pdf.php" eval="true">pdf(detect_pdf_file(get_data('route/app')), [
             'id' => check_ids(get_data('route/id')),
         ])['name']</title>
-        <layout append="three,two,one">
-            <row auto="true" row_class="row g-3 mb-3" col_class="col-12">
+        <layout append="extra">
+            <row auto="true" type="form" col_size="xs:12">
                 <pdfjs id="pdfjs" invert="true">
                     <srcdoc ifeval="get_data('route/sub_id')" require="php/lib/files.php" eval="true">files_viewpdf(get_data('route/app'), intval(get_data('route/id')), intval(get_data('route/sub_id')))</srcdoc>
                     <srcdoc ifeval="!get_data('route/sub_id')" require="php/lib/pdf.php,apps/common/php/pdf.php" eval="true">pdf(detect_pdf_file(get_data('route/app')), [
@@ -73,8 +73,8 @@
                     ])['data']</srcdoc>
                 </pdfjs>
             </row>
-            <row auto="true" row_class="row g-1" col_class="col-auto">
-                <div col_class="col"/>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
                 <button label="Download" tooltip="To download the pdf" icon="save">
                     <onclick ifeval="get_data('route/sub_id')" eval="true">"saltos.common.download('".encode_route([
                         'app' => get_data('route/app'),

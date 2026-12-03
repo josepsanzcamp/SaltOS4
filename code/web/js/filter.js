@@ -162,7 +162,7 @@ saltos.filter.button = arg => {
     const form = document.getElementById('filter_form');
     const select = form.querySelector('select');
     const input = form.querySelector('input');
-    saltos.backup.restore('top+one');
+    saltos.backup.restore('toolbar+list');
     const data = saltos.app.get_data(true);
     switch (arg) {
         case 'load':

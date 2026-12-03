@@ -21,14 +21,14 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @text        => id, class, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OE, OC
- * @hidden      => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, color, OE, OC
- * @integer     => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
- * @float       => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
- * @color       => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
- * @date        => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
- * @time        => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
- * @datetime    => id, class, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+ * @text        => id, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OE, OC
+ * @hidden      => id, PL, value, DS, RO, RQ, AF, AK, tooltip, color, OE, OC
+ * @integer     => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+ * @float       => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+ * @color       => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+ * @date        => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+ * @time        => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+ * @datetime    => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
  */
 
 /**
@@ -38,7 +38,7 @@
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -78,7 +78,7 @@ saltos.bootstrap.__field.text = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -116,7 +116,7 @@ saltos.bootstrap.__field.hidden = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -174,7 +174,7 @@ saltos.bootstrap.__field.integer = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -234,7 +234,7 @@ saltos.bootstrap.__field.float = field => {
  * arguments that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -277,7 +277,7 @@ saltos.bootstrap.__field.color = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -305,7 +305,7 @@ saltos.bootstrap.__field.date = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -334,7 +334,7 @@ saltos.bootstrap.__field.time = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -363,7 +363,7 @@ saltos.bootstrap.__field.datetime = field => {
  * This function returns an input object of type text, you can pass some arguments as:
  *
  * @id          => the id used by the object
- * @class       => allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default form-control
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag

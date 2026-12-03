@@ -21,8 +21,8 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @select      => id, class, DS, RQ, AF, AK, rows, multiple, size, value, tooltip, label, color, OC
- * @multiselect => id, class, DS, RQ, AF, AK, rows, multiple, size, value, multiple, tooltip, label, color
+ * @select      => id, DS, RQ, AF, AK, rows, multiple, size, value, tooltip, label, color, OC
+ * @multiselect => id, DS, RQ, AF, AK, rows, multiple, size, value, multiple, tooltip, label, color
  */
 
 /**
@@ -31,7 +31,7 @@
  * This function returns a select object, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => allow to add more classes to the default form-select
+ * @class     => internal use of the render, allow to add more classes to the default form-select
  * @disabled  => this parameter raise the disabled flag
  * @required  => this parameter raise the required flag
  * @autofocus => this parameter raise the autofocus flag
@@ -162,7 +162,7 @@ saltos.bootstrap.__field.select = field => {
  * This function returns a multiselect object, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => allow to add more classes to the default form-select
+ * @class     => internal use of the render, allow to add more classes to the default form-select
  * @disabled  => this parameter raise the disabled flag
  * @required  => this parameter raise the required flag
  * @size      => this parameter allow to see the options list opened with n (size) entries
@@ -215,7 +215,7 @@ saltos.bootstrap.__field.multiselect = field => {
         rows: field.rows,
         rounded: 'rounded',
     }));
-    obj.querySelector('.two').append(saltos.bootstrap.__field.button({
+    obj.querySelector('.two').append(saltos.bootstrap.__button_helper({
         class: `bi-chevron-double-right`,
         color: field.color,
         disabled: field.disabled,
@@ -234,7 +234,7 @@ saltos.bootstrap.__field.multiselect = field => {
         },
     }));
     obj.querySelector('.two').append(saltos.core.html('<div class="mb-3"></div>'));
-    obj.querySelector('.two').append(saltos.bootstrap.__field.button({
+    obj.querySelector('.two').append(saltos.bootstrap.__button_helper({
         class: `bi-chevron-double-left`,
         color: field.color,
         disabled: field.disabled,

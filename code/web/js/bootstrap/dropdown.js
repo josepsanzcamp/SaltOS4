@@ -28,7 +28,7 @@
  * This function returns a dropdown object, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => allow to add more classes to the default btn-group
+ * @class     => internal use of the render, allow to add more classes to the default btn-group
  * @disabled  => this parameter raise the disabled flag
  * @label     => label to be used as text in the contents of the buttons
  * @onclick   => callback function that is executed when the button is pressed
