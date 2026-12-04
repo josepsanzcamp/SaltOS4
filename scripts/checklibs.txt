@@ -13,20 +13,17 @@ bootstrap|https://github.com/twbs/bootstrap/tags.atom|<title>|PHRpdGxlPnY2LjAuMC
 codemirror|https://api.cdnjs.com/libraries/codemirror?fields=version|version|eyJ2ZXJzaW9uIjoiNi42NS43In0=
 echarts|https://github.com/apache/echarts/tags.atom|<title>|PHRpdGxlPjYuMS4wPC90aXRsZT4=
 icons|https://github.com/twbs/icons/tags.atom|<title>|PHRpdGxlPnYxLjEzLjI8L3RpdGxlPg==
-imagesloaded|https://github.com/desandro/imagesloaded/tags.atom|<title>|PHRpdGxlPnY1LjAuMDwvdGl0bGU+
 imaskjs|https://github.com/uNmAnNeR/imaskjs/tags.atom|<title>|PHRpdGxlPnY3LjYuMTwvdGl0bGU+
 interactjs|https://github.com/taye/interact.js/tags.atom|<title>|PHRpdGxlPnYxLjEwLjI5PC90aXRsZT4=
 joditeditor|https://github.com/xdan/jodit/tags.atom|<title>|PHRpdGxlPjQuMjEuMDwvdGl0bGU+
 jspreadsheet|https://data.jsdelivr.com/v1/packages/npm/jspreadsheet-ce/resolved|version|InZlcnNpb24iOiAiNS4wLjQiLA==
 jstree|https://github.com/vakata/jstree/commits/v.4.0.atom|<updated>|PHVwZGF0ZWQ+MjAyMy0wMS0xNlQxMTo1MzoyMFo8L3VwZGF0ZWQ+
 jsuites|https://data.jsdelivr.com/v1/packages/npm/jsuites/resolved|version|InZlcnNpb24iOiAiNi42LjEiLA==
-masonry|https://github.com/desandro/masonry/tags.atom|<title>|PHRpdGxlPnY0LjIuMiAtIGZsb2F0IHBvc2l0aW9uIHZhbHVlczwvdGl0bGU+
 md5|https://github.com/emn178/js-md5/tags.atom|<title>|PHRpdGxlPnYwLjExLjA8L3RpdGxlPg==
 pdfjs|https://github.com/mozilla/pdf.js/tags.atom|<title>|PHRpdGxlPnY2LjUuNDM4PC90aXRsZT4=
 sourcemap|https://github.com/novocaine/sourcemapped-stacktrace/commits/master.atom|<updated>|PHVwZGF0ZWQ+MjAxOS0wOS0wMVQwODowNTo1Mlo8L3VwZGF0ZWQ+
 tomselect|https://github.com/orchidjs/tom-select/tags.atom|<title>|PHRpdGxlPjIuNy4wPC90aXRsZT4=
 topbar|https://github.com/buunguyen/topbar/commits/master.atom|<updated>|PHVwZGF0ZWQ+MjAyNi0wMi0yM1QwNToxMjoyOFo8L3VwZGF0ZWQ+
-venobox|https://github.com/nicolafranchini/VenoBox/tags.atom|<title>|PHRpdGxlPjIuMi4xPC90aXRsZT4=
 vkbeautify|https://github.com/vkiryukhin/vkBeautify/commits/master.atom|<updated>|PHVwZGF0ZWQ+MjAxOC0wNi0yOFQwNTowMjoyNlo8L3VwZGF0ZWQ+
 
 fpdf|https://github.com/Setasign/FPDF/tags.atom|<title>|PHRpdGxlPkZQREYgMS45ICgxLjkuMCk8L3RpdGxlPg==

@@ -510,16 +510,12 @@ window.addEventListener('offline', event => {
  */
 window.addEventListener('load', async event => {
     // Theme part
-    if (!saltos.render.check_bs_theme(saltos.render.get_bs_theme())) {
-        saltos.render.set_bs_theme('auto');
+    if (!saltos.render.check_mode(saltos.render.get_mode())) {
+        saltos.render.set_mode('auto');
     } else {
-        saltos.render.set_bs_theme(saltos.render.get_bs_theme());
+        saltos.render.set_mode(saltos.render.get_mode());
     }
-    if (!saltos.render.check_css_theme(saltos.render.get_css_theme())) {
-        saltos.render.set_css_theme('blue');
-    } else {
-        saltos.render.set_css_theme(saltos.render.get_css_theme());
-    }
+    saltos.render.set_theme(saltos.render.get_theme());
     // Lang part
     if (!saltos.gettext.get()) {
         saltos.gettext.set(navigator.language);

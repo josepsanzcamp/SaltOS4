@@ -360,9 +360,8 @@ saltos.form.__layout_auto_helper.col = layout => {
  * This function is intended to provide an asynchronous sources for a widget fields, using the source
  * attribute, you can program an asynchronous ajax request to retrieve the data used to create the field.
  *
- * This function is used in the fields of type table, alert, card and chartjs, the call of this function
- * is private and is intended to be used as a helper from the builders of the previous types opening
- * another way to pass arguments.
+ * This function is used by the widget nodes of the layout, the call of this function is private and
+ * is intended to be used as a helper from the layout builder opening another way to pass arguments.
  *
  * @id     => the id used to set the reference for to the object
  * @source => data source used to load asynchronously the contents of the table (header, data,

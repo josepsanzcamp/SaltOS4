@@ -84,7 +84,7 @@ afterAll(async () => {
  * App Tester
  *
  * This test is intended to validate the correctness of the tester application
- * by execute the init, disabled, enabled, all bs_themes and all css_themes and
+ * by execute the init, disabled, enabled, all color modes and all themes and
  * validate with the expected screenshot
  */
 describe('App Tester', () => {
@@ -186,8 +186,8 @@ describe('App Tester', () => {
      */
     test.each(cases)('$label', async ({mode, theme, label}) => {
         await page.evaluate(({mode, theme}) => {
-            saltos.bootstrap.set_bs_theme(mode);
-            saltos.bootstrap.set_css_theme(theme);
+            saltos.bootstrap.set_mode(mode);
+            saltos.bootstrap.set_theme(theme);
         }, {mode, theme});
 
         await mypause(page, 500);

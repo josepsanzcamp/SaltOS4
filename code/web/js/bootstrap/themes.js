@@ -25,7 +25,7 @@
 /**
  * Window match media
  *
- * This function returns an object intended to monitorize the bs_theme
+ * This function returns an object intended to monitorize the color mode of the system
  */
 saltos.bootstrap.window_match_media = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -39,31 +39,31 @@ saltos.bootstrap.set_data_bs_theme = e => {
 };
 
 /**
- * Check bs theme
+ * Check color mode
  *
- * This function checks the bs theme
+ * This function checks the color mode
  *
- * @theme => Can be auto, light or dark
+ * @mode => Can be auto, light or dark
  */
-saltos.bootstrap.check_bs_theme = theme => {
-    const themes = ['auto', 'light', 'dark'];
-    return themes.includes(theme);
+saltos.bootstrap.check_mode = mode => {
+    const modes = ['auto', 'light', 'dark'];
+    return modes.includes(mode);
 };
 
 /**
- * Set bs theme
+ * Set color mode
  *
- * This function sets the bs theme
+ * This function sets the color mode
  *
- * @theme => Can be auto, light or dark
+ * @mode => Can be auto, light or dark
  */
-saltos.bootstrap.set_bs_theme = theme => {
-    if (!saltos.bootstrap.check_bs_theme(theme)) {
-        throw new Error(`bs_theme ${theme} not found`);
+saltos.bootstrap.set_mode = mode => {
+    if (!saltos.bootstrap.check_mode(mode)) {
+        throw new Error(`Color mode ${mode} not found`);
     }
     saltos.bootstrap.window_match_media.removeEventListener(
         'change', saltos.bootstrap.set_data_bs_theme);
-    switch (theme) {
+    switch (mode) {
         case 'auto':
             saltos.bootstrap.set_data_bs_theme(saltos.bootstrap.window_match_media);
             saltos.bootstrap.window_match_media.addEventListener(
@@ -76,20 +76,22 @@ saltos.bootstrap.set_bs_theme = theme => {
             saltos.bootstrap.set_data_bs_theme({matches: true});
             break;
     }
-    saltos.storage.setItem('saltos.bootstrap.bs_theme', theme);
+    saltos.storage.setItem('saltos.render.mode', mode);
 };
 
 /**
- * Get bs theme
+ * Get color mode
  *
- * Retrieve the bs_theme stored in the localStorage
+ * Retrieve the color mode stored in the localStorage
  */
-saltos.bootstrap.get_bs_theme = () => {
-    return saltos.storage.getItem('saltos.bootstrap.bs_theme');
+saltos.bootstrap.get_mode = () => {
+    return saltos.storage.getItem('saltos.render.mode');
 };
 
 /**
- * TODO
+ * CSS themes
+ *
+ * This object contains the css file used by each theme
  */
 saltos.bootstrap.css_themes = {
     default: 'lib/bootstrap/bootstrap.min.css',
@@ -108,13 +110,13 @@ saltos.bootstrap.css_themes = {
 };
 
 /**
- * Check css theme
+ * Check theme
  *
- * This function checks the css theme
+ * This function checks the theme and returns its css file, or a void string if not found
  *
  * @theme => Can be default or one of the themes
  */
-saltos.bootstrap.check_css_theme = theme => {
+saltos.bootstrap.check_theme = theme => {
     if (theme in saltos.bootstrap.css_themes) {
         return saltos.bootstrap.css_themes[theme];
     }
@@ -122,17 +124,30 @@ saltos.bootstrap.check_css_theme = theme => {
 };
 
 /**
- * Set css theme
+ * Get themes
  *
- * This function sets the css theme
+ * This function returns the themes offered to the user, as an array of objects with the label
+ * and the value of each theme
+ */
+saltos.bootstrap.get_themes = () => {
+    return Object.keys(saltos.bootstrap.css_themes).filter(item => item !== 'default').map(item => ({
+        label: item.charAt(0).toUpperCase() + item.slice(1),
+        value: item,
+    }));
+};
+
+/**
+ * Set theme
+ *
+ * This function sets the theme, the void or unknown themes use the default theme of the render
  *
  * @theme => Can be default or one of the themes
  */
-saltos.bootstrap.set_css_theme = theme => {
-    const file = saltos.bootstrap.check_css_theme(theme);
-    if (file === '') {
-        throw new Error(`css_theme ${theme} not found`);
+saltos.bootstrap.set_theme = theme => {
+    if (saltos.bootstrap.check_theme(theme) === '') {
+        theme = 'blue';
     }
+    const file = saltos.bootstrap.check_theme(theme);
     document.querySelectorAll('link[rel=preload][as=style]').forEach(item => {
         item.remove();
     });
@@ -149,7 +164,7 @@ saltos.bootstrap.set_css_theme = theme => {
                 link.rel = 'stylesheet';
                 link.removeAttribute('as');
                 item.remove();
-                saltos.storage.setItem('saltos.bootstrap.css_theme', theme);
+                saltos.storage.setItem('saltos.render.theme', theme);
             };
             item.parentNode.insertBefore(link, item.nextSibling);
         }
@@ -157,10 +172,10 @@ saltos.bootstrap.set_css_theme = theme => {
 };
 
 /**
- * Get css theme
+ * Get theme
  *
- * Retrieve the css_theme stored in the localStorage
+ * Retrieve the theme stored in the localStorage
  */
-saltos.bootstrap.get_css_theme = () => {
-    return saltos.storage.getItem('saltos.bootstrap.css_theme');
+saltos.bootstrap.get_theme = () => {
+    return saltos.storage.getItem('saltos.render.theme');
 };

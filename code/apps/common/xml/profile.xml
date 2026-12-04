@@ -22,12 +22,14 @@
         <title append="panel">Profile</title>
         <layout append="panel">
             <row auto="true" type="form" col_size="12">
-                <select id="bs_theme" label="Color mode" onchange="saltos.render.set_bs_theme(this.value)">
-                    <rows eval="true">xmlfile2array('xml/bs_theme.xml')['rows']</rows>
+                <select id="color_mode" label="Color mode" onchange="saltos.render.set_mode(this.value)">
+                    <rows>
+                        <row label="Auto" value="auto"/>
+                        <row label="Light" value="light"/>
+                        <row label="Dark" value="dark"/>
+                    </rows>
                 </select>
-                <select id="css_theme" label="Theme style" onchange="saltos.render.set_css_theme(this.value)">
-                    <rows eval="true">xmlfile2array('xml/css_theme.xml')['rows']</rows>
-                </select>
+                <div id="color_theme"/>
                 <select id="lang" label="Language" onchange="saltos.gettext.set(this.value);window.location.reload()">
                     <rows eval="true">xmlfile2array('xml/locale.xml')['rows']</rows>
                 </select>

@@ -66,11 +66,6 @@ beforeAll(async () => {
     });
     await page.goto('http://127.0.0.1:8080/#/app/emails');
     await page.waitForFunction(() => document.getElementById('user'), timeout);
-    // The custom widgets of the tester app are loaded to allow to create them
-    const fs = require('fs');
-    await page.addScriptTag({
-        content: fs.readFileSync(`${__dirname}/../code/apps/tester/js/rating.js`, 'utf-8'),
-    });
 });
 
 /**
@@ -113,7 +108,7 @@ describe('Bootstrap', () => {
      */
     test.each(cases)('$label', async ({mode, widget, field, label}) => {
         await page.evaluate(({mode, widget, field}) => {
-            saltos.bootstrap.set_bs_theme(mode);
+            saltos.bootstrap.set_mode(mode);
             const obj = saltos.bootstrap.field(widget, field);
             const div = saltos.core.html('<div id="widget" style="width:600px; padding:1rem;" />');
             div.append(obj);
@@ -137,8 +132,6 @@ describe('Bootstrap', () => {
             await mypause(page, 100);
         } else if (widget === 'echarts') {
             await mypause(page, 1000);
-        } else if (widget === 'gallery') {
-            await mypause(page, 500);
         } else if (widget === 'image') {
             await mypause(page, 100);
         } else if (widget === 'pdfjs') {

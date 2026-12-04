@@ -1,6 +1,6 @@
 Jest Test Documentation
-SaltOS 4.2 r2819
-November 2026
+SaltOS 4.2 r2830
+December 2026
 
 
 
@@ -328,7 +328,7 @@ const fs = require('fs');
 +++Real test+++
 
 ```
-test.each(cases)('$label', async ({mode, field, label})
+test.each(cases)('$label', async ({mode, widget, field, label})
 ```
 
 This function executes the real test for each json item, its able to
@@ -1391,7 +1391,7 @@ including initialization, loading, saving, and UI interactions
 +++Load all needed files of the project+++
 
 ```
-const files = `app,backup,bootstrap,core,driver,filter,form,gettext,hash,storage,token,window`.split(',');
+const files = `app,backup,bootstrap/bootstrap,core,driver,filter,form,gettext,hash,storage,token,
 ```
 
 
@@ -1701,7 +1701,7 @@ This file contains the core unit tests
 +++Load all needed files of the project+++
 
 ```
-const files = `bootstrap,core,gettext,storage`.split(',');
+const files = `bootstrap/bootstrap,core,gettext,storage`.split(',');
 ```
 
 
@@ -1719,7 +1719,7 @@ afterEach(()
 ```
 
 
-+++saltos.gettext.bootstrap.set/get/get_short/unset+++
++++saltos.gettext.render.set/get/get_short/unset+++
 
 ```
 test('saltos.gettext.set/get/get_short/unset', ()
@@ -1728,46 +1728,46 @@ test('saltos.gettext.set/get/get_short/unset', ()
 This function performs the tests of the set/get/get_short and unset functions
 
 
-+++saltos.gettext.bootstrap.field+++
++++saltos.gettext.render.field+++
 
 ```
-test('saltos.gettext.bootstrap.field', ()
+test('saltos.gettext.render.field', ()
 ```
 
 This function performs the tests of the field function
 
 
-+++saltos.gettext.bootstrap.modal+++
++++saltos.gettext.render.modal+++
 
 ```
-test('saltos.gettext.bootstrap.modal', ()
+test('saltos.gettext.render.modal', ()
 ```
 
 This function performs the tests of the modal function
 
 
-+++saltos.gettext.bootstrap.toast+++
++++saltos.gettext.render.toast+++
 
 ```
-test('saltos.gettext.bootstrap.toast', ()
+test('saltos.gettext.render.toast', ()
 ```
 
 This function performs the tests of the toast function
 
 
-+++saltos.gettext.bootstrap.menu+++
++++saltos.gettext.render.menu+++
 
 ```
-test('saltos.gettext.bootstrap.menu', ()
+test('saltos.gettext.render.menu', ()
 ```
 
 This function performs the tests of the menu function
 
 
-+++saltos.gettext.bootstrap.offcanvas+++
++++saltos.gettext.render.offcanvas+++
 
 ```
-test('saltos.gettext.bootstrap.offcanvas', ()
+test('saltos.gettext.render.offcanvas', ()
 ```
 
 This function performs the tests of the offcanvas function
@@ -2661,7 +2661,7 @@ and favicon status updates in the SaltOS framework.
 +++Load all needed files of the project+++
 
 ```
-const files = `app,bootstrap,bootstrap/toast,core,gettext,push,storage,token`.split(',');
+const files = `app,bootstrap/bootstrap,bootstrap/toast,core,gettext,push,storage,token`.split(',');
 ```
 
 
@@ -2967,7 +2967,7 @@ describe('App Tester', ()
 ```
 
 This test is intended to validate the correctness of the tester application
-by execute the init, disabled, enabled, all bs_themes and all css_themes and
+by execute the init, disabled, enabled, all color modes and all themes and
 validate with the expected screenshot
 
 
