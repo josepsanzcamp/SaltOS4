@@ -299,14 +299,6 @@ saltos.bootstrap.__field.jspreadsheet = field => {
                 allowDeleteRow: false,
                 allowManualInsertColumn: false,
                 columns: (() => {
-                    /*if (Array.isArray(field.columns)) {
-                        for (const i in field.columns) {
-                            if ('width' in field.columns[i] &&
-                                saltos.core.is_function(field.columns[i].width)) {
-                                field.columns[i].width = eval(field.columns[i].width)();
-                            }
-                        }
-                    }*/
                     return field.columns;
                 })(),
                 rows: (() => {
@@ -337,9 +329,6 @@ saltos.bootstrap.__field.jspreadsheet = field => {
                 if (field.cells) {
                     _cells_helper(field.cells);
                 }
-                if (typeof field.onload === 'string' && field.onload !== '') {
-                    eval(field.onload)(instance);
-                }
                 if (typeof field.onload === 'function') {
                     field.onload(instance);
                 }
@@ -348,17 +337,11 @@ saltos.bootstrap.__field.jspreadsheet = field => {
                 if (autoWidth) {
                     _autoWidth_helper(x);
                 }
-                if (typeof field.onchange === 'string' && field.onchange !== '') {
-                    eval(field.onchange)(instance, cell, x, y, value);
-                }
                 if (typeof field.onchange === 'function') {
                     field.onchange(instance, cell, x, y, value);
                 }
             },
             onselection: function(instance, x1, y1, x2, y2) {
-                if (typeof field.onselection === 'string' && field.onselection !== '') {
-                    eval(field.onselection)(instance, x1, y1, x2, y2);
-                }
                 if (typeof field.onselection === 'function') {
                     field.onselection(instance, x1, y1, x2, y2);
                 }

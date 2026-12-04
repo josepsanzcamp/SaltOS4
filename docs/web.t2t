@@ -1,10 +1,125 @@
 Web Client Documentation
-SaltOS 4.2 r2830
+SaltOS 4.2 r2831
 December 2026
 
 
 
 +Javascript+
+
+++Actions helper module++
+
+```
+web/js/actions.js
+```
+
+This module decouples the event attributes of the layouts (onclick, onchange, onenter, onload
+and onselection) from the javascript code executed, the layouts use the name of an action and
+the optional arg attribute, and this module translates the name to the function that must be
+executed.
+
+
++++Actions object+++
+
+```
+saltos.actions = {};
+```
+
+This object contains the functions of the actions module
+
+
++++Register action+++
+
+```
+saltos.actions.register = (name, fn)
+```
+
+This function adds a new action to the actions object
+
+- @name => the name of the action used in the layouts
+- @fn   => the function executed with the arg, the id of the field and the arguments of the event
+
+
++++Actions storage+++
+
+```
+saltos.actions.__actions = {};
+```
+
+This object stores the registered actions, the keys are the names used in the layouts and
+the values are the functions executed with the arg and the id attributes as arguments,
+followed by the arguments of the event sent by the render (as the node of the jstree).
+
+
++++Resolve actions+++
+
+```
+saltos.actions.resolve = attr
+```
+
+This function replaces the names of the registered actions found in the event attributes, an
+unknown action is an error
+(onclick, onchange, onenter, and the onload and onselection of the jspreadsheet)
+by the functions that the render can use directly, the arg attribute is removed because it
+is only used by this module, the id of the field is passed to the action to allow it to
+use the field, the actions of the rows receive the arg of each row instead of the arg
+attribute, and the items of the menus (as the dropdown) are resolved too.
+
+- @attr => the attributes of the field
+
+
++++Run action+++
+
+```
+saltos.actions.run = (name, arg)
+```
+
+This function executes the registered action using the arg as argument, it is used by
+the actions of the javascript part of the responses, an unknown action is an error.
+
+- @name => the name of the action
+- @arg  => the argument of the action
+
+
++++Get action+++
+
+```
+saltos.actions.__get = name
+```
+
+This function returns the function of the registered action, an unknown action is an error
+
+- @name => the name of the action
+
+
++++Core actions+++
+
+```
+saltos.actions.register('search', arg => saltos.driver.search(arg));
+```
+
+These actions are the ones used by the common layouts of the apps
+
+
++++Field actions+++
+
+```
+saltos.actions.register('copy', (arg, id)
+```
+
+These actions use the field that triggers the event, the arg attribute is the id of the
+target field
+
+
++++Widget update action+++
+
+```
+saltos.actions.register('widget_update', arg
+```
+
+This action reloads the widget when the update event of its app is sent, the arg is the
+source of the widget (app/<app>/widget/<id>), the id of the widget is used as id of the
+listener to allow several widgets of the same app
+
 
 ++Application helper module++
 
@@ -1064,8 +1179,8 @@ their code because each case is different
 saltos.bootstrap.__onclick_helper = (obj, fn)
 ```
 
-This function is a helper function that adds the onclick event listener to the obj
-using the correct way to do it, to do it, checks the type of fn.
+This function is a helper function that adds the onclick event listener to the obj,
+the fn must be a function, a void string means that no event is added.
 
 - @obj   => the object where you want to add the onclick event
 - @fn    => the function that must be executed when onclick
@@ -1077,8 +1192,8 @@ using the correct way to do it, to do it, checks the type of fn.
 saltos.bootstrap.__onchange_helper = (obj, fn)
 ```
 
-This function is a helper function that adds the onchange event listener to the obj
-using the correct way to do it, to do it, checks the type of fn.
+This function is a helper function that adds the onchange event listener to the obj,
+the fn must be a function, a void string means that no event is added.
 
 - @obj   => the object where you want to add the onchange event
 - @fn    => the function that must be executed when onchange
@@ -1090,7 +1205,8 @@ using the correct way to do it, to do it, checks the type of fn.
 saltos.bootstrap.__onenter_helper = (obj, fn)
 ```
 
-This function adds the event and detects the enter key in order to execute fn
+This function adds the event and detects the enter key in order to execute fn, the fn
+must be a function, a void string means that no event is added.
 
 - @obj => the object that you want to enable the onenter feature
 - @fn  => the function executed when the onenter is raised
@@ -2052,7 +2168,7 @@ web/js/bootstrap/list.js
 This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
 other plugins suck as plots or rich editors
 
-- @list        => id, header, extra, data, footer, onclick, active, disabled, label
+- @list        => id, header, extra, data, footer, clickable, active, disabled, label
 
 
 +++List widget constructor helper+++
@@ -2067,7 +2183,7 @@ Returns a list widget using the follow params:
 
 - @id       => the id used to set the reference for to the object
 - @class    => internal use of the render, allow to add more classes to the default list-group
-- @onclick  => this parameter allow to enable or disable the buttons in the list
+- @clickable => this parameter allow to enable or disable the buttons in the list
 - @data     => 2D array with the data used to mount the list
 - @truncate => this parameter add the text-truncate to all texts of the items
 - @checkbox => add a checkbox in the first cell of each row, for mono or multi selection
@@ -2104,7 +2220,7 @@ As an extra fields, the widget allow to provide multiple texts and icons
 
 Notes:
 
-The first onclick parameter is used to raise the construction of the widget and items,
+The clickable parameter is used to raise the construction of the widget and items,
 depending of this parameter, the function uses a dir or an ul element to do the list
 
 When the items use the checkbox feature, the list provides the set_active(id), get_item(id)
@@ -3981,22 +4097,6 @@ This function checks that the str contains a valid number and is finite
 - @arg => the argument to validate
 
 
-+++Checks whether the given string represents a valid JavaScript function expression.+++
-
-```
-saltos.core.is_function = arg
-```
-
-This includes both arrow functions (e.g. "x => x * 2") and traditional function expressions
-(e.g. "function(x) { return x * 2; }"). The string is evaluated using `eval`, so it must be
-syntactically correct and wrapped properly if necessary.
-
-- @arg => The argument to evaluate.
-
-
-Returns true if the string is a valid function, false otherwise.
-
-
 +++Checks whether a value is an iterable object.+++
 
 ```
@@ -4568,10 +4668,10 @@ This array allow to the require feature to control the loaded libraries
 saltos.form.javascript = async data
 ```
 
-This function allow to specify scripts, you can use the inline of file key to specify
-what kind of usage do you want to do.
+This function allow to load the javascript files using the file key, and to execute the
+registered actions using the action key with the arg attribute as argument.
 
-- @data => the object that contains the javascript requirements (can be file or inline)
+- @data => the object that contains the javascript requirements (can be file or action)
 
 
 +++Form title helper+++
@@ -5758,25 +5858,27 @@ This object stores all listeners added by the set_listeners and used by the onst
 +++Set listener+++
 
 ```
-saltos.window.set_listener = (name, fn)
+saltos.window.set_listener = (name, fn, id = md5(fn.toString()))
 ```
 
 This function allos to set a listener function to the named event
 
 - @name => the name of the event that you want to suscribe
 - @fn   => callback executed when event named is triggered
+- @id   => optional id of the listener, by default the md5 of the code of the callback
 
 
 +++Unset listener+++
 
 ```
-saltos.window.unset_listener = (name, fn)
+saltos.window.unset_listener = (name, fn, id = md5(fn.toString()))
 ```
 
 This function removes a listener from the listeners object
 
 - @name => the name of the event that you want to unsuscribe
 - @fn   => callback executed when event named is triggered
+- @id   => optional id of the listener, by default the md5 of the code of the callback
 
 
 +++Send message+++

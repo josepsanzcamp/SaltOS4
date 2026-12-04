@@ -404,18 +404,18 @@ saltos.bootstrap.__field.table = field => {
                     if (!('arg' in val2) || val2.arg === '') {
                         val2.disabled = true;
                     } else {
-                        if (!('onclick' in val2)) {
+                        if (typeof val2.onclick !== 'function') {
                             throw new Error('Table onclick not found');
                         }
-                        val2.onclick = `${val2.onclick}("${val2.arg}")`;
+                        const fn = val2.onclick;
+                        const arg = val2.arg;
+                        val2.onclick = () => fn(arg);
                     }
                     if (first_action) {
-                        if (val2.onclick) {
-                            row.dataset.onclick = val2.onclick;
+                        if (typeof val2.onclick === 'function') {
+                            const fn = val2.onclick;
                             row.addEventListener('dblclick', event => {
-                                (new Function(
-                                    event.target.parentElement.dataset.onclick
-                                )).call(event.target);
+                                fn();
                                 if (window.getSelection) {
                                     window.getSelection().removeAllRanges();
                                 }

@@ -40,25 +40,25 @@
         <title>Email's list</title>
         <layout append="toolbar">
             <row auto="true" type="toolbar-top" col_size="auto">
-                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
-                <button onclick="saltos.emails.folders_panel()" tooltip="Show and hide the folders" icon="folder" col_size="auto"/>
-                <button ifeval="check_user('emails', 'create')" onclick="saltos.common.create()" label="New email" tooltip="To send a new email" icon="plus-lg" color="success"/>
+                <button onclick="filter" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
+                <button onclick="emails.folders_panel" tooltip="Show and hide the folders" icon="folder" col_size="auto"/>
+                <button ifeval="check_user('emails', 'create')" onclick="create" label="New email" tooltip="To send a new email" icon="plus-lg" color="success"/>
                 <div col_size="fill"/>
                 <hidden id="page" value="0"/>
                 <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
-                    onenter="document.getElementById('search_extra').value=this.value;saltos.driver.search()" onchange="document.getElementById('search_extra').value=this.value"/>
-                <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
-                <button onclick="saltos.emails.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
+                    onenter="copy_search" arg="search_extra" onchange="copy"/>
+                <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
+                <button onclick="emails.reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
                 <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options">
                     <menu>
-                        <button label="View" tooltip="To see the email" icon="search" onclick="saltos.common.viewpdf_checkbox()"/>
-                        <button label="Download" tooltip="To download the email" icon="save" onclick="saltos.common.download_checkbox()"/>
+                        <button label="View" tooltip="To see the email" icon="search" onclick="viewpdf_checkbox"/>
+                        <button label="Download" tooltip="To download the email" icon="save" onclick="download_checkbox"/>
                     </menu>
                 </dropdown>
-                <button onclick="saltos.emails.server()" label="Send/Receive" tooltip="To send and receive emails" icon="envelope"/>
-                <button onclick="saltos.emails.move1()" label="Move" tooltip="To move the selected emails to another folder" icon="folder-symlink"/>
-                <button onclick="saltos.emails.delete1()" color="danger" label="Delete" tooltip="To delete the selected emails" icon="trash" accesskey="ctrl+delete"/>
-                <button onclick="saltos.window.open('app/emails_accounts')" tooltip="To manage emails accounts" icon="gear"/>
+                <button onclick="emails.server" label="Send/Receive" tooltip="To send and receive emails" icon="envelope"/>
+                <button onclick="emails.move1" label="Move" tooltip="To move the selected emails to another folder" icon="folder-symlink"/>
+                <button onclick="emails.delete1" color="danger" label="Delete" tooltip="To delete the selected emails" icon="trash" accesskey="ctrl+delete"/>
+                <button onclick="window.open" arg="app/emails_accounts" tooltip="To manage emails accounts" icon="gear"/>
             </row>
         </layout>
         <layout append="list">
@@ -66,7 +66,7 @@
                 <!-- Begin of the search form -->
                 <div id="search_form">
                     <row auto="true" type="form" col_size="xs:6">
-                        <text id="search_extra" ignore="true" label="Search" col_size="xs:12" onchange="document.getElementById('search').value=this.value" onenter="document.getElementById('search').value=this.value;saltos.driver.search()"/>
+                        <text id="search_extra" ignore="true" label="Search" col_size="xs:12" onchange="copy" onenter="copy_search" arg="search"/>
                         <select id="account_id" label="Emails accounts" col_size="xs:12">
                             <rows eval="true">execute_query_array("
                                 SELECT '' value, '[All accounts]' label
@@ -97,14 +97,14 @@
                         <date id="date2" label="Until date"/>
                         <switch id="onlynew" label="Only new"/>
                         <switch id="onlywait" label="Only wait"/>
-                        <switch id="withfiles" label="With files" onchange="document.getElementById('withoutfiles').saltos.set_value(false)"/>
-                        <switch id="withoutfiles" label="Without files" onchange="document.getElementById('withfiles').saltos.set_value(false)"/>
+                        <switch id="withfiles" label="With files" onchange="uncheck" arg="withoutfiles"/>
+                        <switch id="withoutfiles" label="Without files" onchange="uncheck" arg="withfiles"/>
                     </row>
                     <row auto="true" type="buttons" col_size="auto">
                         <div col_size="fill"/>
-                        <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
-                        <button onclick="saltos.emails.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
-                        <button onclick="saltos.common.filter()" label="Close" tooltip="To close this search form" icon="x-lg"/>
+                        <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
+                        <button onclick="emails.reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
+                        <button onclick="filter" label="Close" tooltip="To close this search form" icon="x-lg"/>
                     </row>
                 </div>
                 <!-- End of the search form -->
@@ -113,44 +113,44 @@
             </div>
             <div id="folders_panel" type="panel" title="Folders">
                 <row auto="true" type="form" col_size="xs:6">
-                    <jstree id="folders" nodata="Folders not found" onclick="saltos.emails.folder(this)" col_size="xs:12"/>
+                    <jstree id="folders" nodata="Folders not found" onclick="emails.folder" col_size="xs:12"/>
                     <hidden id="folder_id" value="0"/>
                 </row>
                 <row auto="true" type="toolbar" col_size="auto">
                     <div col_size="fill"/>
-                    <button onclick="saltos.emails.folder_all()" label="All" tooltip="To see the emails of all the accounts together in the same list, except the trash and the junk" icon="collection"/>
+                    <button onclick="emails.folder_all" label="All" tooltip="To see the emails of all the accounts together in the same list, except the trash and the junk" icon="collection"/>
                     <dropdown label="Options" icon="folder">
                         <menu>
-                            <button onclick="saltos.emails.folder_create()" label="New folder" tooltip="To create a new folder" icon="folder-plus"/>
-                            <button onclick="saltos.emails.folder_rename()" label="Rename" tooltip="To rename the selected folder" icon="pencil"/>
-                            <button onclick="saltos.emails.folder_move()" label="Move" tooltip="To move the selected folder inside another folder" icon="folder-symlink"/>
-                            <button onclick="saltos.emails.folder_delete()" color="danger" label="Delete" tooltip="To delete the selected folder" icon="folder-x"/>
-                            <button onclick="saltos.emails.folder_server()" label="Server folders" tooltip="To subscribe and unsubscribe the folders of the server" icon="cloud"/>
+                            <button onclick="emails.folder_create" label="New folder" tooltip="To create a new folder" icon="folder-plus"/>
+                            <button onclick="emails.folder_rename" label="Rename" tooltip="To rename the selected folder" icon="pencil"/>
+                            <button onclick="emails.folder_move" label="Move" tooltip="To move the selected folder inside another folder" icon="folder-symlink"/>
+                            <button onclick="emails.folder_delete" color="danger" label="Delete" tooltip="To delete the selected folder" icon="folder-x"/>
+                            <button onclick="emails.folder_server" label="Server folders" tooltip="To subscribe and unsubscribe the folders of the server" icon="cloud"/>
                         </menu>
                     </dropdown>
                     <dropdown label="Empty" icon="trash" color="danger">
                         <menu>
-                            <button onclick="saltos.emails.folder_empty('trash')" color="danger" label="Empty trash" tooltip="To delete permanently the emails of the trash" icon="trash"/>
-                            <button onclick="saltos.emails.folder_empty('junk')" color="danger" label="Empty junk" tooltip="To delete permanently the emails of the junk" icon="trash"/>
+                            <button onclick="emails.folder_empty" arg="trash" color="danger" label="Empty trash" tooltip="To delete permanently the emails of the trash" icon="trash"/>
+                            <button onclick="emails.folder_empty" arg="junk" color="danger" label="Empty junk" tooltip="To delete permanently the emails of the junk" icon="trash"/>
                         </menu>
                     </dropdown>
                 </row>
             </div>
             <row auto="true" type="form" col_size="xs:12">
-                <list id="list" nodata="Data not found" onclick="true" truncate="true" checkbox="true">
+                <list id="list" nodata="Data not found" clickable="true" truncate="true" checkbox="true">
                     <actions>
-                        <view onclick="saltos.driver.open"/>
+                        <view onclick="open"/>
                     </actions>
                 </list>
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button id="more" onclick="saltos.driver.more()" label="See more emails" tooltip="To load more emails in the list" icon="plus-lg"/>
+                <button id="more" onclick="more" label="See more emails" tooltip="To load more emails in the list" icon="plus-lg"/>
             </row>
         </layout>
         <javascript>
-            <inline>saltos.emails.init('list')</inline>
-            <inline>saltos.driver.init('list')</inline>
+            <action arg="list">emails.init</action>
+            <action arg="list">init</action>
         </javascript>
     </list>
 
@@ -221,8 +221,8 @@
         <cache>app/emails/create/cache</cache>
         <data require="apps/emails/php/sendmail.php" eval="true">sendmail_prepare(get_data('route/subaction'),intval(get_data('route/id')))</data>
         <javascript>
-            <inline>saltos.emails.init('create')</inline>
-            <inline>saltos.driver.init('create')</inline>
+            <action arg="create">emails.init</action>
+            <action arg="create">init</action>
         </javascript>
     </create>
 
@@ -233,7 +233,7 @@
         <title>New email</title>
         <layout append="detail">
             <row auto="true" type="form" col_size="xs:12">
-                <select id="from" label="From" required="true" onchange="saltos.emails.signature('update')" autofocus="true" col_size="fill">
+                <select id="from" label="From" required="true" onchange="emails.signature" arg="update" autofocus="true" col_size="fill">
                     <rows eval="true">execute_query_array("
                         SELECT CONCAT(email_name,' &lt;',email_from,'&gt;') label, id value, email_default,
                             (SELECT COUNT(*) FROM app_emails WHERE account_id = a.id AND is_outbox = 1) counter
@@ -267,8 +267,8 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.emails.send()" label="Send" tooltip="To send the email" icon="check-lg" color="success"/>
-                <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the email" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="emails.send" label="Send" tooltip="To send the email" icon="check-lg" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the email" icon="x-lg" autoclose="true" color="danger"/>
             </row>
         </layout>
     </create>
@@ -336,8 +336,8 @@
             <download app="emails" action="view/download"/>
         </actions>
         <javascript>
-            <inline>saltos.emails.init('view')</inline>
-            <inline>saltos.driver.init('view')</inline>
+            <action arg="view">emails.init</action>
+            <action arg="view">init</action>
         </javascript>
     </view>
 
@@ -386,39 +386,39 @@
                         <size>Size</size>
                     </header>
                     <actions>
-                        <viewpdf icon="search" tooltip="View attachment" onclick="saltos.driver.open"/>
-                        <download icon="save" tooltip="Download attachment" onclick="saltos.common.download"/>
+                        <viewpdf icon="search" tooltip="View attachment" onclick="open"/>
+                        <download icon="save" tooltip="Download attachment" onclick="download"/>
                     </actions>
                 </table>
             </row>
             <row auto="true" type="buttons" col_size="auto">
-                <button onclick="saltos.emails.source()" label="Source" tooltip="To see the source of this email" icon="file-text"/>
+                <button onclick="emails.source" label="Source" tooltip="To see the source of this email" icon="file-text"/>
                 <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options">
                     <menu>
-                        <button onclick="saltos.common.viewpdf()" label="View" tooltip="To see the email" icon="search"/>
-                        <button onclick="saltos.common.download()" label="Download" tooltip="To download the email" icon="save"/>
+                        <button onclick="viewpdf" label="View" tooltip="To see the email" icon="search"/>
+                        <button onclick="download" label="Download" tooltip="To download the email" icon="save"/>
                     </menu>
                 </dropdown>
                 <dropdown label="Mark" icon="bookmark" tooltip="Mark options">
                     <menu>
-                        <button id="new1" onclick="saltos.emails.setter('new=1')" color="success" label="New" tooltip="To mark this email as new" icon="patch-check"/>
-                        <button id="new0" onclick="saltos.emails.setter('new=0')" color="success" label="No new" tooltip="To unmark this email as new" icon="patch-check"/>
-                        <button id="wait1" onclick="saltos.emails.setter('wait=1')" color="primary" label="Wait" tooltip="To mark this email as wait" icon="patch-question"/>
-                        <button id="wait0" onclick="saltos.emails.setter('wait=0')" color="primary" label="No wait" tooltip="To unmark this email as wait" icon="patch-question"/>
+                        <button id="new1" onclick="emails.setter" arg="new=1" color="success" label="New" tooltip="To mark this email as new" icon="patch-check"/>
+                        <button id="new0" onclick="emails.setter" arg="new=0" color="success" label="No new" tooltip="To unmark this email as new" icon="patch-check"/>
+                        <button id="wait1" onclick="emails.setter" arg="wait=1" color="primary" label="Wait" tooltip="To mark this email as wait" icon="patch-question"/>
+                        <button id="wait0" onclick="emails.setter" arg="wait=0" color="primary" label="No wait" tooltip="To unmark this email as wait" icon="patch-question"/>
                     </menu>
                 </dropdown>
                 <div col_size="fill"/>
-                <dropdown id="reply" onclick="saltos.emails.reply()" label="Reply" tooltip="To reply this email" icon="reply" split="true">
+                <dropdown id="reply" onclick="emails.reply" label="Reply" tooltip="To reply this email" icon="reply" split="true">
                     <menu>
-                        <button onclick="saltos.emails.replyall()" label="Reply all" tooltip="To reply all this email" icon="reply-all"/>
-                        <button onclick="saltos.emails.forward()" label="Forward" tooltip="To forward this email" icon="forward"/>
+                        <button onclick="emails.replyall" label="Reply all" tooltip="To reply all this email" icon="reply-all"/>
+                        <button onclick="emails.forward" label="Forward" tooltip="To forward this email" icon="forward"/>
                     </menu>
                 </dropdown>
-                <button id="forward" onclick="saltos.emails.forward()" label="Forward" tooltip="To forward this email" icon="forward"/>
-                <button onclick="saltos.emails.move2()" label="Move" tooltip="To move this email to another folder" icon="folder-symlink"/>
-                <button onclick="saltos.emails.delete2()" color="danger" label="Delete" tooltip="To delete this email" icon="trash"/>
-                <button onclick="saltos.driver.close()" label="Close" tooltip="To close this email" icon="x-lg" autoclose="true"/>
-                <button onclick="saltos.emails.init('close');saltos.driver.close(true)" col_type="none" accesskey="escape"/>
+                <button id="forward" onclick="emails.forward" label="Forward" tooltip="To forward this email" icon="forward"/>
+                <button onclick="emails.move2" label="Move" tooltip="To move this email to another folder" icon="folder-symlink"/>
+                <button onclick="emails.delete2" color="danger" label="Delete" tooltip="To delete this email" icon="trash"/>
+                <button onclick="close" label="Close" tooltip="To close this email" icon="x-lg" autoclose="true"/>
+                <button onclick="emails.close" col_type="none" accesskey="escape"/>
             </row>
         </layout>
     </view>
@@ -448,11 +448,11 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.driver.close()" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
             </row>
         </layout>
         <javascript>
-            <inline>saltos.driver.init('view')</inline>
+            <action arg="view">init</action>
         </javascript>
     </view>
 
@@ -471,26 +471,25 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button label="Download" tooltip="To download the email" icon="save">
-                    <onclick ifeval="get_data('route/sub_id')" eval="true">"saltos.common.download('".encode_route([
+                <button onclick="download" label="Download" tooltip="To download the email" icon="save">
+                    <arg eval="true">get_data('route/sub_id') ? encode_route([
                         'app' => 'emails',
                         'action' => 'view',
                         'subaction' => 'download',
                         'id' => intval(get_data('route/id')),
                         'sub_id' => get_data('route/sub_id'),
-                    ])."')"</onclick>
-                    <onclick ifeval="!get_data('route/sub_id')" eval="true">"saltos.common.download('".encode_route([
+                    ]) : encode_route([
                         'app' => 'emails',
                         'action' => 'view',
                         'subaction' => 'download',
                         'id' => check_ids(get_data('route/id')),
-                    ])."')"</onclick>
+                    ])</arg>
                 </button>
-                <button onclick="saltos.driver.close()" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
             </row>
         </layout>
         <javascript>
-            <inline>saltos.driver.init('view')</inline>
+            <action arg="view">init</action>
         </javascript>
     </view>
 
@@ -554,7 +553,7 @@
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <layout>
-            <list id="last_n_emails" nodata="Data not found" onclick="true" truncate="true">
+            <list id="last_n_emails" nodata="Data not found" clickable="true" truncate="true">
                 <data require="apps/emails/php/filter.php" eval="true">merge_data_actions(
                     execute_query_array("
                         SELECT id, IF(is_outbox, IF(`to` != '', `to`, '-'), IF(`from` != '', `from`, '-')) header,
@@ -590,20 +589,12 @@
                     xpath_search_first_value('widget[id=last_n_emails]/layout/list/actions', xmlfile2array('apps/emails/xml/emails.xml'))
                 )</data>
                 <actions>
-                    <view onclick="saltos.driver.open" app="emails" action="view"/>
+                    <view onclick="open" app="emails" action="view"/>
                 </actions>
             </list>
         </layout>
         <javascript>
-            <inline>
-                saltos.window.set_listener('saltos.emails.update', event => {
-                    saltos.form.__widget_helper({
-                        id: 'last_n_emails',
-                        source: 'app/emails/widget/last_n_emails',
-                    });
-                    saltos.favicon.run();
-                });
-            </inline>
+            <action arg="app/emails/widget/last_n_emails">widget_update</action>
         </javascript>
     </widget>
 </root>

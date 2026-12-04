@@ -255,3 +255,11 @@ saltos.quotes.onselect = type => {
     document.getElementById('lines').saltos.set_value(lines);
     saltos.quotes.onchange();
 };
+
+/**
+ * Actions
+ *
+ * These actions are the ones used by the layouts of this app
+ */
+saltos.actions.register('quotes.onchange', (arg, id, ...args) => saltos.quotes.onchange(...args));
+saltos.actions.register('quotes.onselect', arg => saltos.quotes.onselect(arg));

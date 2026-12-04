@@ -23,11 +23,11 @@
                 <size>Size</size>
             </header>
             <actions ifeval="get_data('route/node') == 'view'">
-                <viewpdf icon="search" tooltip="View file" onclick="saltos.driver.open"/>
-                <download icon="save" tooltip="Download file" onclick="saltos.common.download"/>
+                <viewpdf icon="search" tooltip="View file" onclick="open"/>
+                <download icon="save" tooltip="Download file" onclick="download"/>
             </actions>
             <actions ifeval="get_data('route/node') == 'edit'">
-                <delete icon="trash" tooltip="Delete file" onclick="saltos.common.delete"/>
+                <delete icon="trash" tooltip="Delete file" onclick="remove"/>
             </actions>
             <first_action eval="true">get_data('route/node') == 'view'</first_action>
         </table>
@@ -75,26 +75,25 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button label="Download" tooltip="To download the pdf" icon="save">
-                    <onclick ifeval="get_data('route/sub_id')" eval="true">"saltos.common.download('".encode_route([
+                <button onclick="download" label="Download" tooltip="To download the pdf" icon="save">
+                    <arg eval="true">get_data('route/sub_id') ? encode_route([
                         'app' => get_data('route/app'),
                         'action' => 'view',
                         'subaction' => 'download',
                         'id' => intval(get_data('route/id')),
                         'sub_id' => intval(get_data('route/sub_id')),
-                    ])."')"</onclick>
-                    <onclick ifeval="!get_data('route/sub_id')" eval="true">"saltos.common.download('".encode_route([
+                    ]) : encode_route([
                         'app' => get_data('route/app'),
                         'action' => 'view',
                         'subaction' => 'download',
                         'id' => check_ids(get_data('route/id')),
-                    ])."')"</onclick>
+                    ])</arg>
                 </button>
-                <button onclick="saltos.driver.close()" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
             </row>
         </layout>
         <javascript>
-            <inline>saltos.driver.init('view')</inline>
+            <action arg="view">init</action>
         </javascript>
     </view>
 

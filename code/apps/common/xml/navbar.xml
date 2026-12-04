@@ -19,7 +19,7 @@
         <brand eval="true">get_config('brand')</brand>
         <items>
             <menu type="left">
-                <item label="Dashboard" onclick="saltos.window.open('app/dashboard')"/>
+                <item label="Dashboard" onclick="window.open" arg="app/dashboard"/>
                 <item label="Applications">
                     <menu require="apps/dashboard/php/dashboard.php" eval="true">__navbar_helper()</menu>
                 </item>
@@ -28,10 +28,10 @@
                 <item id="username" dropdown_menu_end="true" icon="person">
                     <label eval="true">execute_query('SELECT name FROM tbl_users WHERE id = ?', [current_user()])</label>
                     <menu>
-                        <item label="Profile" onclick="saltos.common.profile()"/>
-                        <item label="Help" onclick="saltos.common.help()"/>
-                        <item label="About" onclick="saltos.common.about()"/>
-                        <item label="Logout" onclick="saltos.common.logout()"/>
+                        <item label="Profile" onclick="profile"/>
+                        <item label="Help" onclick="help"/>
+                        <item label="About" onclick="about"/>
+                        <item label="Logout" onclick="logout"/>
                     </menu>
                 </item>
             </menu>

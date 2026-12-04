@@ -1143,29 +1143,6 @@ test('saltos.core.is_number', () => {
 });
 
 /**
- * saltos.core.is_function
- *
- * This function performs the test of the is_function function
- */
-test('saltos.core.is_function', () => {
-    expect(saltos.core.is_function('function() {}')).toBe(true);
-    expect(saltos.core.is_function('() => {}')).toBe(true);
-    expect(saltos.core.is_function(function() {})).toBe(true);
-    expect(saltos.core.is_function(() => {})).toBe(true);
-    expect(saltos.core.is_function(123)).toBe(false);
-    expect(saltos.core.is_function('123')).toBe(false);
-    expect(saltos.core.is_function('asd123')).toBe(false);
-    expect(saltos.core.is_function(Infinity)).toBe(false);
-    expect(saltos.core.is_function(-Infinity)).toBe(false);
-    expect(saltos.core.is_function(NaN)).toBe(false);
-    expect(saltos.core.is_function(null)).toBe(false);
-    expect(saltos.core.is_function(true)).toBe(false);
-    expect(saltos.core.is_function(false)).toBe(false);
-    expect(saltos.core.is_function([])).toBe(false);
-    expect(saltos.core.is_function({})).toBe(false);
-});
-
-/**
  * Core Module Tests
  *
  * This test suite validates the core functionalities of the SaltOS framework,

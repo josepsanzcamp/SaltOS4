@@ -21,7 +21,7 @@
  * This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
  * other plugins suck as plots or rich editors
  *
- * @list        => id, header, extra, data, footer, onclick, active, disabled, label
+ * @list        => id, header, extra, data, footer, clickable, active, disabled, label
  */
 
 /**
@@ -31,7 +31,7 @@
  *
  * @id       => the id used to set the reference for to the object
  * @class    => internal use of the render, allow to add more classes to the default list-group
- * @onclick  => this parameter allow to enable or disable the buttons in the list
+ * @clickable => this parameter allow to enable or disable the buttons in the list
  * @data     => 2D array with the data used to mount the list
  * @truncate => this parameter add the text-truncate to all texts of the items
  * @checkbox => add a checkbox in the first cell of each row, for mono or multi selection
@@ -65,7 +65,7 @@
  *
  * Notes:
  *
- * The first onclick parameter is used to raise the construction of the widget and items,
+ * The clickable parameter is used to raise the construction of the widget and items,
  * depending of this parameter, the function uses a dir or an ul element to do the list
  *
  * When the items use the checkbox feature, the list provides the set_active(id), get_item(id)
@@ -73,7 +73,7 @@
  * and to paint again an item with some changes, without accessing the elements of the list
  */
 saltos.bootstrap.__field.list = field => {
-    saltos.core.check_params(field, ['class', 'id', 'onclick', 'truncate',
+    saltos.core.check_params(field, ['class', 'id', 'clickable', 'truncate',
                                      'checkbox', 'nodata', 'shadow', 'rounded']);
     saltos.core.check_params(field, ['data', 'actions'], []);
     // Check for data not found
@@ -107,7 +107,7 @@ saltos.bootstrap.__field.list = field => {
         rounded_bottom = field.rounded.replace('rounded', 'rounded-bottom');
     }
     let obj;
-    if (saltos.core.eval_bool(field.onclick)) {
+    if (saltos.core.eval_bool(field.clickable)) {
         obj = saltos.core.html(`
             <div id="${field.id}" class="list-group ${rounded} ${shadow} ${field.class}"></div>
         `);
@@ -126,7 +126,8 @@ saltos.bootstrap.__field.list = field => {
             'footer_text', 'footer_icon', 'footer_color',
             'onclick', 'arg', 'active', 'disabled', 'actions', 'id']);
         // The id is needed to identify the item in the checkbox and update_item features
-        if (saltos.core.eval_bool(field.onclick) && saltos.core.eval_bool(field.checkbox) && val.id === '') {
+        if (saltos.core.eval_bool(field.clickable) && saltos.core.eval_bool(field.checkbox) &&
+            val.id === '') {
             val.id = saltos.core.uniqid();
         }
         // Store a copy of the original data, the item helper modifies some data like the onclick
@@ -329,7 +330,7 @@ saltos.bootstrap.__field.list = field => {
 saltos.bootstrap.__list_item = (field, val) => {
     const highlight = saltos.core.eval_bool(val.highlight) ? 'fw-bold' : '';
     let item;
-    if (saltos.core.eval_bool(field.onclick)) {
+    if (saltos.core.eval_bool(field.clickable)) {
         item = saltos.core.html(`<button
             class="list-group-item list-group-item-action border-0 ${highlight}"></button>`);
         if (Object.keys(field.actions).length) {
@@ -345,8 +346,10 @@ saltos.bootstrap.__list_item = (field, val) => {
                 val.arg = action.arg;
             }
         }
-        if (val.arg !== '') {
-            val.onclick = `${val.onclick}("${val.arg}")`;
+        if (typeof val.onclick === 'function') {
+            const fn = val.onclick;
+            const arg = val.arg;
+            val.onclick = () => fn(arg);
         }
         saltos.bootstrap.__onclick_helper(item, val.onclick);
         if (saltos.core.eval_bool(field.checkbox)) {

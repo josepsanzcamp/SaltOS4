@@ -86,3 +86,11 @@ saltos.profile.authupdate = async () => {
     }
     saltos.window.send('saltos.app.login');
 };
+
+/**
+ * Actions
+ *
+ * These actions are the ones used by the layouts of this app
+ */
+saltos.actions.register('profile.init', () => saltos.profile.init());
+saltos.actions.register('profile.authupdate', () => saltos.profile.authupdate());

@@ -89,8 +89,8 @@ final class test_dashboard extends TestCase
         $this->assertNotEmpty($alert_ids);
 
         $menu = __navbar_helper();
-        $onclicks = array_column($this->collect($menu, 'item'), 'onclick');
-        $this->assertContains("saltos.window.open('app/users')", $onclicks);
+        $args = array_column($this->collect($menu, 'item'), 'arg');
+        $this->assertContains('app/users', $args);
 
         // A guest with no valid credentials only gets the public apps, if any
         set_data('server/token', 'nada');
@@ -102,8 +102,8 @@ final class test_dashboard extends TestCase
         $this->assertNotContains('button_users', $button_ids);
 
         $menu = __navbar_helper();
-        $onclicks = array_column($this->collect($menu, 'item'), 'onclick');
-        $this->assertNotContains("saltos.window.open('app/users')", $onclicks);
+        $args = array_column($this->collect($menu, 'item'), 'arg');
+        $this->assertNotContains('app/users', $args);
 
         // Restore the server data to avoid leaking state into other tests
         set_data('server', null);

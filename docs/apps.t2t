@@ -1,5 +1,5 @@
 Applications Documentation
-SaltOS 4.2 r2830
+SaltOS 4.2 r2831
 December 2026
 
 
@@ -302,6 +302,15 @@ the same convention used elsewhere in the app (see driver.js) for successful act
 every hashchange event unconditionally closes any open modal (see hash.js), and the
 saltos.app.login event triggered right below fires exactly that, so a modal here would
 close itself before ever being seen
+
+
++++Actions+++
+
+```
+saltos.actions.register('profile.init', () => saltos.profile.init());
+```
+
+These actions are the ones used by the layouts of this app
 
 
 ++Data Actions Merger++
@@ -761,6 +770,15 @@ and the totals, this allow to use the same structure of data for all modes.
 - @type => The type of the select that has changed, can be tax or withholding
 
 
++++Actions+++
+
+```
+saltos.actions.register('quotes.onchange', (arg, id, ...args) => saltos.quotes.onchange(...args));
+```
+
+These actions are the ones used by the layouts of this app
+
+
 ++Reverses the process of `make_matrix_data()` for the `quotes` app.++
 
 ```
@@ -939,6 +957,15 @@ with the incoming or the outgoing server without saving the account, and shows t
 result in a modal.
 
 - @server => the server to test, incoming or outgoing
+
+
++++Actions+++
+
+```
+saltos.actions.register('emails_accounts.test', arg => saltos.emails_accounts.test(arg));
+```
+
+These actions are the ones used by the layouts of this app
 
 
 ++Email application++
@@ -1313,6 +1340,15 @@ Additionally, translates the `body_text` field of each result
 before rendering the list.
 
 - @arg => 'params' to replace the hash instead of adding a new entry to the history
+
+
++++Actions+++
+
+```
+saltos.actions.register('emails.folder', (arg, id, node) => saltos.emails.folder(node));
+```
+
+These actions are the ones used by the layouts of this app
 
 
 ++Emails accounts library++
@@ -4379,6 +4415,15 @@ and the totals, this allow to use the same structure of data for all modes.
 - @type => The type of the select that has changed, can be tax or withholding
 
 
++++Actions+++
+
+```
+saltos.actions.register('invoices.onchange', (arg, id, ...args) => saltos.invoices.onchange(...args));
+```
+
+These actions are the ones used by the layouts of this app
+
+
 ++ChartJS widgets for invoices++
 
 ```
@@ -4758,6 +4803,15 @@ saltos.tester.campo23 = ()
 This function opens the SaltOS statistics page in a new browser tab or window.
 
 
++++Actions+++
+
+```
+saltos.actions.register('tester.alert', arg => alert(arg));
+```
+
+These actions are the ones used by the layouts of this app
+
+
 +Users+
 
 ++Login application++
@@ -4776,6 +4830,16 @@ saltos.login = {};
 ```
 
 This object contains all SaltOS code
+
+
++++Init login function+++
+
+```
+saltos.login.init = ()
+```
+
+This function fills the user and pass fields using the params of the url, and restores the
+about panel, the only panel that can be restored without a valid token
 
 
 +++Authenticate login function+++
@@ -4809,6 +4873,15 @@ is immediately followed by the saltos.app.login event, which fires a hashchange,
 every hashchange unconditionally closes any open modal (see hash.js) - a modal here
 would close itself before ever being seen. The error case above has no screen change
 after it, so a modal is fine there
+
+
++++Actions+++
+
+```
+saltos.actions.register('login.init', () => saltos.login.init());
+```
+
+These actions are the ones used by the layouts of this app
 
 
 ++Days functions++

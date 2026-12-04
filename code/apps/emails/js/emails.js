@@ -1131,3 +1131,36 @@ saltos.driver.search = arg => {
         },
     });
 };
+
+/**
+ * Actions
+ *
+ * These actions are the ones used by the layouts of this app
+ */
+saltos.actions.register('emails.folder', (arg, id, node) => saltos.emails.folder(node));
+saltos.actions.register('emails.init', arg => saltos.emails.init(arg));
+saltos.actions.register('emails.close', () => {
+    saltos.emails.init('close');
+    saltos.driver.close(true);
+});
+saltos.actions.register('emails.folders_panel', () => saltos.emails.folders_panel());
+saltos.actions.register('emails.reset', () => saltos.emails.reset());
+saltos.actions.register('emails.server', () => saltos.emails.server());
+saltos.actions.register('emails.move1', () => saltos.emails.move1());
+saltos.actions.register('emails.delete1', () => saltos.emails.delete1());
+saltos.actions.register('emails.folder_all', () => saltos.emails.folder_all());
+saltos.actions.register('emails.folder_create', () => saltos.emails.folder_create());
+saltos.actions.register('emails.folder_rename', () => saltos.emails.folder_rename());
+saltos.actions.register('emails.folder_move', () => saltos.emails.folder_move());
+saltos.actions.register('emails.folder_delete', () => saltos.emails.folder_delete());
+saltos.actions.register('emails.folder_server', () => saltos.emails.folder_server());
+saltos.actions.register('emails.send', () => saltos.emails.send());
+saltos.actions.register('emails.source', () => saltos.emails.source());
+saltos.actions.register('emails.reply', () => saltos.emails.reply());
+saltos.actions.register('emails.replyall', () => saltos.emails.replyall());
+saltos.actions.register('emails.forward', () => saltos.emails.forward());
+saltos.actions.register('emails.move2', () => saltos.emails.move2());
+saltos.actions.register('emails.delete2', () => saltos.emails.delete2());
+saltos.actions.register('emails.folder_empty', arg => saltos.emails.folder_empty(arg));
+saltos.actions.register('emails.signature', arg => saltos.emails.signature(arg));
+saltos.actions.register('emails.setter', arg => saltos.emails.setter(arg));

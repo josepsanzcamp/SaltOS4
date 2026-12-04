@@ -66,6 +66,10 @@ beforeAll(async () => {
     });
     await page.goto('http://127.0.0.1:8080/#/app/emails');
     await page.waitForFunction(() => document.getElementById('user'), timeout);
+    // The actions of the tester widgets are registered by the tester app
+    await page.evaluate(async () => {
+        await saltos.form.javascript({file: 'apps/tester/js/tester.min.js'});
+    });
 });
 
 /**
@@ -109,6 +113,7 @@ describe('Bootstrap', () => {
     test.each(cases)('$label', async ({mode, widget, field, label}) => {
         await page.evaluate(({mode, widget, field}) => {
             saltos.bootstrap.set_mode(mode);
+            saltos.actions.resolve(field);
             const obj = saltos.bootstrap.field(widget, field);
             const div = saltos.core.html('<div id="widget" style="width:600px; padding:1rem;" />');
             div.append(obj);

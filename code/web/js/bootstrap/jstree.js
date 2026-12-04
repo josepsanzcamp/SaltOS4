@@ -76,8 +76,7 @@ saltos.bootstrap.__field.jstree = field => {
             if (!val) {
                 return;
             }
-            if (typeof field.onclick === 'string') {
-                (new Function(field.onclick)).call(val);
+            if (field.onclick === '') {
                 return;
             }
             if (typeof field.onclick === 'function') {

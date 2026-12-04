@@ -377,6 +377,8 @@ function merge_data_actions($data, $actions)
             }
             unset($action['app']);
             unset($action['action']);
+            // The handler is defined in the layout, the rows only send the arg
+            unset($action['onclick']);
             $merge[$key2] = $action;
         }
         if (count($merge)) {

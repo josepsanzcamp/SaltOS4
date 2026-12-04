@@ -110,7 +110,7 @@ function __dashboard_helper()
 
     // Add the buttons
     foreach ($apps as $row) {
-        $xml = '<button id="button_{$code}" onclick="saltos.window.open(\'app/{$code}\')"
+        $xml = '<button id="button_{$code}" onclick="window.open" arg="app/{$code}"
             type="dashboard" label="{$name}" tooltip="{$description}"
             color="{$color}" x="{$x}" y="{$y}" w="{$w}" h="{$h}"/>';
         $xml = str_replace_assoc([
@@ -206,7 +206,7 @@ function __navbar_helper()
 
         // Add all items of the group
         foreach ($groups[$group] as $row) {
-            $xml = '<item label="{$name}" onclick="saltos.window.open(\'app/{$code}\')"/>';
+            $xml = '<item label="{$name}" onclick="window.open" arg="app/{$code}"/>';
             $xml = str_replace_assoc([
                 '{$code}' => $row['code'],
                 '{$name}' => T($row['name'], $row['code']),
