@@ -37,15 +37,15 @@
         <title eval="true">T('List') . ' - ' . T(app2name(get_data('route/app')))</title>
         <layout append="list">
             <row auto="true" type="toolbar" col_size="auto">
-                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
-                <button ifeval="check_user('certs', 'create')" onclick="saltos.common.create()" label="New" tooltip="To create a new register" icon="plus-lg" color="success"/>
+                <button onclick="filter" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
+                <button ifeval="check_user('certs', 'create')" onclick="create" label="New" tooltip="To create a new register" icon="plus-lg" color="success"/>
                 <div col_size="fill"/>
                 <hidden id="page" value="0"/>
-                <hidden id="order" value="id DESC" onchange="saltos.driver.search();"/>
+                <hidden id="order" value="id DESC" onchange="search"/>
                 <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
-                    onenter="document.getElementById('search_extra').value=this.value;saltos.driver.search()" onchange="document.getElementById('search_extra').value=this.value"/>
-                <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
-                <button onclick="saltos.driver.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
+                    onenter="copy_search" arg="search_extra" onchange="copy"/>
+                <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
+                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
             <row auto="true" type="form" col_size="12">
@@ -54,18 +54,18 @@
                         <name label="Certificate nicknames available" order="true"/>
                    </header>
                     <actions>
-                        <view app="certs" action="view" icon="search" tooltip="View" onclick="saltos.driver.open"/>
-                        <delete app="certs" action="delete" icon="trash" color="danger" tooltip="Delete" onclick="saltos.driver.delete"/>
+                        <view app="certs" action="view" icon="search" tooltip="View" onclick="open"/>
+                        <delete app="certs" action="delete" icon="trash" color="danger" tooltip="Delete" onclick="delete"/>
                     </actions>
                 </table>
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button id="more" onclick="saltos.driver.more()" label="Load more" tooltip="To load more registers to the list" icon="plus-lg"/>
+                <button id="more" onclick="more" label="Load more" tooltip="To load more registers to the list" icon="plus-lg"/>
             </row>
         </layout>
         <javascript>
-            <inline>saltos.driver.init('list')</inline>
+            <action arg="list">init</action>
         </javascript>
     </list>
 
@@ -116,12 +116,12 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.driver.insert()" label="Create" tooltip="To create the new register" icon="check-lg" color="success"/>
-                <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the new register creation" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="insert" label="Create" tooltip="To create the new register" icon="check-lg" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the new register creation" icon="x-lg" autoclose="true" color="danger"/>
             </row>
         </layout>
         <javascript>
-            <inline>saltos.driver.init('create')</inline>
+            <action arg="create">init</action>
         </javascript>
     </create>
 
@@ -138,7 +138,7 @@
         <cache>app/certs/view/cache</cache>
         <data require="apps/certs/php/certs.php" eval="true">__certs_view(get_data('route/id'))</data>
         <javascript>
-            <inline>saltos.driver.init('view')</inline>
+            <action arg="view">init</action>
         </javascript>
     </view>
 
@@ -155,9 +155,9 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.driver.delete()" color="danger" label="Delete" tooltip="To delete this register" icon="trash" ifeval="check_user(get_data('route/app'), 'delete')"/>
-                <button onclick="saltos.driver.close()" label="Close" tooltip="To close the detail of this register" icon="x-lg" autoclose="true"/>
-                <button onclick="saltos.driver.close(true)" col_type="none" accesskey="escape"/>
+                <button onclick="delete" color="danger" label="Delete" tooltip="To delete this register" icon="trash" ifeval="check_user(get_data('route/app'), 'delete')"/>
+                <button onclick="close" label="Close" tooltip="To close the detail of this register" icon="x-lg" autoclose="true"/>
+                <button onclick="close" arg="true" col_type="none" accesskey="escape"/>
             </row>
         </layout>
     </view>

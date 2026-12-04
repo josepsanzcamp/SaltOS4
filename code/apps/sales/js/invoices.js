@@ -255,3 +255,11 @@ saltos.invoices.onselect = type => {
     document.getElementById('lines').saltos.set_value(lines);
     saltos.invoices.onchange();
 };
+
+/**
+ * Actions
+ *
+ * These actions are the ones used by the layouts of this app
+ */
+saltos.actions.register('invoices.onchange', (arg, id, ...args) => saltos.invoices.onchange(...args));
+saltos.actions.register('invoices.onselect', arg => saltos.invoices.onselect(arg));

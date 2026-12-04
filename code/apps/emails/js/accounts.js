@@ -60,3 +60,10 @@ saltos.emails_accounts.test = server => {
         },
     });
 };
+
+/**
+ * Actions
+ *
+ * These actions are the ones used by the layouts of this app
+ */
+saltos.actions.register('emails_accounts.test', arg => saltos.emails_accounts.test(arg));

@@ -868,15 +868,14 @@ saltos.bootstrap.__label_combine = (field, old) => {
 /**
  * Onclick helper
  *
- * This function is a helper function that adds the onclick event listener to the obj
- * using the correct way to do it, to do it, checks the type of fn.
+ * This function is a helper function that adds the onclick event listener to the obj,
+ * the fn must be a function, a void string means that no event is added.
  *
  * @obj   => the object where you want to add the onclick event
  * @fn    => the function that must be executed when onclick
  */
 saltos.bootstrap.__onclick_helper = (obj, fn) => {
-    if (typeof fn === 'string') {
-        obj.addEventListener('click', new Function(fn));
+    if (fn === '') {
         return;
     }
     if (typeof fn === 'function') {
@@ -889,15 +888,14 @@ saltos.bootstrap.__onclick_helper = (obj, fn) => {
 /**
  * Onchange helper
  *
- * This function is a helper function that adds the onchange event listener to the obj
- * using the correct way to do it, to do it, checks the type of fn.
+ * This function is a helper function that adds the onchange event listener to the obj,
+ * the fn must be a function, a void string means that no event is added.
  *
  * @obj   => the object where you want to add the onchange event
  * @fn    => the function that must be executed when onchange
  */
 saltos.bootstrap.__onchange_helper = (obj, fn) => {
-    if (typeof fn === 'string') {
-        obj.addEventListener('change', new Function(fn));
+    if (fn === '') {
         return;
     }
     if (typeof fn === 'function') {
@@ -910,25 +908,24 @@ saltos.bootstrap.__onchange_helper = (obj, fn) => {
 /**
  * Onenter helper
  *
- * This function adds the event and detects the enter key in order to execute fn
+ * This function adds the event and detects the enter key in order to execute fn, the fn
+ * must be a function, a void string means that no event is added.
  *
  * @obj => the object that you want to enable the onenter feature
  * @fn  => the function executed when the onenter is raised
  */
 saltos.bootstrap.__onenter_helper = (obj, fn) => {
+    if (fn === '') {
+        return;
+    }
+    if (typeof fn !== 'function') {
+        throw new Error('Unknown onenter helper fn typeof ' + typeof fn);
+    }
     obj.addEventListener('keydown', event => {
         if (saltos.core.get_keycode(event) !== 13) {
             return;
         }
-        if (typeof fn === 'string') {
-            (new Function(fn)).call(obj);
-            return;
-        }
-        if (typeof fn === 'function') {
-            fn();
-            return;
-        }
-        throw new Error('Unknown onenter helper fn typeof ' + typeof fn);
+        fn();
     });
 };
 

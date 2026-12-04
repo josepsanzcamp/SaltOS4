@@ -148,3 +148,16 @@ saltos.tester.campo11 = () => {
 saltos.tester.campo23 = () => {
     window.open('https://www.saltos.org/portal/es/estadisticas');
 };
+
+/**
+ * Actions
+ *
+ * These actions are the ones used by the layouts of this app
+ */
+saltos.actions.register('tester.alert', arg => alert(arg));
+saltos.actions.register('tester.log', (arg, id, node) => console.log(node));
+saltos.actions.register('tester.campo8', () => saltos.tester.campo8());
+saltos.actions.register('tester.campo9', () => saltos.tester.campo9());
+saltos.actions.register('tester.campo10', () => saltos.tester.campo10());
+saltos.actions.register('tester.campo11', () => saltos.tester.campo11());
+saltos.actions.register('tester.campo23', () => saltos.tester.campo23());

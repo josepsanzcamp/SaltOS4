@@ -37,15 +37,15 @@
         <title>Users list</title>
         <layout append="list">
             <row auto="true" type="toolbar" col_size="auto">
-                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
-                <button ifeval="check_user('users', 'create')" onclick="saltos.common.create()" label="New user" tooltip="To create a new user" icon="plus-lg" color="success"/>
+                <button onclick="filter" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
+                <button ifeval="check_user('users', 'create')" onclick="create" label="New user" tooltip="To create a new user" icon="plus-lg" color="success"/>
                 <div col_size="fill"/>
                 <hidden id="page" value="0"/>
-                <hidden id="order" value="id DESC" onchange="saltos.driver.search();"/>
+                <hidden id="order" value="id DESC" onchange="search"/>
                 <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
-                    onenter="document.getElementById('search_extra').value=this.value;saltos.driver.search()" onchange="document.getElementById('search_extra').value=this.value"/>
-                <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
-                <button onclick="saltos.driver.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
+                    onenter="copy_search" arg="search_extra" onchange="copy"/>
+                <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
+                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
             <row auto="true" type="form" col_size="xs:12">
@@ -58,19 +58,19 @@
                         <active label="Active" type="boolean"/>
                     </header>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="saltos.driver.open"/>
-                        <edit icon="pencil" tooltip="Edit" onclick="saltos.driver.open"/>
-                        <delete icon="trash" color="danger" tooltip="Delete" onclick="saltos.driver.delete"/>
+                        <view icon="search" tooltip="View" onclick="open"/>
+                        <edit icon="pencil" tooltip="Edit" onclick="open"/>
+                        <delete icon="trash" color="danger" tooltip="Delete" onclick="delete"/>
                     </actions>
                 </table>
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button id="more" onclick="saltos.driver.more()" label="More users" tooltip="To see more users in the list" icon="plus-lg"/>
+                <button id="more" onclick="more" label="More users" tooltip="To see more users in the list" icon="plus-lg"/>
             </row>
         </layout>
         <javascript>
-            <inline>saltos.driver.init('list')</inline>
+            <action arg="list">init</action>
         </javascript>
     </list>
 
@@ -185,7 +185,7 @@
         <cache>app/users/create/cache</cache>
         <data><perms eval="true">xmlfile2array('apps/users/xml/users.xml')['_perms']</perms></data>
         <javascript>
-            <inline>saltos.driver.init('create')</inline>
+            <action arg="create">init</action>
         </javascript>
     </create>
 
@@ -200,8 +200,8 @@
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.driver.insert()" label="Create" tooltip="To create the new user" icon="check-lg" color="success"/>
-                <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the new user" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="insert" label="Create" tooltip="To create the new user" icon="check-lg" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the new user" icon="x-lg" autoclose="true" color="danger"/>
             </row>
         </layout>
     </create>
@@ -230,9 +230,9 @@
         <data><allfiles eval="true">xmlfile2array('apps/common/xml/files.xml')['_data']</allfiles></data>
         <data><allnotes eval="true">xmlfile2array('apps/common/xml/notes.xml')['_data']</allnotes></data>
         <javascript>
-            <inline>saltos.driver.init('view')</inline>
-            <inline>saltos.common.allfiles()</inline>
-            <inline>saltos.common.allnotes()</inline>
+            <action arg="view">init</action>
+            <action>allfiles</action>
+            <action>allnotes</action>
         </javascript>
     </view>
 
@@ -248,15 +248,15 @@
             <row auto="true" type="buttons" col_size="auto">
                 <dropdown label="Info" icon="file-text" tooltip="Information of this register" ifeval="check_user(get_data('route/app'), 'info')">
                     <menu>
-                        <button onclick="saltos.common.version()" label="History" tooltip="To see the history of the changes" icon="file-text" ifeval="app2version(get_data('route/app'))"/>
-                        <button onclick="saltos.common.log()" label="Log" tooltip="To see the history of the changes" icon="file-text" ifeval="app2log(get_data('route/app'))"/>
+                        <button onclick="version" label="History" tooltip="To see the history of the changes" icon="file-text" ifeval="app2version(get_data('route/app'))"/>
+                        <button onclick="log" label="Log" tooltip="To see the history of the changes" icon="file-text" ifeval="app2log(get_data('route/app'))"/>
                     </menu>
                 </dropdown>
                 <div col_size="fill"/>
-                <button onclick="saltos.common.edit()" label="Edit" tooltip="To modify this user" icon="pencil"/>
-                <button onclick="saltos.driver.delete()" color="danger" label="Delete" tooltip="To delete this user" icon="trash"/>
-                <button onclick="saltos.driver.close()" label="Close" tooltip="To close this window" icon="x-lg" autoclose="true"/>
-                <button onclick="saltos.driver.close(true)" col_type="none" accesskey="escape"/>
+                <button onclick="edit" label="Edit" tooltip="To modify this user" icon="pencil"/>
+                <button onclick="delete" color="danger" label="Delete" tooltip="To delete this user" icon="trash"/>
+                <button onclick="close" label="Close" tooltip="To close this window" icon="x-lg" autoclose="true"/>
+                <button onclick="close" arg="true" col_type="none" accesskey="escape"/>
             </row>
         </layout>
     </view>
@@ -275,9 +275,9 @@
         <data><allfiles eval="true">xmlfile2array('apps/common/xml/files.xml')['_data']</allfiles></data>
         <data><allnotes eval="true">xmlfile2array('apps/common/xml/notes.xml')['_data']</allnotes></data>
         <javascript>
-            <inline>saltos.driver.init('edit')</inline>
-            <inline>saltos.common.allfiles()</inline>
-            <inline>saltos.common.allnotes()</inline>
+            <action arg="edit">init</action>
+            <action>allfiles</action>
+            <action>allnotes</action>
         </javascript>
     </edit>
 
@@ -292,8 +292,8 @@
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.driver.update()" label="Save" tooltip="To save the user changes" icon="check-lg" color="success"/>
-                <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the user modification" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="update" label="Save" tooltip="To save the user changes" icon="check-lg" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the user modification" icon="x-lg" autoclose="true" color="danger"/>
             </row>
         </layout>
     </edit>

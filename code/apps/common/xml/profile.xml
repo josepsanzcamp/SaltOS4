@@ -20,9 +20,12 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <gettext eval="true">T()</gettext>
         <title append="panel">Profile</title>
+        <javascript>
+            <file eval="true">file_with_hash(file_with_min('apps/common/js/profile.js'))</file>
+        </javascript>
         <layout append="panel">
             <row auto="true" type="form" col_size="12">
-                <select id="color_mode" label="Color mode" onchange="saltos.render.set_mode(this.value)">
+                <select id="color_mode" label="Color mode" onchange="render.set_mode">
                     <rows>
                         <row label="Auto" value="auto"/>
                         <row label="Light" value="light"/>
@@ -30,29 +33,28 @@
                     </rows>
                 </select>
                 <div id="color_theme"/>
-                <select id="lang" label="Language" onchange="saltos.gettext.set(this.value);window.location.reload()">
+                <select id="lang" label="Language" onchange="gettext.set">
                     <rows eval="true">xmlfile2array('xml/locale.xml')['rows']</rows>
                 </select>
             </row>
             <row auto="true" type="toolbar" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.common.profile()" label="Close" tooltip="Close this screen" icon="x-lg"/>
+                <button onclick="profile" label="Close" tooltip="Close this screen" icon="x-lg"/>
             </row>
             <hr/>
             <row auto="true" type="form" col_size="12">
-                <password id="oldpass" label="Old password" required="true" onenter="document.getElementById('newpass').focus()" autocomplete="false"/>
-                <password id="newpass" label="New password" required="true" onenter="document.getElementById('renewpass').focus()" autocomplete="false"/>
-                <password id="renewpass" label="Retype password" required="true" onenter="saltos.dashboard.authupdate()" autocomplete="false"/>
+                <password id="oldpass" label="Old password" required="true" onenter="focus" arg="newpass" autocomplete="false"/>
+                <password id="newpass" label="New password" required="true" onenter="focus" arg="renewpass" autocomplete="false"/>
+                <password id="renewpass" label="Retype password" required="true" onenter="profile.authupdate" autocomplete="false"/>
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.profile.authupdate()" label="Update" tooltip="Update the password" icon="check-lg"/>
-                <button onclick="saltos.common.profile()" label="Close" tooltip="Close this screen" icon="x-lg"/>
+                <button onclick="profile.authupdate" label="Update" tooltip="Update the password" icon="check-lg"/>
+                <button onclick="profile" label="Close" tooltip="Close this screen" icon="x-lg"/>
             </row>
         </layout>
         <javascript>
-            <file eval="true">file_with_hash(file_with_min('apps/common/js/profile.js'))</file>
-            <inline>saltos.profile.init()</inline>
+            <action>profile.init</action>
         </javascript>
     </profile>
 </root>

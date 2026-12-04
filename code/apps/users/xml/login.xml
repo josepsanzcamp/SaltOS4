@@ -21,6 +21,9 @@
         <gettext eval="true">T()</gettext>
         <title>Login form</title>
         <screen>clear</screen>
+        <javascript>
+            <file eval="true">file_with_hash(file_with_min('apps/users/js/login.js'))</file>
+        </javascript>
         <layout>
             <div id="screen" type="login">
                 <container id="login-box" auto="true" type="login" col_type="login">
@@ -29,9 +32,9 @@
                         <onclick eval="true">get_config('brand/onclick')</onclick>
                     </image>
                     <label type="login-title" label="Please login"/>
-                    <text id="user" label="Username" required="true" autofocus="true" rounded="pill" onenter="document.getElementById('pass').focus()"/>
-                    <password id="pass" label="Password" required="true" rounded="pill" onenter="saltos.login.authenticate()"/>
-                    <button type="login" onclick="saltos.login.authenticate()" label="Login" icon="box-arrow-in-right" col_type="login-button"/>
+                    <text id="user" label="Username" required="true" autofocus="true" rounded="pill" onenter="focus" arg="pass"/>
+                    <password id="pass" label="Password" required="true" rounded="pill" onenter="login.authenticate"/>
+                    <button type="login" onclick="login.authenticate" label="Login" icon="box-arrow-in-right" col_type="login-button"/>
                 </container>
                 <container id="renew-box" auto="true" type="login none" col_type="login">
                     <image col_type="login-image" color="none" type="login" shadow="none" rounded="top">
@@ -40,25 +43,14 @@
                     </image>
                     <label type="login-title" label="Password expired"/>
                     <label type="login-text" label="Your password has expired, please set a new one to continue"/>
-                    <password id="newpass" label="New password" rounded="pill" onenter="document.getElementById('renewpass').focus()" autocomplete="false"/>
-                    <password id="renewpass" label="Retype password" rounded="pill" onenter="saltos.login.renew()" autocomplete="false"/>
-                    <button type="login" onclick="saltos.login.renew()" label="Set new password" icon="check-lg" col_type="login-button"/>
+                    <password id="newpass" label="New password" rounded="pill" onenter="focus" arg="renewpass" autocomplete="false"/>
+                    <password id="renewpass" label="Retype password" rounded="pill" onenter="login.renew" autocomplete="false"/>
+                    <button type="login" onclick="login.renew" label="Set new password" icon="check-lg" col_type="login-button"/>
                 </container>
             </div>
         </layout>
         <javascript>
-            <file eval="true">file_with_hash(file_with_min('apps/users/js/login.js'))</file>
-            <inline>(() => {
-                const params = new URLSearchParams(window.location.search);
-                document.getElementById('user').value = params.get('user') ?? '';
-                document.getElementById('pass').value = params.get('pass') ?? '';
-            })()</inline>
-            <inline>(() => {
-                // Only the about panel can be restored without a valid token
-                if (saltos.hash.get(true).params.panel === 'about') {
-                    saltos.common.__panel_restore('about');
-                }
-            })()</inline>
+            <action>login.init</action>
         </javascript>
     </main>
 </root>

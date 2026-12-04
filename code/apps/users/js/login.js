@@ -29,6 +29,21 @@
 saltos.login = {};
 
 /**
+ * Init login function
+ *
+ * This function fills the user and pass fields using the params of the url, and restores the
+ * about panel, the only panel that can be restored without a valid token
+ */
+saltos.login.init = () => {
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('user').value = params.get('user') || '';
+    document.getElementById('pass').value = params.get('pass') || '';
+    if (saltos.hash.get(true).params.panel === 'about') {
+        saltos.common.__panel_restore('about');
+    }
+};
+
+/**
  * Authenticate login function
  *
  * This function tries to authenticate the user using the user and pass fields of the form, to do
@@ -88,3 +103,12 @@ saltos.login.renew = async () => {
     }
     saltos.window.send('saltos.app.login');
 };
+
+/**
+ * Actions
+ *
+ * These actions are the ones used by the layouts of this app
+ */
+saltos.actions.register('login.init', () => saltos.login.init());
+saltos.actions.register('login.authenticate', () => saltos.login.authenticate());
+saltos.actions.register('login.renew', () => saltos.login.renew());

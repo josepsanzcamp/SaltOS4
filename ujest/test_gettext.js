@@ -147,8 +147,8 @@ test('saltos.gettext.render.field', () => {
             'field2': {label: 'text2'},
         },
         actions: {
-            'view': {label: 'text3', tooltip: 'text4', onclick: 'fn'},
-            'edit': {label: 'text5', tooltip: 'text6', onclick: 'fn'},
+            'view': {label: 'text3', tooltip: 'text4', onclick: () => {}},
+            'edit': {label: 'text5', tooltip: 'text6', onclick: () => {}},
         },
         data: [
             {id: 1, name: 'josep', surname: 'sanz', actions: {view: {arg: 'app/x/view/1'}}},

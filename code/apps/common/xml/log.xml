@@ -30,11 +30,11 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.driver.close()" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
             </row>
         </layout>
         <javascript>
-            <inline>saltos.driver.init('view')</inline>
+            <action arg="view">init</action>
         </javascript>
     </view>
 </root>

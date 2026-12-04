@@ -189,6 +189,7 @@ saltos.form.layout = (layout, return_as_array) => {
             if (attr.id === '') {
                 attr.id = saltos.core.uniqid();
             }
+            saltos.actions.resolve(attr);
             saltos.form.__form.fields.push(attr);
             const obj = saltos.gettext.render.field(key, attr);
             arr.push(obj);
@@ -468,19 +469,24 @@ saltos.form.__javascript = {};
 /**
  * Form javascript helper
  *
- * This function allow to specify scripts, you can use the inline of file key to specify
- * what kind of usage do you want to do.
+ * This function allow to load the javascript files using the file key, and to execute the
+ * registered actions using the action key with the arg attribute as argument.
  *
- * @data => the object that contains the javascript requirements (can be file or inline)
+ * @data => the object that contains the javascript requirements (can be file or action)
  */
 saltos.form.javascript = async data => {
     for (let key in data) {
         const val = data[key];
         key = saltos.core.fix_key(key);
-        if (key === 'inline') {
-            const script = document.createElement('script');
-            script.innerHTML = val;
-            document.head.append(script);
+        if (!['action', 'file'].includes(key)) {
+            throw new Error(`Javascript ${key} not found`);
+        }
+        if (key === 'action') {
+            if (saltos.core.is_attr_value(val)) {
+                saltos.actions.run(val.value, val['#attr'].arg);
+            } else {
+                saltos.actions.run(val);
+            }
         }
         if (key === 'file') {
             if (val in saltos.form.__javascript) {
@@ -607,6 +613,9 @@ saltos.form.navbar = navbar => {
     if (document.getElementById(navbar.id)) {
         return;
     }
+    if (typeof navbar.brand === 'object') {
+        saltos.actions.resolve(navbar.brand);
+    }
     if ('items' in navbar) {
         for (const key in navbar.items) {
             let val = navbar.items[key];
@@ -635,6 +644,7 @@ saltos.form.navbar = navbar => {
                         }
                     } // Here the temp const disapear!!!
                     // Continue
+                    saltos.actions.resolve(val2['#attr']);
                     if (typeof val2.value === 'string') {
                         menu.push(val2['#attr']);
                     } else if ('menu' in val2.value) {
@@ -652,6 +662,7 @@ saltos.form.navbar = navbar => {
                                 }
                             }
                             // Continue
+                            saltos.actions.resolve(val3['#attr']);
                             menu2.push(val3['#attr']);
                         }
                         menu.push({

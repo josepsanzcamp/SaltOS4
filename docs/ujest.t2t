@@ -1,5 +1,5 @@
 Jest Test Documentation
-SaltOS 4.2 r2830
+SaltOS 4.2 r2831
 December 2026
 
 
@@ -949,15 +949,6 @@ test('saltos.core.is_number', ()
 ```
 
 This function performs the test of the is_number function
-
-
-+++saltos.core.is_function+++
-
-```
-test('saltos.core.is_function', ()
-```
-
-This function performs the test of the is_function function
 
 
 +++Core Module Tests+++

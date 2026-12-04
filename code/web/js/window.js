@@ -76,12 +76,12 @@ saltos.window.listeners = {};
  *
  * @name => the name of the event that you want to suscribe
  * @fn   => callback executed when event named is triggered
+ * @id   => optional id of the listener, by default the md5 of the code of the callback
  */
-saltos.window.set_listener = (name, fn) => {
+saltos.window.set_listener = (name, fn, id = md5(fn.toString())) => {
     if (!(name in saltos.window.listeners)) {
         saltos.window.listeners[name] = {};
     }
-    const id = md5(fn.toString());
     saltos.window.listeners[name][id] = fn;
 };
 
@@ -92,12 +92,12 @@ saltos.window.set_listener = (name, fn) => {
  *
  * @name => the name of the event that you want to unsuscribe
  * @fn   => callback executed when event named is triggered
+ * @id   => optional id of the listener, by default the md5 of the code of the callback
  */
-saltos.window.unset_listener = (name, fn) => {
+saltos.window.unset_listener = (name, fn, id = md5(fn.toString())) => {
     if (!(name in saltos.window.listeners)) {
         return;
     }
-    const id = md5(fn.toString());
     delete saltos.window.listeners[name][id];
     if (!Object.keys(saltos.window.listeners[name]).length) {
         delete saltos.window.listeners[name];

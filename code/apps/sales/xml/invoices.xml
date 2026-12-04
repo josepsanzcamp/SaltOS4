@@ -40,21 +40,21 @@
         <title eval="true">T('List') . ' - ' . T(app2name(get_data('route/app')))</title>
         <layout append="list">
             <row auto="true" type="toolbar" col_size="auto">
-                <button onclick="saltos.common.filter()" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
-                <button onclick="saltos.common.create()" label="New" tooltip="To create a new register" icon="plus-lg" color="success" ifeval="check_user(get_data('route/app'), 'create')"/>
+                <button onclick="filter" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
+                <button onclick="create" label="New" tooltip="To create a new register" icon="plus-lg" color="success" ifeval="check_user(get_data('route/app'), 'create')"/>
                 <div col_size="fill"/>
                 <hidden id="page" value="0"/>
-                <hidden id="order" value="id DESC" onchange="saltos.driver.search();"/>
+                <hidden id="order" value="id DESC" onchange="search"/>
                 <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
-                    onenter="document.getElementById('search_extra').value=this.value;saltos.driver.search()" onchange="document.getElementById('search_extra').value=this.value"/>
-                <button onclick="saltos.driver.search()" label="Search" tooltip="To search in all contents" icon="search"/>
+                    onenter="copy_search" arg="search_extra" onchange="copy"/>
+                <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
                 <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options">
                     <menu>
-                        <button label="View" tooltip="To see the invoice" icon="search" onclick="saltos.common.viewpdf_checkbox()"/>
-                        <button label="Download" tooltip="To download the invoice" icon="save" onclick="saltos.common.download_checkbox()"/>
+                        <button label="View" tooltip="To see the invoice" icon="search" onclick="viewpdf_checkbox"/>
+                        <button label="Download" tooltip="To download the invoice" icon="save" onclick="download_checkbox"/>
                     </menu>
                 </dropdown>
-                <button onclick="saltos.driver.reset()" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
+                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
             <row auto="true" type="form" col_size="12">
@@ -69,19 +69,19 @@
                         <is_paid label="Paid" type="boolean" align="center"/>
                     </header>
                     <actions>
-                        <view label="View" icon="search" tooltip="To view the register" onclick="saltos.driver.open"/>
-                        <edit label="Edit" icon="pencil" tooltip="To edit the register" onclick="saltos.driver.open"/>
-                        <delete label="Delete" icon="trash" color="danger" tooltip="To delete the register" onclick="saltos.driver.delete"/>
+                        <view label="View" icon="search" tooltip="To view the register" onclick="open"/>
+                        <edit label="Edit" icon="pencil" tooltip="To edit the register" onclick="open"/>
+                        <delete label="Delete" icon="trash" color="danger" tooltip="To delete the register" onclick="delete"/>
                     </actions>
                 </table>
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button id="more" onclick="saltos.driver.more()" label="Load more" tooltip="To load more registers to the list" icon="plus-lg"/>
+                <button id="more" onclick="more" label="Load more" tooltip="To load more registers to the list" icon="plus-lg"/>
             </row>
         </layout>
         <javascript>
-            <inline>saltos.driver.init('list')</inline>
+            <action arg="list">init</action>
         </javascript>
     </list>
 
@@ -157,11 +157,11 @@
 
         <textarea id="description" label="Notes" height="5em" col_size="12"/>
 
-        <select id="tax_document" label="Tax" col_size="3" onchange="saltos.invoices.onselect('tax')" require="apps/sales/php/taxes.php" ifeval="get_taxes_modes()['tax'] === 1">
+        <select id="tax_document" label="Tax" col_size="3" onchange="invoices.onselect" arg="tax" require="apps/sales/php/taxes.php" ifeval="get_taxes_modes()['tax'] === 1">
             <rows eval="true">get_taxes_rows('tax')</rows>
             <value eval="true">get_taxes_default('tax')</value>
         </select>
-        <select id="withholding_document" label="Withholding" col_size="3" onchange="saltos.invoices.onselect('withholding')" require="apps/sales/php/taxes.php" ifeval="get_taxes_modes()['withholding'] === 1">
+        <select id="withholding_document" label="Withholding" col_size="3" onchange="invoices.onselect" arg="withholding" require="apps/sales/php/taxes.php" ifeval="get_taxes_modes()['withholding'] === 1">
             <rows eval="true">get_taxes_rows('withholding')</rows>
             <value eval="true">get_taxes_default('withholding')</value>
         </select>
@@ -191,7 +191,7 @@
                 'align' => 'right',
                 'readOnly' => true,
             ]]</columns>
-            <onchange>saltos.invoices.onchange</onchange>
+            <onchange>invoices.onchange</onchange>
         </jspreadsheet>
 
         <jspreadsheet id="taxes" label="Taxes" col_size="6" rowHeaders="false" numcols="4" numrows="1" fitWidth="true" require="apps/sales/php/taxes.php" ifeval="array_sum(get_taxes_modes())">
@@ -288,12 +288,12 @@
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.driver.insert()" label="Create" tooltip="To create the new register" icon="check-lg" color="success"/>
-                <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the new register creation" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="insert" label="Create" tooltip="To create the new register" icon="check-lg" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the new register creation" icon="x-lg" autoclose="true" color="danger"/>
             </row>
         </layout>
         <javascript>
-            <inline>saltos.driver.init('create')</inline>
+            <action arg="create">init</action>
         </javascript>
     </create>
 
@@ -313,9 +313,9 @@
         <data><allfiles eval="true">xmlfile2array('apps/common/xml/files.xml')['_data']</allfiles></data>
         <data><allnotes eval="true">xmlfile2array('apps/common/xml/notes.xml')['_data']</allnotes></data>
         <javascript>
-            <inline>saltos.driver.init('view')</inline>
-            <inline>saltos.common.allfiles()</inline>
-            <inline>saltos.common.allnotes()</inline>
+            <action arg="view">init</action>
+            <action>allfiles</action>
+            <action>allnotes</action>
         </javascript>
     </view>
 
@@ -331,21 +331,21 @@
             <row auto="true" type="buttons" col_size="auto">
                 <dropdown label="Info" icon="file-text" tooltip="Information of this register" ifeval="check_user(get_data('route/app'), 'info')">
                     <menu>
-                        <button onclick="saltos.common.version()" label="History" tooltip="To see the history of the changes" icon="file-text" ifeval="app2version(get_data('route/app'))"/>
-                        <button onclick="saltos.common.log()" label="Log" tooltip="To see the history of the changes" icon="file-text" ifeval="app2log(get_data('route/app'))"/>
+                        <button onclick="version" label="History" tooltip="To see the history of the changes" icon="file-text" ifeval="app2version(get_data('route/app'))"/>
+                        <button onclick="log" label="Log" tooltip="To see the history of the changes" icon="file-text" ifeval="app2log(get_data('route/app'))"/>
                     </menu>
                 </dropdown>
                 <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options">
                     <menu>
-                        <button onclick="saltos.common.viewpdf()" label="View" tooltip="To see the invoice" icon="search"/>
-                        <button onclick="saltos.common.download()" label="Download" tooltip="To download the invoice" icon="save"/>
+                        <button onclick="viewpdf" label="View" tooltip="To see the invoice" icon="search"/>
+                        <button onclick="download" label="Download" tooltip="To download the invoice" icon="save"/>
                     </menu>
                 </dropdown>
                 <div col_size="fill"/>
-                <button onclick="saltos.common.edit()" label="Edit" tooltip="To edit this register" icon="pencil" ifeval="check_user(get_data('route/app'), 'edit')"/>
-                <button onclick="saltos.driver.delete()" color="danger" label="Delete" tooltip="To delete this register" icon="trash" ifeval="check_user(get_data('route/app'), 'delete')"/>
-                <button onclick="saltos.driver.close()" label="Close" tooltip="To close the detail of this register" icon="x-lg" autoclose="true"/>
-                <button onclick="saltos.driver.close(true)" col_type="none" accesskey="escape"/>
+                <button onclick="edit" label="Edit" tooltip="To edit this register" icon="pencil" ifeval="check_user(get_data('route/app'), 'edit')"/>
+                <button onclick="delete" color="danger" label="Delete" tooltip="To delete this register" icon="trash" ifeval="check_user(get_data('route/app'), 'delete')"/>
+                <button onclick="close" label="Close" tooltip="To close the detail of this register" icon="x-lg" autoclose="true"/>
+                <button onclick="close" arg="true" col_type="none" accesskey="escape"/>
             </row>
         </layout>
     </view>
@@ -363,9 +363,9 @@
         <data><allfiles eval="true">xmlfile2array('apps/common/xml/files.xml')['_data']</allfiles></data>
         <data><allnotes eval="true">xmlfile2array('apps/common/xml/notes.xml')['_data']</allnotes></data>
         <javascript>
-            <inline>saltos.driver.init('edit')</inline>
-            <inline>saltos.common.allfiles()</inline>
-            <inline>saltos.common.allnotes()</inline>
+            <action arg="edit">init</action>
+            <action>allfiles</action>
+            <action>allnotes</action>
         </javascript>
     </edit>
 
@@ -380,8 +380,8 @@
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="saltos.driver.update()" label="Save" tooltip="To save the changes of this register" icon="check-lg" color="success"/>
-                <button onclick="saltos.driver.cancel()" label="Cancel" tooltip="To cancel the register modification" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="update" label="Save" tooltip="To save the changes of this register" icon="check-lg" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the register modification" icon="x-lg" autoclose="true" color="danger"/>
             </row>
         </layout>
     </edit>
@@ -414,7 +414,7 @@
                     <is_paid label="Paid" type="boolean" align="center"/>
                 </header>
                 <actions>
-                    <view icon="search" tooltip="To view the register" onclick="saltos.driver.open"/>
+                    <view icon="search" tooltip="To view the register" onclick="open"/>
                 </actions>
                 <data require="php/lib/log.php" eval="true">merge_data_actions(
                     make_log_bypass(get_data('route/app'), get_data('route/node'), execute_query_array("
@@ -432,15 +432,7 @@
             </table>
         </layout>
         <javascript>
-            <inline>
-                saltos.window.set_listener('saltos.invoices.update', event => {
-                    saltos.form.__widget_helper({
-                        id: 'last_n_invoices',
-                        source: 'app/invoices/widget/last_n_invoices',
-                    });
-                    saltos.favicon.run();
-                });
-            </inline>
+            <action arg="app/invoices/widget/last_n_invoices">widget_update</action>
         </javascript>
     </widget>
 
@@ -453,15 +445,7 @@
             </echarts>
         </layout>
         <javascript>
-            <inline>
-                saltos.window.set_listener('saltos.invoices.update', event => {
-                    saltos.form.__widget_helper({
-                        id: 'invoice_total_by_day',
-                        source: 'app/invoices/widget/invoice_total_by_day',
-                    });
-                    saltos.favicon.run();
-                });
-            </inline>
+            <action arg="app/invoices/widget/invoice_total_by_day">widget_update</action>
         </javascript>
     </widget>
 
@@ -474,15 +458,7 @@
             </echarts>
         </layout>
         <javascript>
-            <inline>
-                saltos.window.set_listener('saltos.invoices.update', event => {
-                    saltos.form.__widget_helper({
-                        id: 'invoice_avg_by_day',
-                        source: 'app/invoices/widget/invoice_avg_by_day',
-                    });
-                    saltos.favicon.run();
-                });
-            </inline>
+            <action arg="app/invoices/widget/invoice_avg_by_day">widget_update</action>
         </javascript>
     </widget>
 
@@ -495,15 +471,7 @@
             </echarts>
         </layout>
         <javascript>
-            <inline>
-                saltos.window.set_listener('saltos.invoices.update', event => {
-                    saltos.form.__widget_helper({
-                        id: 'top5_customers_by_total',
-                        source: 'app/invoices/widget/top5_customers_by_total',
-                    });
-                    saltos.favicon.run();
-                });
-            </inline>
+            <action arg="app/invoices/widget/top5_customers_by_total">widget_update</action>
         </javascript>
     </widget>
 
@@ -516,15 +484,7 @@
             </echarts>
         </layout>
         <javascript>
-            <inline>
-                saltos.window.set_listener('saltos.invoices.update', event => {
-                    saltos.form.__widget_helper({
-                        id: 'invoice_paid_vs_pending',
-                        source: 'app/invoices/widget/invoice_paid_vs_pending',
-                    });
-                    saltos.favicon.run();
-                });
-            </inline>
+            <action arg="app/invoices/widget/invoice_paid_vs_pending">widget_update</action>
         </javascript>
     </widget>
 
@@ -537,15 +497,7 @@
             </echarts>
         </layout>
         <javascript>
-            <inline>
-                saltos.window.set_listener('saltos.invoices.update', event => {
-                    saltos.form.__widget_helper({
-                        id: 'invoice_avg_days_to_pay',
-                        source: 'app/invoices/widget/invoice_avg_days_to_pay',
-                    });
-                    saltos.favicon.run();
-                });
-            </inline>
+            <action arg="app/invoices/widget/invoice_avg_days_to_pay">widget_update</action>
         </javascript>
     </widget>
 
@@ -558,15 +510,7 @@
             </echarts>
         </layout>
         <javascript>
-            <inline>
-                saltos.window.set_listener('saltos.invoices.update', event => {
-                    saltos.form.__widget_helper({
-                        id: 'invoice_open_vs_closed',
-                        source: 'app/invoices/widget/invoice_open_vs_closed',
-                    });
-                    saltos.favicon.run();
-                });
-            </inline>
+            <action arg="app/invoices/widget/invoice_open_vs_closed">widget_update</action>
         </javascript>
     </widget>
 </root>

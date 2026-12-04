@@ -25,7 +25,7 @@
         <javascript>
             <file eval="true">file_with_hash('apps/dashboard/lib/gridstack/gridstack-all.min.js')</file>
             <file eval="true">file_with_hash(file_with_min('apps/dashboard/js/dashboard.js'))</file>
-            <inline>saltos.driver.init('main')</inline>
+            <action arg="main">init</action>
         </javascript>
         <style>
             <file eval="true">file_with_hash('apps/dashboard/lib/gridstack/gridstack.min.css')</file>

@@ -24,7 +24,7 @@
                 <note>Note</note>
             </header>
             <actions ifeval="get_data('route/node') == 'edit'">
-                <delete icon="trash" tooltip="Delete note" onclick="saltos.common.delete"/>
+                <delete icon="trash" tooltip="Delete note" onclick="remove"/>
             </actions>
         </table>
         <textarea id="addnotes" label="New note" height="5em" col_size="xs:12" require="php/lib/notes.php" ifeval="check_notes_new(get_data('route/app'), get_data('route/node'))"/>

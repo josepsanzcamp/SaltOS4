@@ -1,5 +1,5 @@
 Devel Documentation
-SaltOS 4.2 r2830
+SaltOS 4.2 r2831
 December 2026
 
 
@@ -1800,6 +1800,68 @@ When the user closes a category shown as a dialog, the render clicks the element
 If the window is not wide enough for the screens with more than one column (less than 1200 pixels in the current render), the render automatically uses type1, regardless of the layout configured by the app. This improves usability on mobile devices by simplifying the workflow and avoiding cluttered interfaces.
 
 
+++Actions of the Screens++
+
+The events of the widgets (`onclick`, `onchange`, `onenter`, and the `onload` and `onselection` of the jspreadsheet) never contain JavaScript code. They contain the name of an action registered in the `saltos.actions` object (web/js/actions.js). The optional `arg` attribute is the argument of the action, and it is shared by all the events of the node.
+
+```
+<button onclick="search" label="Search"/>
+<button onclick="close" arg="true" accesskey="escape"/>
+<text id="search" onenter="copy_search" onchange="copy" arg="search_extra"/>
+```
+
+When the screen is created, `saltos.actions.resolve` replaces each name by a function, so the render only receives functions. An unknown name throws an error when the screen is created.
+
+
++++Registering actions+++
+
+The core actions are registered in web/js/actions.js: the driver and common actions without prefix (`search`, `reset`, `more`, `open`, `insert`, `update`, `delete`, `cancel`, `close`, `filter`, `create`, `edit`, `init`...), and the field actions `copy`, `copy_search`, `focus`, `uncheck` and `disable`, where the `arg` is the id of the target field. Each app registers its own actions at the end of its JavaScript file, using the name of the app as prefix:
+
+```
+saltos.actions.register('emails.reply', () => saltos.emails.reply());
+saltos.actions.register('emails.setter', arg => saltos.emails.setter(arg));
+```
+
+The function of the action receives `(arg, id, ...args)`:
+
+- `arg`: the `arg` attribute of the node.
+- `id`: the id of the field that contains the event, used instead of `this`, for example to read its value.
+- `args`: the arguments sent by the widget when the event is raised, as the event of the browser, the node of the jstree, or the instance, cell, x, y and value of the jspreadsheet.
+
+The rules are:
+
+- The JavaScript file of the app must be loaded before the layout that uses its actions, in the `<main>` node or in a `<javascript>` node before the `<layout>`.
+- Each event executes one action. When an event needs several steps, a new action is registered with all of them, as `copy_search`.
+- When an action needs several values, it receives them in the `arg` and parses it, as `widget_update`.
+
+
++++Actions of the rows+++
+
+The `actions` of the tables and lists use the names of the actions too, and the `arg` of each row is sent by the backend in the data. The `merge_data_actions` function adds the `arg` and removes the `onclick`, because the handler is defined only in the layout.
+
+```
+<actions>
+    <view onclick="open"/>
+    <delete onclick="delete"/>
+</actions>
+```
+
+The items of a list are clickable only when the list uses `clickable="true"`, and then the click executes the first action of the item.
+
+
++++Actions of the javascript node+++
+
+The `<javascript>` node loads files using `<file>` and executes actions using `<action>`, in the same order, with the `arg` attribute as argument. Any other node, as the old `<inline>`, throws an error.
+
+```
+<javascript>
+    <action arg="view">init</action>
+    <action>allfiles</action>
+    <action>allnotes</action>
+</javascript>
+```
+
+
 ++Render Interface++
 
 The specification of the screens (XML, YAML and PHP of the apps) and the frontend code (form.js, app.js, driver.js, common.js and the JavaScript of the apps) never use the classes or the DOM structure of Bootstrap. Everything goes through the render using the `saltos.render` object, and the translations of the arguments go through the `saltos.gettext.render` overloads. This section is the dictionary of everything that the rest of the system asks to the render, and it is the contract that another render must implement to replace the current one.
@@ -1816,6 +1878,7 @@ The complete list of widgets and their arguments is in the web documentation (we
 | `shadow` | (void) for the default shadow, `none` |
 | `rounded` | (void) for the default corners of each widget, `pill`, `top` |
 | `class`, `style` | Not allowed, an error is thrown if they are found |
+| `onclick`, `onchange`, `onenter`, `onload`, `onselection` | Functions, a void string means no event, the render never evaluates code |
 
 The layout attributes `type`, `size`, `row_type`, `col_size` and `col_type` are explained in the previous section.
 

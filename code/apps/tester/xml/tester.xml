@@ -26,24 +26,24 @@
             <brand eval="true">get_config('brand')</brand>
             <items>
                 <menu type="left">
-                    <item label="Dashboard" onclick="saltos.window.open('app/dashboard')"/>
+                    <item label="Dashboard" onclick="window.open" arg="app/dashboard"/>
                     <item label="Applications">
                         <menu require="apps/dashboard/php/dashboard.php" eval="true">__navbar_helper()</menu>
                     </item>
-                    <item label="Enable" onclick="saltos.app.form_disabled(false)"/>
-                    <item label="Disable" onclick="saltos.app.form_disabled(true)"/>
-                    <item label="Auto" onclick="saltos.render.set_mode('auto')"/>
-                    <item label="Light" onclick="saltos.render.set_mode('light')"/>
-                    <item label="Dark" onclick="saltos.render.set_mode('dark')"/>
+                    <item label="Enable" onclick="app.form_disabled" arg="false"/>
+                    <item label="Disable" onclick="app.form_disabled" arg="true"/>
+                    <item label="Auto" onclick="render.set_mode" arg="auto"/>
+                    <item label="Light" onclick="render.set_mode" arg="light"/>
+                    <item label="Dark" onclick="render.set_mode" arg="dark"/>
                 </menu>
                 <menu type="right">
                     <item id="username" dropdown_menu_end="true" icon="person">
                         <label eval="true">execute_query('SELECT name FROM tbl_users WHERE id = ?', [current_user()])</label>
                         <menu>
-                            <item label="Profile" onclick="saltos.common.profile()"/>
-                            <item label="Help" onclick="saltos.common.help()"/>
-                            <item label="About" onclick="saltos.common.about()"/>
-                            <item label="Logout" onclick="saltos.common.logout()"/>
+                            <item label="Profile" onclick="profile"/>
+                            <item label="Help" onclick="help"/>
+                            <item label="About" onclick="about"/>
+                            <item label="Logout" onclick="logout"/>
                         </menu>
                     </item>
                 </menu>
@@ -70,10 +70,10 @@
                     <value>SaltOS; PHP; JavaScript</value>
                 </tags>
 
-                <button id="campo8" tooltip="Tooltip 8 (button)" label="Campo 8 (button)" onclick="saltos.tester.campo8()" required="true"/>
-                <button id="campo9" tooltip="Tooltip 9 (button)" label="Campo 9 (button)" onclick="saltos.tester.campo9()" required="true"/>
-                <button id="campo10" tooltip="Tooltip 10 (button)" label="Campo 10 (button)" onclick="saltos.tester.campo10()" required="true"/>
-                <button id="campo11" tooltip="Tooltip 11 (button)" label="Campo 11 (button)" onclick="saltos.tester.campo11()" required="true"/>
+                <button id="campo8" tooltip="Tooltip 8 (button)" label="Campo 8 (button)" onclick="tester.campo8" required="true"/>
+                <button id="campo9" tooltip="Tooltip 9 (button)" label="Campo 9 (button)" onclick="tester.campo9" required="true"/>
+                <button id="campo10" tooltip="Tooltip 10 (button)" label="Campo 10 (button)" onclick="tester.campo10" required="true"/>
+                <button id="campo11" tooltip="Tooltip 11 (button)" label="Campo 11 (button)" onclick="tester.campo11" required="true"/>
 
                 <textarea id="campo12" label="Campo 12 (textarea)" placeholder="Escriba aqui" tooltip="Tooltip 12 (textarea)" required="true">Texto de prueba&#13;&#13;Adios&#13;</textarea>
                 <joditeditor id="campo13" label="Campo 13 (joditeditor)" placeholder="Escriba aqui" tooltip="Tooltip 13 (joditeditor)" required="true"><![CDATA[<p>Texto de prueba</p><p>Adios</p>]]></joditeditor>
@@ -107,21 +107,21 @@
                     <datalist eval="true">["PHP","JS","CSS","XML","JavaScript","GNU/Linux","GNU","Linux","SaltOS","RhinOS"]</datalist>
                 </onetag>
 
-                <link id="campo23" label="Campo 23 (link)" tooltip="Tooltip 23 (link)" value="https://www.saltos.org/portal/es/estadisticas" onclick="saltos.tester.campo23()"/>
+                <link id="campo23" label="Campo 23 (link)" tooltip="Tooltip 23 (link)" value="https://www.saltos.org/portal/es/estadisticas" onclick="tester.campo23"/>
                 <dropdown id="campo43" label="Campo 43 (dropdown)" tooltip="Tooltip 43 (dropdown)">
                     <menu>
-                        <item label="Action" disabled="false" onclick="alert(1)" accesskey="ctrl+1" tooltip="Tooltip for first action"/>
-                        <item label="Another action" disabled="false" onclick="alert(2)" tooltip="Tooltip for second action"/>
+                        <item label="Action" disabled="false" onclick="tester.alert" arg="1" accesskey="ctrl+1" tooltip="Tooltip for first action"/>
+                        <item label="Another action" disabled="false" onclick="tester.alert" arg="2" tooltip="Tooltip for second action"/>
                         <item divider="true"/>
-                        <item label="Something else here" disabled="false" onclick="alert(3)" tooltip="Tooltip for action number three"/>
+                        <item label="Something else here" disabled="false" onclick="tester.alert" arg="3" tooltip="Tooltip for action number three"/>
                     </menu>
                 </dropdown>
-                <dropdown id="campo44" label="Campo 44 (dropdown)" tooltip="Tooltip 44 (dropdown)" split="true" onclick="alert(4)">
+                <dropdown id="campo44" label="Campo 44 (dropdown)" tooltip="Tooltip 44 (dropdown)" split="true" onclick="tester.alert" arg="4">
                     <menu>
-                        <item label="Action" disabled="false" onclick="alert(5)" tooltip="Tooltip for first action"/>
-                        <item label="Another action" disabled="false" onclick="alert(6)" tooltip="Tooltip for second action"/>
+                        <item label="Action" disabled="false" onclick="tester.alert" arg="5" tooltip="Tooltip for first action"/>
+                        <item label="Another action" disabled="false" onclick="tester.alert" arg="6" tooltip="Tooltip for second action"/>
                         <item divider="true"/>
-                        <item label="Something else here" disabled="false" onclick="alert(7)" tooltip="Tooltip for action number three"/>
+                        <item label="Something else here" disabled="false" onclick="tester.alert" arg="7" tooltip="Tooltip for action number three"/>
                     </menu>
                 </dropdown>
                 <onetag id="campo46" label="Campo 46 (onetag)" tooltip="Tooltip 46 (onetag)" value="doscientos veinticinco" create="false" required="true">
@@ -213,7 +213,7 @@
 
                 <hr col_size="xs:12" type="form"/>
 
-                <jstree id="campo42" label="Campo 42 (jstree)" tooltip="Tooltip 42 (jstree)" open="true" onclick="console.log(this)">
+                <jstree id="campo42" label="Campo 42 (jstree)" tooltip="Tooltip 42 (jstree)" open="true" onclick="tester.log">
                     <data eval="true">[
                         ["id" => "1", "text" => "One"],
                         ["id" => "2", "text" => "Two", "children" => [
@@ -316,77 +316,76 @@
                         "header_text" => "1 day",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/1')",
                         "active" => true,
                     ],[
                         "header" => "Jordi Company",
                         "header_text" => "2 days",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/2')",
                     ],[
                         "header" => "Andres Diaz",
                         "header_text" => "3 days",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/3')",
                     ],[
                         "header" => "Asd Qwerty",
                         "header_text" => "4 days",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/4')",
                         "disabled" => true,
                     ]]]]></data>
                 </list>
-                <list id="campo38" label="Campo 38 (list)" tooltip="Tooltip 38 (list)" onclick="true" truncate="true" checkbox="true">
+                <list id="campo38" label="Campo 38 (list)" tooltip="Tooltip 38 (list)" clickable="true" truncate="true" checkbox="true">
                     <data eval="true"><![CDATA[[[
                         "header" => "Josep Sanz",
                         "header_text" => "1 day",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/1')",
+                        "actions" => ["view" => ["arg" => "app/customers/view/1"]],
                         "active" => true,
                     ],[
                         "header" => "Jordi Company",
                         "header_text" => "2 days",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/2')",
+                        "actions" => ["view" => ["arg" => "app/customers/view/2"]],
                     ],[
                         "header" => "Andres Diaz",
                         "header_text" => "3 days",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/3')",
+                        "actions" => ["view" => ["arg" => "app/customers/view/3"]],
                     ],[
                         "header" => "Asd Qwerty",
                         "header_text" => "4 days",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/4')",
+                        "actions" => ["view" => ["arg" => "app/customers/view/4"]],
                         "disabled" => true,
                     ],[
                         "header" => "Josep Sanz",
                         "header_text" => "1 day",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/1')",
+                        "actions" => ["view" => ["arg" => "app/customers/view/1"]],
                     ],[
                         "header" => "Jordi Company",
                         "header_text" => "2 days",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/2')",
+                        "actions" => ["view" => ["arg" => "app/customers/view/2"]],
                     ],[
                         "header" => "Andres Diaz",
                         "header_text" => "3 days",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         "footer" => "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium",
-                        "onclick" => "alert('app/customers/view/3')",
+                        "actions" => ["view" => ["arg" => "app/customers/view/3"]],
                     ]]]]></data>
+                    <actions>
+                        <view onclick="tester.alert"/>
+                    </actions>
                 </list>
-                <list id="campo38a" label="Campo 38 (list with text and icon features)" tooltip="Tooltip 38 (list)" onclick="true" truncate="true" checkbox="true">
+                <list id="campo38a" label="Campo 38 (list with text and icon features)" tooltip="Tooltip 38 (list)" clickable="true" truncate="true" checkbox="true">
                     <data eval="true"><![CDATA[[[
                         "header" => "Josep Sanz Josep Sanz Josep Sanz Josep Sanz",
                         "header_text" => "1 day",
@@ -437,7 +436,7 @@
                         "footer_icon" => "paperclip",
                     ]]]]></data>
                 </list>
-                <list id="campo38b" label="Campo 38 (list without text and icon feature)" tooltip="Tooltip 38 (list)" onclick="true" truncate="true" checkbox="true">
+                <list id="campo38b" label="Campo 38 (list without text and icon feature)" tooltip="Tooltip 38 (list)" clickable="true" truncate="true" checkbox="true">
                     <data eval="true"><![CDATA[[[
                         "header" => "Josep Sanz Josep Sanz Josep Sanz Josep Sanz",
                         "body" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -569,9 +568,9 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="saltos.driver.open"/>
-                        <edit icon="pencil" tooltip="Edit" onclick="saltos.driver.open"/>
-                        <delete icon="trash" color="danger" tooltip="Delete" onclick="saltos.driver.delete"/>
+                        <view icon="search" tooltip="View" onclick="open"/>
+                        <edit icon="pencil" tooltip="Edit" onclick="open"/>
+                        <delete icon="trash" color="danger" tooltip="Delete" onclick="delete"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>
@@ -592,9 +591,9 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="saltos.driver.open"/>
-                        <edit icon="pencil" tooltip="Edit" onclick="saltos.driver.open"/>
-                        <delete icon="trash" color="danger" tooltip="Delete" onclick="saltos.driver.delete"/>
+                        <view icon="search" tooltip="View" onclick="open"/>
+                        <edit icon="pencil" tooltip="Edit" onclick="open"/>
+                        <delete icon="trash" color="danger" tooltip="Delete" onclick="delete"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>
@@ -615,7 +614,7 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="saltos.driver.open"/>
+                        <view icon="search" tooltip="View" onclick="open"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>
@@ -657,9 +656,9 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="saltos.driver.open"/>
-                        <edit icon="pencil" tooltip="Edit" onclick="saltos.driver.open"/>
-                        <delete icon="trash" color="danger" tooltip="Delete" onclick="saltos.driver.delete"/>
+                        <view icon="search" tooltip="View" onclick="open"/>
+                        <edit icon="pencil" tooltip="Edit" onclick="open"/>
+                        <delete icon="trash" color="danger" tooltip="Delete" onclick="delete"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>
@@ -680,9 +679,9 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="saltos.driver.open"/>
-                        <edit icon="pencil" tooltip="Edit" onclick="saltos.driver.open"/>
-                        <delete icon="trash" color="danger" tooltip="Delete" onclick="saltos.driver.delete"/>
+                        <view icon="search" tooltip="View" onclick="open"/>
+                        <edit icon="pencil" tooltip="Edit" onclick="open"/>
+                        <delete icon="trash" color="danger" tooltip="Delete" onclick="delete"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>
@@ -703,7 +702,7 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="saltos.driver.open"/>
+                        <view icon="search" tooltip="View" onclick="open"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>

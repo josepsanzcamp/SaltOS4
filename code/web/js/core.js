@@ -1066,34 +1066,6 @@ saltos.core.is_number = arg => {
 };
 
 /**
- * Checks whether the given string represents a valid JavaScript function expression.
- *
- * This includes both arrow functions (e.g. "x => x * 2") and traditional function expressions
- * (e.g. "function(x) { return x * 2; }"). The string is evaluated using `eval`, so it must be
- * syntactically correct and wrapped properly if necessary.
- *
- * @arg => The argument to evaluate.
- *
- * Returns true if the string is a valid function, false otherwise.
- */
-saltos.core.is_function = arg => {
-    if (typeof arg === 'function') {
-        return true;
-    }
-    if (typeof arg === 'string') {
-        try {
-            let fn = eval(`(${arg})`);
-            if (typeof fn === 'function') {
-                return true;
-            }
-        } catch (error) {
-            // Silent catch: invalid function syntax
-        }
-    }
-    return false;
-};
-
-/**
  * Checks whether a value is an iterable object.
  *
  * An iterable is any non-null object that implements the Symbol.iterator
