@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r2829
+SaltOS 4.2 r2830
 December 2026
 
 
@@ -487,42 +487,6 @@ clean the localStorage by purging old entries.
 ++Bootstrap helper module++
 
 ```
-web/js/bootstrap/accordion.js
-```
-
-This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
-other plugins suck as plots or rich editors
-
-- @accordion   => id, flush, multiple, items, label
-
-
-+++Accordion widget constructor helper+++
-
-```
-saltos.bootstrap.__field.accordion = field
-```
-
-[../code/data/cache/926ef84717b05a4bbf0c4b77d392e779.png]
-
-Returns an accordion widget using the follow params:
-
-- @id       => the id used to set the reference for to the object
-- @flush    => if true, add the accordion-flush to the widget
-- @multiple => if true, allow to have open multiple items at same time
-- @items    => 2D array with the data used to mount the accordion and content
-- @label    => this parameter is used as text for the label
-
-
-Each item in the tabs can contain:
-
-- @label    => string with the text label to use in the tab button
-- @content  => string with the content to be used in the content area
-- @active   => this parameter raise the active flag
-
-
-++Bootstrap helper module++
-
-```
 web/js/bootstrap/alert.js
 ```
 
@@ -544,10 +508,10 @@ This component allow to set boxes type alert in the contents, only requires:
 
 - @id    => the id used to set the reference for to the object
 - @type  => the type of the alert, used to get the extra classes of the alert
-- @title => title used in the body of the card, not used if void
-- @text  => text used in the body of the card, not used if void
-- @body  => this option allow to specify an specific html to the body of the card, intended
-          to personalize the body's card
+- @title => title used in the body of the alert, not used if void
+- @text  => text used in the body of the alert, not used if void
+- @body  => this option allow to specify an specific html to the body of the alert, intended
+          to personalize the body's alert
 - @close => boolean to specify if you want to add the dismissible option to the alert
 - @label => this parameter is used as text for the label
 - @color => the color of the widget (primary, secondary, success, danger, warning, info, none)
@@ -761,8 +725,7 @@ saltos.bootstrap.__col_class = (size, type)
 ```
 
 This function translates the size and type attributes of a col into the classes used by the
-col element, if both are void, the default col class is used, it is used by the col widget
-and by the widgets that use the sizes of the cols, as the images of the gallery.
+col element, if both are void, the default col class is used, it is used by the col widget.
 
 - @size => the size of the col, a list of tokens separated by spaces, each token can be a
          value or a breakpoint and a value separated by a colon, the breakpoints are xs, sm,
@@ -1235,8 +1198,6 @@ of the widgets using the class argument, you can pass the follow arguments:
 - @tooltip   => this parameter raise the title flag
 - @accesskey => the key used as accesskey parameter
 - @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
-- @collapse  => a boolean to enable or disable the collapse feature in the button
-- @target    => the id of the element controlled by the collapse feature
 - @addbr     => this special feature adds a void label with a new line tag to align the button with
               the other elements that are label+widget
 
@@ -1267,8 +1228,6 @@ the object can receive the follow arguments:
 - @tooltip   => this parameter raise the title flag
 - @accesskey => the key used as accesskey parameter
 - @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
-- @collapse  => a boolean to enable or disable the collapse feature in the button
-- @target    => the id of the element controlled by the collapse feature
 - @addbr     => this special feature adds a void label with a new line tag to align the button with
               the other elements that are label+widget
 
@@ -1277,41 +1236,6 @@ Notes:
 
 This object is not a real link, it's a button that uses the btn-link class to get the link
 appearance
-
-
-++Bootstrap helper module++
-
-```
-web/js/bootstrap/card.js
-```
-
-This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
-other plugins suck as plots or rich editors
-
-- @card        => id, image, alt, header, footer, title, text, body, value, label, color
-
-
-+++Card constructor helper+++
-
-```
-saltos.bootstrap.__field.card = field
-```
-
-[../code/data/cache/20d304c065d14c796b235ca5428f0d27.png]
-
-This functions creates a card with a lot of options:
-
-- @id     => the id used to set the reference for to the object
-- @image  => image used as top image in the card, not used if void
-- @alt    => alt text used in the top image if you specify an image
-- @header => text used in the header, not used if void
-- @footer => text used in the footer, not used if void
-- @title  => title used in the body of the card, not used if void
-- @text   => text used in the body of the card, not used if void
-- @body   => this option allow to specify an specific html to the body of the card, intended
-           to personalize the body's card
-- @label  => this parameter is used as text for the label
-- @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
 
 
 ++Bootstrap helper module++
@@ -1588,47 +1512,6 @@ in addition, too join all information in a data structure of the input of type f
 The difference between this control and the older controls is that they send the files to
 the server and store the information related to the file on the server to be processed after
 the real upload action.
-
-
-++Bootstrap helper module++
-
-```
-web/js/bootstrap/gallery.js
-```
-
-This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
-other plugins suck as plots or rich editors
-
-- @gallery     => id, image_size, label, images, color
-
-
-+++Gallery constructor helper+++
-
-```
-saltos.bootstrap.__field.gallery = field
-```
-
-[../code/data/cache/6cd939382dfc4657ec5298f9c8efa0a5.png]
-
-This function returns a gallery object, you can pass some arguments as:
-
-- @id     => the id used to set the reference for to the object
-- @image_size => the size of the col of each image, using the same values of the col_size
-              attribute of the cols, the default is to use the available space
-- @label  => this parameter is used as text for the label
-- @images => the array with images, each image can be a string or object
-- @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
-
-
-This widget requires venobox, masonry and imagesloaded
-
-This widget requires the venobox, masonry and imagesloaded libraries and can be loaded
-automatically using the require feature:
-
-- @lib/venobox/venobox.min.css
-- @lib/venobox/venobox.min.js
-- @lib/masonry/masonry.pkgd.min.js
-- @lib/imagesloaded/imagesloaded.pkgd.min.js
 
 
 ++Bootstrap helper module++
@@ -2357,7 +2240,7 @@ The class and style arguments are not allowed, an error is thrown if they are fo
 saltos.bootstrap.menu = args
 ```
 
-This function creates a menu intended to be used in navbar, nabs and tabs
+This function creates a menu intended to be used in the navbar
 
 - @type      => the type of the menu, used to get the class of the main ul element
 - @menu      => an array with the follow elements:
@@ -3015,89 +2898,6 @@ field that contains the background color of the cell
 ++Bootstrap helper module++
 
 ```
-web/js/bootstrap/tabs.js
-```
-
-This fie contains useful functions related to the bootstrap widgets, allow to create widgets and
-other plugins suck as plots or rich editors
-
-- @tabs        => id, tabs, label, content, active, disabled, label
-- @pills       => id, tabs, label, content, active, disabled, label
-- @vpills      => id, tabs, label, content, active, disabled, label
-
-
-+++Tabs widget constructor helper+++
-
-```
-saltos.bootstrap.__field.tabs = (field, nav = 'tabs')
-```
-
-[../code/data/cache/e984e85701518cb484ccbeda193dd4b1.png]
-
-Returns a tabs widget using the follow params:
-
-- @id    => the id used to set the reference for to the object
-- @items => 2D array with the data used to mount the tab and content
-- @label    => this parameter is used as text for the label
-
-
-Each item in the tabs can contain:
-
-- @label    => string with the text label to use in the tab button
-- @content  => string with the content to be used in the content area
-- @active   => this parameter raise the active flag
-- @disabled => this parameter raise the disabled flag
-
-
-+++Pills widget constructor helper+++
-
-```
-saltos.bootstrap.__field.pills = field
-```
-
-[../code/data/cache/22da47e316713ed4eb6afe5bad65e5e3.png]
-
-Returns a tabs widget using the follow params:
-
-- @id    => the id used to set the reference for to the object
-- @items => 2D array with the data used to mount the tab and content
-- @label    => this parameter is used as text for the label
-
-
-Each item in the tabs can contain:
-
-- @label    => string with the text label to use in the tab button
-- @content  => string with the content to be used in the content area
-- @active   => this parameter raise the active flag
-- @disabled => this parameter raise the disabled flag
-
-
-+++V-Pills widget constructor helper+++
-
-```
-saltos.bootstrap.__field.vpills = field
-```
-
-[../code/data/cache/f6215211558bc53d16a9c784f1628cd4.png]
-
-Returns a tabs widget using the follow params:
-
-- @id    => the id used to set the reference for to the object
-- @items => 2D array with the data used to mount the tab and content
-- @label    => this parameter is used as text for the label
-
-
-Each item in the tabs can contain:
-
-- @label    => string with the text name to use in the tab button
-- @content  => string with the content to be used in the content area
-- @active   => this parameter raise the active flag
-- @disabled => this parameter raise the disabled flag
-
-
-++Bootstrap helper module++
-
-```
 web/js/bootstrap/tags.js
 ```
 
@@ -3299,7 +3099,7 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.window_match_media = window.matchMedia('(prefers-color-scheme: dark)');
 ```
 
-This function returns an object intended to monitorize the bs_theme
+This function returns an object intended to monitorize the color mode of the system
 
 
 +++Set data_bs_theme+++
@@ -3311,73 +3111,85 @@ saltos.bootstrap.set_data_bs_theme = e
 This function sets the data_bs_theme attribute to enable or disable the dark bs theme
 
 
-+++Check bs theme+++
++++Check color mode+++
 
 ```
-saltos.bootstrap.check_bs_theme = theme
+saltos.bootstrap.check_mode = mode
 ```
 
-This function checks the bs theme
+This function checks the color mode
 
-- @theme => Can be auto, light or dark
-
-
-+++Set bs theme+++
-
-```
-saltos.bootstrap.set_bs_theme = theme
-```
-
-This function sets the bs theme
-
-- @theme => Can be auto, light or dark
+- @mode => Can be auto, light or dark
 
 
-+++Get bs theme+++
++++Set color mode+++
 
 ```
-saltos.bootstrap.get_bs_theme = ()
+saltos.bootstrap.set_mode = mode
 ```
 
-Retrieve the bs_theme stored in the localStorage
+This function sets the color mode
+
+- @mode => Can be auto, light or dark
 
 
-+++TODO+++
++++Get color mode+++
+
+```
+saltos.bootstrap.get_mode = ()
+```
+
+Retrieve the color mode stored in the localStorage
+
+
++++CSS themes+++
 
 ```
 saltos.bootstrap.css_themes = {
 ```
 
+This object contains the css file used by each theme
 
-+++Check css theme+++
+
++++Check theme+++
 
 ```
-saltos.bootstrap.check_css_theme = theme
+saltos.bootstrap.check_theme = theme
 ```
 
-This function checks the css theme
+This function checks the theme and returns its css file, or a void string if not found
 
 - @theme => Can be default or one of the themes
 
 
-+++Set css theme+++
++++Get themes+++
 
 ```
-saltos.bootstrap.set_css_theme = theme
+saltos.bootstrap.get_themes = ()
 ```
 
-This function sets the css theme
+This function returns the themes offered to the user, as an array of objects with the label
+and the value of each theme
+
+
++++Set theme+++
+
+```
+saltos.bootstrap.set_theme = theme
+```
+
+This function sets the theme, the void or unknown themes use the default theme of the render
 
 - @theme => Can be default or one of the themes
 
 
-+++Get css theme+++
++++Get theme+++
 
 ```
-saltos.bootstrap.get_css_theme = ()
+saltos.bootstrap.get_theme = ()
 ```
 
-Retrieve the css_theme stored in the localStorage
+Retrieve the theme stored in the localStorage
 
 
 ++Bootstrap helper module++
@@ -4704,9 +4516,8 @@ saltos.form.__widget_helper = field
 This function is intended to provide an asynchronous sources for a widget fields, using the source
 attribute, you can program an asynchronous ajax request to retrieve the data used to create the field.
 
-This function is used in the fields of type table, alert, card and chartjs, the call of this function
-is private and is intended to be used as a helper from the builders of the previous types opening
-another way to pass arguments.
+This function is used by the widget nodes of the layout, the call of this function is private and
+is intended to be used as a helper from the layout builder opening another way to pass arguments.
 
 - @id     => the id used to set the reference for to the object
 - @source => data source used to load asynchronously the contents of the table (header, data,

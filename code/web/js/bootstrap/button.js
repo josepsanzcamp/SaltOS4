@@ -56,8 +56,6 @@ saltos.bootstrap.__field.button = field => {
  * @tooltip   => this parameter raise the title flag
  * @accesskey => the key used as accesskey parameter
  * @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
- * @collapse  => a boolean to enable or disable the collapse feature in the button
- * @target    => the id of the element controlled by the collapse feature
  * @addbr     => this special feature adds a void label with a new line tag to align the button with
  *               the other elements that are label+widget
  *
@@ -69,7 +67,7 @@ saltos.bootstrap.__field.button = field => {
 saltos.bootstrap.__button_helper = field => {
     saltos.core.check_params(field, ['class', 'id', 'disabled', 'autofocus', 'autoclose',
                                      'onclick', 'tooltip', 'icon', 'label', 'accesskey',
-                                     'color', 'collapse', 'target', 'addbr', 'shadow', 'rounded']);
+                                     'color', 'addbr', 'shadow', 'rounded']);
     let disabled = '';
     let opacity = '';
     if (saltos.core.eval_bool(field.disabled)) {
@@ -94,11 +92,6 @@ saltos.bootstrap.__button_helper = field => {
             color = field.color;
         }
     }
-    let collapse = '';
-    if (saltos.core.eval_bool(field.collapse)) {
-        collapse = `data-bs-toggle="collapse" data-bs-target="#${field.target}"
-            aria-controls="${field.target}" aria-expanded="false"`;
-    }
     let width = '';
     let height = '';
     if (field.class.includes('w-100')) {
@@ -120,7 +113,7 @@ saltos.bootstrap.__button_helper = field => {
             <button type="button" id="${field.id}" ${disabled} ${autofocus} ${autoclose}
                 class="btn btn-${color} ${rounded} focus-ring focus-ring-${color} ${field.class}
                        opacity-${opacity} text-nowrap text-truncate"
-                data-bs-accesskey="${field.accesskey}" ${collapse}
+                data-bs-accesskey="${field.accesskey}"
                 data-bs-title="${field.tooltip}">${field.label}</button>
         </div>
     `);
@@ -169,8 +162,6 @@ saltos.bootstrap.__button_helper = field => {
  * @tooltip   => this parameter raise the title flag
  * @accesskey => the key used as accesskey parameter
  * @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
- * @collapse  => a boolean to enable or disable the collapse feature in the button
- * @target    => the id of the element controlled by the collapse feature
  * @addbr     => this special feature adds a void label with a new line tag to align the button with
  *               the other elements that are label+widget
  *

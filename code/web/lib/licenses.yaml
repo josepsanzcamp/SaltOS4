@@ -40,13 +40,6 @@
   license: MIT License
   license_id: MIT
 
-- id: imagesloaded
-  name: imagesLoaded
-  package: desandro/imagesloaded
-  homepage: https://imagesloaded.desandro.com/
-  license: MIT License
-  license_id: MIT
-
 - id: imaskjs
   name: IMask
   package: uNmAnNeR/imaskjs
@@ -89,13 +82,6 @@
   license: MIT License
   license_id: MIT
 
-- id: masonry
-  name: Masonry
-  package: desandro/masonry
-  homepage: https://masonry.desandro.com/
-  license: MIT License
-  license_id: MIT
-
 - id: md5
   name: JS-MD5
   package: emn178/js-md5
@@ -135,13 +121,6 @@
   name: topbar.js
   package: buunguyen/topbar
   homepage: https://buunguyen.github.io/topbar/
-  license: MIT License
-  license_id: MIT
-
-- id: venobox
-  name: VenoBox
-  package: nicolafranchini/VenoBox
-  homepage: https://veno.es/venobox/
   license: MIT License
   license_id: MIT
 

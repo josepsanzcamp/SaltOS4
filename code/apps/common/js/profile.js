@@ -32,12 +32,20 @@ saltos.profile = {};
 /**
  * Initialization of profile settings
  *
- * This method initializes the profile settings by setting the current Bootstrap theme,
- * custom CSS theme, and language preferences in the respective input fields.
+ * This method initializes the profile settings by setting the current color mode, theme and
+ * language preferences in the respective input fields, the select of the themes is created
+ * here because the themes are provided by the render.
  */
 saltos.profile.init = arg => {
-    document.getElementById('bs_theme').value = saltos.render.get_bs_theme();
-    document.getElementById('css_theme').value = saltos.render.get_css_theme();
+    document.getElementById('color_mode').value = saltos.render.get_mode();
+    const theme = saltos.gettext.render.field('select', {
+        id: 'color_theme',
+        label: 'Theme style',
+        rows: saltos.render.get_themes(),
+        value: saltos.render.get_theme(),
+        onchange: event => saltos.render.set_theme(event.target.value),
+    });
+    saltos.render.get_wrapper(document.getElementById('color_theme')).replaceChildren(theme);
     document.getElementById('lang').value = saltos.gettext.get();
 };
 

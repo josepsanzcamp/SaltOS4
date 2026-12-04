@@ -1,5 +1,5 @@
 Devel Documentation
-SaltOS 4.2 r2829
+SaltOS 4.2 r2830
 December 2026
 
 
@@ -497,14 +497,6 @@ Specifies scheduled tasks and their timing. Each entry defines a script to be ex
 
 Defines available languages and translation mappings for the interface. Used by the frontend and backend to provide multi-language support.
 
-+++bs_theme.xml+++
-
-Defines Bootstrap theme settings, including color schemes, spacing, and variables that adapt the interface visually.
-
-+++css_theme.xml+++
-
-Defines custom CSS style variants used in the frontend. Enables additional visual personalization beyond Bootstrap presets.
-
 ++API Access++
 
 SaltOS4 supports access via HTTP or CLI.
@@ -801,10 +793,13 @@ can be replaced by each widget after the call to the helper:
 
 +++Example+++
 
-The tester application contains an example of a widgets library in the file
-`apps/tester/js/rating.js`, that provides the rating widget, a data input field that shows
-five stars and stores the selected value in a hidden input, it replaces all features of the
-contract:
+An application can provide its own widgets library, for example, a file `apps/myapp/js/rating.js`
+that provides the rating widget, a data input field that shows five stars and stores the
+selected value in a hidden input, it replaces all features of the contract.
+
+This example is not included in SaltOS. It is written for the Bootstrap render: it uses the
+helpers and the classes of `saltos.bootstrap`, which are not part of the render interface, so
+a widget like this one must be written again for each render that has to support it:
 
 ```
 saltos.bootstrap.__field.rating = field => {
@@ -886,20 +881,19 @@ saltos.bootstrap.__field.rating = field => {
 };
 ```
 
-The rating widget is used in the layout of the tester screen as any other widget, the
+The rating widget is used in the layout of the application as any other widget, the
 javascript file is loaded before the layout to register the new widget before the creation of
 the fields:
 
 ```
 <main>
     <javascript>
-        <file eval="true">file_with_hash(file_with_min('apps/tester/js/tester.js'))</file>
-        <file eval="true">file_with_hash(file_with_min('apps/tester/js/rating.js'))</file>
+        <file eval="true">file_with_hash(file_with_min('apps/myapp/js/rating.js'))</file>
     </javascript>
     <layout append="list">
         <row auto="true">
-            <rating id="campo47" label="Campo 47 (rating)" required="true"/>
-            <rating id="campo47a" label="Campo 47 (rating with value and color)" value="3" color="danger"/>
+            <rating id="rating1" label="Rating" required="true"/>
+            <rating id="rating2" label="Rating with value and color" value="3" color="danger"/>
         </row>
     </layout>
 </main>
@@ -1835,7 +1829,6 @@ The `type` attribute contains the variant of each widget, the widget itself is t
 | `type` | hr | `form` (separator between the groups of fields) |
 | `type` | label | `login-title`, `login-text` |
 | `type` | image | (void) for a responsive image, `login` |
-| `image_size` | gallery | The size of each image, using the values of `col_size` |
 | `type` | button | `login`, `modal` (buttons of the modal footer), `dashboard` (buttons that fill the cell) |
 | `type` | alert | `dashboard` (alerts that fill the cell) |
 | `type` | table | `small` |
@@ -1891,8 +1884,9 @@ Some data returned by the backend has a meaning that the render must paint:
 | `loading(action)` | Shows or hides the loading indicator: `show`, `hide`, `isshown` |
 | `tooltip_hide()` | Hides all the tooltips, used when the screen changes |
 | `raw_error(text)` | Returns the element that shows an error that is not a JSON response, such as the raw output of a fatal error of the server |
-| `get_bs_theme()`, `set_bs_theme(theme)`, `check_bs_theme(theme)` | Light, dark or auto mode |
-| `get_css_theme()`, `set_css_theme(theme)`, `check_css_theme(theme)` | Color theme of the interface |
+| `get_mode()`, `set_mode(mode)`, `check_mode(mode)` | Light, dark or auto mode |
+| `get_theme()`, `set_theme(theme)`, `check_theme(theme)` | Color theme of the interface, a void or unknown theme uses the default theme of the render |
+| `get_themes()` | Returns the themes offered in the profile, as an array of objects with label and value |
 
 
 +++Interface of the widgets+++

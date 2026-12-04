@@ -287,8 +287,7 @@ saltos.bootstrap.__field.col = field => {
  * Col class helper
  *
  * This function translates the size and type attributes of a col into the classes used by the
- * col element, if both are void, the default col class is used, it is used by the col widget
- * and by the widgets that use the sizes of the cols, as the images of the gallery.
+ * col element, if both are void, the default col class is used, it is used by the col widget.
  *
  * @size => the size of the col, a list of tokens separated by spaces, each token can be a
  *          value or a breakpoint and a value separated by a colon, the breakpoints are xs, sm,

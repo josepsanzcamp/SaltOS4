@@ -1,6 +1,6 @@
 Applications Documentation
-SaltOS 4.2 r2822
-November 2026
+SaltOS 4.2 r2830
+December 2026
 
 
 
@@ -274,8 +274,9 @@ Contains all the logic and code for the SaltOS framework related to the profile 
 saltos.profile.init = arg
 ```
 
-This method initializes the profile settings by setting the current Bootstrap theme,
-custom CSS theme, and language preferences in the respective input fields.
+This method initializes the profile settings by setting the current color mode, theme and
+language preferences in the respective input fields, the select of the themes is created
+here because the themes are provided by the render.
 
 
 +++Update authentication settings+++
@@ -689,16 +690,6 @@ saltos.quotes = {};
 This object contains all SaltOS code related to quote operations.
 
 
-+++Fix tax dropdown visibility.+++
-
-```
-saltos.quotes.onload = instance
-```
-
-Reset the parent's overflow property to prevent the tax dropdown
-from being clipped or hidden inside the container.
-
-
 +++Lines columns+++
 
 ```
@@ -948,47 +939,6 @@ with the incoming or the outgoing server without saving the account, and shows t
 result in a modal.
 
 - @server => the server to test, incoming or outgoing
-
-
-++Email application++
-
-```
-apps/emails/js/driver.js
-```
-
-This application implements the typical features associated with email functionality,
-including templates and initialization processes for handling email-related tasks.
-
-
-+++Driver type2emails object+++
-
-```
-saltos.driver.__types.type2emails = {};
-```
-
-This object stores the functions and properties used by the email driver,
-providing the necessary methods for managing email operations.
-
-
-+++Create type2emails template+++
-
-```
-saltos.driver.__types.type2emails.template = arg
-```
-
-This function generates a template for the email driver, configuring specific
-attributes and layout modifications. It sets the 'type' attribute to 'type2emails'
-and adjusts the layout of the corresponding element for proper display.
-
-
-+++Initialization, open, and close handlers for type2emails+++
-
-```
-saltos.driver.__types.type2emails.init = saltos.driver.__types.type2modal.init; // Inherits initialization
-```
-
-These methods inherit their implementations from the 'type2modal' driver, allowing
-reuse of core functionality for initializing, opening, and closing email resources.
 
 
 ++Email application++
@@ -4358,16 +4308,6 @@ saltos.invoices = {};
 This object contains all SaltOS code related to invoice operations.
 
 
-+++Fix tax dropdown visibility.+++
-
-```
-saltos.invoices.onload = instance
-```
-
-Reset the parent's overflow property to prevent the tax dropdown
-from being clipped or hidden inside the container.
-
-
 +++Lines columns+++
 
 ```
@@ -4735,50 +4675,6 @@ when all lines of the document are using the same value.
 
 +Tester+
 
-++Rating widget example++
-
-```
-apps/tester/js/rating.js
-```
-
-This file is an example of a widget provided by an application, each widget is registered
-in saltos.bootstrap.__field using the name of the type, and since then, it can be used in
-the layouts as any other widget of SaltOS, for example, <rating id="xxx"/>.
-
-The data input fields must store in element.saltos the object returned by the helper
-saltos.bootstrap.__saltos_helper, and replace the features that need a different behavior,
-in this case, the framework (get_data, check_required, form_disabled, form.data and reset)
-only uses these features and does not need to know anything about the new widgets.
-
-
-+++Rating constructor helper+++
-
-```
-saltos.bootstrap.__field.rating = field
-```
-
-[../code/data/cache/69347ff0e79611abf2a365239c280bb7.png]
-
-This function returns an object of the rating type, it is a data input field that shows
-five stars and stores the selected value (from 1 to 5) in a hidden input.
-
-- @id       => the id used by the object
-- @class    => allow to add more classes to the stars container
-- @value    => the value used as value parameter (from 1 to 5, void or 0 for no stars)
-- @disabled => this parameter raise the disabled flag
-- @required => this parameter raise the required flag
-- @tooltip  => this parameter raise the title flag
-- @label    => this parameter is used as text for the label
-- @color    => the color of the stars (primary by default)
-
-
-Notes:
-
-This widget programs all features of the data input fields: set_value paints the stars,
-set_disabled disables the buttons of the stars, get_data normalizes the values as integers
-and check_required colorizes the stars container and focuses the first star.
-
-
 ++Tester application++
 
 ```
@@ -4806,6 +4702,16 @@ saltos.tester.campo8 = ()
 ```
 
 This function triggers a simple alert box when called, showcasing a button-click behavior.
+
+
++++Body helper+++
+
+```
+saltos.tester.__body_helper = ()
+```
+
+This function returns the body used by the modal and offcanvas examples, it contains a text
+as placeholder and a dropdown menu.
 
 
 +++Campo 9: Modal functionality+++

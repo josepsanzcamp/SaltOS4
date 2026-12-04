@@ -100,7 +100,7 @@ saltos.bootstrap.navbar = args => {
 /**
  * Menu constructor helper
  *
- * This function creates a menu intended to be used in navbar, nabs and tabs
+ * This function creates a menu intended to be used in the navbar
  *
  * @type      => the type of the menu, used to get the class of the main ul element
  * @menu      => an array with the follow elements:

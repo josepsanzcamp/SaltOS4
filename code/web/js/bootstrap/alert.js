@@ -31,10 +31,10 @@
  *
  * @id    => the id used to set the reference for to the object
  * @type  => the type of the alert, used to get the extra classes of the alert
- * @title => title used in the body of the card, not used if void
- * @text  => text used in the body of the card, not used if void
- * @body  => this option allow to specify an specific html to the body of the card, intended
- *           to personalize the body's card
+ * @title => title used in the body of the alert, not used if void
+ * @text  => text used in the body of the alert, not used if void
+ * @body  => this option allow to specify an specific html to the body of the alert, intended
+ *           to personalize the body's alert
  * @close => boolean to specify if you want to add the dismissible option to the alert
  * @label => this parameter is used as text for the label
  * @color => the color of the widget (primary, secondary, success, danger, warning, info, none)

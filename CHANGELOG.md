@@ -11,6 +11,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 ### Upgrade notes
 - Emails already in Trash or Junk have no move date and are never purged. Empty both folders once by hand after updating.
 - The email accounts now validate the certificates of the servers. Enable the new Insecure option in the accounts with a self-signed or expired certificate.
+- The color mode and the theme of each user return to their defaults once. Choose them again in the profile.
 
 ### Added
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
@@ -24,6 +25,10 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Updated libraries: tcpdf, tc-lib-pdf, joditeditor, md5, gridstack, phpspreadsheet, interactjs, symfony/yaml, mroonga, phpmailer.
 - The web client reads and builds the hash with `saltos.hash.decode` and `saltos.hash.encode` instead of positions; unknown hashes throw an error.
 - The API decodes the app requests with `decode_route()` and `encode_route()`, and the XML files read `route/*` instead of `rest/*` positions; unknown routes return an error.
+- The render functions `*_bs_theme` and `*_css_theme` are renamed to `*_mode` and `*_theme`. The render provides the list of themes and the default theme.
+
+### Removed
+- The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.
 
 ### Fixed
 - Reply, reply all and forward check the permissions of the original email.
