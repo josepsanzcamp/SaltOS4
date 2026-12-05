@@ -699,6 +699,123 @@ final class test_sales extends TestCase
         db_query($query);
     }
 
+    #[Depends('test_authtoken')]
+    #[testdox('invoices products')]
+    /**
+     * invoices products test
+     *
+     * This test performs some tests to validate the products search used by
+     * the invoices form, that searches the active products by name, code and
+     * barcode, and the storage of the product of each line, that is the last
+     * column of the lines matrix and is optional
+     */
+    public function test_invoices_products(array $json): void
+    {
+        $token = $json['token'];
+
+        // Setup an active and an inactive product with the same prefix
+        $query = make_insert_query('app_products', [
+            'name' => 'Product test sales',
+            'code' => 'PRD-TEST-SALES',
+            'barcode' => '8400000000501',
+            'price' => 12.5,
+            'active' => 1,
+        ]);
+        db_query($query);
+        $product_id = execute_query('SELECT MAX(id) FROM app_products');
+
+        $query = make_insert_query('app_products', [
+            'name' => 'Product test sales inactive',
+            'code' => 'PRD-TEST-SALES-OFF',
+            'price' => 20,
+            'active' => 0,
+        ]);
+        db_query($query);
+        $inactive_id = execute_query('SELECT MAX(id) FROM app_products');
+
+        // The search by code returns the label with the code and all the data
+        // of the product, and the inactive products are never returned
+        $json2 = test_web_helper('app/invoices/list/products', [
+            'term' => 'PRD-TEST-SALES',
+        ], $token, '');
+        $this->assertCount(1, $json2['data']);
+        $this->assertSame('Product test sales (PRD-TEST-SALES)', $json2['data'][0]['label']);
+        $this->assertEquals($product_id, $json2['data'][0]['value']);
+        $this->assertEquals(12.5, $json2['data'][0]['price']);
+        $this->assertArrayHasKey('tax_id', $json2['data'][0]);
+        $this->assertArrayHasKey('withholding_id', $json2['data'][0]);
+
+        // The search by barcode
+        $json2 = test_web_helper('app/invoices/list/products', [
+            'term' => '8400000000501',
+        ], $token, '');
+        $this->assertCount(1, $json2['data']);
+        $this->assertEquals($product_id, $json2['data'][0]['value']);
+
+        // Insert a invoice where the first line uses the product and the second
+        // line is sent without the product column, the products search field is
+        // sent too and must be ignored
+        $json3 = test_web_helper('app/invoices/insert', [
+            'customer_name' => 'Test sales products customer',
+            'product' => strval($product_id),
+            'lines' => [
+                ['Product test sales (PRD-TEST-SALES)', '2', '12.5', '0', '', '', '25', $product_id],
+                ['Item B', '1', '10', '0', '', '', '10'],
+            ],
+            'totals' => [
+                [35, 0, 0, 35],
+            ],
+        ], $token, '');
+        $this->assertSame('ok', $json3['status']);
+        $invoice_id = $json3['created_id'];
+
+        $lines_array = execute_query_array(
+            'SELECT * FROM app_invoices_lines WHERE invoice_id = ? ORDER BY id ASC',
+            [$invoice_id]
+        );
+        $this->assertCount(2, $lines_array);
+        $this->assertEquals($product_id, $lines_array[0]['product_id']);
+        $this->assertEmpty($lines_array[1]['product_id']);
+
+        // Update the invoice removing the product of the first line, as the client
+        // does when the user changes the description of the line
+        $invoice = execute_query('SELECT * FROM app_invoices WHERE id = ?', [$invoice_id]);
+        $json4 = test_web_helper("app/invoices/update/$invoice_id", [
+            'proforma_code' => $invoice['proforma_code'],
+            'lines' => [
+                ['Other description', '2', '12.5', '0', '', '', '25', ''],
+                ['Item B', '1', '10', '0', '', '', '10', ''],
+            ],
+        ], $token, '');
+        $this->assertSame('ok', $json4['status']);
+
+        $lines_array2 = execute_query_array(
+            'SELECT * FROM app_invoices_lines WHERE invoice_id = ? ORDER BY id ASC',
+            [$invoice_id]
+        );
+        $this->assertCount(2, $lines_array2);
+        $this->assertEquals(0, $lines_array2[0]['product_id']);
+        $this->assertSame('Other description', $lines_array2[0]['description']);
+
+        // The product is returned as the last column of the lines when it is used
+        $line = $lines_array[0];
+        $data = make_taxes_data([$line]);
+        $this->assertCount(8, $data['lines'][0]);
+        $this->assertEquals($product_id, $data['lines'][0][7]);
+        unset($line['product_id']);
+        $data = make_taxes_data([$line]);
+        $this->assertCount(7, $data['lines'][0]);
+
+        $query = "DELETE FROM app_invoices WHERE id = $invoice_id";
+        db_query($query);
+        $query = "DELETE FROM app_invoices_lines WHERE invoice_id = $invoice_id";
+        db_query($query);
+        $query = "DELETE FROM app_invoices_taxes WHERE invoice_id = $invoice_id";
+        db_query($query);
+        $query = "DELETE FROM app_products WHERE id IN ($product_id, $inactive_id)";
+        db_query($query);
+    }
+
     #[testdox('taxes functions')]
     /**
      * taxes test

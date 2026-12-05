@@ -40,9 +40,10 @@ function unmake_matrix_data($json, $quote_id)
 {
     require_once 'apps/sales/php/taxes.php';
 
-    // The selects of the document mode are only used by the client
+    // The selects of the document mode and the products search are only used by the client
     unset($json['tax_document']);
     unset($json['withholding_document']);
+    unset($json['product']);
 
     if (!count($json)) {
         return $json;
@@ -95,7 +96,7 @@ function unmake_matrix_data($json, $quote_id)
     $totals_array = execute_query_array($query, [$quote_id]);
 
     // Columns of each matrix, in the same order used by the client
-    $lines_cols = ['description', 'quantity', 'price', 'discount', 'tax', 'withholding', 'total'];
+    $lines_cols = ['description', 'quantity', 'price', 'discount', 'tax', 'withholding', 'total', 'product'];
     $taxes_cols = ['type', 'name', 'base', 'tax'];
     $totals_cols = ['subtotal', 'tax', 'withholding', 'total'];
 
@@ -105,7 +106,8 @@ function unmake_matrix_data($json, $quote_id)
         foreach ($val as $key2 => $val2) {
             $val[$key2] = $val2 ?? '';
         }
-        $val = array_combine($lines_cols, $val);
+        // The product is the last column and is optional
+        $val = array_combine($lines_cols, array_pad($val, count($lines_cols), ''));
 
         $concept_id = 0;
         if (isset($lines_array[$key])) {
@@ -121,7 +123,7 @@ function unmake_matrix_data($json, $quote_id)
         if (isset($taxes_master_by_value[1][$temp])) {
             $withholding_id = $taxes_master_by_value[1][$temp]['id'];
         }
-        $product_id = 0;
+        $product_id = intval($val['product']);
         if (!strlen(implode('', $val))) {
             if (!$concept_id) {
                 unset($lines[$key]);
@@ -144,7 +146,6 @@ function unmake_matrix_data($json, $quote_id)
         ];
         if (!$concept_id) {
             unset($row['id']);
-            // @phpstan-ignore booleanNot.alwaysTrue
             if (!$product_id) {
                 unset($row['product_id']);
             }

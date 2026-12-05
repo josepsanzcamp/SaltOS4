@@ -1,6 +1,6 @@
 Manual d'usuari
-SaltOS 4.2 r2821
-November 2026
+SaltOS 4.2 r2836
+December 2026
 
 
 
@@ -393,6 +393,7 @@ El formulari inclou els següents camps:
 - Notes: Observacions internes o condicions especials.
 - Impost: Impost aplicat a tot el document, només es mostra quan el mode d'impost de l'empresa és un per document.
 - Retenció: Retenció aplicada a tot el document, només es mostra quan el mode de retenció de l'empresa és una per document.
+- Cercador de productes: Cerca els productes actius per nom, codi o codi de barres; en seleccionar-ne un s'omple la primera línia buida dels conceptes amb la descripció (nom i codi), la quantitat, el preu i, quan el mode de l'empresa és per línia, l'impost i la retenció del producte. Si es modifica la descripció d'una línia, deixa d'estar vinculada al producte.
 - Conceptes: Línies de detall amb quantitats i imports.
 - Impostos: Desglossament dels impostos i les retencions aplicats, agrupats per tipus i valor.
 - Totals: Subtotal, impostos, retencions i total final, que és el subtotal més els impostos menys les retencions.
@@ -525,6 +526,7 @@ El formulari inclou els següents camps:
 - Notes: Observacions internes o condicions.
 - Impost: Impost aplicat a tot el document, només es mostra quan el mode d'impost de l'empresa és un per document.
 - Retenció: Retenció aplicada a tot el document, només es mostra quan el mode de retenció de l'empresa és una per document.
+- Cercador de productes: Cerca els productes actius per nom, codi o codi de barres; en seleccionar-ne un s'omple la primera línia buida dels conceptes amb la descripció (nom i codi), la quantitat, el preu i, quan el mode de l'empresa és per línia, l'impost i la retenció del producte. Si es modifica la descripció d'una línia, deixa d'estar vinculada al producte.
 - Conceptes: Línies de detall de la factura.
 - Impostos: Desglossament dels impostos i les retencions aplicats, agrupats per tipus i valor.
 - Totals: Subtotal, impostos, retencions i total final, que és el subtotal més els impostos menys les retencions.

@@ -1,6 +1,6 @@
 Manual de usuario
-SaltOS 4.2 r2821
-November 2026
+SaltOS 4.2 r2836
+December 2026
 
 
 
@@ -393,6 +393,7 @@ El formulario incluye los siguientes campos:
 - Notas: Observaciones internas o condiciones especiales.
 - Impuesto: Impuesto aplicado a todo el documento, solo se muestra cuando el modo de impuesto de la empresa es uno por documento.
 - Retención: Retención aplicada a todo el documento, solo se muestra cuando el modo de retención de la empresa es una por documento.
+- Buscador de productos: Busca los productos activos por nombre, código o código de barras; al seleccionar uno se rellena la primera línea vacía de los conceptos con la descripción (nombre y código), la cantidad, el precio y, cuando el modo de la empresa es por línea, el impuesto y la retención del producto. Si se modifica la descripción de una línea, deja de estar vinculada al producto.
 - Conceptos: Líneas detalladas con cantidades e importes.
 - Impuestos: Desglose de los impuestos y las retenciones aplicados, agrupados por tipo y valor.
 - Totales: Subtotal, impuestos, retenciones y total final, que es el subtotal más los impuestos menos las retenciones.
@@ -525,6 +526,7 @@ El formulario incluye los siguientes campos:
 - Notas: Observaciones internas o condiciones.
 - Impuesto: Impuesto aplicado a todo el documento, solo se muestra cuando el modo de impuesto de la empresa es uno por documento.
 - Retención: Retención aplicada a todo el documento, solo se muestra cuando el modo de retención de la empresa es una por documento.
+- Buscador de productos: Busca los productos activos por nombre, código o código de barras; al seleccionar uno se rellena la primera línea vacía de los conceptos con la descripción (nombre y código), la cantidad, el precio y, cuando el modo de la empresa es por línea, el impuesto y la retención del producto. Si se modifica la descripción de una línea, deja de estar vinculada al producto.
 - Conceptos: Líneas de detalle de la factura.
 - Impuestos: Desglose de los impuestos y las retenciones aplicados, agrupados por tipo y valor.
 - Totales: Subtotal, impuestos, retenciones y total final, que es el subtotal más los impuestos menos las retenciones.

@@ -63,4 +63,6 @@ discount: Discount
 base: Base
 quantity: Quantity
 withholding: Withholding
+product: Product
+products_search: Products search
 subtotal: Subtotal
