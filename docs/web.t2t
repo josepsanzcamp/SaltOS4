@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r2831
+SaltOS 4.2 r2835
 December 2026
 
 
@@ -3097,6 +3097,9 @@ This widget contains a datalist with ajax autoload, this allow to send requests
 to the desired path to retrieve the contents of the datalist for the autocomplete,
 this request uses an historical keyword that can be retrieved in the json/term
 
+The get_option function of the element returns the item of the datalist used by the
+selected option as is, with all its fields, or null if no option is selected
+
 This widget uses the tom-select plugin, more info in their project website:
 - https://tom-select.js.org/
 
@@ -3111,6 +3114,17 @@ This function is a helper function used by the tags and onetag widgets
 and is intended to be used as load function by the tomselect library.
 
 - @datalist => the original datalist that can be an string or an object
+
+
+Notes:
+
+When the datalist is an string, the server is who searches, so the returned
+function contains a score function that only shows the options returned by
+the server for the current query, instead of filtering them again by the
+text and showing the options loaded by the previous queries.
+
+The returned function also contains the items map, that stores the original items
+of the datalist by value, as are received, to be used by the get_option feature.
 
 
 +++Value helper+++
