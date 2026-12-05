@@ -53,14 +53,17 @@ saltos.driver.init = async arg => {
         saltos.filter.load('last');
     }
     // To check the autosave feature
+    let restored = 0;
     if (['create', 'edit'].includes(arg)) {
-        if (saltos.autosave.restore('detail')) {
-            saltos.app.modal('Attention', 'Data restored from the previous session', {color: 'danger'});
-        }
+        restored = saltos.autosave.restore('detail');
         saltos.autosave.init('detail');
     }
     // Specific init of the screen
     saltos.driver.__init(arg);
+    // The warning is shown after the init because the init can close the dialogs
+    if (restored) {
+        saltos.app.modal('Attention', 'Data restored from the previous session', {color: 'danger'});
+    }
     // To restore the panel stored in the params
     saltos.common.__panel_restore(saltos.hash.get(true).params.panel);
 };
