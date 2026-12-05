@@ -100,6 +100,7 @@ saltos.bootstrap.__field.tags = field => {
             selectOnTab: true,
             openOnFocus: false,
             load: fn,
+            score: fn ? fn.score : null,
             plugins: [
                 'remove_button',
                 'clear_button',
@@ -185,6 +186,9 @@ saltos.bootstrap.__field.tags = field => {
  * to the desired path to retrieve the contents of the datalist for the autocomplete,
  * this request uses an historical keyword that can be retrieved in the json/term
  *
+ * The get_option function of the element returns the item of the datalist used by the
+ * selected option as is, with all its fields, or null if no option is selected
+ *
  * This widget uses the tom-select plugin, more info in their project website:
  * - https://tom-select.js.org/
  */
@@ -202,6 +206,13 @@ saltos.bootstrap.__field.onetag = field => {
     element.saltos.get_data = () => [element.value, element.saltos.old_value.toString()];
     element.style.display = 'none';
     const fn = saltos.bootstrap.__datalist_helper(field.datalist);
+    // Program the get_option feature
+    element.saltos.get_option = () => {
+        if (element.value === '' || !fn || !fn.items.has(element.value)) {
+            return null;
+        }
+        return fn.items.get(element.value);
+    };
     // Add the placeholder
     const placeholder = saltos.bootstrap.__field.placeholder({
         color: field.color,
@@ -229,6 +240,7 @@ saltos.bootstrap.__field.onetag = field => {
             selectOnTab: true,
             openOnFocus: false,
             load: fn,
+            score: fn ? fn.score : null,
             plugins: [
                 'clear_button',
                 'input_autogrow',
@@ -293,12 +305,25 @@ saltos.bootstrap.__field.onetag = field => {
  * and is intended to be used as load function by the tomselect library.
  *
  * @datalist => the original datalist that can be an string or an object
+ *
+ * Notes:
+ *
+ * When the datalist is an string, the server is who searches, so the returned
+ * function contains a score function that only shows the options returned by
+ * the server for the current query, instead of filtering them again by the
+ * text and showing the options loaded by the previous queries.
+ *
+ * The returned function also contains the items map, that stores the original items
+ * of the datalist by value, as are received, to be used by the get_option feature.
  */
 saltos.bootstrap.__datalist_helper = datalist => {
     let fn = null;
+    const items = new Map();
     if (typeof datalist === 'string' && datalist !== '') {
+        const results = {};
         fn = (query, callback) => {
             if (!query) {
+                results[query] = new Set();
                 callback([]);
                 return;
             }
@@ -331,13 +356,16 @@ saltos.bootstrap.__datalist_helper = datalist => {
                                 temp.value = val.text;
                             }
                             array.push(temp);
+                            items.set(String(temp.value), val);
                         } else {
                             array.push({
                                 text: val,
                                 value: val,
                             });
+                            items.set(String(val), val);
                         }
                     }
+                    results[query] = new Set(array.map(item => String(item.value)));
                     callback(array);
                 },
                 token: saltos.token.get(),
@@ -346,6 +374,7 @@ saltos.bootstrap.__datalist_helper = datalist => {
                 abortable: true,
             });
         };
+        fn.score = query => item => query in results && results[query].has(String(item.value)) ? 1 : 0;
     }
     if (typeof datalist === 'object') {
         fn = (query, callback) => {
@@ -369,15 +398,20 @@ saltos.bootstrap.__datalist_helper = datalist => {
                         temp.value = val.text;
                     }
                     array.push(temp);
+                    items.set(String(temp.value), val);
                 } else {
                     array.push({
                         text: val,
                         value: val,
                     });
+                    items.set(String(val), val);
                 }
             }
             callback(array);
         };
+    }
+    if (fn) {
+        fn.items = items;
     }
     return fn;
 };
