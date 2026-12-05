@@ -34,7 +34,7 @@ saltos.invoices = {};
  *
  * This object defines the position of each column in the lines matrix, the tax and the
  * withholding columns are always present in the matrix but are hidden when the mode
- * defined by the company is not by line.
+ * defined by the company is not by line, the product column is always hidden.
  */
 saltos.invoices.cols = {
     description: 0,
@@ -44,6 +44,7 @@ saltos.invoices.cols = {
     tax: 4,
     withholding: 5,
     total: 6,
+    product: 7,
 };
 
 /**
@@ -63,6 +64,8 @@ saltos.invoices.types = {
  * This function is triggered after the user modifies any cell in the "lines" matrix
  * (invoice lines). It performs the following operations:
  *
+ * - Removes the product of the line when the user changes its description, because the
+ *   description can be moved to other lines and the product must not follow it.
  * - Validates and normalizes quantity, price, and discount values:
  *     - Ensures quantity, price and discount are numeric.
  *     - Defaults discount to 0 if empty but qty and price are valid.
@@ -115,6 +118,9 @@ saltos.invoices.onchange = (instance, cell, x, y, value) => {
 
     // Check, validate and compute the lines matrix
     const lines = document.getElementById('lines').saltos.data;
+    if (parseInt(x, 10) === cols.description && y in lines) {
+        lines[y][cols.product] = null;
+    }
     for (const i in lines) {
         const line = lines[i];
         // Prepare quantity
@@ -257,9 +263,59 @@ saltos.invoices.onselect = type => {
 };
 
 /**
+ * Product selected
+ *
+ * This function is executed when the user selects a product in the search field, it fills the
+ * first empty line of the lines matrix with the data of the selected product (as returned by
+ * the products search), and clears the search field to allow to select the next product:
+ *
+ * - The product, the description (name and code of the product), the quantity (one) and
+ *   the price.
+ * - The tax and the withholding of the product, only when the mode is by line, otherwise the
+ *   defaults are used as in the lines written by the user.
+ * - Finally, the taxes and the totals are recalculated.
+ *
+ * @id => the id of the search field
+ */
+saltos.invoices.onproduct = id => {
+    const obj = document.getElementById(id);
+    const option = obj.saltos.get_option();
+    if (!option) {
+        return;
+    }
+    obj.saltos.set_value('');
+    const cols = saltos.invoices.cols;
+    const types = saltos.invoices.types;
+    const modes = document.getElementById('taxmodes').saltos.data;
+    const alltaxes = document.getElementById('alltaxes').saltos.data;
+    const lines = document.getElementById('lines').saltos.data;
+    const line = lines.find(line => line.join('') === '');
+    if (!line) {
+        return;
+    }
+    line[cols.product] = parseInt(option.value, 10);
+    line[cols.description] = option.label;
+    line[cols.quantity] = 1;
+    line[cols.price] = option.price;
+    for (const type in types) {
+        if (modes[type] !== 2) {
+            continue;
+        }
+        const id = String(option[`${type}_id`]);
+        const temp = alltaxes.find(row => row.type === types[type] && String(row.id) === id);
+        if (temp) {
+            line[cols[type]] = temp.value;
+        }
+    }
+    document.getElementById('lines').saltos.set_value(lines);
+    saltos.invoices.onchange();
+};
+
+/**
  * Actions
  *
  * These actions are the ones used by the layouts of this app
  */
 saltos.actions.register('invoices.onchange', (arg, id, ...args) => saltos.invoices.onchange(...args));
 saltos.actions.register('invoices.onselect', arg => saltos.invoices.onselect(arg));
+saltos.actions.register('invoices.onproduct', (arg, id) => saltos.invoices.onproduct(id));

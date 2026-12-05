@@ -128,6 +128,19 @@
 
     <list id="filter" eval="true">xmlfile2array('apps/common/xml/filter.xml')['list']</list>
 
+    <list id="products">
+        <check eval="true" logout="true">current_user()</check>
+        <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
+        <data eval="true">execute_query_array('SELECT CASE IFNULL(code, \'\')
+                    WHEN \'\' THEN name
+                    ELSE CONCAT(name, \' (\', code, \')\')
+                END label, id value, price, tax_id, withholding_id
+            FROM app_products
+            WHERE active = 1
+                AND ('.make_like_query('name,code,barcode', strval(get_data('json/term'))).')
+            ORDER BY name LIMIT 25')</data>
+    </list>
+
     <!-- Form part -->
     <_form>
         <text id="code" label="Quote" col_size="3" disabled="true"/>
@@ -154,7 +167,9 @@
             <value eval="true">get_taxes_default('withholding')</value>
         </select>
 
-        <jspreadsheet id="lines" label="Concepts" col_size="12" required="true" rowHeaders="false" numcols="7" numrows="5" minSpareRows="1" fitWidth="true" scroll="false">
+        <onetag id="product" label="Products search" col_size="12" create="false" datalist="app/quotes/list/products" onchange="quotes.onproduct"/>
+
+        <jspreadsheet id="lines" label="Concepts" col_size="12" required="true" rowHeaders="false" numcols="8" numrows="5" minSpareRows="1" fitWidth="true" scroll="false">
             <columns require="apps/sales/php/taxes.php" eval="true">[[
                 'title' => 'Description',
                 'align' => 'left',
@@ -178,6 +193,9 @@
                 'width' => 100,
                 'align' => 'right',
                 'readOnly' => true,
+            ],[
+                'title' => 'Product',
+                'type' => 'hidden',
             ]]</columns>
             <onchange>quotes.onchange</onchange>
         </jspreadsheet>
@@ -246,7 +264,7 @@
         make_log_bypass(get_data('route/app'), get_data('route/node'), execute_query('
             SELECT * FROM '.app2table(get_data('route/app')).' WHERE id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')),
             [intval(get_data('route/id'))])),
-        make_taxes_data(execute_query_array('SELECT description, quantity, price, discount, tax_id, tax_value, withholding_id, withholding_value, total
+        make_taxes_data(execute_query_array('SELECT description, quantity, price, discount, tax_id, tax_value, withholding_id, withholding_value, total, product_id
             FROM '.app2table(get_data('route/app')).'_lines WHERE quote_id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')).' ORDER BY id ASC',
             [intval(get_data('route/id'))])),
         ['taxes' => matrix_values(execute_query_array('SELECT CASE WHEN type = ? THEN ? ELSE ? END type, tax_name, base, tax

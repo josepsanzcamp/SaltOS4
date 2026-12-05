@@ -202,9 +202,10 @@ function get_taxes_default($type)
  * This function returns the data of the lines used by the documents, the
  * argument is the list of the lines with the description, quantity, price,
  * discount, tax_id, tax_value, withholding_id, withholding_value and total
- * fields, and the returned array contains the matrix of the lines with the
- * description, quantity, price, discount, tax, withholding and total, and
- * the values used by the selects of the one by document mode, that only are set
+ * fields, and optionally the product_id field, and the returned array contains
+ * the matrix of the lines with the description, quantity, price, discount, tax,
+ * withholding, total and product (only when the lines contain it), and the
+ * values used by the selects of the one by document mode, that only are set
  * when all lines of the document are using the same value.
  *
  * @lines => the list of the lines of the document
@@ -233,6 +234,10 @@ function make_taxes_data($lines)
             $line['withholding'],
             $line['total'],
         ];
+        // The product is only added by the documents that use it
+        if (array_key_exists('product_id', $line)) {
+            $lines[$key][] = $line['product_id'];
+        }
     }
     $data = [];
     foreach ($types as $type) {

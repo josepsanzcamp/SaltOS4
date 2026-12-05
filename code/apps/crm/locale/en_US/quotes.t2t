@@ -53,6 +53,7 @@ The form includes the following fields:
 - Notes: Additional internal notes or observations attached to the quote.
 - Tax: Tax applied to the entire document, only shown when the tax mode of the company is one by document.
 - Withholding: Withholding applied to the entire document, only shown when the withholding mode of the company is one by document.
+- Products search: Searches the active products by name, code or barcode; selecting one fills the first empty line of the concepts with the description (name and code), the quantity, the price and, when the mode of the company is by line, the tax and the withholding of the product. Changing the description of a line removes its link with the product.
 - Concepts: The list of products or services included in the quote.
 - Taxes: Breakdown of the taxes and the withholdings applied, grouped by type and value.
 - Totals: Subtotal, taxes, withholdings and final total, that is the subtotal plus the taxes minus the withholdings.
