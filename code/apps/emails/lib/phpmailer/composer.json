@@ -1,5 +1,5 @@
 {
     "require": {
-        "phpmailer/phpmailer": "^7.3"
+        "phpmailer/phpmailer": "^7.4"
     }
 }
