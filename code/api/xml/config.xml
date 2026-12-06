@@ -19,7 +19,7 @@
         <type>pdo_mysql</type>
         <pdo_mysql host="localhost" port="3306" name="saltos" user="saltos" pass="saltos"/><!-- for MySQL -->
         <file eval="true">getcwd()."/data/files/saltos.sqlite"</file><!-- for SQLite -->
-        <semaphoretimeout>10000000</semaphoretimeout><!-- in microseconds, for SQLite -->
+        <semaphoretimeout>50000000</semaphoretimeout><!-- in microseconds, for SQLite -->
     </db>
     <brand>
         <image>img/logo_saltos.png</image>
