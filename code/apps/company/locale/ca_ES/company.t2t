@@ -21,6 +21,7 @@ Els següents camps es mostren a la vista de llista:
 - Ciutat: Ciutat on es troba l'empresa.
 - País: País on està registrada o opera legalment l'empresa.
 - Activa: Indica si aquest perfil d'empresa està actiu al sistema.
+- Per defecte: Indica si és l'empresa que fan servir els documents nous.
 
 
 ==Vista de formulari==
@@ -42,8 +43,10 @@ En el mode **edició**, el formulari es mostra preomplert i permet modificacions
 El formulari inclou els següents camps:
 
 - Activa: Indica si aquest perfil d'empresa està actiu al sistema.
+- Per defecte: Empresa que es proposa a les factures i pressupostos nous; si no n'hi ha cap de marcada, es fa servir la primera empresa activa.
 - Nom: Nom oficial de l'empresa o organització.
 - Codi: Codi fiscal (NIF, CIF, IVA, etc.) de l'empresa.
+- Prefix: Text opcional que s'afegeix davant dels codis de les proformes, factures i pressupostos de l'empresa, per distingir les sèries de cada empresa (per exemple AF2026-1).
 - Adreça: Adreça oficial o de correspondència de l'empresa.
 - Ciutat: Ciutat on es troba l'empresa.
 - Província / Estat: Província, estat o regió on té seu l'empresa.

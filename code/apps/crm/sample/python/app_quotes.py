@@ -15,6 +15,23 @@ taxes = [
     {"id": 3, "name": "IVA 4%",  "value": 4.00},
     {"id": 4, "name": "Exempt / Not subject", "value": 0.00},
 ]
+withholding = {"id": 5, "name": "IRPF 15%", "value": 15.00}
+
+# --- Empresas: cada quinto documento es de la empresa B, que usa el impuesto
+# y la retención por documento y tiene su propia serie con el prefijo B ---
+companies = {
+    "A": {
+        "id": 1, "prefix": "", "name": 'SaltOS Solutions SL', "code": 'B12345678',
+        "address": 'Calle Ficticia 123, 3ºA', "city": 'Barcelona', "province": 'Barcelona',
+        "zip": '08001', "country": 'Spain',
+    },
+    "B": {
+        "id": 2, "prefix": "B", "name": 'SaltOS Consulting', "code": '12345678Z',
+        "address": 'Avenida Ejemplo 45, 2º', "city": 'Girona', "province": 'Girona',
+        "zip": '17001', "country": 'Spain',
+    },
+}
+counters = {"A": 0, "B": 0}
 
 # --- Parámetros iniciales ---
 n_quotes = 100
@@ -44,9 +61,9 @@ def random_discount():
 
 # --- Columnas de cada tabla ---
 columns = {
-    "quotes": "id, code, date, company_id, company_name, company_address, company_city, company_province, company_zip, company_country, company_code, customer_id, customer_name, customer_address, customer_city, customer_province, customer_zip, customer_country, customer_code, description, subtotal, tax, total, payment_method_id, valid_until, status_id",
-    "quotes_lines": "id, quote_id, product_id, description, quantity, price, discount, tax_id, tax_value, total",
-    "quotes_taxes": "id, quote_id, tax_id, tax_name, tax_value, base, tax",
+    "quotes": "id, code, date, company_id, company_name, company_address, company_city, company_province, company_zip, company_country, company_code, customer_id, customer_name, customer_address, customer_city, customer_province, customer_zip, customer_country, customer_code, description, subtotal, tax, withholding, total, payment_method_id, valid_until, status_id",
+    "quotes_lines": "id, quote_id, product_id, description, quantity, price, discount, tax_id, tax_value, withholding_id, withholding_value, total",
+    "quotes_taxes": "id, quote_id, type, tax_id, tax_name, tax_value, base, tax",
 }
 
 def save_sql_gz(table_name, values, output_dir="."):
@@ -67,20 +84,25 @@ def generar_cif():
 for i in range(n_quotes):
     year = 2025
 
-    code = gen_quote_code("Q", year, i + 1)
+    key = "B" if (i + 1) % 5 == 0 else "A"
+    company = companies[key]
+    counters[key] += 1
+    number = counters[key]
+
+    code = gen_quote_code(company["prefix"] + "Q", year, number)
     date = fake.date_between(start_date='-60d', end_date='today')
     valid_until = date + timedelta(days=random.choice([15, 30, 45]))
     payment_method_id = random.randint(1, 12)
     status_id = random.randint(1, 5)
 
-    company_id = 1
-    company_name = 'SaltOS Solutions SL'
-    company_code = 'B12345678'
-    company_address = 'Calle Ficticia 123, 3ºA'
-    company_city = 'Barcelona'
-    company_province = 'Barcelona'
-    company_zip = '08001'
-    company_country = 'Spain'
+    company_id = company["id"]
+    company_name = escape_sql_text(company["name"])
+    company_code = company["code"]
+    company_address = escape_sql_text(company["address"])
+    company_city = company["city"]
+    company_province = company["province"]
+    company_zip = company["zip"]
+    company_country = company["country"]
 
     customer_name = escape_sql_text(fake.company())
     customer_address = escape_sql_text(fake.address().replace("\n", ", "))
@@ -101,11 +123,15 @@ for i in range(n_quotes):
         price = round(random.uniform(10, 200), 2)
         discount = random_discount()
         tax = random.choice(taxes)
+        if key == "B":
+            tax = taxes[0]
         base_total = round(quantity * price * (1 - discount / 100), 2)
 
         line_rows.append(f"({line_id_seq},{quote_id_seq},0,"
                          f"{safe_sql_str(fake.bs())},{quantity},{price},{discount},"
-                         f"{tax['id']},{tax['value']},{base_total})")
+                         f"{tax['id']},{tax['value']},"
+                         f"{withholding['id'] if key == 'B' else 'null'},"
+                         f"{withholding['value'] if key == 'B' else 'null'},{base_total})")
         line_id_seq += 1
         subtotal += base_total
 
@@ -118,11 +144,19 @@ for i in range(n_quotes):
         base = round(data["base"], 2)
         tax_amount = round(base * data["tax_value"] / 100, 2)
         total_tax += tax_amount
-        tax_rows.append(f"({tax_id_seq},{quote_id_seq},{tax_id},'{escape_sql_text(data['tax_name'])}',"
+        tax_rows.append(f"({tax_id_seq},{quote_id_seq},0,{tax_id},'{escape_sql_text(data['tax_name'])}',"
                         f"{data['tax_value']},{base},{tax_amount})")
         tax_id_seq += 1
 
-    total = round(subtotal + total_tax, 2)
+    total_withholding = 0.0
+    if key == "B":
+        base = round(subtotal, 2)
+        total_withholding = round(base * withholding["value"] / 100, 2)
+        tax_rows.append(f"({tax_id_seq},{quote_id_seq},1,{withholding['id']},'{withholding['name']}',"
+                        f"{withholding['value']},{base},{total_withholding})")
+        tax_id_seq += 1
+
+    total = round(subtotal + total_tax - total_withholding, 2)
 
     quote_rows.append(
         f"({quote_id_seq},"
@@ -132,7 +166,7 @@ for i in range(n_quotes):
         f"'{company_province}','{company_zip}','{company_country}','{company_code}',"
         f"{customer_id},'{customer_name}','{customer_address}','{customer_city}',"
         f"'{customer_province}','{customer_zip}','{customer_country}','{customer_code}',"
-        f"'{description}',{subtotal},{total_tax},{total},"
+        f"'{description}',{subtotal},{total_tax},{total_withholding},{total},"
         f"{payment_method_id},{safe_sql_date(valid_until)},"
         f"{status_id})"
     )

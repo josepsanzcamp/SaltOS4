@@ -816,6 +816,105 @@ final class test_sales extends TestCase
         db_query($query);
     }
 
+    #[Depends('test_authtoken')]
+    #[testdox('invoices companies')]
+    /**
+     * invoices companies test
+     *
+     * This test performs some tests to validate the multi-company support of
+     * the invoices: the new documents use the requested company when it is
+     * active and the default company otherwise, the stored documents can not
+     * change their company, each company has its own serie of codes with its
+     * prefix, and the list can be filtered by company
+     */
+    public function test_invoices_companies(array $json): void
+    {
+        $token = $json['token'];
+        $year = date('Y');
+
+        // Setup an active and an inactive company
+        $query = make_insert_query('app_company', [
+            'name' => 'Company test invoices',
+            'active' => 1,
+            'prefix' => 'TI',
+            'tax_mode' => 0,
+            'withholding_mode' => 1,
+        ]);
+        db_query($query);
+        $company_id = execute_query('SELECT MAX(id) FROM app_company');
+
+        $query = make_insert_query('app_company', [
+            'name' => 'Company test invoices inactive',
+            'active' => 0,
+        ]);
+        db_query($query);
+        $inactive_id = execute_query('SELECT MAX(id) FROM app_company');
+
+        // The active companies are returned with their modes as integers
+        $companies = array_column(get_companies_master(), null, 'id');
+        $this->assertArrayHasKey($company_id, $companies);
+        $this->assertArrayNotHasKey($inactive_id, $companies);
+        $this->assertSame(0, $companies[$company_id]['tax_mode']);
+        $this->assertSame(1, $companies[$company_id]['withholding_mode']);
+
+        // The default company is the company marked as default
+        $this->assertSame(1, get_default_company());
+        db_query(make_update_query('app_company', ['default' => 1], ['id' => $company_id]));
+        $this->assertSame($company_id, get_default_company());
+        db_query(make_update_query('app_company', ['default' => 0], ['id' => $company_id]));
+
+        // The new documents use the requested company and its serie
+        $ids = [];
+        foreach ([1, 2] as $number) {
+            $json2 = test_web_helper('app/invoices/insert', [
+                'customer_name' => 'Test invoices companies customer',
+                'company_id' => $company_id,
+            ], $token, '');
+            $this->assertSame('ok', $json2['status']);
+            $ids[] = $json2['created_id'];
+            $row = execute_query('SELECT * FROM app_invoices WHERE id = ?', [end($ids)]);
+            $this->assertEquals($company_id, $row['company_id']);
+            $this->assertSame('Company test invoices', $row['company_name']);
+            $this->assertSame("TIPF$year-$number", $row['proforma_code']);
+        }
+
+        // The inactive and the unknown companies are replaced by the default company
+        foreach ([$inactive_id, 999999] as $requested) {
+            $json2 = test_web_helper('app/invoices/insert', [
+                'customer_name' => 'Test invoices companies customer',
+                'company_id' => $requested,
+            ], $token, '');
+            $this->assertSame('ok', $json2['status']);
+            $ids[] = $json2['created_id'];
+            $row = execute_query('SELECT * FROM app_invoices WHERE id = ?', [end($ids)]);
+            $this->assertEquals(1, $row['company_id']);
+        }
+
+        // The stored documents can not change their company
+        $json3 = test_web_helper("app/invoices/update/$ids[0]", [
+            'customer_name' => 'Test invoices companies customer updated',
+            'company_id' => 1,
+        ], $token, '');
+        $this->assertSame('ok', $json3['status']);
+        $row = execute_query('SELECT * FROM app_invoices WHERE id = ?', [$ids[0]]);
+        $this->assertEquals($company_id, $row['company_id']);
+        $this->assertSame('Test invoices companies customer updated', $row['customer_name']);
+
+        // The list can be filtered by company
+        $json4 = test_web_helper('app/invoices/list/data', [
+            'search' => '',
+            'company' => $company_id,
+        ], $token, '');
+        $this->assertEqualsCanonicalizing([$ids[0], $ids[1]], array_column($json4['data'], 'id'));
+        $this->assertSame('Total: 2', $json4['footer']);
+
+        $ids = implode(',', $ids);
+        $query = "DELETE FROM app_invoices WHERE id IN ($ids)";
+        db_query($query);
+        $query = "DELETE FROM app_company WHERE id IN ($company_id, $inactive_id)";
+        db_query($query);
+    }
+
     #[testdox('taxes functions')]
     /**
      * taxes test
@@ -991,12 +1090,14 @@ final class test_sales extends TestCase
         // and another code with a bigger number in the serie of an old year
         $query = make_insert_query('app_invoices', [
             'proforma_code' => "PF$year-999999",
+            'company_id' => 1,
         ]);
         db_query($query);
         $id1 = execute_query('SELECT MAX(id) FROM app_invoices');
 
         $query = make_insert_query('app_invoices', [
             'proforma_code' => 'PF2000-5000000',
+            'company_id' => 1,
         ]);
         db_query($query);
         $id2 = execute_query('SELECT MAX(id) FROM app_invoices');

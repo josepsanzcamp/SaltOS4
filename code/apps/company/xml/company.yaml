@@ -24,12 +24,15 @@ list:
     - [city, text, City]
     - [country, text, Country]
     - [active, boolean, Active]
+    - [default, boolean, Default]
 form:
     # [id, type, label]
     - [active, switch, Active]
+    - [default, switch, Default]
     - newline
     - [name, text, Name]
     - [code, text, Code]
+    - [prefix, text, Prefix]
     - newline
     - [address, text, Address]
     - [city, text, City]
@@ -76,6 +79,8 @@ attr:
     country:
         col_size: 3
     code:
+        col_size: 3
+    prefix:
         col_size: 3
     email:
         col_size: 4

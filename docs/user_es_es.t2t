@@ -1,5 +1,5 @@
 Manual de usuario
-SaltOS 4.2 r2836
+SaltOS 4.2 r2839
 December 2026
 
 
@@ -363,6 +363,8 @@ Los siguientes campos se muestran en la vista de lista:
 - Total: Importe total con impuestos incluidos.
 
 
+El formulario de búsqueda permite filtrar los registros por empresa.
+
 ++Vista de formulario++
 
 Esta vista se utiliza para crear, editar o consultar un presupuesto.
@@ -385,6 +387,7 @@ El formulario incluye los siguientes campos:
 - Fecha: Fecha de emisión.
 - Cliente: Nombre o razón social del cliente.
 - CIF: Código fiscal del cliente.
+- Empresa: Empresa emisora del documento; en los documentos nuevos se propone la empresa por defecto y al cambiarla el formulario se adapta a sus modos de impuesto y retención; no se puede cambiar una vez guardado el documento.
 - Dirección: Dirección de facturación.
 - Ciudad: Localidad.
 - Provincia / Estado: Provincia o región.
@@ -493,6 +496,8 @@ Los siguientes campos se muestran en la vista de lista:
 - Pagada: Indica si la factura ha sido cobrada.
 
 
+El formulario de búsqueda permite filtrar los registros por empresa.
+
 ++Vista de formulario++
 
 Esta vista se utiliza para crear, consultar o editar una factura.
@@ -518,6 +523,7 @@ El formulario incluye los siguientes campos:
 - Factura: Número final asignado al cerrarse.
 - Cliente: Datos congelados del cliente al momento de emisión.
 - CIF: Código fiscal del cliente.
+- Empresa: Empresa emisora del documento; en los documentos nuevos se propone la empresa por defecto y al cambiarla el formulario se adapta a sus modos de impuesto y retención; no se puede cambiar una vez guardado el documento.
 - Dirección: Dirección del cliente.
 - Ciudad: Localidad.
 - Provincia / Estado: Región administrativa.
@@ -1435,6 +1441,7 @@ Los siguientes campos se muestran en la vista de lista:
 - Ciudad: Ciudad donde se encuentra la empresa.
 - País: País donde la empresa está legalmente registrada o donde opera.
 - Activa: Indica si este perfil de empresa está activo en el sistema.
+- Por defecto: Indica si es la empresa que usan los documentos nuevos.
 
 
 ++Vista de formulario++
@@ -1456,8 +1463,10 @@ En el modo **edición**, el formulario está precargado y permite realizar modif
 El formulario incluye los siguientes campos:
 
 - Activa: Indica si este perfil de empresa está activo en el sistema.
+- Por defecto: Empresa que se propone en las facturas y presupuestos nuevos; si ninguna está marcada, se usa la primera empresa activa.
 - Nombre: Nombre oficial de la empresa u organización.
 - Código: Código fiscal (NIF, CIF, IVA, etc.) de la empresa.
+- Prefijo: Texto opcional que se añade delante de los códigos de las proformas, facturas y presupuestos de la empresa, para distinguir las series de cada empresa (por ejemplo AF2026-1).
 - Dirección: Dirección oficial o postal de la empresa.
 - Ciudad: Ciudad donde se encuentra la empresa.
 - Provincia / Estado: Provincia, estado o región donde tiene sede la empresa.

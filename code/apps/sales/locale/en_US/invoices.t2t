@@ -26,6 +26,8 @@ The following fields are displayed in the list view:
 - Paid: Indicates whether the invoice has been marked as paid.
 
 
+The search form allows to filter the registers by company.
+
 ==Form view==
 
 This view is used for creating, editing or viewing an invoice.
@@ -51,6 +53,7 @@ The form includes the following fields:
 - Invoice: The internal reference or invoice number assigned to the document.
 - Customer: The client who receives the invoice and is responsible for payment.
 - CIF: The fiscal identification code of the customer at the time of invoicing.
+- Company: Issuing company of the document; the new documents propose the default company and changing it adapts the form to its tax and withholding modes; it can not be changed once the document is saved.
 - Address: The customer's address used for invoicing purposes.
 - City: City corresponding to the customer's invoicing address.
 - Province / State: Province or state in the billing address.

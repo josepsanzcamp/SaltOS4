@@ -1,5 +1,5 @@
 User Manual
-SaltOS 4.2 r2836
+SaltOS 4.2 r2839
 December 2026
 
 
@@ -363,6 +363,8 @@ The following fields are displayed in the list view:
 - Total: The total monetary value of the quote, including all taxes and discounts.
 
 
+The search form allows to filter the registers by company.
+
 ++Form view++
 
 This view is used for creating, editing or viewing a quote.
@@ -385,6 +387,7 @@ The form includes the following fields:
 - Date: The official date the quote was created or issued.
 - Customer: The client to whom the quote is addressed.
 - CIF: The customer's tax identification code (e.g., VAT, CIF, NIF).
+- Company: Issuing company of the document; the new documents propose the default company and changing it adapts the form to its tax and withholding modes; it can not be changed once the document is saved.
 - Address: The customer's address at the time of issuing the quote.
 - City: The city associated with the customer in the quote.
 - Province / State: The region or state linked to the customer's location.
@@ -497,6 +500,8 @@ The following fields are displayed in the list view:
 - Paid: Indicates whether the invoice has been marked as paid.
 
 
+The search form allows to filter the registers by company.
+
 ++Form view++
 
 This view is used for creating, editing or viewing an invoice.
@@ -522,6 +527,7 @@ The form includes the following fields:
 - Invoice: The internal reference or invoice number assigned to the document.
 - Customer: The client who receives the invoice and is responsible for payment.
 - CIF: The fiscal identification code of the customer at the time of invoicing.
+- Company: Issuing company of the document; the new documents propose the default company and changing it adapts the form to its tax and withholding modes; it can not be changed once the document is saved.
 - Address: The customer's address used for invoicing purposes.
 - City: City corresponding to the customer's invoicing address.
 - Province / State: Province or state in the billing address.
@@ -1438,6 +1444,7 @@ The following fields are displayed in the list view:
 - City: City where the company is located.
 - Country: Country where the company is legally registered or operates.
 - Active: Indicates whether this company profile is active in the system.
+- Default: Indicates whether this is the company used by the new documents.
 
 
 ++Form view++
@@ -1459,8 +1466,10 @@ In **edit** mode, the form is pre-filled and allows modifications.
 The form includes the following fields:
 
 - Active: Indicates whether this company profile is active in the system.
+- Default: Company proposed in the new invoices and quotes; if no company is marked, the first active company is used.
 - Name: Official name of the company or organization.
 - Code: Tax identification number (NIF, CIF, VAT, etc.) of the company.
+- Prefix: Optional text added before the codes of the proformas, invoices and quotes of the company, to distinguish the series of each company (for example AF2026-1).
 - Address: Official street or mailing address of the company.
 - City: City where the company is located.
 - Province / State: Province, state, or region where the company is based.

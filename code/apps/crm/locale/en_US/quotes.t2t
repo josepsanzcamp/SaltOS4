@@ -23,6 +23,8 @@ The following fields are displayed in the list view:
 - Total: The total monetary value of the quote, including all taxes and discounts.
 
 
+The search form allows to filter the registers by company.
+
 ==Form view==
 
 This view is used for creating, editing or viewing a quote.
@@ -45,6 +47,7 @@ The form includes the following fields:
 - Date: The official date the quote was created or issued.
 - Customer: The client to whom the quote is addressed.
 - CIF: The customer's tax identification code (e.g., VAT, CIF, NIF).
+- Company: Issuing company of the document; the new documents propose the default company and changing it adapts the form to its tax and withholding modes; it can not be changed once the document is saved.
 - Address: The customer's address at the time of issuing the quote.
 - City: The city associated with the customer in the quote.
 - Province / State: The region or state linked to the customer's location.

@@ -36,6 +36,8 @@
                 <field name="activity_code" type="VARCHAR(255)"/>
                 <field name="tax_mode" type="INTEGER" null="false" default="0"/><!-- 0 not used, 1 one by document, 2 by line -->
                 <field name="withholding_mode" type="INTEGER" null="false" default="0"/><!-- 0 not used, 1 one by document, 2 by line -->
+                <field name="default" type="INTEGER" null="false" default="0"/><!-- company used by the new documents -->
+                <field name="prefix" type="VARCHAR(255)"/><!-- prefix of the codes of the documents -->
                 <field name="notes" type="TEXT"/>
             </fields>
         </table>

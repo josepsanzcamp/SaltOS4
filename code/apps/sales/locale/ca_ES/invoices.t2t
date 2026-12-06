@@ -24,6 +24,8 @@ Els següents camps es mostren a la vista de llista:
 - Pagada: Indica si la factura ha estat cobrada.
 
 
+El formulari de cerca permet filtrar els registres per empresa.
+
 ==Vista de formulari==
 
 Aquesta vista s'utilitza per crear, consultar o editar una factura.
@@ -49,6 +51,7 @@ El formulari inclou els següents camps:
 - Factura: Número final assignat un cop tancada.
 - Client: Dades congelades del client en el moment d'emissió.
 - CIF: Codi fiscal del client.
+- Empresa: Empresa emissora del document; als documents nous es proposa l'empresa per defecte i en canviar-la el formulari s'adapta als seus modes d'impost i retenció; no es pot canviar un cop desat el document.
 - Adreça: Adreça del client.
 - Ciutat: Localitat.
 - Província / Estat: Regió administrativa.

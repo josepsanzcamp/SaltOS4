@@ -56,7 +56,53 @@
                 </dropdown>
                 <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
             </row>
-            <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
+            <div id="filter" type="panel" title="Search form">
+                <!-- Begin of the search form -->
+                <div id="search_form">
+                    <row auto="true" type="form" col_size="xs:6">
+                        <text id="search_extra" ignore="true" label="Search" col_size="xs:12" onchange="copy" autofocus="true" onenter="copy_search" arg="search"/>
+                        <select id="company" label="Company" col_size="xs:12" require="apps/sales/php/taxes.php">
+                            <rows eval="true">array_merge([[
+                                'label' => '[All companies]',
+                                'value' => '',
+                            ]], array_map(fn($row) => [
+                                'label' => $row['name'],
+                                'value' => $row['id'],
+                            ], get_companies_master()))</rows>
+                        </select>
+                    </row>
+                    <row auto="true" type="buttons" col_size="auto">
+                        <div col_size="fill"/>
+                        <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
+                        <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
+                        <button onclick="filter" label="Close" tooltip="To close this search form" icon="x-lg"/>
+                    </row>
+                </div>
+                <!-- End of the search form -->
+                <hr/>
+                <!-- Begin of the filter form -->
+                <div id="filter_form">
+                    <row auto="true" type="form" col_size="xs:6">
+                        <jstree id="jstree" label="Old filters" col_size="xs:12" onclick="filter.load" nodata="Filters not found"/>
+                        <select label="Manage filters" col_size="xs:12" ignore="true"/>
+                    </row>
+                    <row auto="true" type="toolbar" col_size="auto">
+                        <div col_size="fill"/>
+                        <button onclick="filter.button" arg="load" label="Load" tooltip="To load the selected filter" icon="bookmark"/>
+                        <button onclick="filter.button" arg="update" label="Update" tooltip="To update the selected filter" icon="bookmark-check"/>
+                        <button onclick="filter.button" arg="delete" label="Delete" tooltip="To delete the selected filter" icon="bookmark-x"/>
+                    </row>
+                    <row auto="true" type="form" col_size="xs:6">
+                        <text label="New filter name" col_size="xs:12" ignore="true"/>
+                    </row>
+                    <row auto="true" type="buttons" col_size="auto">
+                        <div col_size="fill"/>
+                        <button onclick="filter.button" arg="create" label="Create" tooltip="To create a new filter" icon="bookmark-plus"/>
+                        <button onclick="filter.button" arg="rename" label="Rename" tooltip="To rename the selected filter with the new name" icon="bookmarks"/>
+                    </row>
+                </div>
+                <!-- End of the filter form -->
+            </div>
             <row auto="true" type="form" col_size="12">
                 <table id="list" nodata="Data not found" checkbox="true">
                     <header>
@@ -106,6 +152,7 @@
                 FROM ".app2table(get_data('route/app')).'
                 WHERE 1 = 1
                 AND '.make_fulltext_query(get_data('json/search'), get_data('route/app')).'
+                AND '.(intval(get_data('json/company')) ? 'company_id = '.intval(get_data('json/company')) : '1 = 1').'
                 AND '.check_sql(get_data('route/app'), 'list').'
                 ORDER BY '.get_data('json/order').'
                 LIMIT '.get_data('json/offset').','.get_data('json/limit'))),
@@ -127,6 +174,7 @@
             FROM '.app2table(get_data('route/app')).'
             WHERE 1 = 1
             AND '.make_fulltext_query(get_data('json/search'), get_data('route/app')).'
+            AND '.(intval(get_data('json/company')) ? 'company_id = '.intval(get_data('json/company')) : '1 = 1').'
             AND '.check_sql(get_data('route/app'), 'list')))</temp>
         <footer ifeval="!get_data('json/page')" eval="true">get_data('json/total') ? sprintf(T('Total: %d'), get_data('json/total')) : ''</footer>
         <order eval="true">str_replace('`', '', get_data('json/order'))</order>
@@ -161,6 +209,13 @@
 
         <text id="customer_name" label="Customer" col_size="6" required="true" autofocus="true"/>
         <text id="customer_code" label="CIF" col_size="3" required="true"/>
+        <select id="company_id" label="Company" col_size="3" onchange="invoices.oncompany" require="apps/sales/php/taxes.php">
+            <rows eval="true">array_map(fn($row) => [
+                'label' => $row['name'],
+                'value' => $row['id'],
+            ], get_companies_master())</rows>
+            <value eval="true">get_default_company()</value>
+        </select>
 
         <text id="customer_address" label="Address" col_size="6" required="true"/>
         <text id="customer_city" label="City" col_size="3" required="true"/>
@@ -236,6 +291,9 @@
         </jspreadsheet>
         <hidden id="alltaxes">
             <data require="apps/sales/php/taxes.php" eval="true">get_taxes_master()</data>
+        </hidden>
+        <hidden id="allcompanies">
+            <data require="apps/sales/php/taxes.php" eval="true">get_companies_master()</data>
         </hidden>
         <hidden id="tax_mode" ignore="true">
             <value require="apps/sales/php/taxes.php" eval="true">make_taxes_modes_data()['tax_mode']</value>
@@ -399,6 +457,7 @@
         <javascript>
             <action arg="edit">init</action>
             <action>invoices.modes</action>
+            <action>invoices.lock</action>
             <action>allfiles</action>
             <action>allnotes</action>
         </javascript>
