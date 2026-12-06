@@ -95,7 +95,7 @@ saltos.invoices.types = {
 saltos.invoices.onchange = (instance, cell, x, y, value) => {
     const cols = saltos.invoices.cols;
     const types = saltos.invoices.types;
-    const modes = document.getElementById('taxmodes').saltos.data;
+    const modes = saltos.invoices.get_modes();
     const alltaxes = document.getElementById('alltaxes').saltos.data;
 
     // Prepare the defaults used by the new lines
@@ -209,11 +209,8 @@ saltos.invoices.onchange = (instance, cell, x, y, value) => {
         }
         return a.value - b.value;
     }).map(row => [labels[row.type], row.name, row.base, row.total]);
-    // The taxes box not exists when the taxes and the withholdings are not used
-    const obj = document.getElementById('taxes');
-    if (obj) {
-        obj.saltos.set_value(rows.length ? rows : [[null, null, null, null]]);
-    }
+    // The taxes box is hidden when the taxes and the withholdings are not used
+    document.getElementById('taxes').saltos.set_value(rows.length ? rows : [[null, null, null, null]]);
 
     // Compute the totals matrix
     const totals = {
@@ -263,6 +260,53 @@ saltos.invoices.onselect = type => {
 };
 
 /**
+ * Get modes
+ *
+ * This function returns the modes of the company used by the document, the tax and the
+ * withholding modes can be 0 (not used), 1 (one by document) or 2 (by line).
+ */
+saltos.invoices.get_modes = () => {
+    const modes = {};
+    for (const type in saltos.invoices.types) {
+        modes[type] = parseInt(document.getElementById(`${type}_mode`).value, 10) || 0;
+    }
+    return modes;
+};
+
+/**
+ * Apply modes
+ *
+ * This function shows or hides the parts of the form that depend on the modes of the company,
+ * the layout contains all parts and this function adapts it to the modes of the document:
+ *
+ * - The select of each type is shown when the mode is one by document.
+ * - The column of each type in the lines is shown when the mode is by line.
+ * - The taxes box and the subtotal are shown when some type is used, otherwise the spacer is
+ *   shown instead of the taxes box.
+ * - The column of each type in the totals is shown when the type is used.
+ */
+saltos.invoices.apply_modes = () => {
+    const cols = saltos.invoices.cols;
+    const modes = saltos.invoices.get_modes();
+    const lines = document.getElementById('lines');
+    for (const type in saltos.invoices.types) {
+        const select = document.getElementById(`${type}_document`);
+        saltos.render.set_visible(saltos.render.get_wrapper(select), modes[type] === 1);
+        lines.saltos.set_col_visible(cols[type], modes[type] === 2);
+    }
+    const used = modes.tax !== 0 || modes.withholding !== 0;
+    const taxes = document.getElementById('taxes');
+    saltos.render.set_visible(saltos.render.get_wrapper(taxes), used);
+    const spacer = document.getElementById('taxes_spacer');
+    saltos.render.set_visible(saltos.render.get_wrapper(spacer), !used);
+    // The columns of the totals are subtotal, tax, withholding and total
+    const totals = document.getElementById('totals');
+    totals.saltos.set_col_visible(0, used);
+    totals.saltos.set_col_visible(1, modes.tax !== 0);
+    totals.saltos.set_col_visible(2, modes.withholding !== 0);
+};
+
+/**
  * Product selected
  *
  * This function is executed when the user selects a product in the search field, it fills the
@@ -286,7 +330,7 @@ saltos.invoices.onproduct = id => {
     obj.saltos.set_value('');
     const cols = saltos.invoices.cols;
     const types = saltos.invoices.types;
-    const modes = document.getElementById('taxmodes').saltos.data;
+    const modes = saltos.invoices.get_modes();
     const alltaxes = document.getElementById('alltaxes').saltos.data;
     const lines = document.getElementById('lines').saltos.data;
     const line = lines.find(line => line.join('') === '');
@@ -319,3 +363,4 @@ saltos.invoices.onproduct = id => {
 saltos.actions.register('invoices.onchange', (arg, id, ...args) => saltos.invoices.onchange(...args));
 saltos.actions.register('invoices.onselect', arg => saltos.invoices.onselect(arg));
 saltos.actions.register('invoices.onproduct', (arg, id) => saltos.invoices.onproduct(id));
+saltos.actions.register('invoices.modes', () => saltos.invoices.apply_modes());
