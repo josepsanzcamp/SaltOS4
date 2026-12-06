@@ -59,6 +59,11 @@
  * @onload         => the function executed when the spreadsheet is loaded
  * @onchange       => the function executed when some cell is changed
  * @onselection    => the function executed when some cells are selected
+ *
+ * Notes:
+ *
+ * The set_col_visible function of the input allows to show or hide a column using its position,
+ * the hidden columns are not used by the fitWidth feature to compute the widths of the columns.
  */
 saltos.bootstrap.__field.jspreadsheet = field => {
     saltos.core.check_params(field, ['id', 'class', 'data', 'required', 'disabled', 'columns', 'rows',
@@ -146,6 +151,15 @@ saltos.bootstrap.__field.jspreadsheet = field => {
     ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     input.saltos.ctx = ctx;
 
+    // The columns hidden by the set_col_visible feature, the library only hides the cells that
+    // exists when the column is hidden, and this helper must be used when new cells are created
+    const hidden_cols = new Set();
+    const _hidden_cols_helper = () => {
+        if (hidden_cols.size) {
+            input.saltos.jspreadsheet[0].hideColumn([...hidden_cols]);
+        }
+    };
+
     const _autoWidth_helper = index => {
         if (saltos.core.is_number(index)) {
             let maxwidth = 50;
@@ -195,7 +209,7 @@ saltos.bootstrap.__field.jspreadsheet = field => {
         const hiddens = [];
         const widths1 = [];
         for (let i = 0; i < total; i++) {
-            if (columns[i].type === 'hidden') {
+            if (columns[i].type === 'hidden' || hidden_cols.has(i)) {
                 hiddens.push(i);
                 continue;
             }
@@ -341,6 +355,9 @@ saltos.bootstrap.__field.jspreadsheet = field => {
                     field.onchange(instance, cell, x, y, value);
                 }
             },
+            oninsertrow: instance => {
+                _hidden_cols_helper();
+            },
             onselection: function(instance, x1, y1, x2, y2) {
                 if (typeof field.onselection === 'function') {
                     field.onselection(instance, x1, y1, x2, y2);
@@ -376,6 +393,13 @@ saltos.bootstrap.__field.jspreadsheet = field => {
             const bool = input.saltos.pending_disabled;
             delete input.saltos.pending_disabled;
             input.saltos.set_disabled(bool);
+        }
+        if ('pending_cols' in input.saltos) {
+            const cols = input.saltos.pending_cols;
+            delete input.saltos.pending_cols;
+            for (const col in cols) {
+                input.saltos.set_col_visible(parseInt(col, 10), cols[col]);
+            }
         }
     });
 
@@ -428,6 +452,27 @@ saltos.bootstrap.__field.jspreadsheet = field => {
         }
         return [val, old];
     };
+    // Program the set_col_visible feature, that shows or hides the column using its position
+    input.saltos.set_col_visible = (col, bool) => {
+        // Only the last value of each column is stored until the instance is ready
+        if (!('jspreadsheet' in input.saltos)) {
+            if (!('pending_cols' in input.saltos)) {
+                input.saltos.pending_cols = {};
+            }
+            input.saltos.pending_cols[col] = bool;
+            return;
+        }
+        if (bool) {
+            hidden_cols.delete(col);
+            input.saltos.jspreadsheet[0].showColumn(col);
+        } else {
+            hidden_cols.add(col);
+            input.saltos.jspreadsheet[0].hideColumn(col);
+        }
+        if (fitWidth) {
+            _fitWidth_helper();
+        }
+    };
     // Program the set_value in the input first
     input.saltos.set_value = value => {
         // Only the last data and cells are stored until the instance is ready
@@ -447,10 +492,12 @@ saltos.bootstrap.__field.jspreadsheet = field => {
         if (Array.isArray(value)) {
             input.saltos.data = saltos.core.copy_object(value);
             input.saltos.jspreadsheet[0].setData(input.saltos.data);
+            _hidden_cols_helper();
         } else {
             if ('data' in value) {
                 input.saltos.data = saltos.core.copy_object(value.data);
                 input.saltos.jspreadsheet[0].setData(input.saltos.data);
+                _hidden_cols_helper();
             }
             if ('cells' in value) {
                 _cells_helper(value.cells);

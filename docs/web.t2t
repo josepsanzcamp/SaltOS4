@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r2835
+SaltOS 4.2 r2837
 December 2026
 
 
@@ -2118,6 +2118,12 @@ arguments:
 - @onload         => the function executed when the spreadsheet is loaded
 - @onchange       => the function executed when some cell is changed
 - @onselection    => the function executed when some cells are selected
+
+
+Notes:
+
+The set_col_visible function of the input allows to show or hide a column using its position,
+the hidden columns are not used by the fitWidth feature to compute the widths of the columns.
 
 
 ++Bootstrap helper module++
