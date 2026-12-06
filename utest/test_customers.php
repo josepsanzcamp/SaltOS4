@@ -135,7 +135,7 @@ final class test_customers extends TestCase
                   SET hash='$hash'
                   WHERE reg_id=$id AND ver_id=2";
         db_query($query);
-        $this->assertCount(4, get_version('customers', $id, 3));
+        $this->assertCount(4, get_version('customers', $id, 3 + 0));
 
         // Check for datetime blockchain integrity
         $datetime = execute_query("SELECT datetime
@@ -161,7 +161,7 @@ final class test_customers extends TestCase
                   SET hash='$hash', datetime='$datetime'
                   WHERE reg_id=$id AND ver_id=2";
         db_query($query);
-        $this->assertCount(4, get_version('customers', $id, 3));
+        $this->assertCount(4, get_version('customers', $id, 3 + 0));
 
         // Check for ver_id blockchain integrity
         $query = "UPDATE app_customers_version
@@ -185,7 +185,7 @@ final class test_customers extends TestCase
                   SET hash='$hash', ver_id=2
                   WHERE reg_id=$id AND ver_id=-2";
         db_query($query);
-        $this->assertCount(4, get_version('customers', $id, 3));
+        $this->assertCount(4, get_version('customers', $id, 3 + 0));
 
         // Continue
         $query = "DELETE FROM app_customers WHERE id=$id";
