@@ -1,5 +1,5 @@
 Manual d'usuari
-SaltOS 4.2 r2839
+SaltOS 4.2 r2842
 December 2026
 
 
@@ -383,11 +383,12 @@ En el mode **edició**, es poden modificar les dades existents del pressupost.
 
 El formulari inclou els següents camps:
 
+- Empresa: Empresa emissora del document; als documents nous es proposa l'empresa per defecte i en canviar-la el formulari s'adapta als seus modes d'impost i retenció; no es pot canviar un cop desat el document.
+- Estat: Estat actual del pressupost (pendent, acceptat, rebutjat, etc.).
 - Pressupost: Codi del pressupost.
 - Data: Data d'emissió.
 - Client: Nom o raó social del client.
 - CIF: Codi fiscal del client.
-- Empresa: Empresa emissora del document; als documents nous es proposa l'empresa per defecte i en canviar-la el formulari s'adapta als seus modes d'impost i retenció; no es pot canviar un cop desat el document.
 - Adreça: Adreça de facturació.
 - Ciutat: Localitat.
 - Província / Estat: Província o regió.
@@ -402,7 +403,6 @@ El formulari inclou els següents camps:
 - Totals: Subtotal, impostos, retencions i total final, que és el subtotal més els impostos menys les retencions.
 - Mètode de pagament: Forma de cobrament prevista.
 - Vàlid fins: Data de validesa del pressupost.
-- Estat: Estat actual del pressupost (pendent, acceptat, rebutjat, etc.).
 
 
 ++Eliminació++
@@ -516,6 +516,8 @@ En el mode **edició**, es poden modificar les dades de la factura.
 
 El formulari inclou els següents camps:
 
+- Empresa: Empresa emissora del document; als documents nous es proposa l'empresa per defecte i en canviar-la el formulari s'adapta als seus modes d'impost i retenció; no es pot canviar un cop desat el document.
+- Estat: Estat de la factura (pendent, pagada parcialment, etc.).
 - Tancada: Indica si la factura està finalitzada.
 - Pagada: Estat de cobrament de la factura.
 - Proforma: Número o referència de la proforma.
@@ -523,7 +525,6 @@ El formulari inclou els següents camps:
 - Factura: Número final assignat un cop tancada.
 - Client: Dades congelades del client en el moment d'emissió.
 - CIF: Codi fiscal del client.
-- Empresa: Empresa emissora del document; als documents nous es proposa l'empresa per defecte i en canviar-la el formulari s'adapta als seus modes d'impost i retenció; no es pot canviar un cop desat el document.
 - Adreça: Adreça del client.
 - Ciutat: Localitat.
 - Província / Estat: Regió administrativa.
@@ -540,7 +541,6 @@ El formulari inclou els següents camps:
 - Data de venciment: Data límit per al cobrament.
 - Import pagat: Quantitat rebuda.
 - Data de cobrament: Data en què es va registrar el pagament.
-- Estat: Estat de la factura (pendent, pagada parcialment, etc.).
 
 
 Les factures també inclouen línies de detall (producte, quantitat, preu, descompte, impost) i un desglossament dels impostos aplicats.

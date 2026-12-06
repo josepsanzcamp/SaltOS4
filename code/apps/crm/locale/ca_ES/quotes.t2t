@@ -42,11 +42,12 @@ En el mode **edició**, es poden modificar les dades existents del pressupost.
 
 El formulari inclou els següents camps:
 
+- Empresa: Empresa emissora del document; als documents nous es proposa l'empresa per defecte i en canviar-la el formulari s'adapta als seus modes d'impost i retenció; no es pot canviar un cop desat el document.
+- Estat: Estat actual del pressupost (pendent, acceptat, rebutjat, etc.).
 - Pressupost: Codi del pressupost.
 - Data: Data d'emissió.
 - Client: Nom o raó social del client.
 - CIF: Codi fiscal del client.
-- Empresa: Empresa emissora del document; als documents nous es proposa l'empresa per defecte i en canviar-la el formulari s'adapta als seus modes d'impost i retenció; no es pot canviar un cop desat el document.
 - Adreça: Adreça de facturació.
 - Ciutat: Localitat.
 - Província / Estat: Província o regió.
@@ -61,7 +62,6 @@ El formulari inclou els següents camps:
 - Totals: Subtotal, impostos, retencions i total final, que és el subtotal més els impostos menys les retencions.
 - Mètode de pagament: Forma de cobrament prevista.
 - Vàlid fins: Data de validesa del pressupost.
-- Estat: Estat actual del pressupost (pendent, acceptat, rebutjat, etc.).
 
 
 ==Eliminació==

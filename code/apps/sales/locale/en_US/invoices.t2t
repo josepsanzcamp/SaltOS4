@@ -46,6 +46,8 @@ In **edit** mode, it allows modifying a draft invoice or correcting information 
 
 The form includes the following fields:
 
+- Company: Issuing company of the document; the new documents propose the default company and changing it adapts the form to its tax and withholding modes; it can not be changed once the document is saved.
+- Status: Current status of the invoice (e.g., draft, closed, cancelled).
 - Closed: Indicates whether the invoice has been finalized and is no longer editable.
 - Paid: Indicates whether the invoice has been marked as paid.
 - Proforma: Reference or marker indicating the invoice originated from a pro forma.
@@ -53,7 +55,6 @@ The form includes the following fields:
 - Invoice: The internal reference or invoice number assigned to the document.
 - Customer: The client who receives the invoice and is responsible for payment.
 - CIF: The fiscal identification code of the customer at the time of invoicing.
-- Company: Issuing company of the document; the new documents propose the default company and changing it adapts the form to its tax and withholding modes; it can not be changed once the document is saved.
 - Address: The customer's address used for invoicing purposes.
 - City: City corresponding to the customer's invoicing address.
 - Province / State: Province or state in the billing address.
@@ -70,7 +71,6 @@ The form includes the following fields:
 - Due date: The date by which the invoice should be paid.
 - Amount paid: Amount received.
 - Paid date: The date on which the payment was received.
-- Status: Current status of the invoice (e.g., draft, closed, cancelled).
 
 
 Invoices also include line items (product, quantity, price, discount, tax) and a breakdown of applied taxes.

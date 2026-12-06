@@ -1,5 +1,5 @@
 Manual de usuario
-SaltOS 4.2 r2839
+SaltOS 4.2 r2842
 December 2026
 
 
@@ -383,11 +383,12 @@ En el modo **edición**, se pueden modificar los datos existentes del presupuest
 
 El formulario incluye los siguientes campos:
 
+- Empresa: Empresa emisora del documento; en los documentos nuevos se propone la empresa por defecto y al cambiarla el formulario se adapta a sus modos de impuesto y retención; no se puede cambiar una vez guardado el documento.
+- Estado: Estado actual del presupuesto (pendiente, aceptado, rechazado, etc.).
 - Presupuesto: Código del presupuesto.
 - Fecha: Fecha de emisión.
 - Cliente: Nombre o razón social del cliente.
 - CIF: Código fiscal del cliente.
-- Empresa: Empresa emisora del documento; en los documentos nuevos se propone la empresa por defecto y al cambiarla el formulario se adapta a sus modos de impuesto y retención; no se puede cambiar una vez guardado el documento.
 - Dirección: Dirección de facturación.
 - Ciudad: Localidad.
 - Provincia / Estado: Provincia o región.
@@ -402,7 +403,6 @@ El formulario incluye los siguientes campos:
 - Totales: Subtotal, impuestos, retenciones y total final, que es el subtotal más los impuestos menos las retenciones.
 - Método de pago: Forma de cobro prevista.
 - Válido hasta: Fecha de validez del presupuesto.
-- Estado: Estado actual del presupuesto (pendiente, aceptado, rechazado, etc.).
 
 
 ++Eliminación++
@@ -516,6 +516,8 @@ En el modo **edición**, se pueden modificar los datos de la factura.
 
 El formulario incluye los siguientes campos:
 
+- Empresa: Empresa emisora del documento; en los documentos nuevos se propone la empresa por defecto y al cambiarla el formulario se adapta a sus modos de impuesto y retención; no se puede cambiar una vez guardado el documento.
+- Estado: Estado de la factura (pendiente, parcialmente pagada, etc.).
 - Cerrada: Indica si la factura está finalizada.
 - Pagada: Estado de cobro de la factura.
 - Proforma: Número o referencia de la proforma.
@@ -523,7 +525,6 @@ El formulario incluye los siguientes campos:
 - Factura: Número final asignado al cerrarse.
 - Cliente: Datos congelados del cliente al momento de emisión.
 - CIF: Código fiscal del cliente.
-- Empresa: Empresa emisora del documento; en los documentos nuevos se propone la empresa por defecto y al cambiarla el formulario se adapta a sus modos de impuesto y retención; no se puede cambiar una vez guardado el documento.
 - Dirección: Dirección del cliente.
 - Ciudad: Localidad.
 - Provincia / Estado: Región administrativa.
@@ -540,7 +541,6 @@ El formulario incluye los siguientes campos:
 - Fecha de vencimiento: Fecha límite para el cobro.
 - Importe pagado: Cantidad recibida.
 - Fecha de pago: Fecha en que se registró el pago.
-- Estado: Estado de la factura (pendiente, parcialmente pagada, etc.).
 
 
 Las facturas también incluyen líneas de detalle (producto, cantidad, precio, descuento, impuesto) y un desglose de los impuestos aplicados.
