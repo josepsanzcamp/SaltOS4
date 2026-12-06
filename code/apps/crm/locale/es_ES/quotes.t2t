@@ -42,11 +42,12 @@ En el modo **edición**, se pueden modificar los datos existentes del presupuest
 
 El formulario incluye los siguientes campos:
 
+- Empresa: Empresa emisora del documento; en los documentos nuevos se propone la empresa por defecto y al cambiarla el formulario se adapta a sus modos de impuesto y retención; no se puede cambiar una vez guardado el documento.
+- Estado: Estado actual del presupuesto (pendiente, aceptado, rechazado, etc.).
 - Presupuesto: Código del presupuesto.
 - Fecha: Fecha de emisión.
 - Cliente: Nombre o razón social del cliente.
 - CIF: Código fiscal del cliente.
-- Empresa: Empresa emisora del documento; en los documentos nuevos se propone la empresa por defecto y al cambiarla el formulario se adapta a sus modos de impuesto y retención; no se puede cambiar una vez guardado el documento.
 - Dirección: Dirección de facturación.
 - Ciudad: Localidad.
 - Provincia / Estado: Provincia o región.
@@ -61,7 +62,6 @@ El formulario incluye los siguientes campos:
 - Totales: Subtotal, impuestos, retenciones y total final, que es el subtotal más los impuestos menos las retenciones.
 - Método de pago: Forma de cobro prevista.
 - Válido hasta: Fecha de validez del presupuesto.
-- Estado: Estado actual del presupuesto (pendiente, aceptado, rechazado, etc.).
 
 
 ==Eliminación==

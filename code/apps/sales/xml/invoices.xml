@@ -197,10 +197,20 @@
 
     <!-- Form part -->
     <_form>
+        <select id="company_id" label="Company" col_size="3" onchange="invoices.oncompany" require="apps/sales/php/taxes.php">
+            <rows eval="true">array_map(fn($row) => [
+                'label' => $row['name'],
+                'value' => $row['id'],
+            ], get_companies_master())</rows>
+            <value eval="true">get_default_company()</value>
+        </select>
+        <select id="status_id" label="Status" col_size="3">
+            <rows eval="true">execute_query_array("
+                    SELECT '' label, '0' value UNION
+                    SELECT name label, id value FROM app_invoices_status")</rows>
+        </select>
         <switch id="is_closed" label="Closed" col_size="3"/>
-        <div col_size="xs:3"/>
         <switch id="is_paid" label="Paid" col_size="3"/>
-        <div col_size="xs:3"/>
 
         <text id="proforma_code" label="Proforma" col_size="3" disabled="true"/>
         <date id="proforma_date" label="Date" col_size="3" disabled="true"/>
@@ -209,13 +219,6 @@
 
         <text id="customer_name" label="Customer" col_size="6" required="true" autofocus="true"/>
         <text id="customer_code" label="CIF" col_size="3" required="true"/>
-        <select id="company_id" label="Company" col_size="3" onchange="invoices.oncompany" require="apps/sales/php/taxes.php">
-            <rows eval="true">array_map(fn($row) => [
-                'label' => $row['name'],
-                'value' => $row['id'],
-            ], get_companies_master())</rows>
-            <value eval="true">get_default_company()</value>
-        </select>
 
         <text id="customer_address" label="Address" col_size="6" required="true"/>
         <text id="customer_city" label="City" col_size="3" required="true"/>
@@ -334,12 +337,6 @@
         <date id="due_date" label="Due date" col_size="3"/>
         <float id="paid" label="Paid" col_size="3"/>
         <date id="paid_date" label="Paid date" col_size="3"/>
-
-        <select id="status_id" label="Status" col_size="3">
-            <rows eval="true">execute_query_array("
-                    SELECT '' label, '0' value UNION
-                    SELECT name label, id value FROM app_invoices_status")</rows>
-        </select>
 
     </_form>
 
