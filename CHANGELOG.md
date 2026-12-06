@@ -13,6 +13,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The email accounts now validate the certificates of the servers. Enable the new Insecure option in the accounts with a self-signed or expired certificate.
 - The color mode and the theme of each user return to their defaults once. Choose them again in the profile.
 - The events of the layouts no longer contain JavaScript. An instance with its own `brand/onclick` in its `config.xml` must use the name of an action instead, as `about`.
+- The existing Mroonga fulltext indexes keep the old tokenizer. Delete the `xml/dbschema.xml/%_index/indexes` keys of `tbl_config` and run the setup to rebuild them.
 
 ### Added
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
@@ -30,6 +31,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The events of the layouts use the names of actions registered in `saltos.actions` (`onclick="search"`, with an optional `arg`) instead of JavaScript code, and the `<javascript>` node uses `<action>` instead of `<inline>`. The render no longer evaluates code.
 - The `onclick` flag of the list widget is renamed to `clickable`.
 - The SQLite semaphore timeout is raised from 10 to 50 seconds, like the lock wait of MariaDB.
+- The Mroonga fulltext indexes use the `TokenBigramSplitSymbolAlphaDigit` tokenizer, so the search also finds parts of words, like the LIKE search.
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.

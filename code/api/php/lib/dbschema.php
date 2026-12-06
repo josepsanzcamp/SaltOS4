@@ -1102,10 +1102,14 @@ function __dbschema_create_index($indexspec)
     }
     $fields = implode(',', $fields);
     $pre = '';
+    $post = '';
     if (isset($indexspec['#attr']['fulltext']) && eval_bool($indexspec['#attr']['fulltext'])) {
         $pre = '/*MYSQL FULLTEXT */';
+        if (__has_engine('mroonga')) {
+            $post = "/*MYSQL TOKENIZER='TokenBigramSplitSymbolAlphaDigit' */";
+        }
     }
-    $query = "CREATE $pre INDEX $name ON $table ($fields)";
+    $query = "CREATE $pre INDEX $name ON $table ($fields) $post";
     return $query;
 }
 
