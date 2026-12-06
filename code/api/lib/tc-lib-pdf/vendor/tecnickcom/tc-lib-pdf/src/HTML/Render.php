@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Render.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Exception as PdfException;
  *
  * HTML cell rendering driver.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -746,6 +744,8 @@ trait Render
             $this->openHTMLLangStructElem($hrc['dom'], $key);
         }
 
+        $this->openHTMLInlineBox($hrc, $key);
+
         $beforefragment = $this->renderHTMLPseudoGeneratedText(
             $hrc,
             $key,
@@ -828,6 +828,11 @@ trait Render
         );
         if (!$this->captureHTMLFragment($hrc, $afterfragment)) {
             $appendFragment($afterfragment);
+        }
+
+        $boxfragment = $this->closeHTMLInlineBox($hrc, $pseudokey, $tpx, $tpy, $tpw);
+        if (!$this->captureHTMLFragment($hrc, $boxfragment)) {
+            $appendFragment($boxfragment);
         }
 
         $fragment = $this->dispatchHTMLClosingTag($hrc, $elm['value'], $key, $tpx, $tpy, $tpw, $tph);
@@ -980,8 +985,6 @@ trait Render
         array $styles = [],
     ): string {
         $out = '';
-        $savedAlphaState = $this->htmlTranslucentAlphaEmitted;
-        $this->htmlTranslucentAlphaEmitted = false;
         $callerfont = $this->captureHTMLCallerFontState();
         $this->htmlLeadWordSeparator = false;
         $this->htmlWordBreakWritten = false;
@@ -1011,45 +1014,39 @@ trait Render
         $this->initHTMLCellContext($hrc, $contentx, $contenty, $contentw, $contenth);
         $savedSinglePage = $this->htmlSinglePage;
         $this->htmlSinglePage = true;
+        // The cell content is a q/Q group, so the caller graphics state is unchanged after it.
+        $gsave = $this->graph->getStartTransform();
         try {
             $this->renderHTMLCellFragments($hrc, $tpx, $tpy, $tpw, $tph, static function (string $fragment) use (
                 &$out,
             ): void {
                 $out .= $fragment;
             });
+            $this->setHTMLCellEnd($hrc, $tpx, $tpy, $cellctx, $posy, $height, $startpid);
+
+            if ($drawcell) {
+                $out =
+                    $this->buildHTMLCellBorderBox(
+                        $posx,
+                        $posy,
+                        $cellwidth,
+                        $height,
+                        $tpy,
+                        $contenty,
+                        $offseth,
+                        $graphStyles,
+                        $cellctx,
+                    ) . $out;
+            }
         } finally {
             $this->htmlSinglePage = $savedSinglePage;
-        }
-        $this->setHTMLCellEnd($hrc, $tpx, $tpy, $cellctx, $posy, $height, $startpid);
-
-        if ($drawcell) {
-            $out =
-                $this->buildHTMLCellBorderBox(
-                    $posx,
-                    $posy,
-                    $cellwidth,
-                    $height,
-                    $tpy,
-                    $contenty,
-                    $offseth,
-                    $graphStyles,
-                    $cellctx,
-                ) . $out;
+            $grestore = $this->graph->getStopTransform();
         }
 
         $this->clearHTMLCellContext($hrc);
-        $out .= $this->restoreHTMLCallerFontState($callerfont);
+        $out = $out === '' ? '' : $gsave . $out . $grestore;
 
-        if ($this->htmlTranslucentAlphaEmitted && $this->isTransparencyAllowed()) {
-            // Restore an opaque alpha so the translucency used inside this cell
-            // does not leak into operations appended after the returned string
-            // (e.g. raw graph primitives that do not reset alpha themselves).
-            $out .= $this->graph->getAlpha(1.0, 'Normal', 1.0);
-        }
-
-        $this->htmlTranslucentAlphaEmitted = $savedAlphaState;
-
-        return $out;
+        return $out . $this->restoreHTMLCallerFontState($callerfont);
     }
 
     /**
@@ -1082,8 +1079,6 @@ trait Render
         ?array $cell = null,
         array $styles = [],
     ): void {
-        $savedAlphaState = $this->htmlTranslucentAlphaEmitted;
-        $this->htmlTranslucentAlphaEmitted = false;
         $callerfont = $this->captureHTMLCallerFontState();
         $this->htmlLeadWordSeparator = false;
         $this->htmlWordBreakWritten = false;
@@ -1121,43 +1116,46 @@ trait Render
         $tph = $contenth;
 
         $this->initHTMLCellContext($hrc, $contentx, $contenty, $contentw, $contenth);
-        $this->renderHTMLCellFragments($hrc, $tpx, $tpy, $tpw, $tph, $appendFragment);
-        $this->setHTMLCellEnd($hrc, $tpx, $tpy, $cellctx, $posy, $height, $startpid);
+        // The cell content of each page is a q/Q group, so the caller graphics state is unchanged after it.
+        $gsave = $this->graph->getStartTransform();
+        try {
+            $this->renderHTMLCellFragments($hrc, $tpx, $tpy, $tpw, $tph, $appendFragment);
+            $this->setHTMLCellEnd($hrc, $tpx, $tpy, $cellctx, $posy, $height, $startpid);
 
-        $multipage = \count($outbypage) > 1;
-        if ($drawcell && !($multipage && $height <= 0)) {
-            $cellout = $this->buildHTMLCellBorderBox(
-                $posx,
-                $posy,
-                $cellwidth,
-                $height,
-                $tpy,
-                $contenty,
-                $offseth,
-                $graphStyles,
-                $cellctx,
-            );
+            $multipage = \count($outbypage) > 1;
+            if ($drawcell && !($multipage && $height <= 0)) {
+                $cellout = $this->buildHTMLCellBorderBox(
+                    $posx,
+                    $posy,
+                    $cellwidth,
+                    $height,
+                    $tpy,
+                    $contenty,
+                    $offseth,
+                    $graphStyles,
+                    $cellctx,
+                );
 
-            $outbypage[$startpid] = $cellout . ($outbypage[$startpid] ?? '');
+                $outbypage[$startpid] = $cellout . ($outbypage[$startpid] ?? '');
+            }
+        } finally {
+            $grestore = $this->graph->getStopTransform();
         }
 
         $this->clearHTMLCellContext($hrc);
+        foreach ($outbypage as $pid => $pageout) {
+            if ($pageout === '') {
+                continue;
+            }
+
+            $outbypage[$pid] = $gsave . $pageout . $grestore;
+        }
+
         $restorefontout = $this->restoreHTMLCallerFontState($callerfont);
         if ($restorefontout !== '') {
             $endpid = $this->page->getPageId();
             $outbypage[$endpid] = ($outbypage[$endpid] ?? '') . $restorefontout;
         }
-
-        if ($this->htmlTranslucentAlphaEmitted && $this->isTransparencyAllowed()) {
-            // A translucent (alpha < 1) state was used while rendering this cell.
-            // Restore an opaque alpha on the current page so the transparency
-            // does not leak into subsequent operations whose output is appended
-            // after this cell (e.g. raw graph primitives that do not reset alpha).
-            $endpid = $this->page->getPageId();
-            $outbypage[$endpid] = ($outbypage[$endpid] ?? '') . $this->graph->getAlpha(1.0, 'Normal', 1.0);
-        }
-
-        $this->htmlTranslucentAlphaEmitted = $savedAlphaState;
 
         foreach ($outbypage as $pid => $pageout) {
             $this->page->addContent($pageout, (int) $pid);

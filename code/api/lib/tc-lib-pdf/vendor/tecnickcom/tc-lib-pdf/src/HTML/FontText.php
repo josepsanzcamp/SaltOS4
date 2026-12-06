@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * FontText.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Unicode\Data\Type as UnicodeType;
  *
  * HTML links, font selection and metrics, and text normalization.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -71,10 +69,12 @@ trait FontText
      * Push a new active HTML link.
      *
      * @param THTMLRenderContext $hrc HTML render context.
+     * @param string $href Link target.
+     * @param string $desc Link description, written as the annotation /Contents.
      */
-    protected function pushHTMLLink(array &$hrc, string $href): void
+    protected function pushHTMLLink(array &$hrc, string $href, string $desc = ''): void
     {
-        $hrc['linkstack'][] = $href;
+        $hrc['linkstack'][] = ['href' => $href, 'desc' => $desc];
     }
 
     /**
@@ -93,6 +93,7 @@ trait FontText
 
     /**
      * Add a link annotation for the current active HTML link over the given area.
+     * No annotation is added while the output is discarded.
      *
      * @param THTMLRenderContext $hrc HTML render context.
      *
@@ -104,11 +105,11 @@ trait FontText
     protected function addHTMLLinkAnnotation(array &$hrc, float $posx, float $posy, float $width, float $height): void
     {
         $link = $this->getCurrentHTMLLink($hrc);
-        if ($link === '' || $width <= 0.0 || $height <= 0.0) {
+        if ($link === '' || $width <= 0.0 || $height <= 0.0 || $this->htmlDiscardDepth > 0) {
             return;
         }
 
-        $lnkid = $this->setLink($posx, $posy, $width, $height, $link);
+        $lnkid = $this->setLink($posx, $posy, $width, $height, $link, $this->getCurrentHTMLLinkDesc($hrc));
         $this->page->addAnnotRef($lnkid, $this->page->getPageID());
         if ($this->isTaggedMode() && $lnkid > 0) {
             $this->registerPdfUaAnnotation($lnkid, $this->page->getPageID());
@@ -127,7 +128,22 @@ trait FontText
         }
 
         $hrefkey = \array_key_last($hrc['linkstack']);
-        return $hrc['linkstack'][$hrefkey];
+        return $hrc['linkstack'][$hrefkey]['href'];
+    }
+
+    /**
+     * Get the description of the current active HTML link.
+     *
+     * @param THTMLRenderContext $hrc HTML render context.
+     */
+    protected function getCurrentHTMLLinkDesc(array &$hrc): string
+    {
+        if ($hrc['linkstack'] === []) {
+            return '';
+        }
+
+        $hrefkey = \array_key_last($hrc['linkstack']);
+        return $hrc['linkstack'][$hrefkey]['desc'];
     }
 
     /**

@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * JavaScript.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Exception as PdfException;
  *
  * JavaScript PDF class
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -1079,15 +1077,22 @@ abstract class JavaScript extends \Com\Tecnick\Pdf\CSS
      *                           - '#' = internal destination
      *                           - '%' = embedded PDF file
      *                           - '*' = embedded generic file
+     * @param string     $desc   Text description of the link, written as the annotation /Contents.
+     *                           When empty, tagged documents use the link target.
      *
      * @return int Object ID (Add to a page via: $pdf->page->addAnnotRef($aoid);).
      * @throws PdfException in case of error.
      * @throws \Com\Tecnick\File\Exception
      * @throws \Com\Tecnick\Pdf\Image\Exception
      */
-    public function setLink(float $posx, float $posy, float $width, float $height, string $link): int
+    public function setLink(float $posx, float $posy, float $width, float $height, string $link, string $desc = ''): int
     {
-        return $this->setAnnotation($posx, $posy, $width, $height, $link, ['subtype' => 'Link']);
+        $opt = ['subtype' => 'Link'];
+        if ($desc !== '') {
+            $opt['contents'] = $desc;
+        }
+
+        return $this->setAnnotation($posx, $posy, $width, $height, $link, $opt);
     }
 
     /**

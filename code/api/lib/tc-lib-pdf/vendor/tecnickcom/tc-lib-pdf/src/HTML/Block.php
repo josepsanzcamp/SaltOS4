@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Block.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\CSS\ListStyle;
  *
  * HTML block boxes, vertical spacing and PDF/UA structure elements.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -38,6 +36,8 @@ use Com\Tecnick\Pdf\CSS\ListStyle;
  * @phpstan-import-type THTMLAttrib from \Com\Tecnick\Pdf\HTML
  * @phpstan-import-type THTMLDOMNode from \Com\Tecnick\Pdf\HTML
  * @phpstan-import-type THTMLRenderContext from \Com\Tecnick\Pdf\HTML
+ * @phpstan-import-type THTMLBlockBuf from \Com\Tecnick\Pdf\HTML
+ * @phpstan-import-type THTMLRadii from \Com\Tecnick\Pdf\HTML
  */
 trait Block
 {
@@ -511,7 +511,7 @@ trait Block
         $fillstyle = $this->getHTMLTableCellFillStyle($hrc, $key);
         $decorate = $hasBorder || $hasBgcolor;
         if ($bstyles !== [] || $fillstyle !== null || $hasExplicitHeight) {
-            $hrc['blockbuf'][] = [
+            $entry = [
                 'openkey' => $key,
                 'bx' => $blockX,
                 'by' => $tpy,
@@ -520,6 +520,13 @@ trait Block
                 'celldepth' => \count($hrc['bcellctx']),
                 'decorate' => $decorate,
             ];
+            $radius = $node['border-radius'] ?? null;
+            if ($decorate && $radius !== null && $this->isHTMLBorderRadiusAllowed($node)) {
+                $entry['radius'] = $radius;
+                $entry['split'] = false;
+            }
+
+            $hrc['blockbuf'][] = $entry;
         }
     }
 
@@ -893,7 +900,44 @@ trait Block
             $bstyles,
             $fillstyle,
             $blk['buffer'],
+            $this->getHTMLBlockBufferRadii($blk, $blockHeight, true),
         );
+    }
+
+    /**
+     * Return the corner radii of a block buffer part: the top corners on the first part of
+     * the block and the bottom corners on the part that closes it.
+     *
+     * @param THTMLBlockBuf $blk Block buffer.
+     * @param float $height Part height.
+     * @param bool $closing True for the part that closes the block.
+     *
+     * @return THTMLRadii
+     */
+    protected function getHTMLBlockBufferRadii(array $blk, float $height, bool $closing): array
+    {
+        return $this->getHTMLSlicedRadii(
+            $blk['radius'] ?? null,
+            $blk['bw'],
+            $height,
+            $blk['split'] ?? false,
+            !$closing,
+        );
+    }
+
+    /**
+     * Return true when a border radius applies to the box of a block node: always, except on
+     * a table with collapsed borders.
+     *
+     * @param THTMLAttrib $node Block node.
+     */
+    protected function isHTMLBorderRadiusAllowed(array $node): bool
+    {
+        if ($node['value'] === 'table' || $node['value'] === 'tablehead') {
+            return \strtolower(\trim($node['border-collapse'])) !== 'collapse';
+        }
+
+        return true;
     }
 
     /**

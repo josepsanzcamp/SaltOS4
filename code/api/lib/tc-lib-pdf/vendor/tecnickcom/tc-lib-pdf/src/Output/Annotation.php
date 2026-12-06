@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Annotation.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -28,7 +27,6 @@ use Com\Tecnick\Unicode\Exception as UnicodeException;
  *
  * Annotation dictionaries, appearance streams, borders, flags and markup entries.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -160,7 +158,13 @@ trait Annotation
                     $out .= ' /FT /' . $annotOpt['ft'];
                 }
 
-                if ($subtype !== 'Link' || $this->isTaggedMode()) {
+                // The text of a link annotation is its target: its /Contents is the 'contents' option.
+                $linkDesc = $subtype === 'Link' && \is_string($annotOpt['contents'] ?? null)
+                    ? $annotOpt['contents']
+                    : '';
+                if ($linkDesc !== '') {
+                    $out .= ' /Contents ' . $this->getOutTextString($linkDesc, $oid, true);
+                } elseif ($subtype !== 'Link' || $this->isTaggedMode()) {
                     $out .= ' /Contents ' . $this->getOutTextString($annot['txt'], $oid, true);
                 }
 
@@ -576,8 +580,8 @@ trait Annotation
     protected function getAnnotationBorder(array $annot): string
     {
         $out = '';
-        // @mago-expect analysis:redundant-comparison
-        // @mago-expect analysis:redundant-logical-operation
+        // @mago-expect analysis:redundant-condition-given-docblock-type
+        // @mago-expect analysis:redundant-condition-given-docblock-type
         if (isset($annot['opt']['bs']) && $annot['opt']['bs'] !== []) {
             $out .= ' /BS << /Type /Border';
             $out .= ' /W ' . (int) $annot['opt']['bs']['w'];

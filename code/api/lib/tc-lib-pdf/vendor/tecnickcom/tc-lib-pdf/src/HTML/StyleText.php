@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * StyleText.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Exception as PdfException;
  * CSS style attribute parsing: display, position, font, list, text and spacing
  * properties.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -132,6 +130,7 @@ trait StyleText
 
         // Borders and table border model.
         $this->parseHTMLStyleBorderProperties($dom, $key, $parentkey);
+        $this->parseHTMLStyleBorderRadiusProperties($dom, $key, $parentkey);
         $this->parseHTMLStyleKeywordProperty($dom, $key, $parentkey, 'caption-side', ['top', 'bottom']);
         $this->parseHTMLStyleKeywordProperty($dom, $key, $parentkey, 'table-layout', ['auto', 'fixed']);
         $this->parseHTMLStyleKeywordProperty($dom, $key, $parentkey, 'empty-cells', ['show', 'hide']);

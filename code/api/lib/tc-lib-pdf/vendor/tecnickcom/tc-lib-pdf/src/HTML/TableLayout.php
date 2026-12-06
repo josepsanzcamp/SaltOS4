@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * TableLayout.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Exception as PdfException;
  *
  * HTML table buffers, grid, column widths and cell rendering.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -41,6 +39,7 @@ use Com\Tecnick\Pdf\Exception as PdfException;
  * @phpstan-import-type THTMLRenderContext from \Com\Tecnick\Pdf\HTML
  * @phpstan-import-type THTMLTableColHints from \Com\Tecnick\Pdf\HTML
  * @phpstan-import-type THTMLTableColTagHint from \Com\Tecnick\Pdf\HTML
+ * @phpstan-import-type THTMLRadii from \Com\Tecnick\Pdf\HTML
  */
 trait TableLayout
 {
@@ -1126,6 +1125,7 @@ trait TableLayout
     /**
      * @param array<int|string, mixed> $styles
      * @param array<array-key, mixed>|null $fillstyle
+     * @param THTMLRadii $radii Corner radii of the fill and border.
      */
     protected function renderHTMLTableCell(
         float $cellx,
@@ -1137,6 +1137,7 @@ trait TableLayout
         array $styles,
         ?array $fillstyle,
         string $buffer,
+        array $radii = [],
     ): string {
         $out = '';
         $decor = '';
@@ -1147,7 +1148,7 @@ trait TableLayout
             $decor .=
                 $this->graph->getStartTransform()
                 . $alphaCmd
-                . $this->graph->getBasicRect($cellx, $rowtop, $cellw, $cellh, 'f', $graphFillStyle)
+                . $this->getHTMLBoxRect($cellx, $rowtop, $cellw, $cellh, $radii, 'f', $graphFillStyle)
                 . $this->graph->getStopTransform();
         }
 
@@ -1177,7 +1178,7 @@ trait TableLayout
 
         $out .= $buffer;
 
-        return $out . $this->renderHTMLTableCellBorders($cellx, $rowtop, $cellw, $cellh, $styles);
+        return $out . $this->renderHTMLTableCellBorders($cellx, $rowtop, $cellw, $cellh, $styles, $radii);
     }
 
     /**
