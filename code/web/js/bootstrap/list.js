@@ -144,8 +144,11 @@ saltos.bootstrap.__field.list = field => {
             item.classList.remove('active');
             item.removeAttribute('aria-current');
         });
+        if (!(id in items)) {
+            return;
+        }
         const item = obj.querySelector(`#button_${id}`);
-        if (id !== '' && item) {
+        if (item) {
             item.classList.add('active');
             item.setAttribute('aria-current', 'true');
         }
@@ -160,8 +163,11 @@ saltos.bootstrap.__field.list = field => {
     // Paint again the item with the id using the data of the item and the changes, preserving
     // the active state, the position and the style added by the checkbox feature
     obj.saltos.update_item = (id, changes) => {
+        if (!(id in items)) {
+            return;
+        }
         const old = obj.querySelector(`#button_${id}`);
-        if (!(id in items) || !old) {
+        if (!old) {
             return;
         }
         items[id] = {...items[id], ...changes};
