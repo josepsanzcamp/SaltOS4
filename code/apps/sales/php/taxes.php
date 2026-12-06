@@ -31,6 +31,35 @@ declare(strict_types=1);
  */
 
 /**
+ * Get default company
+ *
+ * This function returns the id of the company used by the new documents, that
+ * is the first active company, or zero if there is no active company.
+ */
+function get_default_company()
+{
+    $query = 'SELECT MIN(id) FROM app_company WHERE active = 1';
+    return intval(execute_query($query));
+}
+
+/**
+ * Get document company
+ *
+ * This function returns the id of the company of the document, the documents
+ * that not have a company use the default company.
+ *
+ * @document => the stored row of the document, void for the new documents
+ */
+function get_document_company($document)
+{
+    $company_id = intval($document['company_id'] ?? 0);
+    if (!$company_id) {
+        $company_id = get_default_company();
+    }
+    return $company_id;
+}
+
+/**
  * Get taxes modes
  *
  * This function returns an array with the mode used by each type, the keys
@@ -39,11 +68,16 @@ declare(strict_types=1);
  * - 0 => the type is not used, nothing is requested to the user
  * - 1 => the user selects only one value for the entire document
  * - 2 => the user selects one value for each line of the document
+ *
+ * @company_id => the id of the company, the default company is used if void
  */
-function get_taxes_modes()
+function get_taxes_modes($company_id = 0)
 {
+    if (!$company_id) {
+        $company_id = get_default_company();
+    }
     $query = 'SELECT tax_mode, withholding_mode FROM app_company WHERE id = ?';
-    $company = execute_query($query, [1]);
+    $company = execute_query($query, [$company_id]);
     return [
         'tax' => intval($company['tax_mode'] ?? 0),
         'withholding' => intval($company['withholding_mode'] ?? 0),
@@ -84,20 +118,14 @@ function get_taxes_master($type = '')
  *
  * This function returns the definition of the column used by the lines of
  * the documents, the column is a dropdown with the values of the requested
- * type when the mode is by line, otherwise the column is hidden, this allow
- * to use the same structure of data for all modes.
+ * type, and the client hides it when the mode of the company is not by line,
+ * this allow to use the same layout and structure of data for all modes.
  *
  * @type  => the type of the column, can be tax or withholding
  * @title => the title of the column
  */
 function get_taxes_column($type, $title)
 {
-    if (get_taxes_modes()[$type] !== 2) {
-        return [
-            'title' => $title,
-            'type' => 'hidden',
-        ];
-    }
     return [
         'title' => $title,
         'width' => 100,
@@ -109,50 +137,20 @@ function get_taxes_column($type, $title)
 }
 
 /**
- * Get taxes total column
+ * Make taxes modes data
  *
- * This function returns the definition of the column used by the totals of
- * the documents, the column is hidden when the type is not used.
+ * This function returns the modes of the company as data of the documents,
+ * the tax_mode and the withholding_mode fields are used by the client to
+ * show or hide the parts of the layout that depend on the modes.
  *
- * @type  => the type of the column, can be tax or withholding
- * @title => the title of the column
+ * @company_id => the id of the company, the default company is used if void
  */
-function get_taxes_total_column($type, $title)
+function make_taxes_modes_data($company_id = 0)
 {
-    if (get_taxes_modes()[$type] === 0) {
-        return [
-            'title' => $title,
-            'type' => 'hidden',
-        ];
-    }
+    $modes = get_taxes_modes($company_id);
     return [
-        'title' => $title,
-        'align' => 'right',
-        'readOnly' => true,
-    ];
-}
-
-/**
- * Get taxes subtotal column
- *
- * This function returns the definition of the subtotal column used by the
- * totals of the documents, the column is hidden when the taxes and the
- * withholdings are not used, because the subtotal is the same that the total.
- *
- * @title => the title of the column
- */
-function get_taxes_subtotal_column($title)
-{
-    if (!array_sum(get_taxes_modes())) {
-        return [
-            'title' => $title,
-            'type' => 'hidden',
-        ];
-    }
-    return [
-        'title' => $title,
-        'align' => 'right',
-        'readOnly' => true,
+        'tax_mode' => $modes['tax'],
+        'withholding_mode' => $modes['withholding'],
     ];
 }
 

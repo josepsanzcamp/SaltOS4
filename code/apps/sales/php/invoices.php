@@ -458,9 +458,10 @@ function set_proforma_invoice($json, $invoice_id)
         }
     }
 
-    // Set the company
+    // Set the company, the stored company of the document or the default company
+    require_once 'apps/sales/php/taxes.php';
     $query = 'SELECT * FROM app_company WHERE id = ?';
-    $company = execute_query($query, [1]);
+    $company = execute_query($query, [get_document_company($invoice)]);
     $fields = ['id', 'name', 'code', 'address', 'city', 'province', 'zip', 'country'];
     foreach ($fields as $field) {
         $real = 'company_' . $field;

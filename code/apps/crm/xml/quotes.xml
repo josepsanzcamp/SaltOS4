@@ -158,11 +158,11 @@
 
         <textarea id="description" label="Notes" height="5em" col_size="12"/>
 
-        <select id="tax_document" label="Tax" col_size="3" onchange="quotes.onselect" arg="tax" require="apps/sales/php/taxes.php" ifeval="get_taxes_modes()['tax'] === 1">
+        <select id="tax_document" label="Tax" col_size="3" onchange="quotes.onselect" arg="tax" require="apps/sales/php/taxes.php">
             <rows eval="true">get_taxes_rows('tax')</rows>
             <value eval="true">get_taxes_default('tax')</value>
         </select>
-        <select id="withholding_document" label="Withholding" col_size="3" onchange="quotes.onselect" arg="withholding" require="apps/sales/php/taxes.php" ifeval="get_taxes_modes()['withholding'] === 1">
+        <select id="withholding_document" label="Withholding" col_size="3" onchange="quotes.onselect" arg="withholding" require="apps/sales/php/taxes.php">
             <rows eval="true">get_taxes_rows('withholding')</rows>
             <value eval="true">get_taxes_default('withholding')</value>
         </select>
@@ -200,7 +200,7 @@
             <onchange>quotes.onchange</onchange>
         </jspreadsheet>
 
-        <jspreadsheet id="taxes" label="Taxes" col_size="6" rowHeaders="false" numcols="4" numrows="1" fitWidth="true" require="apps/sales/php/taxes.php" ifeval="array_sum(get_taxes_modes())">
+        <jspreadsheet id="taxes" label="Taxes" col_size="6" rowHeaders="false" numcols="4" numrows="1" fitWidth="true">
             <columns eval="true">[[
                 'title' => 'Type',
                 'width' => 100,
@@ -225,18 +225,29 @@
         <hidden id="alltaxes">
             <data require="apps/sales/php/taxes.php" eval="true">get_taxes_master()</data>
         </hidden>
-        <hidden id="taxmodes">
-            <data require="apps/sales/php/taxes.php" eval="true">get_taxes_modes()</data>
+        <hidden id="tax_mode" ignore="true">
+            <value require="apps/sales/php/taxes.php" eval="true">make_taxes_modes_data()['tax_mode']</value>
+        </hidden>
+        <hidden id="withholding_mode" ignore="true">
+            <value require="apps/sales/php/taxes.php" eval="true">make_taxes_modes_data()['withholding_mode']</value>
         </hidden>
 
-        <div col_size="xs:6" col_type="empty" require="apps/sales/php/taxes.php" ifeval="!array_sum(get_taxes_modes())"/><!-- this act as horizontal spacer -->
+        <div id="taxes_spacer" col_size="xs:6" col_type="empty"/><!-- this act as horizontal spacer -->
 
         <jspreadsheet id="totals" label="Totals" col_size="6" rowHeaders="false" numcols="4" numrows="1" fitWidth="true">
-            <columns require="apps/sales/php/taxes.php" eval="true">[
-                get_taxes_subtotal_column('Subtotal'),
-                get_taxes_total_column('tax', 'Tax'),
-                get_taxes_total_column('withholding', 'Withholding'),
-            [
+            <columns eval="true">[[
+                'title' => 'Subtotal',
+                'align' => 'right',
+                'readOnly' => true,
+            ],[
+                'title' => 'Tax',
+                'align' => 'right',
+                'readOnly' => true,
+            ],[
+                'title' => 'Withholding',
+                'align' => 'right',
+                'readOnly' => true,
+            ],[
                 'title' => 'Total',
                 'align' => 'right',
                 'readOnly' => true,
@@ -267,6 +278,9 @@
         make_taxes_data(execute_query_array('SELECT description, quantity, price, discount, tax_id, tax_value, withholding_id, withholding_value, total, product_id
             FROM '.app2table(get_data('route/app')).'_lines WHERE quote_id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')).' ORDER BY id ASC',
             [intval(get_data('route/id'))])),
+        make_taxes_modes_data(get_document_company(execute_query('SELECT id, company_id
+            FROM '.app2table(get_data('route/app')).' WHERE id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')),
+            [intval(get_data('route/id'))]))),
         ['taxes' => matrix_values(execute_query_array('SELECT CASE WHEN type = ? THEN ? ELSE ? END type, tax_name, base, tax
             FROM '.app2table(get_data('route/app')).'_taxes WHERE quote_id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')).' ORDER BY id ASC',
             [1, T('Withholding'), T('Tax'), intval(get_data('route/id'))]))],
@@ -298,6 +312,7 @@
         </layout>
         <javascript>
             <action arg="create">init</action>
+            <action>quotes.modes</action>
         </javascript>
     </create>
 
@@ -318,6 +333,7 @@
         <data><allnotes eval="true">xmlfile2array('apps/common/xml/notes.xml')['_data']</allnotes></data>
         <javascript>
             <action arg="view">init</action>
+            <action>quotes.modes</action>
             <action>allfiles</action>
             <action>allnotes</action>
         </javascript>
@@ -368,6 +384,7 @@
         <data><allnotes eval="true">xmlfile2array('apps/common/xml/notes.xml')['_data']</allnotes></data>
         <javascript>
             <action arg="edit">init</action>
+            <action>quotes.modes</action>
             <action>allfiles</action>
             <action>allnotes</action>
         </javascript>

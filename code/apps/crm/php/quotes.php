@@ -415,9 +415,10 @@ function set_quote($json, $quote_id)
         $json['valid_until'] = current_date();
     }
 
-    // Set the company
+    // Set the company, the stored company of the document or the default company
+    require_once 'apps/sales/php/taxes.php';
     $query = 'SELECT * FROM app_company WHERE id = ?';
-    $company = execute_query($query, [1]);
+    $company = execute_query($query, [get_document_company($quote)]);
     $fields = [
         'company_id', 'company_name', 'company_code', 'company_address',
         'company_city', 'company_province', 'company_zip', 'company_country',

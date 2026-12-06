@@ -838,10 +838,7 @@ final class test_sales extends TestCase
         ]);
         db_query($query);
         $this->assertSame(['tax' => 2, 'withholding' => 0], get_taxes_modes());
-        $this->assertSame('dropdown', get_taxes_column('tax', 'Tax')['type']);
-        $this->assertSame('hidden', get_taxes_column('withholding', 'Withholding')['type']);
-        $this->assertArrayNotHasKey('type', get_taxes_total_column('tax', 'Tax'));
-        $this->assertSame('hidden', get_taxes_total_column('withholding', 'Withholding')['type']);
+        $this->assertSame(['tax_mode' => 2, 'withholding_mode' => 0], make_taxes_modes_data());
 
         // Setup the master withholding used as default
         $query = make_insert_query('app_taxes', [
@@ -863,11 +860,32 @@ final class test_sales extends TestCase
         ]);
         db_query($query);
         $this->assertSame(['tax' => 1, 'withholding' => 2], get_taxes_modes());
-        $this->assertSame('hidden', get_taxes_column('tax', 'Tax')['type']);
+        $this->assertSame(['tax_mode' => 1, 'withholding_mode' => 2], make_taxes_modes_data());
+
+        // The modes are read from the company of the document, and the documents
+        // without company and the new documents use the default company
+        $query = make_insert_query('app_company', [
+            'name' => 'Company test sales taxes',
+            'active' => 1,
+            'tax_mode' => 0,
+            'withholding_mode' => 1,
+        ]);
+        db_query($query);
+        $company_id = execute_query('SELECT MAX(id) FROM app_company');
+        $this->assertSame(1, get_default_company());
+        $this->assertSame($company_id, get_document_company(['company_id' => $company_id]));
+        $this->assertSame(1, get_document_company(['company_id' => 0]));
+        $this->assertSame(1, get_document_company(null));
+        $this->assertSame(['tax' => 0, 'withholding' => 1], get_taxes_modes($company_id));
+        $this->assertSame(['tax_mode' => 0, 'withholding_mode' => 1], make_taxes_modes_data($company_id));
+        $query = "DELETE FROM app_company WHERE id = $company_id";
+        db_query($query);
+
+        // The columns of the lines are always dropdowns, the client hides them by mode
+        $this->assertSame('dropdown', get_taxes_column('tax', 'Tax')['type']);
         $column = get_taxes_column('withholding', 'Withholding');
         $this->assertSame('dropdown', $column['type']);
         $this->assertContains('19', $column['source']);
-        $this->assertArrayNotHasKey('type', get_taxes_total_column('withholding', 'Withholding'));
 
         // The master must separate the taxes and the withholdings
         $master = get_taxes_master('withholding');
