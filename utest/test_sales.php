@@ -857,10 +857,16 @@ final class test_sales extends TestCase
         $this->assertSame(0, $companies[$company_id]['tax_mode']);
         $this->assertSame(1, $companies[$company_id]['withholding_mode']);
 
-        // The default company is the company marked as default
+        // The default company is the company marked as default, and the first one
+        // when several companies are marked
+        $default = execute_query('SELECT `default` FROM app_company WHERE id = ?', [1]);
+        db_query(make_update_query('app_company', ['default' => 1], ['id' => 1]));
         $this->assertSame(1, get_default_company());
         db_query(make_update_query('app_company', ['default' => 1], ['id' => $company_id]));
+        $this->assertEquals(1, get_default_company());
+        db_query(make_update_query('app_company', ['default' => 0], ['id' => 1]));
         $this->assertSame($company_id, get_default_company());
+        db_query(make_update_query('app_company', ['default' => $default], ['id' => 1]));
         db_query(make_update_query('app_company', ['default' => 0], ['id' => $company_id]));
 
         // The new documents use the requested company and its serie
