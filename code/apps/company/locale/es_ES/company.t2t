@@ -21,6 +21,7 @@ Los siguientes campos se muestran en la vista de lista:
 - Ciudad: Ciudad donde se encuentra la empresa.
 - País: País donde la empresa está legalmente registrada o donde opera.
 - Activa: Indica si este perfil de empresa está activo en el sistema.
+- Por defecto: Indica si es la empresa que usan los documentos nuevos.
 
 
 ==Vista de formulario==
@@ -42,8 +43,10 @@ En el modo **edición**, el formulario está precargado y permite realizar modif
 El formulario incluye los siguientes campos:
 
 - Activa: Indica si este perfil de empresa está activo en el sistema.
+- Por defecto: Empresa que se propone en las facturas y presupuestos nuevos; si ninguna está marcada, se usa la primera empresa activa.
 - Nombre: Nombre oficial de la empresa u organización.
 - Código: Código fiscal (NIF, CIF, IVA, etc.) de la empresa.
+- Prefijo: Texto opcional que se añade delante de los códigos de las proformas, facturas y presupuestos de la empresa, para distinguir las series de cada empresa (por ejemplo AF2026-1).
 - Dirección: Dirección oficial o postal de la empresa.
 - Ciudad: Ciudad donde se encuentra la empresa.
 - Provincia / Estado: Provincia, estado o región donde tiene sede la empresa.

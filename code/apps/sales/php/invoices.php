@@ -353,17 +353,19 @@ function unmake_matrix_data($json, $invoice_id)
  *
  * This function returns the next code of a serie, the codes are composed by
  * a prefix that contains the year and a correlative number, the number is
- * computed using the numeric value of the codes that begin by the prefix,
- * by this reason the serie is restarted when the year changes.
+ * computed using the numeric value of the codes of the company that begin by
+ * the prefix, by this reason the serie is restarted when the year changes and
+ * each company has its own serie.
  *
- * @table  => the table that contains the codes
- * @field  => the field that contains the codes
- * @prefix => the prefix of the serie, for example PF2026-
+ * @table      => the table that contains the codes
+ * @field      => the field that contains the codes
+ * @prefix     => the prefix of the serie, for example PF2026-
+ * @company_id => the company that owns the serie
  */
-function get_next_code($table, $field, $prefix)
+function get_next_code($table, $field, $prefix, $company_id)
 {
-    $query = "SELECT $field FROM $table WHERE $field LIKE ?";
-    $codes = execute_query_array($query, ["$prefix%"]);
+    $query = "SELECT $field FROM $table WHERE $field LIKE ? AND company_id = ?";
+    $codes = execute_query_array($query, ["$prefix%", $company_id]);
     $last = 0;
     foreach ($codes as $code) {
         $last = max($last, intval(substr($code, strlen($prefix))));
@@ -404,6 +406,15 @@ function set_proforma_invoice($json, $invoice_id)
     $query = 'SELECT * FROM app_invoices WHERE id = ?';
     $invoice = execute_query($query, [$invoice_id]);
 
+    // The company of the document, the stored documents can not change it
+    // and the new documents use the requested company or the default company
+    require_once 'apps/sales/php/taxes.php';
+    $company_id = get_document_company($invoice, $json['company_id'] ?? 0);
+    unset($json['company_id']);
+    $query = 'SELECT * FROM app_company WHERE id = ?';
+    $company = execute_query($query, [$company_id]);
+    $prefix = strval($company['prefix'] ?? '');
+
     // The codes and their dates are set here and never by the client
     unset($json['proforma_code']);
     unset($json['proforma_date']);
@@ -412,13 +423,15 @@ function set_proforma_invoice($json, $invoice_id)
 
     // Set proforma_code and proforma_date
     if (!$invoice_id || !($invoice['proforma_code'] ?? '')) {
-        $json['proforma_code'] = get_next_code('app_invoices', 'proforma_code', 'PF' . date('Y') . '-');
+        $code = $prefix . 'PF' . date('Y') . '-';
+        $json['proforma_code'] = get_next_code('app_invoices', 'proforma_code', $code, $company_id);
         $json['proforma_date'] = current_date();
     }
 
     // Set invoice_code and invoice_date
     if (isset($json['is_closed']) && $json['is_closed'] && !($invoice['invoice_code'] ?? '')) {
-        $json['invoice_code'] = get_next_code('app_invoices', 'invoice_code', 'F' . date('Y') . '-');
+        $code = $prefix . 'F' . date('Y') . '-';
+        $json['invoice_code'] = get_next_code('app_invoices', 'invoice_code', $code, $company_id);
         $json['invoice_date'] = current_date();
     }
 
@@ -458,10 +471,7 @@ function set_proforma_invoice($json, $invoice_id)
         }
     }
 
-    // Set the company, the stored company of the document or the default company
-    require_once 'apps/sales/php/taxes.php';
-    $query = 'SELECT * FROM app_company WHERE id = ?';
-    $company = execute_query($query, [get_document_company($invoice)]);
+    // Set the data of the company
     $fields = ['id', 'name', 'code', 'address', 'city', 'province', 'zip', 'country'];
     foreach ($fields as $field) {
         $real = 'company_' . $field;

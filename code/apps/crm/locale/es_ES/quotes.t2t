@@ -22,6 +22,8 @@ Los siguientes campos se muestran en la vista de lista:
 - Total: Importe total con impuestos incluidos.
 
 
+El formulario de búsqueda permite filtrar los registros por empresa.
+
 ==Vista de formulario==
 
 Esta vista se utiliza para crear, editar o consultar un presupuesto.
@@ -44,6 +46,7 @@ El formulario incluye los siguientes campos:
 - Fecha: Fecha de emisión.
 - Cliente: Nombre o razón social del cliente.
 - CIF: Código fiscal del cliente.
+- Empresa: Empresa emisora del documento; en los documentos nuevos se propone la empresa por defecto y al cambiarla el formulario se adapta a sus modos de impuesto y retención; no se puede cambiar una vez guardado el documento.
 - Dirección: Dirección de facturación.
 - Ciudad: Localidad.
 - Provincia / Estado: Provincia o región.

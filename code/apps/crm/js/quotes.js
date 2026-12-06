@@ -263,12 +263,20 @@ saltos.quotes.onselect = type => {
  * Get modes
  *
  * This function returns the modes of the company used by the document, the tax and the
- * withholding modes can be 0 (not used), 1 (one by document) or 2 (by line).
+ * withholding modes can be 0 (not used), 1 (one by document) or 2 (by line), the modes
+ * are read from the selected company, and the modes sent with the data of the document
+ * are used when the company is not found in the active companies.
  */
 saltos.quotes.get_modes = () => {
+    const id = parseInt(document.getElementById('company_id').value, 10);
+    const company = document.getElementById('allcompanies').saltos.data.find(row => row.id === id);
     const modes = {};
     for (const type in saltos.quotes.types) {
-        modes[type] = parseInt(document.getElementById(`${type}_mode`).value, 10) || 0;
+        if (company) {
+            modes[type] = company[`${type}_mode`];
+        } else {
+            modes[type] = parseInt(document.getElementById(`${type}_mode`).value, 10) || 0;
+        }
     }
     return modes;
 };
@@ -304,6 +312,45 @@ saltos.quotes.apply_modes = () => {
     totals.saltos.set_col_visible(0, used);
     totals.saltos.set_col_visible(1, modes.tax !== 0);
     totals.saltos.set_col_visible(2, modes.withholding !== 0);
+};
+
+/**
+ * Company selected
+ *
+ * This function is executed when the user selects the company of a new document, it adapts
+ * the form to the modes of the company and the lines to the new modes: the values of the
+ * types not used are removed, the values of the types used by document are replaced by the
+ * value of the select, and the values of the types used by line are kept.
+ */
+saltos.quotes.oncompany = () => {
+    saltos.quotes.apply_modes();
+    const cols = saltos.quotes.cols;
+    const modes = saltos.quotes.get_modes();
+    const lines = document.getElementById('lines').saltos.data;
+    for (const type in saltos.quotes.types) {
+        if (modes[type] === 0) {
+            for (const i in lines) {
+                lines[i][cols[type]] = null;
+            }
+        }
+    }
+    document.getElementById('lines').saltos.set_value(lines);
+    for (const type in saltos.quotes.types) {
+        if (modes[type] === 1) {
+            saltos.quotes.onselect(type);
+        }
+    }
+    saltos.quotes.onchange();
+};
+
+/**
+ * Lock company
+ *
+ * This function disables the select of the company when the document is edited, because the
+ * company of a stored document can not be changed.
+ */
+saltos.quotes.lock = () => {
+    document.getElementById('company_id').saltos.set_disabled(true);
 };
 
 /**
@@ -364,3 +411,5 @@ saltos.actions.register('quotes.onchange', (arg, id, ...args) => saltos.quotes.o
 saltos.actions.register('quotes.onselect', arg => saltos.quotes.onselect(arg));
 saltos.actions.register('quotes.onproduct', (arg, id) => saltos.quotes.onproduct(id));
 saltos.actions.register('quotes.modes', () => saltos.quotes.apply_modes());
+saltos.actions.register('quotes.oncompany', () => saltos.quotes.oncompany());
+saltos.actions.register('quotes.lock', () => saltos.quotes.lock());

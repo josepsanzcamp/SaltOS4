@@ -353,17 +353,19 @@ function unmake_matrix_data($json, $quote_id)
  *
  * This function returns the next code of a serie, the codes are composed by
  * a prefix that contains the year and a correlative number, the number is
- * computed using the numeric value of the codes that begin by the prefix,
- * by this reason the serie is restarted when the year changes.
+ * computed using the numeric value of the codes of the company that begin by
+ * the prefix, by this reason the serie is restarted when the year changes and
+ * each company has its own serie.
  *
- * @table  => the table that contains the codes
- * @field  => the field that contains the codes
- * @prefix => the prefix of the serie, for example PF2026-
+ * @table      => the table that contains the codes
+ * @field      => the field that contains the codes
+ * @prefix     => the prefix of the serie, for example PF2026-
+ * @company_id => the company that owns the serie
  */
-function get_next_code($table, $field, $prefix)
+function get_next_code($table, $field, $prefix, $company_id)
 {
-    $query = "SELECT $field FROM $table WHERE $field LIKE ?";
-    $codes = execute_query_array($query, ["$prefix%"]);
+    $query = "SELECT $field FROM $table WHERE $field LIKE ? AND company_id = ?";
+    $codes = execute_query_array($query, ["$prefix%", $company_id]);
     $last = 0;
     foreach ($codes as $code) {
         $last = max($last, intval(substr($code, strlen($prefix))));
@@ -396,13 +398,22 @@ function set_quote($json, $quote_id)
     $query = 'SELECT * FROM app_quotes WHERE id = ?';
     $quote = execute_query($query, [$quote_id]);
 
+    // The company of the document, the stored documents can not change it
+    // and the new documents use the requested company or the default company
+    require_once 'apps/sales/php/taxes.php';
+    $company_id = get_document_company($quote, $json['company_id'] ?? 0);
+    unset($json['company_id']);
+    $query = 'SELECT * FROM app_company WHERE id = ?';
+    $company = execute_query($query, [$company_id]);
+    $prefix = strval($company['prefix'] ?? '');
+
     // The code and their date are set here and never by the client
     unset($json['code']);
     unset($json['date']);
 
     // Set code and date
     if (!$quote_id || !($quote['code'] ?? '')) {
-        $json['code'] = get_next_code('app_quotes', 'code', 'Q' . date('Y') . '-');
+        $json['code'] = get_next_code('app_quotes', 'code', $prefix . 'Q' . date('Y') . '-', $company_id);
         $json['date'] = current_date();
     }
 
@@ -415,10 +426,7 @@ function set_quote($json, $quote_id)
         $json['valid_until'] = current_date();
     }
 
-    // Set the company, the stored company of the document or the default company
-    require_once 'apps/sales/php/taxes.php';
-    $query = 'SELECT * FROM app_company WHERE id = ?';
-    $company = execute_query($query, [get_document_company($quote)]);
+    // Set the data of the company
     $fields = [
         'company_id', 'company_name', 'company_code', 'company_address',
         'company_city', 'company_province', 'company_zip', 'company_country',

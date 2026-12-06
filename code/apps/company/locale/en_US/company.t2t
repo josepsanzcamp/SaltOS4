@@ -21,6 +21,7 @@ The following fields are displayed in the list view:
 - City: City where the company is located.
 - Country: Country where the company is legally registered or operates.
 - Active: Indicates whether this company profile is active in the system.
+- Default: Indicates whether this is the company used by the new documents.
 
 
 ==Form view==
@@ -42,8 +43,10 @@ In **edit** mode, the form is pre-filled and allows modifications.
 The form includes the following fields:
 
 - Active: Indicates whether this company profile is active in the system.
+- Default: Company proposed in the new invoices and quotes; if no company is marked, the first active company is used.
 - Name: Official name of the company or organization.
 - Code: Tax identification number (NIF, CIF, VAT, etc.) of the company.
+- Prefix: Optional text added before the codes of the proformas, invoices and quotes of the company, to distinguish the series of each company (for example AF2026-1).
 - Address: Official street or mailing address of the company.
 - City: City where the company is located.
 - Province / State: Province, state, or region where the company is based.

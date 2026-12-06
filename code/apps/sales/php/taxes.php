@@ -34,29 +34,55 @@ declare(strict_types=1);
  * Get default company
  *
  * This function returns the id of the company used by the new documents, that
- * is the first active company, or zero if there is no active company.
+ * is the active company marked as default, or the first active company if
+ * no company is marked, or zero if there is no active company.
  */
 function get_default_company()
 {
-    $query = 'SELECT MIN(id) FROM app_company WHERE active = 1';
+    $query = 'SELECT id FROM app_company WHERE active = 1 ORDER BY `default` DESC, id ASC LIMIT 1';
     return intval(execute_query($query));
+}
+
+/**
+ * Get companies master
+ *
+ * This function returns the active companies with the id, the name and the
+ * modes of each company, used by the select of the documents and by the
+ * client to adapt the form to the modes of the selected company.
+ */
+function get_companies_master()
+{
+    $query = 'SELECT id, name, tax_mode, withholding_mode
+        FROM app_company WHERE active = 1 ORDER BY name ASC';
+    $rows = execute_query_array($query);
+    foreach ($rows as $key => $row) {
+        $rows[$key]['id'] = intval($row['id']);
+        $rows[$key]['tax_mode'] = intval($row['tax_mode']);
+        $rows[$key]['withholding_mode'] = intval($row['withholding_mode']);
+    }
+    return $rows;
 }
 
 /**
  * Get document company
  *
- * This function returns the id of the company of the document, the documents
- * that not have a company use the default company.
+ * This function returns the id of the company of the document, the stored
+ * documents use their company and can not change it, the new documents use
+ * the requested company when it is active, otherwise the default company.
  *
- * @document => the stored row of the document, void for the new documents
+ * @document   => the stored row of the document, void for the new documents
+ * @company_id => the company requested by the client for the new documents
  */
-function get_document_company($document)
+function get_document_company($document, $company_id = 0)
 {
-    $company_id = intval($document['company_id'] ?? 0);
-    if (!$company_id) {
-        $company_id = get_default_company();
+    if (intval($document['company_id'] ?? 0)) {
+        return intval($document['company_id']);
     }
-    return $company_id;
+    $company_id = intval($company_id);
+    if ($company_id && in_array($company_id, array_column(get_companies_master(), 'id'), true)) {
+        return $company_id;
+    }
+    return get_default_company();
 }
 
 /**

@@ -24,6 +24,8 @@ Los siguientes campos se muestran en la vista de lista:
 - Pagada: Indica si la factura ha sido cobrada.
 
 
+El formulario de búsqueda permite filtrar los registros por empresa.
+
 ==Vista de formulario==
 
 Esta vista se utiliza para crear, consultar o editar una factura.
@@ -49,6 +51,7 @@ El formulario incluye los siguientes campos:
 - Factura: Número final asignado al cerrarse.
 - Cliente: Datos congelados del cliente al momento de emisión.
 - CIF: Código fiscal del cliente.
+- Empresa: Empresa emisora del documento; en los documentos nuevos se propone la empresa por defecto y al cambiarla el formulario se adapta a sus modos de impuesto y retención; no se puede cambiar una vez guardado el documento.
 - Dirección: Dirección del cliente.
 - Ciudad: Localidad.
 - Provincia / Estado: Región administrativa.
