@@ -29,6 +29,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The render functions `*_bs_theme` and `*_css_theme` are renamed to `*_mode` and `*_theme`. The render provides the list of themes and the default theme.
 - The events of the layouts use the names of actions registered in `saltos.actions` (`onclick="search"`, with an optional `arg`) instead of JavaScript code, and the `<javascript>` node uses `<action>` instead of `<inline>`. The render no longer evaluates code.
 - The `onclick` flag of the list widget is renamed to `clickable`.
+- The SQLite semaphore timeout is raised from 10 to 50 seconds, like the lock wait of MariaDB.
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.

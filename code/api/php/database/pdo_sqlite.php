@@ -223,7 +223,7 @@ class database_pdo_sqlite
             return $result;
         }
         // Semaphore part
-        $timeout = get_config('db/semaphoretimeout') ?? 10000000;
+        $timeout = get_config('db/semaphoretimeout') ?? 50000000;
         if (!semaphore_acquire(__FUNCTION__, $timeout)) {
             show_php_error([
                 'dberror' => 'Could not acquire the semaphore',
