@@ -222,7 +222,8 @@ final class test_dbschema extends TestCase
         $xml = '<index name="tbl_utest_search" table="tbl_utest" fulltext="true" fields="search"/>';
         $indexspec = xml2array($xml);
         $query = parse_query(__dbschema_create_index($indexspec['index']));
-        $this->assertSame($query, 'CREATE FULLTEXT INDEX tbl_utest_search ON tbl_utest (search)');
+        $this->assertSame($query, 'CREATE FULLTEXT INDEX tbl_utest_search ON tbl_utest (search) ' .
+            "TOKENIZER='TokenBigramSplitSymbolAlphaDigit'");
 
         $query = 'DROP TABLE tbl_utest';
         db_query($query);
@@ -341,7 +342,7 @@ final class test_dbschema extends TestCase
         $xml = '<indexes name="tbl_config" table="tbl_config" fields="user_id,key"/>';
         $indexspec = xml2array($xml);
         $query = __dbschema_create_index($indexspec['indexes']);
-        $this->assertSame($query, 'CREATE  INDEX tbl_config ON tbl_config (user_id,`key`)');
+        $this->assertSame($query, 'CREATE  INDEX tbl_config ON tbl_config (user_id,`key`) ');
 
         $query = parse_query(__dbschema_drop_index('tbl_config', 'tbl_config'));
         $this->assertSame($query, 'DROP INDEX tbl_config ON tbl_config');
