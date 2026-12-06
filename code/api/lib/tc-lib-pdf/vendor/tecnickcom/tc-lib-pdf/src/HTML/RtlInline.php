@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * RtlInline.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Unicode\Data\Constant as UnicodeConstant;
  *
  * Right-to-left HTML inline run layout.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -123,6 +121,11 @@ trait RtlInline
             // The whole run must share a single RTL base direction; a fragment of a
             // different direction means mixed bidi across fragments (needs full UBA).
             if ($node['dir'] !== 'rtl') {
+                return null;
+            }
+
+            // Text of a decorated inline element keeps the existing path.
+            if ($this->getHTMLInlineDecorationOwner($hrc, $node['parent']) >= 0) {
                 return null;
             }
 

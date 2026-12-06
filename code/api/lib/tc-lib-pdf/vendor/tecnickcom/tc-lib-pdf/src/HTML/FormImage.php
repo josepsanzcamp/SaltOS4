@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * FormImage.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Exception as PdfException;
  *
  * HTML form controls, labels and images.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -682,6 +680,14 @@ trait FormImage
 
         if ($width <= 0 || $height <= 0) {
             return '';
+        }
+
+        // The pending start edges of the elements opened before the image are placed ahead of it.
+        $lead = $this->getHTMLInlinePendingStart($hrc);
+        if ($lead > 0.0) {
+            $tpx += $lead;
+            $tpw = \max(0.0, $tpw - $lead);
+            $this->startHTMLInlineBoxes($hrc, -1);
         }
 
         // Vertical alignment: top/middle/bottom (default)

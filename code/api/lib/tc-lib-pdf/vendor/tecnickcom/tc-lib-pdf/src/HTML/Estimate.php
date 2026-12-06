@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Estimate.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Exception as PdfException;
  *
  * HTML cell context and content height estimates.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -225,11 +223,12 @@ trait Estimate
         $savedDom = $hrc['dom'];
         $savedAncestorCache = $hrc['ancestorcache'] ?? [];
         $savedLabelForCache = $hrc['labelforcache'] ?? null;
+        $savedIdCache = $hrc['idcache'] ?? null;
         $hrc['dom'] = $dom;
         $hrc['ancestorcache'] = [];
         $savedInheritCache = $hrc['inheritcache'] ?? [];
         $hrc['inheritcache'] = [];
-        unset($hrc['labelforcache']);
+        unset($hrc['labelforcache'], $hrc['idcache']);
 
         foreach (\array_keys($dom) as $key) {
             $elm = $this->getHTMLDOMNode($dom, $key);
@@ -283,9 +282,12 @@ trait Estimate
         $hrc['dom'] = $savedDom;
         $hrc['ancestorcache'] = $savedAncestorCache;
         $hrc['inheritcache'] = $savedInheritCache;
-        unset($hrc['labelforcache']);
+        unset($hrc['labelforcache'], $hrc['idcache']);
         if ($savedLabelForCache !== null) {
             $hrc['labelforcache'] = $savedLabelForCache;
+        }
+        if ($savedIdCache !== null) {
+            $hrc['idcache'] = $savedIdCache;
         }
 
         return $height;
@@ -584,11 +586,12 @@ trait Estimate
         $savedDom = $hrc['dom'];
         $savedAncestorCache = $hrc['ancestorcache'] ?? [];
         $savedLabelForCache = $hrc['labelforcache'] ?? null;
+        $savedIdCache = $hrc['idcache'] ?? null;
         $hrc['dom'] = $dom;
         $hrc['ancestorcache'] = [];
         $savedInheritCache = $hrc['inheritcache'] ?? [];
         $hrc['inheritcache'] = [];
-        unset($hrc['labelforcache']);
+        unset($hrc['labelforcache'], $hrc['idcache']);
 
         $height = 0.0;
         foreach (\array_keys($dom) as $key) {
@@ -618,9 +621,12 @@ trait Estimate
         $hrc['dom'] = $savedDom;
         $hrc['ancestorcache'] = $savedAncestorCache;
         $hrc['inheritcache'] = $savedInheritCache;
-        unset($hrc['labelforcache']);
+        unset($hrc['labelforcache'], $hrc['idcache']);
         if ($savedLabelForCache !== null) {
             $hrc['labelforcache'] = $savedLabelForCache;
+        }
+        if ($savedIdCache !== null) {
+            $hrc['idcache'] = $savedIdCache;
         }
         $this->restoreHTMLCallerFontState($callerfont);
 
@@ -998,6 +1004,8 @@ trait Estimate
                             $lineadvance,
                         );
                         $this->closeHTMLEstimateBlock($elm, $line, $blockminstack);
+                    } else {
+                        $line['inlinewidth'] += $this->getHTMLInlineTagEdge($hrc, $key, $elm);
                     }
 
                     continue;
@@ -1016,6 +1024,7 @@ trait Estimate
 
                 $isTable = $elm['value'] === 'table' || $elm['value'] === 'tablehead';
                 if ($elm['value'] !== 'img' && !$isTable && !\in_array($elm['value'], $blockTags, true)) {
+                    $line['inlinewidth'] += $this->getHTMLInlineTagEdge($hrc, $key, $elm);
                     continue;
                 }
 

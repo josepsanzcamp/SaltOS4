@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Base.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -41,7 +40,6 @@ use Com\Tecnick\Unicode\Convert as ObjUniConvert;
  *
  * Output PDF data
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -272,6 +270,7 @@ use Com\Tecnick\Unicode\Convert as ObjUniConvert;
  *
  * @phpstan-type TAnnotLink array{
  *        'subtype': string,
+ *        'contents'?: string,
  *        'a'?: TAnnotActionDict,
  *        'dest'?: string|array<mixed>,
  *        'h'?: string,
@@ -717,7 +716,7 @@ abstract class Base
     /**
      * TCPDF version.
      */
-    protected string $version = '8.89.1';
+    protected string $version = '8.90.1';
 
     /**
      * Encrypt object.

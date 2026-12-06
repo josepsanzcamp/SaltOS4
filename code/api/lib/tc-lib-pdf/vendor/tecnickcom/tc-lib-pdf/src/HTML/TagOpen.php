@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * TagOpen.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Exception as PdfException;
  *
  * HTML opening tag handlers.
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -165,18 +163,21 @@ trait TagOpen
                 ? $elm['attribute']['href']
                 : '';
 
+        $desc = '';
         if ($this->isTaggedMode() && $href !== '') {
+            // aria-labelledby and aria-label replace the link content, so they are also the /Alt.
+            [$desc, $explicit] = $this->getHTMLLinkName($hrc, $key);
             $this->beginStructElem(
                 'Link',
                 $this->page->getPageId(),
-                null,
+                $explicit ? $desc : null,
                 [],
                 false,
                 $this->getHTMLStructLang($hrc['dom'], $key),
             );
         }
 
-        $this->pushHTMLLink($hrc, $href);
+        $this->pushHTMLLink($hrc, $href, $desc);
 
         return '';
     }
@@ -1926,6 +1927,11 @@ trait TagOpen
             'valign' => \strtolower(\trim($elm['valign'])),
             'buffer' => '',
         ];
+        $radius = $elm['border-radius'] ?? null;
+        if ($radius !== null && !$table['collapse']) {
+            $bcellctx[\array_key_last($bcellctx)]['radius'] = $radius;
+        }
+
         if (($table['frag'] ?? null) !== null) {
             // A cell of a row split over the pages keeps one buffer per part of the row.
             $lastcell = \array_key_last($bcellctx);

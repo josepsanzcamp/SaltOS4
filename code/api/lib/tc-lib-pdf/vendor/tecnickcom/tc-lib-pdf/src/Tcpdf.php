@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Tcpdf.php
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -38,7 +37,6 @@ use Com\Tecnick\Pdf\Signature\SignatureAppearanceMode;
  *
  * Tcpdf PDF class
  *
- * @since     2002-08-03
  * @category  Library
  * @package   Pdf
  * @author    Nicola Asuni <info@tecnick.com>
@@ -835,8 +833,8 @@ class Tcpdf extends \Com\Tecnick\Pdf\Output
         string|ExternalSignatureEncoding $encoding = 'binary',
     ): string {
         $rangeCount = \count($byteRange);
-        // @mago-expect analysis:impossible-condition
-        // @mago-expect analysis:redundant-comparison
+        // @mago-expect analysis:redundant-condition-given-docblock-type
+        // @mago-expect analysis:docblock-type-contradiction
         if ($rangeCount !== 4) {
             throw new PdfException('Invalid ByteRange data');
         }
@@ -1482,6 +1480,9 @@ class Tcpdf extends \Com\Tecnick\Pdf\Output
             $bmrkLink = $this->addInternalLink($bmrkPage, $bmrkY);
         }
 
+        // The bookmark title describes the link in tagged documents.
+        $bmrkDesc = $this->isTaggedMode() ? $bmrkText : '';
+
         $offset = $layout['indent'] * $bmrkLevel;
         // add bookmark text
         $prevpid = (int) $this->page->getPageID();
@@ -1508,7 +1509,7 @@ class Tcpdf extends \Com\Tecnick\Pdf\Output
         if ($pageid > $prevpid) {
             $this->page->addContent($this->graph->getStopTransform(), $pid);
             $regionRH = $region['RH'];
-            $lnkid = $this->setLink($layout['posx'], $posy, $layout['width'], $regionRH - $posy, $bmrkLink);
+            $lnkid = $this->setLink($layout['posx'], $posy, $layout['width'], $regionRH - $posy, $bmrkLink, $bmrkDesc);
             $this->page->addAnnotRef($lnkid, $pid);
             $pid = $pageid;
             $this->page->addContent($this->graph->getStartTransform(), $pid);
@@ -1547,7 +1548,7 @@ class Tcpdf extends \Com\Tecnick\Pdf\Output
         $this->page->addContent($this->tagPdfUaArtifactContent($line), $pid);
 
         $bboxH = (float) $bbox['h'];
-        $lnkid = $this->setLink($layout['posx'], $bboxY, $layout['width'], $bboxH, $bmrkLink);
+        $lnkid = $this->setLink($layout['posx'], $bboxY, $layout['width'], $bboxH, $bmrkLink, $bmrkDesc);
         $this->page->addAnnotRef($lnkid, $pid);
 
         $this->page->addContent($this->graph->getStopTransform(), $pid);
@@ -1595,6 +1596,7 @@ class Tcpdf extends \Com\Tecnick\Pdf\Output
                 $this->pdfa,
                 $this->encrypt,
                 $this->requiresEmbeddedFonts(),
+                $this->compress,
             );
         }
 
