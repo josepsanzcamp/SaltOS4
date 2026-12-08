@@ -1,0 +1,348 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+/**
+ * Material widgets
+ *
+ * The lists, the file inputs and the look of the third party libraries (tom-select and
+ * jspreadsheet), only colors, shapes and fonts are changed to keep their behaviour.
+ */
+
+/* Lists */
+
+.list-group.md-list {
+    --bs-list-group-action-active-color: var(--md-sys-color-on-primary-container);
+    --bs-list-group-action-active-bg: var(--md-sys-color-primary-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    overflow: hidden;
+}
+
+.list-group.md-list .list-group-item {
+    background-color: var(--md-row-bg);
+    color: var(--md-sys-color-on-surface);
+}
+
+.list-group.md-list .list-group-item-action:hover {
+    position: relative;
+    z-index: 1;
+    background-color: var(--md-row-hover-bg);
+    box-shadow: var(--md-sys-elevation-level1);
+}
+
+.list-group.md-list .list-group-item.active {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.list-group.md-list > .list-group-item + .list-group-item {
+    border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent) !important;
+}
+
+.list-group.md-list .list-group-item {
+    padding: var(--md-space-3) var(--md-space-4);
+    font: var(--md-sys-typescale-body-medium);
+}
+
+.list-group.md-list .list-group-item h5 {
+    font: var(--md-sys-typescale-title-medium);
+    color: inherit;
+}
+
+.list-group.md-list .list-group-item h5.fw-bold {
+    font-weight: 700;
+}
+
+.list-group.md-list .list-group-item p,
+.list-group.md-list .list-group-item small {
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.list-group.md-list .list-group-item.active p,
+.list-group.md-list .list-group-item.active small,
+.list-group.md-list .list-group-item.active [class^="text-"] {
+    color: inherit !important;
+}
+
+.list-group.md-list .badge {
+    padding: 4px 8px;
+    border-radius: var(--md-sys-shape-corner-small);
+    font: var(--md-sys-typescale-label-small);
+}
+
+/* File inputs */
+
+.form-control.md-file {
+    padding: 6px !important;
+}
+
+.form-control.md-file::file-selector-button {
+    height: 34px;
+    margin: 0 var(--md-space-3) 0 0;
+    padding: 0 var(--md-space-4);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font: var(--md-sys-typescale-label-large);
+}
+
+.form-control.md-file:hover:not(:disabled)::file-selector-button {
+    background: color-mix(in srgb, var(--md-sys-color-primary-container) 92%, var(--md-sys-color-on-primary-container));
+}
+
+/* Tom select */
+
+.ts-wrapper.md-outline .ts-control {
+    border: 0;
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-body-large);
+}
+
+.ts-wrapper.md-outline .ts-control input {
+    color: var(--md-sys-color-on-surface);
+}
+
+.ts-wrapper.md-outline .ts-control .item {
+    border-radius: var(--md-sys-shape-corner-small);
+}
+
+.ts-wrapper.multi.md-outline .ts-control > .item {
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.ts-dropdown {
+    padding: var(--md-space-1);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    box-shadow: var(--md-sys-elevation-level2);
+}
+
+.ts-dropdown .option,
+.ts-dropdown .create,
+.ts-dropdown .no-results {
+    padding: var(--md-space-3) var(--md-space-4);
+    font: var(--md-sys-typescale-body-medium);
+}
+
+.ts-dropdown .option {
+    border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.ts-dropdown .active {
+    background: color-mix(in srgb, var(--md-sys-color-surface-container) 88%, var(--md-sys-color-on-surface));
+    color: var(--md-sys-color-on-surface);
+}
+
+/* Jspreadsheet */
+
+.jss_worksheet {
+    font: var(--md-sys-typescale-body-medium);
+}
+
+.jss_worksheet > thead > tr > td {
+    background: var(--md-sys-color-surface-container) !important;
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-title-small);
+    border-color: var(--md-sys-color-outline-variant) !important;
+}
+
+.jss_worksheet > tbody > tr > td {
+    border-color: var(--md-sys-color-outline-variant) !important;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* The readonly cells keep the background like the other disabled fields, only the text is dimmed */
+
+.jss_worksheet > tbody > tr > td.readonly {
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.jss_worksheet .highlight,
+.jss_worksheet .highlight-selected {
+    background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent) !important;
+}
+
+.jss_worksheet .highlight-top {
+    border-top: 2px solid var(--md-sys-color-primary) !important;
+}
+
+.jss_worksheet .highlight-bottom {
+    border-bottom: 2px solid var(--md-sys-color-primary) !important;
+}
+
+.jss_worksheet .highlight-left {
+    border-left: 2px solid var(--md-sys-color-primary) !important;
+}
+
+.jss_worksheet .highlight-right {
+    border-right: 2px solid var(--md-sys-color-primary) !important;
+}
+
+.jss_corner {
+    background-color: var(--md-sys-color-primary) !important;
+    border-color: var(--md-sys-color-surface) !important;
+}
+
+/* Badges of the lists */
+
+.badge.md-badge {
+    border-radius: var(--md-sys-shape-corner-small);
+    font: var(--md-sys-typescale-label-small);
+}
+
+.badge.md-badge-neutral,
+.badge.md-badge-secondary,
+.badge.md-badge-light,
+.badge.md-badge-dark {
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.badge.md-badge-primary {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.badge.md-badge-success {
+    background: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+}
+
+.badge.md-badge-danger {
+    background: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+.badge.md-badge-warning {
+    background: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
+}
+
+.badge.md-badge-info {
+    background: var(--md-sys-color-info-container);
+    color: var(--md-sys-color-on-info-container);
+}
+
+.list-group-item.active .badge.md-badge {
+    outline: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+/* Charts */
+
+.form-control.md-chart-box {
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-sys-color-surface);
+}
+
+/* Tom select disabled, the same look than the other disabled fields */
+
+.ts-wrapper.md-outline.disabled {
+    border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
+    opacity: 1;
+}
+
+.ts-wrapper.md-outline.disabled .ts-control,
+.ts-wrapper.md-outline.disabled .ts-control input,
+.ts-wrapper.md-outline.disabled .ts-control .item {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 60%, transparent);
+    opacity: 1;
+}
+
+.ts-wrapper.md-outline.disabled.form-select {
+    background-image: none;
+}
+
+/* Jodit editor, the container uses the box of the widgets with the label above */
+
+.jodit-container:not(.jodit_inline) {
+    border: 1px solid var(--md-sys-color-outline-variant) !important;
+    border-radius: var(--md-sys-shape-corner-medium) !important;
+    overflow: hidden;
+}
+
+.jodit-container:not(.jodit_inline):focus-within {
+    border-color: var(--md-sys-color-primary) !important;
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+}
+
+.jodit-container .jodit-toolbar__box {
+    border-bottom: 1px solid var(--md-sys-color-outline-variant) !important;
+    background: var(--md-sys-color-surface-container) !important;
+}
+
+/* Pdf viewer, the pages are sheets without border */
+
+.pdfViewer .page.form-control {
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-small);
+    box-shadow: var(--md-sys-elevation-level1);
+    overflow: hidden;
+}
+
+/* Code editor, the same box than the rich text editor and the spreadsheet */
+
+.form-control.md-outline.p-0.md-editor {
+    border-color: var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.form-control.md-outline.p-0.md-editor:focus-within {
+    border-color: var(--md-sys-color-primary);
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+}
+
+/* File inputs as drop zones, the native button and text of the browser are kept because
+   they are already translated, the icon is painted by the zone */
+
+.md-dropzone {
+    position: relative;
+}
+
+.md-dropzone::before {
+    content: '\e9fc';
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    font: normal 28px/1 'Material Symbols';
+    color: var(--md-sys-color-on-surface-variant);
+    pointer-events: none;
+}
+
+.md-dropzone > .form-control.md-file {
+    min-height: 88px;
+    padding: 24px 16px 24px 64px !important;
+    border: 1.5px dashed var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: color-mix(in srgb, var(--md-sys-color-surface-container) 50%, transparent);
+    cursor: pointer;
+}
+
+.md-dropzone > .form-control.md-file:hover,
+.md-dropzone.md-dragover > .form-control.md-file {
+    border-color: var(--md-sys-color-primary);
+    background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+}
+
+.md-dropzone.md-dragover::before {
+    color: var(--md-sys-color-primary);
+}

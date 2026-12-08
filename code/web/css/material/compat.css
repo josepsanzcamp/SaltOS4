@@ -1,0 +1,51 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+/**
+ * Material compatibility
+ *
+ * The Bootstrap vars used by the third party libraries (tom-select, jstree, jspreadsheet and
+ * the dark themes of the libraries) and by the shared structure, defined using the tokens of
+ * the render, the rgb vars use fixed values for the light and dark modes.
+ */
+
+:root {
+    --bs-body-bg: var(--md-sys-color-surface);
+    --bs-body-color: var(--md-sys-color-on-surface);
+    --bs-body-color-rgb: 25, 28, 32;
+    --bs-emphasis-color: var(--md-sys-color-on-surface);
+    --bs-secondary-color: var(--md-sys-color-on-surface-variant);
+    --bs-secondary-bg: var(--md-sys-color-surface-container-high);
+    --bs-tertiary-bg: var(--md-sys-color-surface-container);
+    --bs-border-color: var(--md-sys-color-outline-variant);
+    --bs-border-color-translucent: var(--md-sys-color-outline-variant);
+    --bs-border-width: 1px;
+    --bs-border-radius: var(--md-sys-shape-corner-extra-small);
+    --bs-border-radius-sm: var(--md-sys-shape-corner-extra-small);
+    --bs-border-radius-lg: var(--md-sys-shape-corner-small);
+    --bs-box-shadow-inset: none;
+    --bs-primary: var(--md-sys-color-primary);
+    --bs-primary-rgb: 13, 110, 253;
+    --bs-success-rgb: 25, 135, 84;
+    --bs-danger-rgb: 186, 26, 26;
+    --bs-form-valid-color: var(--md-sys-color-success);
+    --bs-form-invalid-color: var(--md-sys-color-error);
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2343474e' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+[data-md-mode="dark"] {
+    --bs-body-color-rgb: 225, 226, 233;
+    --bs-primary-rgb: 166, 200, 255;
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23c3c6cf' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}

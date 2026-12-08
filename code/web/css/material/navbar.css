@@ -1,0 +1,498 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+/**
+ * Material navbar
+ *
+ * The top app bar and the navigation drawer, in the wide screens the drawer is shown beside the
+ * contents (standard drawer) and in the narrow screens over the contents (modal drawer).
+ */
+
+:root {
+    --md-topbar-height: 64px;
+    --md-drawer-width: 300px;
+    --md-rail-width: 68px;
+}
+
+/* Top app bar */
+
+.md-topbar {
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-2);
+    height: var(--md-topbar-height);
+    padding: 0 var(--md-space-4) 0 var(--md-space-2);
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+}
+
+.md-topbar .md-btn-wrap {
+    flex: none;
+}
+
+.md-topbar .btn.md-btn.md-topbar-toggle {
+    --md-btn-content: var(--md-sys-color-on-surface-variant);
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+}
+
+.md-topbar .btn.md-btn.md-topbar-toggle .md-icon {
+    font-size: 24px;
+}
+
+.md-topbar-brand {
+    display: flex;
+    align-items: center;
+    flex: none;
+}
+
+.md-brand {
+    display: inline-block;
+    height: 24px;
+    margin-left: var(--md-space-2);
+    background: var(--md-sys-color-primary);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: left center;
+    mask-position: left center;
+}
+
+
+.md-topbar-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0 0 0 var(--md-space-4);
+    font: var(--md-sys-typescale-title-large);
+    color: var(--md-sys-color-on-surface);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.md-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-2);
+    flex: none;
+}
+
+.md-topbar-menu {
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-1);
+}
+
+.md-topbar-menu .btn.md-btn {
+    --md-btn-content: var(--md-sys-color-on-surface-variant);
+}
+
+.md-topbar-menu .btn.md-btn .md-icon:last-child {
+    margin-right: calc(-1 * var(--md-space-2));
+}
+
+.md-topbar-menu .btn.md-btn::after {
+    display: none;
+}
+
+/* Menus of the top bar */
+
+.dropdown-menu.md-menu {
+    min-width: 200px;
+    padding: var(--md-space-1);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    box-shadow: var(--md-sys-elevation-level2);
+}
+
+.dropdown-menu.md-menu .md-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-3);
+    min-height: 44px;
+    padding: 0 var(--md-space-3);
+    border-radius: var(--md-sys-shape-corner-medium);
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-label-large);
+}
+
+.dropdown-menu.md-menu .md-menu-item .md-icon {
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.dropdown-menu.md-menu .md-menu-item:hover,
+.dropdown-menu.md-menu .md-menu-item:focus {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);
+}
+
+.dropdown-menu.md-menu .md-menu-item.active {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.dropdown-menu.md-menu .dropdown-divider {
+    margin: var(--md-space-1) var(--md-space-3);
+    border-color: var(--md-sys-color-outline-variant);
+    opacity: 1;
+}
+
+/* Navigation drawer */
+
+.md-drawer {
+    position: fixed;
+    z-index: 1040;
+    top: var(--md-topbar-height);
+    bottom: 0;
+    left: 0;
+    width: var(--md-drawer-width);
+    max-width: calc(100vw - 56px);
+    padding: var(--md-space-2) var(--md-space-3) var(--md-space-4);
+    overflow-y: auto;
+    background: var(--md-sys-color-surface-container-low);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+        visibility var(--md-sys-motion-duration-medium);
+}
+
+body.md-drawer-open .md-drawer {
+    transform: none;
+    visibility: visible;
+}
+
+.md-drawer-scrim {
+    display: none;
+}
+
+.md-nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-3);
+    width: 100%;
+    min-height: 40px;
+    padding: 0 var(--md-space-4);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-label-large);
+    text-align: left;
+    cursor: pointer;
+}
+
+.md-nav-item:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);
+}
+
+.md-nav-item:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: -3px;
+}
+
+.md-nav-item.active {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-weight: 700;
+}
+
+.md-nav-item:disabled {
+    opacity: .38;
+    cursor: default;
+}
+
+.md-nav-initials {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 24px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-label-small);
+    letter-spacing: .02em;
+}
+
+.md-nav-initials:has(.md-icon) {
+    background: transparent !important;
+    color: var(--md-sys-color-on-surface-variant) !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+.md-nav-item.active .md-nav-initials:has(.md-icon) {
+    color: var(--md-sys-color-on-primary-container) !important;
+}
+
+.md-nav-item.active .md-nav-initials .md-icon {
+    font-variation-settings: 'FILL' 1;
+}
+
+/* The items without icon show their initials with the color of the app */
+
+.md-nav-initials.md-nav-filled {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+}
+
+.md-nav-initials.md-nav-tonal {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+.md-nav-initials.md-nav-error {
+    background: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+.md-nav-initials.md-nav-warning {
+    background: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
+}
+
+.md-nav-initials.md-nav-info {
+    background: var(--md-sys-color-info-container);
+    color: var(--md-sys-color-on-info-container);
+}
+
+.md-nav-initials.md-nav-outlined,
+.md-nav-initials.md-nav-text {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+
+.md-nav-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.md-nav-section {
+    margin-top: 0;
+}
+
+
+.md-nav-subheader {
+    padding: var(--md-space-3) var(--md-space-4) var(--md-space-1);
+    font: var(--md-sys-typescale-label-medium);
+    color: var(--md-sys-color-primary);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.md-nav-divider {
+    margin: var(--md-space-2) var(--md-space-4);
+    border: 0;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    opacity: 1;
+}
+
+/* Standard drawer in the wide screens, the contents are moved to the right */
+
+@media (min-width: 1200px) {
+    body.md-drawer-open:has(.md-drawer) #screen {
+        padding-left: var(--md-drawer-width);
+    }
+
+    body.md-drawer-open:has(.md-drawer) #screen > #header {
+        margin-left: calc(-1 * var(--md-drawer-width));
+    }
+
+    /* The open drawer keeps the strip of the rail, the icons are placed over the strip with the
+       active and hover states as pills around the icons and around the labels, and the labels,
+       the subheaders and the dividers are placed over the background at the right of the strip */
+
+    body.md-drawer-open:has(.md-drawer) .md-drawer {
+        padding-right: var(--md-space-4);
+        padding-left: 0;
+        background: linear-gradient(to right,
+            var(--md-sys-color-surface-container-high) var(--md-rail-width),
+            var(--md-sys-color-surface-container-low) var(--md-rail-width));
+    }
+
+    body.md-drawer-open:has(.md-drawer) .md-topbar {
+        padding-left: calc((var(--md-rail-width) - 48px) / 2);
+        background: linear-gradient(to right,
+            var(--md-sys-color-surface-container-high) var(--md-rail-width),
+            var(--md-sys-color-surface-container-low) var(--md-rail-width));
+    }
+
+    body.md-drawer-open:has(.md-drawer) .md-topbar-brand {
+        margin-left: var(--md-space-6);
+    }
+
+    body.md-drawer-open .md-drawer .md-nav-item {
+        gap: 30px;
+        padding-left: calc((var(--md-rail-width) - 56px) / 2);
+    }
+
+    body.md-drawer-open .md-drawer .md-nav-item:hover,
+    body.md-drawer-open .md-drawer .md-nav-item.active {
+        background: transparent;
+    }
+
+    body.md-drawer-open .md-drawer .md-nav-label {
+        display: flex;
+        align-items: center;
+        align-self: stretch;
+        margin-left: calc(-1 * var(--md-space-3));
+        padding: 0 var(--md-space-3);
+        border-radius: var(--md-sys-shape-corner-full);
+    }
+
+    body.md-drawer-open .md-drawer .md-nav-item:hover .md-nav-label {
+        background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);
+    }
+
+    body.md-drawer-open .md-drawer .md-nav-item.active .md-nav-label {
+        background: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+    }
+
+    body.md-drawer-open .md-drawer .md-nav-initials:has(.md-icon) {
+        width: 56px;
+        height: 32px;
+        border-radius: var(--md-sys-shape-corner-full);
+    }
+
+    body.md-drawer-open .md-drawer .md-nav-item:hover .md-nav-initials:has(.md-icon) {
+        background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent) !important;
+    }
+
+    body.md-drawer-open .md-drawer .md-nav-item.active .md-nav-initials:has(.md-icon) {
+        background: var(--md-sys-color-primary-container) !important;
+    }
+
+    body.md-drawer-open .md-drawer .md-nav-subheader {
+        padding-left: calc(var(--md-rail-width) + var(--md-space-6));
+    }
+
+    body.md-drawer-open .md-drawer .md-nav-divider {
+        margin-left: calc(var(--md-rail-width) + var(--md-space-3));
+        margin-right: 0;
+    }
+
+    /* Navigation rail, the collapsed drawer only shows the icons or the initials */
+
+    body.md-drawer-rail .md-drawer {
+        width: var(--md-rail-width);
+        padding: var(--md-space-2) var(--md-space-2) var(--md-space-4);
+        transform: none;
+        visibility: visible;
+    }
+
+    /* The rail is delimited with its own surface from the top of the screen, the toggle is
+       centered over the rail and the brand starts after it */
+
+    body.md-drawer-rail:has(.md-drawer) .md-drawer {
+        background: var(--md-sys-color-surface-container-high);
+    }
+
+    body.md-drawer-rail:has(.md-drawer) .md-topbar {
+        padding-left: calc((var(--md-rail-width) - 48px) / 2);
+        background: linear-gradient(to right,
+            var(--md-sys-color-surface-container-high) var(--md-rail-width),
+            var(--md-sys-color-surface-container-low) var(--md-rail-width));
+    }
+
+    body.md-drawer-rail:has(.md-drawer) .md-topbar-brand {
+        margin-left: var(--md-space-6);
+    }
+
+    body.md-drawer-rail .md-drawer .md-nav-label,
+    body.md-drawer-rail .md-drawer .md-nav-subheader {
+        display: none;
+    }
+
+    body.md-drawer-rail .md-drawer .md-nav-section {
+        margin-top: 0;
+    }
+
+    body.md-drawer-rail .md-drawer .md-nav-item {
+        justify-content: center;
+        min-height: 44px;
+        padding: 0;
+    }
+
+    body.md-drawer-rail .md-drawer .md-nav-divider {
+        margin: var(--md-space-2) var(--md-space-2);
+    }
+
+    body.md-drawer-rail:has(.md-drawer) #screen {
+        padding-left: var(--md-rail-width);
+    }
+
+    body.md-drawer-rail:has(.md-drawer) #screen > #header {
+        margin-left: calc(-1 * var(--md-rail-width));
+    }
+}
+
+/* Modal drawer in the narrow screens */
+
+@media (max-width: 1199.98px) {
+    .md-drawer {
+        top: 0;
+        z-index: 1050;
+        padding-top: var(--md-space-4);
+        border-radius: 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0;
+        background: var(--md-sys-color-surface-container-low);
+        box-shadow: var(--md-sys-elevation-level1);
+    }
+
+    body.md-drawer-open .md-drawer-scrim {
+        display: block;
+        position: fixed;
+        z-index: 1045;
+        inset: 0;
+        background: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+    }
+}
+
+/* Compact top bar in the phones */
+
+@media (max-width: 599.98px) {
+    .md-topbar {
+        gap: var(--md-space-1);
+        padding-right: var(--md-space-2);
+    }
+
+    .md-brand {
+        height: 24px;
+    }
+
+    .md-topbar-title {
+        margin-left: var(--md-space-2);
+        font: var(--md-sys-typescale-title-medium);
+    }
+
+    .md-topbar-menu .btn.md-btn .md-btn-label {
+        display: none;
+    }
+
+    .md-topbar-menu .btn.md-btn {
+        padding: 0 var(--md-space-3);
+    }
+}
+
+.md-nav-initials .md-icon {
+    font-size: 18px;
+}

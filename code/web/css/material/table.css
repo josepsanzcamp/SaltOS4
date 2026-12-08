@@ -1,0 +1,197 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+/**
+ * Material tables
+ *
+ * The tables are painted over the surface with thin dividers and a light header, the hover
+ * raises the row with a shadow, and the active rows
+ * (selected or checked) use the primary container.
+ */
+
+.form-control.md-table-box {
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface);
+}
+
+.table.md-table {
+    margin-bottom: 0;
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-body-medium);
+}
+
+.table.md-table > tbody > tr > td {
+    background-color: var(--md-row-bg);
+}
+
+.table-hover.md-table > tbody > tr:hover {
+    position: relative;
+    z-index: 1;
+    box-shadow: var(--md-sys-elevation-level1);
+}
+
+.table-hover.md-table > tbody > tr:hover > td {
+    background-color: var(--md-row-hover-bg);
+}
+
+.table.md-table > tbody > tr > td.table-active {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.table.md-table > :not(caption) > * > * {
+    padding: var(--md-space-2) var(--md-space-3);
+    border-bottom-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+}
+
+.table.md-table > thead > tr > th.md-th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-top: var(--md-space-3);
+    padding-bottom: var(--md-space-3);
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-label-medium);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    vertical-align: middle;
+}
+
+.table.md-table > tfoot > tr > td.md-th {
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-label-large);
+    border-top: 1px solid var(--md-sys-color-outline-variant) !important;
+}
+
+.table.md-table > tbody > tr:last-child > td {
+    border-bottom: 0;
+}
+
+.table.md-table > :not(caption) > * > :first-child {
+    padding-left: var(--md-space-4);
+}
+
+.table.md-table > :not(caption) > * > :last-child {
+    padding-right: var(--md-space-3);
+}
+
+/* Sort buttons of the header */
+
+.table.md-table th .btn {
+    color: var(--md-sys-color-on-surface-variant);
+    line-height: 1;
+}
+
+.table.md-table th .btn .bi[data-active="true"] {
+    color: var(--md-sys-color-primary);
+}
+
+/* Checkboxes */
+
+.table.md-table input[type=checkbox] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--md-sys-color-primary);
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Booleans */
+
+.md-bool .md-icon {
+    font-size: 20px;
+}
+
+.md-bool-true {
+    color: var(--md-sys-color-success);
+}
+
+.md-bool-false {
+    color: var(--md-sys-color-on-surface-variant);
+    opacity: .6;
+}
+
+/* Actions of the rows */
+
+.table.md-table .btn.md-row-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.table.md-table .btn.md-row-menu:hover,
+.table.md-table .btn.md-row-menu.show {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);
+}
+
+.table.md-table td > .btn.md-btn {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 0 var(--md-space-2);
+}
+
+.dropdown-menu.md-menu .md-menu-item.text-danger,
+.table.md-table .btn.md-btn.text-danger {
+    --md-btn-content: var(--md-sys-color-error);
+    color: var(--md-sys-color-error) !important;
+}
+
+.dropdown-menu.md-menu .md-menu-item.md-btn .md-icon {
+    margin-left: 0;
+}
+
+.dropdown-menu.md-menu .md-menu-item:disabled {
+    opacity: .38;
+}
+
+/* Sort buttons */
+
+.md-sort {
+    display: inline-flex;
+    flex-direction: column;
+    margin-left: var(--md-space-1);
+    vertical-align: middle;
+}
+
+.table.md-table th .btn.md-sort-btn {
+    display: flex;
+    height: 11px;
+    padding: 0;
+    border: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    opacity: .45;
+    overflow: hidden;
+}
+
+.table.md-table th .btn.md-sort-btn .md-icon {
+    font-size: 22px;
+    line-height: 11px;
+}
+
+.table.md-table th .btn.md-sort-btn:hover {
+    opacity: 1;
+}
+
+.table.md-table th .btn.md-sort-btn.active {
+    color: var(--md-sys-color-primary);
+    opacity: 1;
+}

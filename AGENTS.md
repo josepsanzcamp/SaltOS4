@@ -161,8 +161,10 @@ generic advice):
   `/*MYSQL*/ ... /*SQLITE*/ ... /*PGSQL*/ ... /*MSSQL*/ ...` comment blocks
   depending on the active driver - put engine-specific SQL there, not in
   plain string concatenation.
-- **`code/web/index.html` is a static shell**, not a template - all view
-  logic lives in `code/web/js/`. Don't add logic to it.
+- **`code/web/index.html` is a link** to the static shell of the render used
+  by the instance (`bootstrap.html` or `material.html`, built from the
+  templates of `code/web/html/`), all view logic lives in `code/web/js/`.
+  Don't add logic to the shells, and change the render by changing the link.
 - **Only `code/web/` is published** by the web server; `api/`, `apps/` and
   `data/` stay outside of the document root. `code/web/api/index.php` is a
   two-line jump to the real `api/index.php`, and `code/web/apps/` is

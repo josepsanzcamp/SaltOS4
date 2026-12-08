@@ -1,0 +1,53 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+/**
+ * Material base
+ *
+ * The base styles of the document and the icons of the Material render.
+ */
+
+html {
+    color-scheme: light;
+}
+
+html[data-md-mode="dark"] {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-body-medium);
+    -webkit-font-smoothing: antialiased;
+}
+
+.md-icon {
+    font-family: 'Material Symbols';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    display: inline-block;
+    vertical-align: middle;
+    white-space: nowrap;
+    font-variation-settings: 'FILL' 0;
+    user-select: none;
+}
+
+.md-icon.md-icon-fill {
+    font-variation-settings: 'FILL' 1;
+}

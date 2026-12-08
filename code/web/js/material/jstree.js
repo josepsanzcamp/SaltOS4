@@ -1,0 +1,133 @@
+
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+'use strict';
+
+/**
+ * Material helper module
+ *
+ * This file contains useful functions related to the Material widgets, allow to create widgets and
+ * other plugins such as plots or rich editors
+ *
+ * @jstree      => id, open, onclick, data
+ */
+
+/**
+ * JS Tree constructor helper
+ *
+ * This function returns a jstree object using the follow parameters:
+ *
+ * @id      => the id used to set the reference for to the object
+ * @class    => internal use of the render, allow to add more classes to the default
+ *              table table-striped table-hover
+ * @open    => the open boolean that open all nodes
+ * @onclick => the callback that receives the id as argument of the selected item
+ * @nodata   => text used when no data is found
+ * @label    => this parameter is used as text for the label
+ * @data    => the data used to make the tree, must to be an array with nodes
+ *
+ * Each node must contain the follow items:
+ *
+ * @id       => the id of the node (used in the onclick callback)
+ * @text     => the text of the node
+ * @children => an array with the nodes childrens
+ */
+saltos.material.__field.jstree = field => {
+    saltos.core.check_params(field, ['id', 'class', 'open', 'onclick', 'nodata', 'color']);
+    saltos.core.check_params(field, ['data'], []);
+    let color = 'primary';
+    if (field.color !== '') {
+        color = field.color;
+    }
+    let obj = saltos.core.html(`<div id="${field.id}" class="${field.class}"></div>`);
+    const element = obj;
+    element.saltos = {};
+    // Add the placeholder
+    const placeholder = saltos.material.__field.placeholder({
+        color: color,
+    });
+    obj.append(placeholder);
+    // Continue
+    saltos.core.require([
+        'lib/jstree/jstree.min.css',
+        'lib/jstree/jstree.min.js',
+        'lib/jstree/jstree.dark.min.css',
+    ], () => {
+        placeholder.remove();
+        const instance = new jsTree({}, element);
+        element.saltos.instance = instance;
+        instance.on('select', event => {
+            let val = event.node.data.text;
+            if ('id' in event.node.data) {
+                val = event.node.data.id;
+            }
+            if (!val) {
+                return;
+            }
+            if (field.onclick === '') {
+                return;
+            }
+            if (typeof field.onclick === 'function') {
+                field.onclick(val);
+                return;
+            }
+            throw new Error('Unknown jstree onclick typeof ' + typeof field.onclick);
+        });
+        /* .jstree-node-text:hover { background:var(--bs-primary-bg-subtle); } */
+        element.append(saltos.core.html(`
+            <style>
+                .jstree-node-text { color:var(--md-sys-color-on-surface); border-radius:16px; }
+                .jstree-node-text:hover {
+                    background:color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+                }
+                .jstree-selected,
+                .jstree-selected:hover {
+                    background:var(--md-sys-color-primary-container);
+                    color:var(--md-sys-color-on-primary-container);
+                }
+                .jstree-node-icon:before,
+                .jstree-node-icon:after { background:var(--md-sys-color-primary); }
+            </style>
+        `));
+        // Apply the last value received while the instance was not ready
+        if ('pending_value' in element.saltos) {
+            const data = element.saltos.pending_value;
+            delete element.saltos.pending_value;
+            element.saltos.set_value(data);
+        }
+    });
+    element.saltos.set_value = data => {
+        // Only the last value is stored until the instance is ready
+        if (!('instance' in element.saltos)) {
+            element.saltos.pending_value = data;
+            return;
+        }
+        // Check for data not found
+        if (!data.length) {
+            data = [{
+                id: null,
+                text: field.nodata,
+            }];
+        }
+        // Continue
+        element.saltos.instance.empty().create(data);
+        if (saltos.core.eval_bool(field.open)) {
+            element.saltos.instance.openAll();
+        }
+    };
+    element.saltos.set_value(field.data);
+    obj = saltos.material.__label_combine(field, obj);
+    return obj;
+};

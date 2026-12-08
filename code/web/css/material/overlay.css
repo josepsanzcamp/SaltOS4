@@ -1,0 +1,402 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+/**
+ * Material overlays
+ *
+ * The dialogs (modal), the sheets (offcanvas), the snackbars (toast), the alerts and the
+ * tooltips, the overlays use the native dialog element and the menus, the tooltips and the
+ * snackbars use the Popover API to be shown over the dialogs of the top layer.
+ */
+
+/* Icon buttons used to close the overlays */
+
+.btn.md-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin: 0 -8px 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.btn.md-icon-btn:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);
+    color: var(--md-sys-color-on-surface);
+}
+
+.btn.md-icon-btn:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+}
+
+dialog:focus {
+    outline: 0;
+}
+
+.btn.md-icon-btn .md-icon {
+    font-size: 22px;
+}
+
+/* Dialogs, the native dialog element contains the Bootstrap markup of the modal */
+
+html.md-overlay-open {
+    overflow: hidden;
+}
+
+dialog.md-modal,
+dialog.md-sheet-dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    overflow: visible;
+}
+
+dialog.md-modal::backdrop,
+dialog.md-sheet-dialog::backdrop {
+    background: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+    opacity: 0;
+    transition: opacity var(--md-sys-motion-duration-short) linear;
+}
+
+dialog.md-open::backdrop {
+    opacity: 1;
+}
+
+dialog.md-modal {
+    width: calc(100% - 32px);
+    max-width: 560px;
+    max-height: calc(100% - 32px);
+    margin: auto;
+    opacity: 0;
+    transform: scale(.96);
+    transition: opacity var(--md-sys-motion-duration-short) linear,
+        transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate);
+}
+
+dialog.md-modal:has(.modal-xl) {
+    max-width: 1140px;
+}
+
+dialog.md-modal.md-open {
+    opacity: 1;
+    transform: none;
+}
+
+dialog.md-modal .modal-dialog.md-dialog {
+    max-width: none;
+    margin: 0;
+    pointer-events: auto;
+}
+
+dialog.md-modal .modal-content {
+    --md-field-label-bg: var(--md-sys-color-surface-container-high);
+    max-height: calc(100vh - 32px);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    box-shadow: var(--md-sys-elevation-level3);
+}
+
+dialog.md-modal .modal-header {
+    padding: var(--md-space-6) var(--md-space-6) var(--md-space-4);
+    border: 0;
+}
+
+dialog.md-modal .modal-title {
+    margin: 0;
+    font: var(--md-sys-typescale-headline-small);
+    color: var(--md-sys-color-on-surface);
+}
+
+dialog.md-modal .modal-body {
+    overflow-y: auto;
+    padding: 0 var(--md-space-6) var(--md-space-4);
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-body-medium);
+}
+
+dialog.md-modal .modal-footer {
+    gap: var(--md-space-2);
+    padding: 0 var(--md-space-6) var(--md-space-6);
+    border: 0;
+}
+
+dialog.md-modal .modal-footer > * {
+    margin: 0;
+}
+
+/* Sheets, the dialog is placed at one side of the window */
+
+dialog.md-sheet-dialog {
+    --md-field-label-bg: var(--md-sys-color-surface-container-low);
+    position: fixed;
+    display: none;
+    flex-direction: column;
+    width: 420px;
+    max-width: calc(100vw - 56px);
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    background: var(--md-sys-color-surface-container-low);
+    box-shadow: var(--md-sys-elevation-level1);
+    transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate);
+}
+
+dialog.md-sheet-dialog[open] {
+    display: flex;
+}
+
+dialog.md-sheet-start {
+    inset: 0 auto 0 0;
+    border-radius: 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0;
+    transform: translateX(-100%);
+}
+
+dialog.md-sheet-end {
+    inset: 0 0 0 auto;
+    border-radius: var(--md-sys-shape-corner-large) 0 0 var(--md-sys-shape-corner-large);
+    transform: translateX(100%);
+}
+
+dialog.md-sheet-top,
+dialog.md-sheet-bottom {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: 60vh;
+}
+
+dialog.md-sheet-top {
+    inset: 0 0 auto 0;
+    transform: translateY(-100%);
+}
+
+dialog.md-sheet-bottom {
+    inset: auto 0 0 0;
+    transform: translateY(100%);
+}
+
+dialog.md-sheet-dialog.md-open {
+    transform: none;
+}
+
+dialog.md-sheet-dialog .offcanvas-header {
+    display: flex;
+    align-items: center;
+    padding: var(--md-space-6) var(--md-space-6) var(--md-space-4);
+}
+
+dialog.md-sheet-dialog .offcanvas-title {
+    margin: 0;
+    font: var(--md-sys-typescale-title-large);
+}
+
+dialog.md-sheet-dialog .offcanvas-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 0 var(--md-space-6) var(--md-space-6);
+}
+
+/* Popovers: menus and tooltips, the UA styles of the popovers are replaced */
+
+.md-popover:not(:popover-open) {
+    display: none !important;
+}
+
+.md-popover:popover-open {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+}
+
+.dropdown-menu.md-menu.md-popover:popover-open {
+    display: block;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+}
+
+.md-tooltip {
+    max-width: 280px;
+    padding: var(--md-space-1) var(--md-space-2);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    font: var(--md-sys-typescale-body-small);
+    pointer-events: none;
+}
+
+/* Snackbars, one line of text over the inverse surface placed at the bottom left like the Google
+   apps, the color of the toast is shown as a leading icon and the title is only for the screen
+   readers */
+
+.toast-container.md-snackbars:popover-open {
+    position: fixed;
+    inset: auto auto var(--md-space-6) var(--md-space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+.toast.md-snackbar.show {
+    display: flex;
+}
+
+.toast.md-snackbar {
+    align-items: center;
+    gap: var(--md-space-3);
+    width: auto;
+    min-width: 288px;
+    max-width: 560px;
+    min-height: 48px;
+    padding: var(--md-space-1) var(--md-space-2) var(--md-space-1) var(--md-space-4);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    box-shadow: var(--md-sys-elevation-level3);
+    font: var(--md-sys-typescale-body-medium);
+}
+
+.toast.md-snackbar .md-snackbar-icon {
+    display: flex;
+    color: var(--md-sys-color-inverse-primary);
+}
+
+.toast.md-snackbar-danger .md-snackbar-icon {
+    color: #ffb4ab;
+}
+
+.toast.md-snackbar-success .md-snackbar-icon {
+    color: #8bd39b;
+}
+
+.toast.md-snackbar-warning .md-snackbar-icon {
+    color: #ffd479;
+}
+
+[data-md-mode="dark"] .toast.md-snackbar-danger .md-snackbar-icon {
+    color: #b3261e;
+}
+
+[data-md-mode="dark"] .toast.md-snackbar-success .md-snackbar-icon {
+    color: #146c2e;
+}
+
+[data-md-mode="dark"] .toast.md-snackbar-warning .md-snackbar-icon {
+    color: #8a5100;
+}
+
+.toast.md-snackbar .md-snackbar-text {
+    flex: 1;
+    min-width: 0;
+    padding: var(--md-space-2) 0;
+}
+
+.toast.md-snackbar .toast-body {
+    padding: 0;
+}
+
+.toast.md-snackbar .md-snackbar-text small {
+    opacity: .7;
+}
+
+.toast.md-snackbar .md-snackbar-text small:empty {
+    display: none;
+}
+
+.toast.md-snackbar .btn.md-icon-btn {
+    flex: none;
+    color: var(--md-sys-color-inverse-on-surface);
+}
+
+/* Alerts */
+
+.alert.md-alert {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-space-1);
+    padding: var(--md-space-4);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-medium);
+    font: var(--md-sys-typescale-body-medium);
+}
+
+.alert.md-alert h4 {
+    margin: 0;
+    font: var(--md-sys-typescale-title-medium);
+}
+
+.alert.md-alert p {
+    margin: 0;
+}
+
+.alert.md-alert.alert-dismissible {
+    padding-right: var(--md-space-4);
+}
+
+.alert.md-alert.alert-dismissible .btn.md-icon-btn {
+    position: absolute;
+    top: var(--md-space-2);
+    right: var(--md-space-2);
+    margin: 0;
+    color: inherit;
+}
+
+.alert.md-alert {
+    --md-alert-bg: var(--md-sys-color-primary-container);
+    --md-alert-fg: var(--md-sys-color-on-primary-container);
+    background: var(--md-alert-bg);
+    color: var(--md-alert-fg);
+}
+
+.alert.md-alert-secondary,
+.alert.md-alert-light,
+.alert.md-alert-dark {
+    --md-alert-bg: var(--md-sys-color-surface-container-highest);
+    --md-alert-fg: var(--md-sys-color-on-surface);
+}
+
+.alert.md-alert-success {
+    --md-alert-bg: var(--md-sys-color-success-container);
+    --md-alert-fg: var(--md-sys-color-on-success-container);
+}
+
+.alert.md-alert-danger {
+    --md-alert-bg: var(--md-sys-color-error-container);
+    --md-alert-fg: var(--md-sys-color-on-error-container);
+}
+
+.alert.md-alert-warning {
+    --md-alert-bg: var(--md-sys-color-warning-container);
+    --md-alert-fg: var(--md-sys-color-on-warning-container);
+}
+
+.alert.md-alert-info {
+    --md-alert-bg: var(--md-sys-color-info-container);
+    --md-alert-fg: var(--md-sys-color-on-info-container);
+}

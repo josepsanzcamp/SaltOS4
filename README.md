@@ -323,7 +323,7 @@ reference are in [CONTRIBUTING.md](CONTRIBUTING.md).
 ```
 ┌─────────────────────────────────────────────────────┐
 │                  Web Browser (PWA)                  │
-│  Vanilla JavaScript · Bootstrap 5 · Service Worker  │
+│  Vanilla JavaScript · Material 3 · Service Worker   │
 └─────────────────┬───────────────────────────────────┘
                   │ REST/JSON
 ┌─────────────────▼───────────────────────────────────┐
@@ -351,7 +351,7 @@ general deployment.
 
 ### Core Technologies
 - **Backend**: PHP 8.2-8.5 (strict types, tested)
-- **Frontend**: Vanilla JavaScript, Bootstrap 5, TomSelect, Jodit Editor, ECharts
+- **Frontend**: Vanilla JavaScript, Material 3 render (default) and Bootstrap 5 render, TomSelect, Jodit Editor, ECharts
 - **Storage**: Multi-database abstraction layer (PDO)
 - **Testing**: PHPUnit (backend) + Jest (frontend)
 - **i18n**: gettext-style API with YAML catalogs
