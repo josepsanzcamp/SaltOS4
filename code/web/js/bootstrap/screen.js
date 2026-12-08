@@ -27,7 +27,8 @@
  *
  * This object defines the screens that the render can build, each preset contains the widths of
  * the columns, the fluid and hidden options used by the skeleton, and the zones, that is, the
- * element of the skeleton used by each category of contents:
+ * element of the skeleton used by each category of contents, type1cards is the same than
+ * type1fluid in this render, the surface option is used by the renders that paint the zones:
  *
  * @main   => the only contents of the screens without list, as the dashboard
  * @list   => the list of the app
@@ -45,6 +46,12 @@ saltos.bootstrap.__screen_presets = {
     type1fluid: {
         cols: [12],
         fluid: true,
+        zones: {main: 'one', list: 'one', detail: 'one', extra: 'one'},
+    },
+    type1cards: {
+        cols: [12],
+        fluid: true,
+        surface: false,
         zones: {main: 'one', list: 'one', detail: 'one', extra: 'one'},
     },
     type1modal: {

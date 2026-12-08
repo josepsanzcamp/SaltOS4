@@ -1565,7 +1565,7 @@ attr:
 - `require`: PHP file to include as backend logic
 - `template`: XML template used as a base for the interface
 - `indent`: whether to apply indentation (boolean)
-- `screen`: type of layout to use (type1, type2, type3, type1modal, type1fluid, type1full, type2modal)
+- `screen`: type of layout to use (type1, type2, type3, type1modal, type1fluid, type1cards, type1full, type2modal)
 - `col_size`: default width of all form fields, as columns of a 12 columns row (6 if omitted)
 - `dropdown`: whether to force inline icons or use a dropdown menu
 - `list`: defines the list columns; each entry is [field, type, label]
@@ -1779,7 +1779,7 @@ type[N][variant]
 
 Where:
 - N defines the number of main zones (1, 2, or 3).
-- Variants (modal, fluid, full, emails) specify additional layout behavior.
+- Variants (modal, fluid, cards, full, emails) specify additional layout behavior.
 
 || Screen | list | detail | extra |
 | type1 | Main zone | Main zone of a new window | Main zone of a new window |
@@ -1796,6 +1796,7 @@ When the screen can not show a category at the same time than the list, the regi
 When the user closes a category shown as a dialog, the render clicks the elements of the contents that contain the `autoclose` attribute, as the close and cancel buttons, to execute the close action of the driver.
 
 
+| type1cards | Main zone, all the width, its contents are cards (dashboard) | Main zone of a new window | Main zone of a new window |
 +++Mobile adaptation+++
 
 If the window is not wide enough for the screens with more than one column (less than 1200 pixels in the current render), the render automatically uses type1, regardless of the layout configured by the app. This improves usability on mobile devices by simplifying the workflow and avoiding cluttered interfaces.

@@ -19,7 +19,7 @@
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <gettext eval="true">T()</gettext>
-        <screen>type1fluid</screen>
+        <screen>type1cards</screen>
         <navbar eval="true">xmlfile2array('apps/common/xml/navbar.xml')['navbar']</navbar>
         <title>Dashboard</title>
         <javascript>

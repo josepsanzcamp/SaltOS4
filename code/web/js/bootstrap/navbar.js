@@ -79,6 +79,11 @@ saltos.bootstrap.navbar = args => {
                 width="${args.brand.width}" height="${args.brand.height}"
                 class="bg-${args.color}"/>
         `));
+        // The render adds the space around the brand, a quarter of the height of the box, and
+        // the image is contained in the box to keep its proportion
+        const brand = obj.querySelector('.navbar-brand img');
+        brand.style.objectFit = 'contain';
+        brand.style.padding = `${Math.round(args.brand.height / 4)}px`;
         if (args.brand.onclick !== '') {
             const img = obj.querySelector('img');
             saltos.bootstrap.__onclick_helper(img, args.brand.onclick);
