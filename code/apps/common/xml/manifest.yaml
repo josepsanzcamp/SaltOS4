@@ -31,6 +31,7 @@ apps:
       group: core
       position: 2
       color: primary-75
+      icon: bell
       layout: "8,8,1,1"
       folder: common
 
@@ -45,6 +46,7 @@ apps:
       group: core
       position: 2
       color: primary-75
+      icon: clock-history
       layout: "9,8,1,1"
       folder: common
 
@@ -59,6 +61,7 @@ apps:
       group: core
       position: 2
       color: primary-75
+      icon: cloud-upload
       layout: "10,8,1,1"
       folder: common
 
@@ -73,6 +76,7 @@ apps:
       group: core
       position: 2
       color: primary-75
+      icon: sliders
       layout: "11,8,1,1"
       folder: common
 
@@ -87,6 +91,7 @@ apps:
       group: core
       position: 2
       color: primary-75
+      icon: trash
       layout: "8,9,1,1"
       folder: common
 
@@ -101,6 +106,7 @@ apps:
       group: core
       position: 2
       color: primary-75
+      icon: key
       layout: "9,9,1,1"
       folder: common
 
@@ -122,6 +128,7 @@ apps:
       group: core
       position: 2
       color: primary-75
+      icon: folder
       layout: "10,9,1,1"
       folder: common
 
@@ -134,5 +141,6 @@ apps:
       group: core
       position: 2
       color: primary-75
+      icon: bar-chart
       layout: "11,5,1,1"
       folder: common

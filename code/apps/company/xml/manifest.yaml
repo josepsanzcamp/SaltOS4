@@ -28,5 +28,6 @@ apps:
       group: core
       position: 1
       color: primary
+      icon: building
       layout: "11,10,1,1"
       folder: company

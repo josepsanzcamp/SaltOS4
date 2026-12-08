@@ -140,6 +140,7 @@ that maintain the database using as reference this file
                 <field name="group" type="VARCHAR(255)"/>
                 <field name="position" type="INTEGER"/>
                 <field name="color" type="VARCHAR(100)"/>
+                <field name="icon" type="VARCHAR(100)"/>
                 <field name="layout" type="VARCHAR(100)"/>
                 <field name="folder" type="VARCHAR(255)"/>
             </fields>

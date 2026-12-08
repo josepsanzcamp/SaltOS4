@@ -645,9 +645,9 @@ saltos.form.navbar = navbar => {
                     } // Here the temp const disapear!!!
                     // Continue
                     saltos.actions.resolve(val2['#attr']);
-                    if (typeof val2.value === 'string') {
+                    if (typeof val2.value !== 'object' || !('menu' in val2.value)) {
                         menu.push(val2['#attr']);
-                    } else if ('menu' in val2.value) {
+                    } else {
                         const menu2 = [];
                         for (const key3 in val2.value.menu) {
                             const val3 = val2.value.menu[key3];

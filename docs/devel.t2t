@@ -1197,6 +1197,7 @@ Note: All visual attributes are optional; if not defined, they are not applied.
   - `has_control`: enables ownership and sharing control.
   - `has_version`: enables version control (with local blockchain).
   - `has_files`: enables files management.
+  - `icon`: name of the icon of the app in the Bootstrap Icons set, shown in the menu of the navbar (the Material render maps it to its own icons).
   - `has_notes`: enables notes management.
   - `has_log`: enables data access logging.
 
