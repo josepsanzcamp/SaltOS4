@@ -68,6 +68,10 @@ saltos.bootstrap.__field.image = field => {
         </div>
     `);
     const element = obj.querySelector('img');
+    // The login image is the brand, the render adds the space around it
+    if (field.type === 'login') {
+        element.style.padding = '8%';
+    }
     if (field.tooltip !== '') {
         saltos.bootstrap.__tooltip_helper(element);
     }

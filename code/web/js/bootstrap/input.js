@@ -259,9 +259,10 @@ saltos.bootstrap.__field.color = field => {
         field.value = '#000000';
     }
     field.type = 'color';
-    field.class = 'form-control-color';
+    field.class = 'form-control-color w-100';
     let obj = saltos.bootstrap.__text_helper(field);
-    obj.classList.add('d-inline-block');
+    // The field uses all the width of the col and the swatch is kept at the start
+    obj.querySelector('input').style.paddingRight = 'calc(100% - 3rem)';
     obj = saltos.bootstrap.__label_combine(field, obj);
     if (obj.children.length > 1) {
         const br = saltos.core.html('<br/>');
