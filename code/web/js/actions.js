@@ -60,7 +60,8 @@ saltos.actions.__actions = {};
  *
  * This function replaces the names of the registered actions found in the event attributes, an
  * unknown action is an error
- * (onclick, onchange, onenter, and the onload and onselection of the jspreadsheet)
+ * (onclick, onchange, onenter, the onload and onselection of the jspreadsheet and the onorder
+ * of the table)
  * by the functions that the render can use directly, the arg attribute is removed because it
  * is only used by this module, the id of the field is passed to the action to allow it to
  * use the field, the actions of the rows receive the arg of each row instead of the arg
@@ -71,7 +72,7 @@ saltos.actions.__actions = {};
 saltos.actions.resolve = attr => {
     const arg = attr.arg;
     const id = attr.id;
-    for (const key of ['onclick', 'onchange', 'onenter', 'onload', 'onselection']) {
+    for (const key of ['onclick', 'onchange', 'onenter', 'onload', 'onselection', 'onorder']) {
         if (typeof attr[key] !== 'string' || attr[key] === '') {
             continue;
         }
@@ -185,6 +186,11 @@ saltos.actions.register('copy', (arg, id) => {
 saltos.actions.register('copy_search', (arg, id) => {
     document.getElementById(arg).value = document.getElementById(id).value;
     saltos.driver.search();
+});
+saltos.actions.register('order', (arg, id, order) => {
+    const obj = document.getElementById(arg);
+    obj.value = order;
+    obj.dispatchEvent(new Event('change'));
 });
 saltos.actions.register('focus', arg => document.getElementById(arg).focus());
 saltos.actions.register('uncheck', arg => document.getElementById(arg).saltos.set_value(false));

@@ -104,7 +104,7 @@
                 <!-- End of the filter form -->
             </div>
             <row auto="true" type="form" col_size="12">
-                <table id="list" nodata="Data not found" checkbox="true">
+                <table id="list" onorder="order" arg="order" nodata="Data not found" checkbox="true">
                     <header>
                         <customer_name label="Customer" order="true"/>
                         <customer_code label="CIF" order="true"/>

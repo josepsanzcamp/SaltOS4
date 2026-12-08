@@ -48,7 +48,7 @@
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
             <row auto="true" type="form" col_size="12">
-                <table id="list" nodata="There are no database statistics available" dropdown="false">
+                <table id="list" onorder="order" arg="order" nodata="There are no database statistics available" dropdown="false">
                     <header>
                         <source label="Source" order="true"/>
                         <count label="Count" order="true"/>
