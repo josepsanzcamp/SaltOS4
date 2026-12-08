@@ -131,7 +131,7 @@ dialog.md-modal .modal-body {
     overflow-y: auto;
     padding: 0 var(--md-space-6) var(--md-space-4);
     color: var(--md-sys-color-on-surface-variant);
-    font: var(--md-sys-typescale-body-medium);
+    font: var(--md-sys-typescale-body-large);
 }
 
 dialog.md-modal .modal-footer {

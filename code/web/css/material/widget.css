@@ -81,6 +81,28 @@
     font: var(--md-sys-typescale-label-small);
 }
 
+/* The texts of the lists are a step bigger than the type scale, between the sizes of the type
+   scale and the sizes of the Bootstrap render, to keep them readable in the dense lists */
+
+.list-group.md-list .list-group-item h5 {
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.list-group.md-list .list-group-item p {
+    font-size: 15px;
+    line-height: 22px;
+}
+
+.list-group.md-list .list-group-item small {
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.list-group.md-list .badge {
+    font-size: 12px;
+}
+
 /* File inputs */
 
 .form-control.md-file {
@@ -206,6 +228,14 @@
 .badge.md-badge {
     border-radius: var(--md-sys-shape-corner-small);
     font: var(--md-sys-typescale-label-small);
+}
+
+/* The icons of the badges use the size of the text to keep the height of the badges */
+
+.badge.md-badge .md-icon {
+    font-size: 14px;
+    line-height: 1;
+    vertical-align: -3px;
 }
 
 .badge.md-badge-neutral,

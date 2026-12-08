@@ -3210,16 +3210,21 @@ body {
 
 /* Labels: over the border for the inputs, selects and textareas, above for the other widgets */
 
+/* The labels use 14px instead of the body-small of the type scale (12px) to keep them readable,
+   the padding of the container keeps the label centered over the border */
+
 .form-label {
     display: block;
     margin: 0 0 var(--md-space-1) var(--md-space-1);
     font: var(--md-sys-typescale-body-small);
+    font-size: 14px;
+    line-height: 20px;
     color: var(--md-sys-color-on-surface-variant);
 }
 
 div:has(> .form-label + .md-field-box) {
     position: relative;
-    padding-top: 8px;
+    padding-top: 10px;
 }
 
 div:has(> .form-label + .md-field-box) > .form-label {
@@ -4106,7 +4111,7 @@ dialog.md-modal .modal-body {
     overflow-y: auto;
     padding: 0 var(--md-space-6) var(--md-space-4);
     color: var(--md-sys-color-on-surface-variant);
-    font: var(--md-sys-typescale-body-medium);
+    font: var(--md-sys-typescale-body-large);
 }
 
 dialog.md-modal .modal-footer {
@@ -4451,6 +4456,7 @@ dialog.md-sheet-dialog .offcanvas-body {
     padding: 2px var(--md-space-2);
     border-radius: var(--md-sys-shape-corner-large);
     font: var(--md-sys-typescale-label-medium);
+    font-size: 13px;
     white-space: normal;
 }
 
@@ -4543,6 +4549,18 @@ dialog.md-sheet-dialog .offcanvas-body {
     border-color: transparent;
     background: transparent;
 }
+
+/* The texts of the group cards of the dashboard are a step bigger than the type scale */
+
+.md-dashboard-cell .alert.md-alert h4 {
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.md-dashboard-cell .alert.md-alert p {
+    font-size: 15px;
+    line-height: 22px;
+}
 /**
  *  ____        _ _    ___  ____  _  _
  * / ___|  __ _| | |_ / _ \/ ___|| || |
@@ -4560,7 +4578,8 @@ dialog.md-sheet-dialog .offcanvas-body {
 /**
  * Material tables
  *
- * The tables are painted over the surface with thin dividers and a light header, the hover
+ * The tables are painted over the surface with thin dividers and a light header, the cells use
+ * a step bigger than the type scale (15px) to keep them readable in the dense tables, the hover
  * raises the row with a shadow, and the active rows
  * (selected or checked) use the primary container.
  */
@@ -4575,6 +4594,7 @@ dialog.md-sheet-dialog .offcanvas-body {
     margin-bottom: 0;
     color: var(--md-sys-color-on-surface);
     font: var(--md-sys-typescale-body-medium);
+    font-size: 15px;
 }
 
 .table.md-table > tbody > tr > td {
@@ -4609,7 +4629,7 @@ dialog.md-sheet-dialog .offcanvas-body {
     padding-bottom: var(--md-space-3);
     background: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-on-surface-variant);
-    font: var(--md-sys-typescale-label-medium);
+    font: var(--md-sys-typescale-title-small);
     border-bottom: 1px solid var(--md-sys-color-outline-variant);
     vertical-align: middle;
 }
@@ -4823,6 +4843,28 @@ dialog.md-sheet-dialog .offcanvas-body {
     font: var(--md-sys-typescale-label-small);
 }
 
+/* The texts of the lists are a step bigger than the type scale, between the sizes of the type
+   scale and the sizes of the Bootstrap render, to keep them readable in the dense lists */
+
+.list-group.md-list .list-group-item h5 {
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.list-group.md-list .list-group-item p {
+    font-size: 15px;
+    line-height: 22px;
+}
+
+.list-group.md-list .list-group-item small {
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.list-group.md-list .badge {
+    font-size: 12px;
+}
+
 /* File inputs */
 
 .form-control.md-file {
@@ -4948,6 +4990,14 @@ dialog.md-sheet-dialog .offcanvas-body {
 .badge.md-badge {
     border-radius: var(--md-sys-shape-corner-small);
     font: var(--md-sys-typescale-label-small);
+}
+
+/* The icons of the badges use the size of the text to keep the height of the badges */
+
+.badge.md-badge .md-icon {
+    font-size: 14px;
+    line-height: 1;
+    vertical-align: -3px;
 }
 
 .badge.md-badge-neutral,

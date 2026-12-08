@@ -367,7 +367,7 @@ saltos.bootstrap.__list_item = (field, val) => {
     if (val.header !== '') {
         const temp = saltos.core.html(`
             <div class="d-flex w-100 justify-content-between">
-                <h5 class="mb-1 fw-normal ${highlight}"></h5>
+                <h5 class="mb-1 ${highlight || 'fw-normal'}"></h5>
             </div>
         `);
         temp.querySelector('h5').append(val.header);
