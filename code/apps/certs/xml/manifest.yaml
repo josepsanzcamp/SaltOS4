@@ -20,5 +20,6 @@ apps:
       group: core
       position: 1
       color: primary
+      icon: patch-check
       layout: "10,10,1,1"
       folder: certs

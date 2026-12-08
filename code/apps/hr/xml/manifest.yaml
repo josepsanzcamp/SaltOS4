@@ -37,6 +37,7 @@ apps:
       group: hr
       position: 1
       color: danger
+      icon: person-badge
       layout: "8,5,1,1"
       folder: hr
 
@@ -57,6 +58,7 @@ apps:
       group: hr
       position: 1
       color: danger
+      icon: diagram-3
       layout: "9,5,1,1"
       folder: hr
 
@@ -77,5 +79,6 @@ apps:
       group: hr
       position: 2
       color: danger-75
+      icon: tags
       layout: "10,5,1,1"
       folder: hr

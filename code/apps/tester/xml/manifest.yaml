@@ -22,5 +22,6 @@ apps:
       group: core
       position: 2
       color: primary-75
+      icon: bug
       layout: "11,9,1,1"
       folder: tester

@@ -38,6 +38,7 @@ apps:
       group: sales
       position: 1
       color: info
+      icon: receipt
       layout: "4,2,1,1"
       folder: sales
 
@@ -58,6 +59,7 @@ apps:
       group: sales
       position: 1
       color: info
+      icon: box-seam
       layout: "5,2,1,1"
       folder: sales
 
@@ -78,6 +80,7 @@ apps:
       group: sales
       position: 2
       color: info-75
+      icon: percent
       layout: "7,2,1,1"
       folder: sales
 
@@ -98,6 +101,7 @@ apps:
       group: sales
       position: 1
       color: info
+      icon: tools
       layout: "6,2,1,1"
       folder: sales
 
@@ -118,6 +122,7 @@ apps:
       group: sales
       position: 2
       color: info-75
+      icon: credit-card
       layout: "4,3,1,1"
       folder: sales
 
@@ -138,6 +143,7 @@ apps:
       group: sales
       position: 2
       color: info-75
+      icon: list-check
       layout: "5,3,1,1"
       folder: sales
 
@@ -158,6 +164,7 @@ apps:
       group: sales
       position: 2
       color: info-75
+      icon: tags
       layout: "6,3,1,1"
       folder: sales
 
@@ -178,6 +185,7 @@ apps:
       group: sales
       position: 2
       color: info-75
+      icon: boxes
       layout: "7,3,1,1"
       folder: sales
 

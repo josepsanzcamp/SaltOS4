@@ -41,14 +41,15 @@ declare(strict_types=1);
  * on the dashboard, including alerts, buttons, and separators.
  *
  * Each group of apps is preceded by an alert (group title and description),
- * followed by buttons for each app, and a horizontal rule (`<hr>`) at the end.
+ * followed by buttons for each app with its color and icon, and a horizontal rule (`<hr>`)
+ * at the end.
  *
  * @return array An array of widgets (alerts, buttons, hr) to render the dashboard
  */
 function __dashboard_helper()
 {
     // Create the apps list
-    $query = 'SELECT code, name, description, color, layout, `group`
+    $query = 'SELECT code, name, description, color, icon, layout, `group`
         FROM tbl_apps WHERE active = 1';
     $rows = execute_query_array($query);
     $apps = [];
@@ -112,12 +113,13 @@ function __dashboard_helper()
     foreach ($apps as $row) {
         $xml = '<button id="button_{$code}" onclick="window.open" arg="app/{$code}"
             type="dashboard" label="{$name}" tooltip="{$description}"
-            color="{$color}" x="{$x}" y="{$y}" w="{$w}" h="{$h}"/>';
+            color="{$color}" icon="{$icon}" x="{$x}" y="{$y}" w="{$w}" h="{$h}"/>';
         $xml = str_replace_assoc([
             '{$code}' => $row['code'],
             '{$name}' => T($row['name'], $row['code']),
             '{$description}' => T($row['description'], $row['code']),
             '{$color}' => $row['color'],
+            '{$icon}' => $row['icon'],
             '{$x}' => $row['x'],
             '{$y}' => $row['y'],
             '{$w}' => $row['w'],
@@ -159,7 +161,8 @@ function __dashboard_helper()
  * - Mapping the group metadata from `tbl_apps_groups`
  * - Creating a linear structure of `<item>` elements including:
  *   - Group labels (disabled items)
- *   - App entries with onclick handlers
+ *   - App entries with onclick handlers, the color and the icon of the app, the current
+ *     app is marked as active
  *   - A divider after each group
  *
  * The result is an array of menu items that represents the full application
@@ -170,7 +173,7 @@ function __dashboard_helper()
 function __navbar_helper()
 {
     // Create the groups apps list
-    $query = 'SELECT code, name, description, `group`
+    $query = 'SELECT code, name, description, color, icon, `group`
         FROM tbl_apps WHERE active = 1 ORDER BY position ASC, name ASC';
     $rows = execute_query_array($query);
     $groups = [];
@@ -206,10 +209,14 @@ function __navbar_helper()
 
         // Add all items of the group
         foreach ($groups[$group] as $row) {
-            $xml = '<item label="{$name}" onclick="window.open" arg="app/{$code}"/>';
+            $xml = '<item label="{$name}" onclick="window.open" arg="app/{$code}"
+                color="{$color}" icon="{$icon}"{$active}/>';
             $xml = str_replace_assoc([
                 '{$code}' => $row['code'],
                 '{$name}' => T($row['name'], $row['code']),
+                '{$color}' => $row['color'],
+                '{$icon}' => $row['icon'],
+                '{$active}' => $row['code'] === get_data('route/app') ? ' active="true"' : '',
             ], $xml);
             $array = xml2array($xml);
             set_array($items, 'item', $array['item']);

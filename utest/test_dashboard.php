@@ -85,12 +85,25 @@ final class test_dashboard extends TestCase
         $items = __dashboard_helper();
         $button_ids = array_column($this->collect($items, 'button'), 'id');
         $this->assertContains('button_users', $button_ids);
+        $button_icons = array_column($this->collect($items, 'button'), 'icon', 'id');
+        $this->assertSame('person', $button_icons['button_users']);
         $alert_ids = array_column($this->collect($items, 'alert'), 'id');
         $this->assertNotEmpty($alert_ids);
 
         $menu = __navbar_helper();
         $args = array_column($this->collect($menu, 'item'), 'arg');
         $this->assertContains('app/users', $args);
+
+        // The current app is marked as active
+        set_data('route/app', 'users');
+        $menu = __navbar_helper();
+        $actives = array_filter($this->collect($menu, 'item'), fn($item) => isset($item['active']));
+        $this->assertSame(['app/users'], array_column($actives, 'arg'));
+        $colors = array_column($this->collect($menu, 'item'), 'color', 'arg');
+        $this->assertArrayHasKey('app/users', $colors);
+        $icons = array_column($this->collect($menu, 'item'), 'icon', 'arg');
+        $this->assertSame('person', $icons['app/users']);
+        set_data('route/app', null);
 
         // A guest with no valid credentials only gets the public apps, if any
         set_data('server/token', 'nada');

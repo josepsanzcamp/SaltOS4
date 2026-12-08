@@ -39,6 +39,7 @@ apps:
       group: core
       position: 1
       color: primary
+      icon: person
       layout: "8,10,1,1"
       folder: users
 
@@ -60,5 +61,6 @@ apps:
       group: core
       position: 1
       color: primary
+      icon: people-fill
       layout: "9,10,1,1"
       folder: users
