@@ -1,0 +1,232 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+/**
+ * Material reboot
+ *
+ * The base styles of the elements, a small reset that makes the elements consistent between
+ * browsers and uses the tokens of the render.
+ *
+ * Derived from the reboot and the components of Bootstrap v5.3 (https://getbootstrap.com/),
+ * Copyright (c) 2011-2025 The Bootstrap Authors, licensed under the MIT License
+ * (https://github.com/twbs/bootstrap/blob/main/LICENSE).
+ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root {
+        scroll-behavior: smooth;
+    }
+}
+
+hr {
+    margin: var(--md-space-4) 0;
+    border: 0;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    opacity: 1;
+    color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-top: 0;
+    margin-bottom: .5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: inherit;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+h4 {
+    font-size: 1.25rem;
+}
+
+h5 {
+    font-size: 1.1rem;
+}
+
+h6 {
+    font-size: 1rem;
+}
+
+p,
+ol,
+ul,
+dl {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+ol ol,
+ul ul,
+ol ul,
+ul ol {
+    margin-bottom: 0;
+}
+
+b,
+strong {
+    font-weight: bolder;
+}
+
+small {
+    font-size: .875em;
+}
+
+a {
+    color: var(--md-sys-color-primary);
+}
+
+a:hover {
+    color: var(--md-sys-color-on-primary-container);
+}
+
+pre,
+code,
+kbd,
+samp {
+    font-family: var(--md-ref-typeface-mono);
+    font-size: 1em;
+}
+
+pre {
+    display: block;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    overflow: auto;
+}
+
+img,
+svg {
+    vertical-align: middle;
+}
+
+table {
+    caption-side: bottom;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: inherit;
+}
+
+thead,
+tbody,
+tfoot,
+tr,
+td,
+th {
+    border-color: inherit;
+    border-style: solid;
+    border-width: 0;
+}
+
+label {
+    display: inline-block;
+}
+
+button {
+    border-radius: 0;
+}
+
+button:focus:not(:focus-visible) {
+    outline: 0;
+}
+
+input,
+button,
+select,
+optgroup,
+textarea {
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+button,
+select {
+    text-transform: none;
+}
+
+[role="button"] {
+    cursor: pointer;
+}
+
+select {
+    word-wrap: normal;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+    -webkit-appearance: button;
+}
+
+button:not(:disabled),
+[type="button"]:not(:disabled),
+[type="reset"]:not(:disabled),
+[type="submit"]:not(:disabled) {
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+iframe {
+    border: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::file-selector-button {
+    font: inherit;
+    -webkit-appearance: button;
+}

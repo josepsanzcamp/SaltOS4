@@ -103,6 +103,13 @@
   license: BSD 3-Clause License
   license_id: BSD-3-Clause
 
+- id: symbols
+  name: Material Symbols
+  package: google/material-design-icons
+  homepage: https://fonts.google.com/icons
+  license: Apache License 2.0
+  license_id: Apache-2.0
+
 - id: themes
   name: Bootstrap Themes
   package: twbs/bootstrap

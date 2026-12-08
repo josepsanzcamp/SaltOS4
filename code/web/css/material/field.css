@@ -1,0 +1,388 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+/**
+ * Material fields
+ *
+ * The outlined text fields of Material: the label of the inputs, selects and textareas is
+ * placed over the top border, the label of the other widgets (tables, spreadsheets, editors)
+ * is placed above them, the --md-field-label-bg var must contain the color of the container
+ * because the label hides the border.
+ */
+
+:root {
+    --md-field-label-bg: var(--md-sys-color-surface-container-low);
+}
+
+/* Containers */
+
+.form-control.md-outline,
+.form-select.md-outline,
+.ts-wrapper.md-outline {
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-body-large);
+    box-shadow: none;
+    transition: border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.md-field-box > .form-control.md-outline,
+.md-field-box > .form-select.md-outline,
+.input-group.md-field-box > .form-control.md-outline {
+    min-height: 48px;
+    padding: 11px 15px;
+}
+
+.md-field-box > .form-select.md-outline {
+    padding-right: 40px;
+}
+
+.md-field-box > .form-select.md-outline[multiple],
+.md-field-box > .form-select.md-outline[size] {
+    padding: 4px;
+}
+
+.form-control.md-outline::placeholder {
+    color: var(--md-sys-color-on-surface-variant);
+    opacity: .7;
+}
+
+.form-control.md-outline:hover,
+.form-select.md-outline:hover,
+.ts-wrapper.md-outline:hover {
+    border-color: var(--md-sys-color-on-surface);
+}
+
+.form-control.md-outline:focus,
+.form-select.md-outline:focus,
+.ts-wrapper.md-outline.focus {
+    border-color: var(--md-sys-color-primary);
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface);
+}
+
+.form-control.md-outline:disabled,
+.form-select.md-outline:disabled,
+.form-control.md-outline[readonly] {
+    border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 60%, transparent);
+    background-color: transparent;
+}
+
+/* The containers of widgets (tables, spreadsheets, editors) use a softer border */
+
+.form-control.md-outline.p-0 {
+    border-color: var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    overflow: hidden;
+}
+
+/* Validation, the valid state does not paint anything */
+
+.form-control.md-outline.is-invalid,
+.form-select.md-outline.is-invalid,
+.md-invalid {
+    border-color: var(--md-sys-color-error) !important;
+    background-image: none;
+}
+
+.form-control.md-outline.is-invalid:focus,
+.form-select.md-outline.is-invalid:focus {
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-error);
+}
+
+.form-control.md-outline.is-valid,
+.form-select.md-outline.is-valid {
+    border-color: var(--md-sys-color-outline);
+    background-image: none;
+    padding-right: 15px;
+}
+
+.form-select.md-outline.is-valid,
+.form-select.md-outline.is-invalid {
+    padding-right: 40px;
+    background-image: var(--bs-form-select-bg-img);
+}
+
+/* Labels: over the border for the inputs, selects and textareas, above for the other widgets */
+
+.form-label {
+    display: block;
+    margin: 0 0 var(--md-space-1) var(--md-space-1);
+    font: var(--md-sys-typescale-body-small);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+div:has(> .form-label + .md-field-box) {
+    position: relative;
+    padding-top: 8px;
+}
+
+div:has(> .form-label + .md-field-box) > .form-label {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 12px;
+    max-width: calc(100% - 24px);
+    margin: 0;
+    padding: 0 4px;
+    background: var(--md-field-label-bg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+div:has(> .form-label + .md-field-box :focus) > .form-label {
+    color: var(--md-sys-color-primary);
+}
+
+div:has(> .form-label + .md-field-box .is-invalid) > .form-label {
+    color: var(--md-sys-color-error);
+}
+
+.md-required {
+    margin-left: 2px;
+    color: var(--md-sys-color-error);
+}
+
+/* Input group (password) */
+
+.input-group.md-field-box > .form-control.md-outline {
+    border-right: 0;
+    border-radius: var(--md-sys-shape-corner-extra-small) 0 0 var(--md-sys-shape-corner-extra-small);
+}
+
+.input-group.md-field-box > .btn.md-field-trailing {
+    width: 48px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-left: 0;
+    border-radius: 0 var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) 0;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.input-group.md-field-box:focus-within > .btn.md-field-trailing {
+    border-color: var(--md-sys-color-primary);
+    box-shadow: inset -1px 0 0 0 var(--md-sys-color-primary), inset 0 1px 0 0 var(--md-sys-color-primary),
+        inset 0 -1px 0 0 var(--md-sys-color-primary);
+}
+
+.input-group.md-field-box > .btn.md-field-trailing.btn-danger {
+    color: var(--md-sys-color-error);
+    border-color: var(--md-sys-color-error);
+}
+
+.input-group.md-field-box > .form-control.rounded-start-pill ~ .btn.md-field-trailing {
+    border-radius: 0 var(--md-sys-shape-corner-full) var(--md-sys-shape-corner-full) 0;
+}
+
+.input-group.md-field-box > .btn.md-field-trailing:hover {
+    color: var(--md-sys-color-on-surface);
+}
+
+/* Checkboxes */
+
+.form-check-input.md-outline {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border: 2px solid var(--md-sys-color-on-surface-variant);
+    border-radius: 2px;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.form-check-input.md-outline:checked {
+    border-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-primary);
+}
+
+.form-check-input.md-outline:focus {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-focus), transparent);
+}
+
+.form-check-label {
+    font: var(--md-sys-typescale-body-large);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* Switches, the handle is painted using a radial gradient */
+
+.form-switch {
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-3);
+    min-height: 48px;
+    padding-left: 0;
+}
+
+.form-switch .form-check-input.md-outline {
+    flex: none;
+    width: 40px;
+    height: 24px;
+    margin: 0;
+    border: 2px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-surface-container-highest);
+    background-image: radial-gradient(circle at 10px 50%, var(--md-sys-color-outline) 5.5px, transparent 6px);
+    background-position: 0 0;
+    background-size: 100% 100%;
+    transition: background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.form-switch .form-check-input.md-outline:checked {
+    border-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-primary);
+    background-image: radial-gradient(circle at 25px 50%, var(--md-sys-color-on-primary) 8.5px, transparent 9px);
+}
+
+.form-switch .form-check-input.md-outline:disabled {
+    opacity: .38;
+}
+
+.form-switch .form-check-label {
+    margin: 0;
+}
+
+/* Other containers that still use the shadows of Bootstrap */
+
+.md-flat {
+    box-shadow: none;
+}
+
+/* The switches without label (like the invert switch of the images) do not reserve its space */
+
+.form-switch .form-check-label:empty {
+    display: none;
+}
+
+/* Color fields, an outlined field with the size of the col and a small swatch at the start */
+
+.md-field-box > .form-control-color.md-outline {
+    width: 100%;
+    height: 48px;
+    padding: 11px calc(100% - 64px) 11px 15px;
+    cursor: pointer;
+}
+
+.md-field-box > .form-control-color.md-outline::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.md-field-box > .form-control-color.md-outline::-webkit-color-swatch {
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+.md-field-box > .form-control-color.md-outline::-moz-color-swatch {
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+/* The fields of the toolbars use the height of the buttons and are centered with them */
+
+.row.md-toolbar {
+    align-items: center;
+}
+
+.md-toolbar .md-field-box > .form-control.md-outline,
+.md-toolbar .md-field-box > .form-select.md-outline {
+    min-height: 40px;
+    height: 40px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font: var(--md-sys-typescale-body-medium);
+}
+
+/* Small switches, used by the widgets that show contents (iframe, image, pdf) to invert the
+   colors of the contents */
+
+.form-switch.md-switch-small {
+    min-height: 32px;
+}
+
+.form-switch.md-switch-small .form-check-input.md-outline {
+    width: 36px;
+    height: 20px;
+    border-width: 1.5px;
+    background-image: radial-gradient(circle at 9px 50%, var(--md-sys-color-outline) 4.5px, transparent 5px);
+}
+
+.form-switch.md-switch-small .form-check-input.md-outline:checked {
+    background-image: radial-gradient(circle at 25px 50%, var(--md-sys-color-on-primary) 6.5px, transparent 7px);
+}
+
+/* Spreadsheets, the label is placed above like the other widgets of contents, and the box has
+   no border nor round corners, the grid of the cells is the frame of the sheet */
+
+.form-control.md-sheet-box {
+    border: 0;
+    border-radius: 0 !important;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Options of the selects with several visible rows (multiselect) */
+
+.form-select.md-outline[multiple] option,
+.form-select.md-outline[size] option {
+    padding: 4px 8px;
+    border-radius: var(--md-sys-shape-corner-small);
+}
+
+.form-select.md-outline[multiple] option:checked,
+.form-select.md-outline[size] option:checked {
+    background: var(--md-sys-color-primary-container) linear-gradient(0deg, var(--md-sys-color-primary-container), var(--md-sys-color-primary-container));
+    color: var(--md-sys-color-on-primary-container);
+}
+
+/* Code and rich text editors, the label is placed above like the spreadsheets and the editor
+   uses its own box */
+
+div:has(> .form-label + .md-field-box.md-editor) {
+    padding-top: 0;
+}
+
+div:has(> .form-label + .md-field-box.md-editor) > .form-label {
+    position: static;
+    max-width: none;
+    margin: 0 0 var(--md-space-1) var(--md-space-1);
+    padding: 0;
+    background: transparent;
+}
+
+/* The fields of the toolbars are filled without border, and the focus shows the same ring than
+   the buttons */
+
+.md-toolbar .md-field-box > .form-control.md-outline {
+    border-color: transparent;
+    background-color: var(--md-sys-color-surface-container-high);
+}
+
+.md-toolbar .md-field-box > .form-control.md-outline:hover {
+    border-color: transparent;
+    background-color: var(--md-sys-color-surface-container-highest);
+}
+
+.md-toolbar .md-field-box > .form-control.md-outline:focus {
+    border-color: transparent;
+    box-shadow: none;
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+    background-color: var(--md-sys-color-surface-container-high);
+}

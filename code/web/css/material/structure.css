@@ -1,0 +1,373 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+/**
+ * Material structure
+ *
+ * The structure of the elements that the widgets of the render share with the Bootstrap
+ * render (form controls, input groups, buttons, tables, lists, badges, alerts, menus and
+ * placeholders), the look of each one is in its own file.
+ *
+ * Derived from the reboot and the components of Bootstrap v5.3 (https://getbootstrap.com/),
+ * Copyright (c) 2011-2025 The Bootstrap Authors, licensed under the MIT License
+ * (https://github.com/twbs/bootstrap/blob/main/LICENSE).
+ */
+
+/* Form controls */
+
+.form-control,
+.form-select {
+    display: block;
+    width: 100%;
+    padding: .375rem .75rem;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background-color: transparent;
+    background-clip: padding-box;
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-body-large);
+    appearance: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+    outline: 0;
+}
+
+.form-control[type="file"] {
+    overflow: hidden;
+}
+
+.form-control-color {
+    width: 3rem;
+    height: calc(1.5em + .75rem + 2px);
+    padding: .375rem;
+}
+
+.form-control-color::-webkit-color-swatch {
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+.form-select {
+    padding-right: 2.25rem;
+    background-image: var(--bs-form-select-bg-img);
+    background-repeat: no-repeat;
+    background-position: right .75rem center;
+    background-size: 16px 12px;
+}
+
+.form-select[multiple],
+.form-select[size]:not([size="1"]) {
+    padding-right: .75rem;
+    background-image: none;
+}
+
+.form-check {
+    display: block;
+    min-height: 1.5rem;
+    margin-bottom: .125rem;
+    padding-left: 1.75em;
+}
+
+.form-check .form-check-input {
+    float: left;
+    margin-left: -1.75em;
+}
+
+.form-check-input {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    margin-top: .25em;
+    vertical-align: top;
+    border: 1px solid var(--md-sys-color-outline);
+    background-color: transparent;
+    background-image: var(--bs-form-check-bg-image);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    appearance: none;
+    print-color-adjust: exact;
+}
+
+.form-check-input[type="checkbox"] {
+    border-radius: 2px;
+}
+
+.form-check-input:checked[type="checkbox"] {
+    --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+
+.form-check-input:focus {
+    outline: 0;
+}
+
+.form-check-input:disabled {
+    pointer-events: none;
+    opacity: .5;
+}
+
+/* Input groups */
+
+.input-group {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 100%;
+}
+
+.input-group > .form-control,
+.input-group > .form-select {
+    position: relative;
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+}
+
+.input-group > .btn {
+    position: relative;
+    z-index: 2;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    padding: .375rem .75rem;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+}
+
+.btn:disabled,
+.btn.disabled {
+    pointer-events: none;
+}
+
+.btn-group {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+}
+
+/* Tables */
+
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    vertical-align: top;
+    color: var(--md-sys-color-on-surface);
+    border-color: var(--md-sys-color-outline-variant);
+}
+
+.table > :not(caption) > * > * {
+    padding: .5rem;
+    border-bottom-width: 1px;
+}
+
+.table > tbody {
+    vertical-align: inherit;
+}
+
+.table > thead {
+    vertical-align: bottom;
+}
+
+.table-sm > :not(caption) > * > * {
+    padding: .25rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Lists */
+
+.list-group {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding-left: 0;
+}
+
+.list-group-item {
+    position: relative;
+    display: block;
+    padding: .5rem 1rem;
+    text-decoration: none;
+}
+
+.list-group-item-action {
+    width: 100%;
+    border: 0;
+    text-align: inherit;
+    cursor: pointer;
+}
+
+/* Badges */
+
+.badge {
+    display: inline-block;
+    padding: .35em .65em;
+    font-size: .75em;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+}
+
+.badge:empty {
+    display: none;
+}
+
+/* Alerts */
+
+.alert {
+    position: relative;
+    margin-bottom: 1rem;
+    padding: 1rem;
+}
+
+/* Menus */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    min-width: 10rem;
+    margin: 0;
+    padding: .5rem 0;
+    list-style: none;
+    text-align: left;
+}
+
+.dropdown-item {
+    display: block;
+    width: 100%;
+    padding: .25rem 1rem;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.dropdown-item:disabled,
+.dropdown-item.disabled {
+    pointer-events: none;
+    opacity: .38;
+}
+
+.dropdown-divider {
+    height: 0;
+    margin: .5rem 0;
+    overflow: hidden;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    opacity: 1;
+}
+
+/* Snackbars */
+
+.toast:not(.show) {
+    display: none;
+}
+
+.toast {
+    width: 350px;
+    max-width: 100%;
+    pointer-events: auto;
+}
+
+.toast-header {
+    display: flex;
+    align-items: center;
+}
+
+.me-auto {
+    margin-right: auto !important;
+}
+
+/* Modals and sheets, the containers are native dialogs */
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    outline: 0;
+}
+
+.modal-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+}
+
+.modal-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Placeholders */
+
+.placeholder {
+    display: inline-block;
+    min-height: 1em;
+    vertical-align: middle;
+    cursor: wait;
+    background-color: currentcolor;
+    opacity: .5;
+}
+
+.placeholder-glow .placeholder {
+    animation: md-placeholder-glow 2s ease-in-out infinite;
+}
+
+@keyframes md-placeholder-glow {
+    50% {
+        opacity: .2;
+    }
+}
+
+/* Fade */
+
+.fade {
+    transition: opacity .15s linear;
+}
+
+.fade:not(.show) {
+    opacity: 0;
+}

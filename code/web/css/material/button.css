@@ -1,0 +1,232 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+/**
+ * Material buttons
+ *
+ * The variants of the buttons (filled, tonal, outlined, text and the tonal variants of the
+ * error, warning and info colors), the state layers are painted with the ::before element
+ * using the color of the contents of each variant.
+ */
+
+.md-btn-wrap {
+    display: inline-block;
+    max-width: 100%;
+}
+
+.md-w-100 {
+    width: 100%;
+}
+
+.md-h-100 {
+    height: 100%;
+}
+
+.btn.md-btn {
+    --md-btn-container: transparent;
+    --md-btn-content: var(--md-sys-color-primary);
+    --md-btn-outline: transparent;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--md-space-2);
+    max-width: 100%;
+    min-height: 40px;
+    padding: 0 var(--md-space-6);
+    border: 1px solid var(--md-btn-outline);
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-btn-container);
+    color: var(--md-btn-content);
+    font: var(--md-sys-typescale-label-large);
+    white-space: nowrap;
+    overflow: hidden;
+    box-shadow: none;
+    transition: box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.btn.md-btn .md-icon {
+    font-size: 18px;
+    margin-left: calc(-1 * var(--md-space-2));
+}
+
+.btn.md-btn.md-btn-icon {
+    min-width: 40px;
+    padding: 0 var(--md-space-2);
+}
+
+.btn.md-btn.md-btn-icon .md-icon {
+    margin-left: 0;
+}
+
+.btn.md-btn .md-btn-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn.md-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--md-btn-content);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.btn.md-btn:hover {
+    background: var(--md-btn-container);
+    color: var(--md-btn-content);
+    border-color: var(--md-btn-outline);
+}
+
+.btn.md-btn:hover::before {
+    opacity: var(--md-sys-state-hover);
+}
+
+.btn.md-btn:active::before {
+    opacity: var(--md-sys-state-pressed);
+}
+
+.btn.md-btn:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.btn.md-btn:focus-visible::before {
+    opacity: var(--md-sys-state-focus);
+}
+
+.btn.md-btn:disabled,
+.btn.md-btn.disabled {
+    --md-btn-content: var(--md-sys-color-on-surface);
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-content), transparent);
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
+    border-color: transparent;
+    opacity: 1;
+}
+
+.btn.md-btn.md-btn-text:disabled,
+.btn.md-btn.md-btn-outlined:disabled {
+    background: transparent;
+}
+
+.btn.md-btn.md-btn-outlined:disabled {
+    border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
+}
+
+/* Variants */
+
+.btn.md-btn.md-btn-filled {
+    --md-btn-container: var(--md-sys-color-primary);
+    --md-btn-content: var(--md-sys-color-on-primary);
+}
+
+.btn.md-btn.md-btn-filled:hover {
+    box-shadow: var(--md-sys-elevation-level1);
+}
+
+.btn.md-btn.md-btn-tonal {
+    --md-btn-container: var(--md-sys-color-secondary-container);
+    --md-btn-content: var(--md-sys-color-on-secondary-container);
+}
+
+/* The default actions use a softer tonal button with the primary container */
+
+.btn.md-btn.md-btn-soft {
+    --md-btn-container: var(--md-sys-color-primary-container);
+    --md-btn-content: var(--md-sys-color-on-primary-container);
+}
+
+.btn.md-btn.md-btn-tonal:hover,
+.btn.md-btn.md-btn-soft:hover {
+    box-shadow: var(--md-sys-elevation-level1);
+}
+
+.btn.md-btn.md-btn-outlined {
+    --md-btn-content: var(--md-sys-color-on-surface-variant);
+    --md-btn-outline: var(--md-sys-color-outline);
+}
+
+.btn.md-btn.md-btn-text {
+    --md-btn-content: var(--md-sys-color-primary);
+    padding: 0 var(--md-space-3);
+}
+
+.btn.md-btn.md-btn-error {
+    --md-btn-container: var(--md-sys-color-error-container);
+    --md-btn-content: var(--md-sys-color-on-error-container);
+}
+
+.btn.md-btn.md-btn-warning {
+    --md-btn-container: var(--md-sys-color-warning-container);
+    --md-btn-content: var(--md-sys-color-on-warning-container);
+}
+
+.btn.md-btn.md-btn-info {
+    --md-btn-container: var(--md-sys-color-info-container);
+    --md-btn-content: var(--md-sys-color-on-info-container);
+}
+
+/* Shapes */
+
+.btn.md-btn.rounded-0 {
+    border-radius: 0;
+}
+
+.btn.md-btn.rounded,
+.btn.md-btn.rounded-top {
+    border-radius: var(--md-sys-shape-corner-small);
+}
+
+/* Dropdowns */
+
+.btn-group.md-dropdown {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.btn-group.md-dropdown > .btn.md-btn {
+    flex: none;
+}
+
+.btn.md-btn.md-dropdown-toggle::after {
+    display: none;
+}
+
+.btn-group.md-dropdown > .btn.md-btn.md-dropdown-toggle:not(.md-btn-icon) {
+    padding-right: var(--md-space-4);
+}
+
+.btn-group.md-dropdown > .btn.md-btn .md-icon:last-child:not(:first-child) {
+    margin: 0 calc(-1 * var(--md-space-1)) 0 0;
+}
+
+.btn-group.md-dropdown-split > .btn.md-btn:first-child {
+    border-radius: var(--md-sys-shape-corner-full) var(--md-sys-shape-corner-extra-small)
+        var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-full);
+    padding-right: var(--md-space-3);
+}
+
+.btn-group.md-dropdown-split > .btn.md-btn.md-dropdown-toggle {
+    border-radius: var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-full)
+        var(--md-sys-shape-corner-full) var(--md-sys-shape-corner-extra-small);
+    min-width: 36px;
+}
+
+.btn-group.md-dropdown:not(.md-dropdown-split) > .btn.md-btn {
+    border-radius: var(--md-sys-shape-corner-full);
+}

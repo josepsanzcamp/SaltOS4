@@ -1,0 +1,154 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+'use strict';
+
+/**
+ * Material themes module
+ *
+ * This file contains the color modes and the themes of the Material render, the colors of each
+ * theme are the color roles defined in css/material/themes.css, selected by the data-md-theme
+ * and data-md-mode attributes of the html element
+ */
+
+/**
+ * Window match media
+ *
+ * This function returns an object intended to monitorize the color mode of the system
+ */
+saltos.material.window_match_media = window.matchMedia('(prefers-color-scheme: dark)');
+
+/**
+ * Set data mode
+ *
+ * This function sets the data-md-mode attribute to enable or disable the dark mode, the
+ * data-bs-theme attribute is also set because the dark stylesheets of some third party libraries
+ * (tom-select, jstree and jspreadsheet) use it, the render only uses data-md-mode
+ */
+saltos.material.set_data_mode = e => {
+    document.documentElement.dataset.mdMode = e.matches ? 'dark' : '';
+    document.documentElement.dataset.bsTheme = e.matches ? 'dark' : '';
+};
+
+/**
+ * Check color mode
+ *
+ * This function checks the color mode
+ *
+ * @mode => Can be auto, light or dark
+ */
+saltos.material.check_mode = mode => {
+    const modes = ['auto', 'light', 'dark'];
+    return modes.includes(mode);
+};
+
+/**
+ * Set color mode
+ *
+ * This function sets the color mode
+ *
+ * @mode => Can be auto, light or dark
+ */
+saltos.material.set_mode = mode => {
+    if (!saltos.material.check_mode(mode)) {
+        throw new Error(`Color mode ${mode} not found`);
+    }
+    saltos.material.window_match_media.removeEventListener(
+        'change', saltos.material.set_data_mode);
+    switch (mode) {
+        case 'auto':
+            saltos.material.set_data_mode(saltos.material.window_match_media);
+            saltos.material.window_match_media.addEventListener(
+                'change', saltos.material.set_data_mode);
+            break;
+        case 'light':
+            saltos.material.set_data_mode({matches: false});
+            break;
+        case 'dark':
+            saltos.material.set_data_mode({matches: true});
+            break;
+    }
+    saltos.storage.setItem('saltos.render.mode', mode);
+};
+
+/**
+ * Get color mode
+ *
+ * Retrieve the color mode stored in the localStorage
+ */
+saltos.material.get_mode = () => {
+    return saltos.storage.getItem('saltos.render.mode');
+};
+
+/**
+ * Themes
+ *
+ * This array contains the themes of the render, the same names than the Bootstrap render to
+ * keep the theme stored in the profile of the users, the default theme is blue
+ */
+saltos.material.themes = [
+    'black', 'blue', 'cyan', 'gray', 'green', 'indigo',
+    'orange', 'pink', 'purple', 'red', 'teal', 'yellow',
+];
+
+/**
+ * Check theme
+ *
+ * This function checks the theme and returns its name, or a void string if not found
+ *
+ * @theme => Can be default or one of the themes
+ */
+saltos.material.check_theme = theme => {
+    if (saltos.material.themes.includes(theme)) {
+        return theme;
+    }
+    return '';
+};
+
+/**
+ * Get themes
+ *
+ * This function returns the themes offered to the user, as an array of objects with the label
+ * and the value of each theme
+ */
+saltos.material.get_themes = () => {
+    return saltos.material.themes.map(item => ({
+        label: item.charAt(0).toUpperCase() + item.slice(1),
+        value: item,
+    }));
+};
+
+/**
+ * Set theme
+ *
+ * This function sets the theme, the void or unknown themes use the default theme of the render
+ *
+ * @theme => Can be default or one of the themes
+ */
+saltos.material.set_theme = theme => {
+    if (saltos.material.check_theme(theme) === '') {
+        theme = 'blue';
+    }
+    document.documentElement.dataset.mdTheme = theme;
+    saltos.storage.setItem('saltos.render.theme', theme);
+};
+
+/**
+ * Get theme
+ *
+ * Retrieve the theme stored in the localStorage
+ */
+saltos.material.get_theme = () => {
+    return saltos.storage.getItem('saltos.render.theme');
+};

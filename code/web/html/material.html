@@ -1,0 +1,39 @@
+<!doctype html>
+
+<!--
+ -  ____        _ _    ___  ____  _  _
+ - / ___|  __ _| | |_ / _ \/ ___|| || |
+ - \___ \ / _` | | __| | | \___ \| || |_
+ -  ___) | (_| | | |_| |_| |___) |__   _|
+ - |____/ \__,_|_|\__|\___/|____/   |_|
+ -
+ - SaltOS: Framework to develop Rich Internet Applications
+ - Copyright (c) 2007-2026 Josep Sanz Campderrós
+ - SPDX-License-Identifier: MIT
+ - Licensed under the MIT License.
+ - See the LICENSE file in the project root for full license information.
+-->
+
+<html lang="en" data-md-mode="" data-md-theme="blue">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>SaltOS v4.2</title>
+        <link rel="icon" type="image/svg+xml" href="img/logo_red.svg">
+        <meta name="color-scheme" content="dark light">
+        <script>
+            (() => {
+                const is_dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.mdMode = is_dark ? 'dark' : '';
+            })();
+        </script>
+        <link href="lib/material.css" rel="stylesheet" integrity="">
+    </head>
+    <body>
+        <noscript>
+            <strong>We're sorry but SaltOS doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+        </noscript>
+        <script src="lib/material.js" integrity=""></script>
+        <script src="material.js" integrity=""></script>
+    </body>
+</html>

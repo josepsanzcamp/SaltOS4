@@ -653,9 +653,9 @@ These security measures collectively ensure that only valid users can perform ac
 
 Frontend is a JavaScript SPA in the `web/` folder.
 
-- `index.html`: loads Bootstrap, SaltOS scripts
+- `index.html`: link to the loader of the render used by the instance (`bootstrap.html` or `material.html`)
 - `web/js/`: client-side modules
-- `web/js/bootstrap/`: the render, see the Render Interface section
+- `web/js/bootstrap/` and `web/js/material/`: the renders, see the Render Interface section
 - `web/lib/`: JS libraries
 
 
@@ -1048,16 +1048,16 @@ The build process must be executed from the project root using the Makefile. In 
 +++Overview of Modes+++
 
 - **Production Mode (`make web`)**:
-  - Combines and minifies all JavaScript into `index.js`.
+  - Builds both renders, combining and minifying all JavaScript of each one into `bootstrap.js` and `material.js`.
   - Combines the service worker proxy and MD5 loader into `proxy.js`.
-  - Generates a minified `index.html` with `integrity` hashes and MD5-based cache busting.
+  - Generates a minified `bootstrap.html` and `material.html` with `integrity` hashes and MD5-based cache busting.
   - Generates `web/apps/` with links to the public files of the apps only.
   - Loads minimal assets, optimized for performance and security.
 
 - **Development Mode (`make devel`)**:
   - Loads all source files individually from the `js/` folder.
   - Skips minification, hashing, and integrity checks.
-  - Generates an `index.html` with expanded script references for direct debugging.
+  - Generates a `bootstrap.html` and `material.html` with expanded script references for direct debugging.
   - `proxy.js` becomes a lightweight loader with `importScripts(...)`.
   - `web/apps` becomes a link to the full `apps/` directory, not intended to be published.
 
@@ -1066,25 +1066,37 @@ The build process must be executed from the project root using the Makefile. In 
 
 - `make web`:
   - Uses scripts such as `fixpath.php`, `md5sum.php`, `uglifyjs`, `sha384.php`.
-  - Populates `index.html` based on the `web/html/index.html` template, inserting hashes and integrity attributes.
+  - Populates `bootstrap.html` and `material.html` based on the templates of `web/html/`, inserting hashes and integrity attributes, each render is built by the `web_render` target.
   - Uses `makeapps.php` to create `web/apps/` with one link for each js, mjs, js.map, css and pdf file of the apps (a js file is skipped when its min.js exists, and the composer `vendor` directories are skipped too) and one link for each file of the `files` directory of the tester app.
 
 - `make devel`:
-  - Uses `debug.php` to create a loader that references unminified files directly.
+  - Uses `debug.php` to create a loader for each render that references unminified files directly, using the `devel_render` target.
   - Generates a simplified `proxy.js` pointing to the original sources.
 
 
-Both modes are based on the same HTML loader template found in `web/html/index.html`, which is dynamically populated depending on the mode.
+Both modes use the HTML loader templates found in `web/html/`, one for each render (`bootstrap.html` and `material.html`), which are dynamically populated depending on the mode. The Material render uses the CSS files of `web/css/material/` and does not load the Bootstrap CSS and JavaScript.
+
+`index.html` is a symbolic link to the loader of the render used by the instance, both targets create it pointing to `material.html` (the default render) only when it does not exist, and `make clean` keeps it. To change the render of an instance, change the link inside its `web/` folder, the URLs are the same for both renders:
+
+```
+ln -sfn bootstrap.html index.html
+```
+
+The ujest tests and their snapshots use the Bootstrap render, so `make ujest` points the link to `bootstrap.html` while the tests are running and restores it at the end.
+
+The service worker resolves the requests from the network before using the cache, so the new render is used in the next load, and the offline mode keeps the last render loaded.
 
 +++Web Directory Overview+++
 
 - `api/`: directory with the `index.php` that jumps to the backend API (`code/api`)
 - `apps/`: links to the public files of the apps (production) or symlink to `code/apps` (development)
-- `html/`: loader templates for generating `index.html` and `ping.html`
+- `css/`: own CSS of the renders that use it (`css/material/`)
+- `html/`: loader templates (`bootstrap.html`, `material.html` and `ping.html`)
 - `img/`: interface images and logos
-- `index.html`: main entry point, minified in production, expanded in development
-- `index.js`: combined JavaScript (production only)
-- `index.js.map`: sourcemap for `index.js` (production only)
+- `index.html`: main entry point, link to `bootstrap.html` or `material.html`
+- `bootstrap.html`, `material.html`: loader of each render, minified in production, expanded in development
+- `bootstrap.js`, `material.js`: combined JavaScript of each render (production only)
+- `bootstrap.js.map`, `material.js.map`: sourcemaps (production only)
 - `proxy.js`: combined service worker or loader depending on mode
 - `proxy.js.map`: sourcemap (production only)
 - `js/`: source JavaScript code
@@ -1094,9 +1106,9 @@ Both modes are based on the same HTML loader template found in `web/html/index.h
 +++Comparison Table+++
 
 || Feature | Production Mode (`make web`) | Development Mode (`make devel`) |
-| Main JS | Combined in `index.js` | Loaded as individual source files |
+| Main JS | Combined in `bootstrap.js` and `material.js` | Loaded as individual source files |
 | Proxy | Minified `proxy.js` | Lightweight `importScripts(...)` loader |
-| HTML Loader | Minified `index.html` with `integrity` | Expanded `index.html` with raw script tags |
+| HTML Loader | Minified `bootstrap.html` and `material.html` with `integrity` | Expanded `bootstrap.html` and `material.html` with raw script tags |
 | Integrity Check | Enabled (SRI hashes) | Disabled (empty `integrity` attributes) |
 | Cache Busting | Enabled (MD5 hashes) | Disabled |
 | Sourcemaps | Included for debugging | Uses original sources directly |
@@ -1185,6 +1197,7 @@ Note: All visual attributes are optional; if not defined, they are not applied.
   - `group`: group code it belongs to.
   - `position`: order within the group (higher appears first).
   - `color`: Bootstrap class (same as the group's).
+  - `icon`: name of the icon of the app in the Bootstrap Icons set, shown in the menu of the navbar (the Material render maps it to its own icons).
 
 - **Data:**
   - `table`: main associated table.
@@ -1197,7 +1210,6 @@ Note: All visual attributes are optional; if not defined, they are not applied.
   - `has_control`: enables ownership and sharing control.
   - `has_version`: enables version control (with local blockchain).
   - `has_files`: enables files management.
-  - `icon`: name of the icon of the app in the Bootstrap Icons set, shown in the menu of the navbar (the Material render maps it to its own icons).
   - `has_notes`: enables notes management.
   - `has_log`: enables data access logging.
 
@@ -1784,6 +1796,7 @@ Where:
 || Screen | list | detail | extra |
 | type1 | Main zone | Main zone of a new window | Main zone of a new window |
 | type1fluid | Main zone, all the width | Main zone of a new window | Main zone of a new window |
+| type1cards | Main zone, all the width, its contents are cards (dashboard) | Main zone of a new window | Main zone of a new window |
 | type1modal | Main zone | Modal | Modal |
 | type1full | Main zone, all the width | Modal | Modal |
 | type2 | Left column | Right column | Right column |
@@ -1796,7 +1809,6 @@ When the screen can not show a category at the same time than the list, the regi
 When the user closes a category shown as a dialog, the render clicks the elements of the contents that contain the `autoclose` attribute, as the close and cancel buttons, to execute the close action of the driver.
 
 
-| type1cards | Main zone, all the width, its contents are cards (dashboard) | Main zone of a new window | Main zone of a new window |
 +++Mobile adaptation+++
 
 If the window is not wide enough for the screens with more than one column (less than 1200 pixels in the current render), the render automatically uses type1, regardless of the layout configured by the app. This improves usability on mobile devices by simplifying the workflow and avoiding cluttered interfaces.
@@ -1868,7 +1880,17 @@ The `<javascript>` node loads files using `<file>` and executes actions using `<
 
 The specification of the screens (XML, YAML and PHP of the apps) and the frontend code (form.js, app.js, driver.js, common.js and the JavaScript of the apps) never use the classes or the DOM structure of Bootstrap. Everything goes through the render using the `saltos.render` object, and the translations of the arguments go through the `saltos.gettext.render` overloads. This section is the dictionary of everything that the rest of the system asks to the render, and it is the contract that another render must implement to replace the current one.
 
-The current render is the `saltos.bootstrap` object, all its code is in the web/js/bootstrap/ folder (bootstrap.js contains the core and it is loaded before the other files), and it defines `saltos.render` as an alias of `saltos.bootstrap`. To replace the render, another folder must provide another object with the same interface and define `saltos.render` as an alias of it.
+The default render is the `saltos.bootstrap` object, all its code is in the web/js/bootstrap/ folder (bootstrap.js contains the core and it is loaded before the other files), and it defines `saltos.render` as an alias of `saltos.bootstrap`. To replace the render, another folder must provide another object with the same interface and define `saltos.render` as an alias of it.
+
+The second render is the `saltos.material` object in the web/js/material/ folder (material.js is the core), the default render, used by the instances whose `index.html` links to `material.html`. It is based on the Material Design 3 guidelines of Google, and has its own CSS in web/css/material/: `themes.css` contains the color roles of each theme in light and dark mode, generated by `scripts/material_themes.mjs` with the material-color-utilities library (Apache-2.0, only used by the script) from the same seeds than the Bootstrap themes, `tokens.css` contains the typography, shape, elevation, state and motion tokens, and each component has its own file. The icons use a subset of Material Symbols (web/lib/symbols) and `icons.js` maps the Bootstrap Icons names used by the apps to them. The overlays use the native dialog element and the menus, tooltips and snackbars the Popover API (`native.js`). The Material render does not load Bootstrap: `reboot.css`, `structure.css`, `grid.css` and `utilities.css` contain its own base, grid and utilities, derived from Bootstrap (MIT) and keeping the same class names because they are the vocabulary of the layout translators, and `compat.css` defines the Bootstrap vars used by the third party libraries. Only the Bootstrap Icons font is kept as fallback for the icons without mapping. The color mode is the `data-md-mode` attribute, `data-bs-theme` is also set only for the dark stylesheets of tom-select, jstree and jspreadsheet.
+
++++Material render design and authorship+++
+
+The Material render follows the Material Design 3 guidelines published by Google. It is an independent implementation, not affiliated with Google, and the only Google asset it uses is the Material Symbols font (Apache-2.0).
+
+On top of the guidelines, some decisions are specific to SaltOS: the compact switch (40x24 instead of 52x32), the focus ring of the buttons also used by the toolbar fields, the leading icon of the snackbars, the same tint for all the rows of the lists and tables, the label above the editors and the spreadsheets, and the spreadsheets without frame.
+
+The render (web/js/material/, web/css/material/ and scripts/material_themes.mjs) was designed and implemented with the assistance of Claude Code (Anthropic), under the direction and review of the author of SaltOS, who made the design decisions.
 
 The complete list of widgets and their arguments is in the web documentation (web.pdf), generated from the code of the render.
 
@@ -1918,7 +1940,7 @@ Some data returned by the backend has a meaning that the render must paint:
 +++Constructors+++
 
 || Function | Usage |
-| `field(spec)` | Creates the widget defined by `spec.type` using the arguments of the spec |
+| `field(widget, spec)` | Creates the widget using the arguments of the spec |
 | `modal(args)` | Opens a modal, with a string: `close`, `isopen`, `body` and `title` return the action or the part of the open modal, and `onhide` or `onhidden` with a callback as second argument |
 | `offcanvas(args)` | Opens a panel, with a string: `close`, `isopen`, `body`, `title`, and `onhide` or `onhidden` with a callback as second argument |
 | `toast(args)` | Shows a notification |
@@ -2221,16 +2243,16 @@ This `Makefile` automates building, testing, documentation, and setup tasks in S
 SaltOS4 includes several `make` targets to manage the build process for both production and development environments. These targets automate the generation of optimized assets, cleanup of temporary files, and preparation of debug-friendly output.
 
 - `make web`: Builds and minifies production assets:
-  - Combines and compresses CSS/JS
+  - Combines and compresses CSS/JS of both renders (`web_render` target) and creates the `index.html` link when it does not exist
   - Uses `fixpath.php`, `md5sum.php`, `uglifyjs`, `minify`, `sha384.php`
   - Handles app-specific JS from `apps/*/js/*.js`
   - Generates the `proxy.js` script with source maps
   - Generates `web/apps/` with `makeapps.php`
 
-- `make devel`: Prepares a development environment with unminified assets using `debug.php`, and links `web/apps` to the full `apps/` directory.
+- `make devel`: Prepares a development environment with unminified assets of both renders using `debug.php` (`devel_render` target), and links `web/apps` to the full `apps/` directory.
 
 - `make clean`: Deletes generated files:
-  - Minified JS, CSS, maps, HTML, `proxy.js`, per-app compiled assets and `web/apps`
+  - Minified JS, CSS, maps, HTML, `proxy.js`, per-app compiled assets and `web/apps`, keeping the `index.html` link
 
 
 ++Documentation++

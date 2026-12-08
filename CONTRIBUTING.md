@@ -329,7 +329,7 @@ SaltOS4/
 │   │   ├── common/             # Shared functionality
 │   │   └── tester/             # Internal testing tools
 │   ├── web/                    # Frontend (PWA)
-│   │   ├── index.html          # Entry point
+│   │   ├── index.html          # Entry point (link to bootstrap.html or material.html)
 │   │   ├── js/                 # JavaScript core
 │   │   ├── lib/                # External JS libraries
 │   │   │   ├── bootstrap/
