@@ -15,7 +15,8 @@
 /**
  * Material tables
  *
- * The tables are painted over the surface with thin dividers and a light header, the hover
+ * The tables are painted over the surface with thin dividers and a light header, the cells use
+ * a step bigger than the type scale (15px) to keep them readable in the dense tables, the hover
  * raises the row with a shadow, and the active rows
  * (selected or checked) use the primary container.
  */
@@ -30,6 +31,7 @@
     margin-bottom: 0;
     color: var(--md-sys-color-on-surface);
     font: var(--md-sys-typescale-body-medium);
+    font-size: 15px;
 }
 
 .table.md-table > tbody > tr > td {
@@ -64,7 +66,7 @@
     padding-bottom: var(--md-space-3);
     background: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-on-surface-variant);
-    font: var(--md-sys-typescale-label-medium);
+    font: var(--md-sys-typescale-title-small);
     border-bottom: 1px solid var(--md-sys-color-outline-variant);
     vertical-align: middle;
 }

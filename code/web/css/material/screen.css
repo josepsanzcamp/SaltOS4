@@ -74,6 +74,7 @@
     padding: 2px var(--md-space-2);
     border-radius: var(--md-sys-shape-corner-large);
     font: var(--md-sys-typescale-label-medium);
+    font-size: 13px;
     white-space: normal;
 }
 
@@ -165,4 +166,16 @@
 #screen[data-surface] :is(#one, #two, #three) .list-group.md-list {
     border-color: transparent;
     background: transparent;
+}
+
+/* The texts of the group cards of the dashboard are a step bigger than the type scale */
+
+.md-dashboard-cell .alert.md-alert h4 {
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.md-dashboard-cell .alert.md-alert p {
+    font-size: 15px;
+    line-height: 22px;
 }

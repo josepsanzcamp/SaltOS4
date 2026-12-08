@@ -121,16 +121,21 @@
 
 /* Labels: over the border for the inputs, selects and textareas, above for the other widgets */
 
+/* The labels use 14px instead of the body-small of the type scale (12px) to keep them readable,
+   the padding of the container keeps the label centered over the border */
+
 .form-label {
     display: block;
     margin: 0 0 var(--md-space-1) var(--md-space-1);
     font: var(--md-sys-typescale-body-small);
+    font-size: 14px;
+    line-height: 20px;
     color: var(--md-sys-color-on-surface-variant);
 }
 
 div:has(> .form-label + .md-field-box) {
     position: relative;
-    padding-top: 8px;
+    padding-top: 10px;
 }
 
 div:has(> .form-label + .md-field-box) > .form-label {
