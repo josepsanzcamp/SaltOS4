@@ -52,7 +52,7 @@
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
             <row auto="true" type="form" col_size="xs:12">
-                <table id="list" nodata="Data not found" checkbox="true" dropdown="false" >
+                <table id="list" onorder="order" arg="order" nodata="Data not found" checkbox="true" dropdown="false" >
                     <header>
                         <user label="User" ifeval="__user_is_admin(get_data('route/app'))" order="true"/>
                         <email_name label="Name" order="true"/>

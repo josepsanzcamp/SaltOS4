@@ -1878,7 +1878,7 @@ The complete list of widgets and their arguments is in the web documentation (we
 | `shadow` | (void) for the default shadow, `none` |
 | `rounded` | (void) for the default corners of each widget, `pill`, `top` |
 | `class`, `style` | Not allowed, an error is thrown if they are found |
-| `onclick`, `onchange`, `onenter`, `onload`, `onselection` | Functions, a void string means no event, the render never evaluates code |
+| `onclick`, `onchange`, `onenter`, `onload`, `onselection`, `onorder` | Functions, a void string means no event, the render never evaluates code, the table calls `onorder` with the new order (`field ASC` or `field DESC`) |
 
 The layout attributes `type`, `size`, `row_type`, `col_size` and `col_type` are explained in the previous section.
 

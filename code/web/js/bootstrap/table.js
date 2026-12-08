@@ -40,6 +40,8 @@
  * @color    => the color of the widget (primary, secondary, success, danger, warning, info, none)
  * @nodata   => text used when no data is found
  * @actions  => each row of the data can contain an array with the actions of each row
+ * @onorder  => the callback executed when the user clicks the order buttons of the header, it
+ *              receives the new order (field ASC or field DESC)
  *
  * Each action can contain:
  *
@@ -76,7 +78,7 @@
  */
 saltos.bootstrap.__field.table = field => {
     saltos.core.check_params(field, ['type', 'id', 'checkbox', 'dropdown',
-                                     'color', 'nodata', 'shadow', 'rounded']);
+                                     'color', 'nodata', 'shadow', 'rounded', 'onorder']);
     saltos.core.check_params(field, ['header', 'data', 'footer', 'actions'], []);
     saltos.core.check_params(field, ['first_action'], true);
     if (field.checkbox !== '') {
@@ -182,20 +184,14 @@ saltos.bootstrap.__field.table = field => {
                     });
                     const buttons = th.querySelectorAll('button');
                     buttons[0].addEventListener('click', () => {
-                        const order = document.getElementById('order');
-                        if (!order) {
-                            return;
+                        if (typeof field.onorder === 'function') {
+                            field.onorder(`${key} ASC`);
                         }
-                        order.value = `${key} ASC`;
-                        order.dispatchEvent(new Event('change'));
                     });
                     buttons[1].addEventListener('click', () => {
-                        const order = document.getElementById('order');
-                        if (!order) {
-                            return;
+                        if (typeof field.onorder === 'function') {
+                            field.onorder(`${key} DESC`);
                         }
-                        order.value = `${key} DESC`;
-                        order.dispatchEvent(new Event('change'));
                     });
                 }
                 if ('width' in val) {

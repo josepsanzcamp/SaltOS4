@@ -48,7 +48,7 @@
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
             <row auto="true" type="form" col_size="12">
-                <table id="list" nodata="There are no files logs available" dropdown="false">
+                <table id="list" onorder="order" arg="order" nodata="There are no files logs available" dropdown="false">
                     <header>
                         <name label="Name" order="true"/>
                         <type label="Type" order="true"/>

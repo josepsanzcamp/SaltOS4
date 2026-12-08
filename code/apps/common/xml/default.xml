@@ -55,7 +55,7 @@
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
             <row auto="true" type="form" col_size="12">
-                <table id="list" nodata="Data not found" dropdown="TODO">
+                <table id="list" onorder="order" arg="order" nodata="Data not found" dropdown="TODO">
                     <checkbox require="apps/common/php/pdf.php" eval="true">exists_pdf_file(get_data('route/app'))</checkbox>
                     <header>TODO</header>
                     <actions>
