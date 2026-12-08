@@ -22,6 +22,7 @@ jsuites|https://data.jsdelivr.com/v1/packages/npm/jsuites/resolved|version|InZlc
 md5|https://github.com/emn178/js-md5/tags.atom|<title>|PHRpdGxlPnYwLjExLjA8L3RpdGxlPg==
 pdfjs|https://github.com/mozilla/pdf.js/tags.atom|<title>|PHRpdGxlPnY2LjUuNDM4PC90aXRsZT4=
 sourcemap|https://github.com/novocaine/sourcemapped-stacktrace/commits/master.atom|<updated>|PHVwZGF0ZWQ+MjAxOS0wOS0wMVQwODowNTo1Mlo8L3VwZGF0ZWQ+
+symbols|https://github.com/google/material-design-icons/commits/master/variablefont.atom|<updated>|PHVwZGF0ZWQ+MjAyNi0xMC0yM1QwMjoxODo0M1o8L3VwZGF0ZWQ+
 tomselect|https://github.com/orchidjs/tom-select/tags.atom|<title>|PHRpdGxlPjIuNy4wPC90aXRsZT4=
 topbar|https://github.com/buunguyen/topbar/commits/master.atom|<updated>|PHVwZGF0ZWQ+MjAyNi0wMi0yM1QwNToxMjoyOFo8L3VwZGF0ZWQ+
 vkbeautify|https://github.com/vkiryukhin/vkBeautify/commits/master.atom|<updated>|PHVwZGF0ZWQ+MjAxOC0wNi0yOFQwNTowMjoyNlo8L3VwZGF0ZWQ+
