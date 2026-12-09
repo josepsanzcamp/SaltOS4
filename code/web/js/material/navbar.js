@@ -58,6 +58,7 @@ saltos.material.navbar = args => {
             <header class="md-topbar">
                 <div class="md-topbar-brand"></div>
                 <h1 class="md-topbar-title"></h1>
+                <div class="md-topbar-extra"></div>
                 <div class="md-topbar-actions"></div>
             </header>
             <nav class="md-drawer" aria-label="Navigation"></nav>
@@ -413,5 +414,23 @@ saltos.material.navbar_title = title => {
         return false;
     }
     navbar.querySelector('.md-topbar-title').innerHTML = title;
+    return true;
+};
+
+/**
+ * Navbar extra
+ *
+ * This function sets the extra contents of the screen in the top bar, placed between the title
+ * and the actions, the new contents replace the previous ones and the screen clear removes them,
+ * returns false if the navbar is not found.
+ *
+ * @obj => the element used as extra contents, null to remove the current contents
+ */
+saltos.material.navbar_extra = obj => {
+    const navbar = document.getElementById('navbar');
+    if (!navbar) {
+        return false;
+    }
+    navbar.querySelector('.md-topbar-extra').replaceChildren(...(obj ? [obj] : []));
     return true;
 };

@@ -30,23 +30,14 @@
         <style>
             <file eval="true">file_with_hash('apps/dashboard/lib/gridstack/gridstack.min.css')</file>
             <inline>
-                .widget-drag-handle {
-                    position: absolute;
-                    top: 1px;
-                    right: 8px;
-                    z-index: 1000;
+                .grid-stack:not(.grid-stack-static) .grid-stack-item-content {
                     cursor: grab;
-                    padding: 2px;
-                    transition: opacity .2s;
-                    color: #666;
-                    text-shadow:
-                        0.5px 0 0 #666,
-                        0 0.5px 0 #666,
-                        0.5px 0.5px 0 #666;
-                    opacity: 0;
                 }
-                .grid-stack-item:hover .widget-drag-handle {
-                    opacity: 1;
+                .grid-stack-item.ui-draggable-dragging .grid-stack-item-content {
+                    cursor: grabbing;
+                }
+                .grid-stack:not(.grid-stack-static) .grid-stack-item-content > * {
+                    pointer-events: none;
                 }
                 .grid-stack {
                     margin: -6px -8px;
