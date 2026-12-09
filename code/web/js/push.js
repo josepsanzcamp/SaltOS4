@@ -134,6 +134,7 @@ window.addEventListener('online', event => {
 saltos.favicon = {
     executing: false,
     count: 0,
+    href: '',
 };
 
 /**
@@ -147,6 +148,7 @@ saltos.favicon = {
 saltos.favicon.fn = bool => {
     if (bool && !saltos.favicon.executing) {
         const icons = ['img/logo_revers.svg', 'img/logo_black.svg'];
+        saltos.favicon.href = document.querySelector('link[rel=icon]').href;
         saltos.favicon.interval = setInterval(() => {
             document.querySelector('link[rel=icon]').href = icons[saltos.favicon.count];
             saltos.favicon.count = (saltos.favicon.count + 1) % icons.length;
@@ -155,7 +157,7 @@ saltos.favicon.fn = bool => {
     }
     if (!bool && saltos.favicon.executing) {
         clearInterval(saltos.favicon.interval);
-        document.querySelector('link[rel=icon]').href = 'img/logo_red.svg';
+        document.querySelector('link[rel=icon]').href = saltos.favicon.href;
         saltos.favicon.count = 0;
         saltos.favicon.executing = false;
     }
