@@ -2335,6 +2335,13 @@ Testing is divided into static analysis and unit testing.
   Runs the Jest suites in three batches: core modules (`part=1`), apps and
   widgets (`part=2`), and screenshots (`part=3`).
 
+- `make ujest file=diagrams`:
+  Measures the screens of the apps with the Material render and writes in
+  `ujest/diagrams/` a `.json` with the structure of each screen (it only changes
+  when the screen changes) and a `.svg` diagram used by the helps of the apps
+  (it also changes when the styles change), `name=invoices` regenerates the
+  diagrams of one app (`name` filters the tests by name in any `make ujest`).
+
 
 ++Environment Checks++
 
@@ -2554,7 +2561,7 @@ This section describes the purpose of each file in the `scripts/` directory, gro
 - `sha384.php`: Calculates SHA-384 hashes for files to be used in Subresource Integrity (SRI) attributes in generated HTML.
 - `maket2t.php`: Scans a source directory and extracts `/** ... */` documentation comments from each file to generate a `.t2t` documentation file.
 - `makehtml.php`: Converts a `.t2t` documentation file into an HTML file using `txt2tags`.
-- `makepdf.php`: Converts a `.t2t` documentation file into a `.pdf` using LaTeX.
+- `makepdf.php`: Converts a `.t2t` documentation file into a `.pdf` using LaTeX, the `.svg` diagrams are converted to vectorial `.pdf` files using `rsvg-convert`.
 - `imagest2t.php`: Processes image resources for inclusion in `.t2t` documentation outputs.
 - `updatet2t.php`: Updates the version and date lines of a `.t2t` documentation file (used, for example, in `devel.t2t`).
 - `makelocale.php`: Generates the per-app help PDFs from `apps/<app>/locale/<lang>/*.t2t`, only for the sources newer than their PDF.

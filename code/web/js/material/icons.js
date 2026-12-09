@@ -223,18 +223,21 @@ saltos.material.__symbols = {
  * paint its own icons, as the arrows of the menus or the close buttons
  *
  * @symbol => the name of the Material Symbol
+ * @name   => the name of the icon of the icons vocabulary, stored in the data-icon attribute
  */
-saltos.material.__symbol_html = symbol => {
+saltos.material.__symbol_html = (symbol, name = '') => {
     if (!(symbol in saltos.material.__symbols)) {
         throw new Error(`Symbol ${symbol} not found`);
     }
-    return `<span class="md-icon" aria-hidden="true">${saltos.material.__symbols[symbol]}</span>`;
+    const data = name !== '' ? ` data-icon="${name}"` : '';
+    return `<span class="md-icon" aria-hidden="true"${data}>${saltos.material.__symbols[symbol]}</span>`;
 };
 
 /**
  * Icon html
  *
- * This function returns the html code of an icon of the icons vocabulary
+ * This function returns the html code of an icon of the icons vocabulary, the element contains
+ * the name of the icon in the data-icon attribute, used by the diagrams of the screens
  *
  * @name => the name of the icon
  */
@@ -242,7 +245,7 @@ saltos.material.__icon_html = name => {
     if (!(name in saltos.material.__icons)) {
         throw new Error(`Icon ${name} not found`);
     }
-    return saltos.material.__symbol_html(saltos.material.__icons[name]);
+    return saltos.material.__symbol_html(saltos.material.__icons[name], name);
 };
 
 /**

@@ -97,7 +97,8 @@ saltos.bootstrap.__icons = {
 /**
  * Icon html
  *
- * This function returns the html code of an icon of the icons vocabulary
+ * This function returns the html code of an icon of the icons vocabulary, the element contains
+ * the name of the icon in the data-icon attribute, used by the diagrams of the screens
  *
  * @name => the name of the icon
  */
@@ -105,7 +106,7 @@ saltos.bootstrap.__icon_html = name => {
     if (!(name in saltos.bootstrap.__icons)) {
         throw new Error(`Icon ${name} not found`);
     }
-    return `<i class="bi bi-${saltos.bootstrap.__icons[name]}"></i>`;
+    return `<i class="bi bi-${saltos.bootstrap.__icons[name]}" data-icon="${name}"></i>`;
 };
 
 /**
