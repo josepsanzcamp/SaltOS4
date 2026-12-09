@@ -1,0 +1,26 @@
+[
+ {
+  "type": "title",
+  "text": "meeting_optimized_bifurcated_capability.pdf"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Download",
+  "icon": "save"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

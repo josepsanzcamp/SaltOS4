@@ -11,7 +11,7 @@ Este módulo permite a los administradores monitorizar el flujo de notificacione
 
 ==Vista de lista==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-pushlog-list-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/pushlog-list-es_es.svg]
 
 Los siguientes campos se muestran en la vista de lista:
 
@@ -24,7 +24,7 @@ Los siguientes campos se muestran en la vista de lista:
 
 Esta vista muestra los detalles completos de una única notificación push.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-pushlog-view-1-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/pushlog-view-1-es_es.svg]
 
 Incluye:
 

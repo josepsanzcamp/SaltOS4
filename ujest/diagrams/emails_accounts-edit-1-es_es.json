@@ -1,0 +1,271 @@
+[
+ {
+  "type": "title",
+  "text": "Configuración principal"
+ },
+ {
+  "type": "label",
+  "text": "Usuario*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Nombre*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Correo*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Firma"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "title",
+  "text": "Configuración del servidor entrante"
+ },
+ {
+  "type": "label",
+  "text": "Servidor"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Puerto"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Extra"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Inseguro"
+ },
+ {
+  "type": "label",
+  "text": "Usuario"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Contraseña"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "label",
+  "text": "Protocolo"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Copia en Enviados"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Eliminar"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Días"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Probar",
+  "icon": "plug"
+ },
+ {
+  "type": "title",
+  "text": "Configuración del servidor saliente"
+ },
+ {
+  "type": "label",
+  "text": "Servidor"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Puerto"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Extra"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Inseguro"
+ },
+ {
+  "type": "label",
+  "text": "Usuario"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Contraseña"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "button",
+  "text": "Probar",
+  "icon": "plug"
+ },
+ {
+  "type": "title",
+  "text": "Configuración adicional"
+ },
+ {
+  "type": "label",
+  "text": "Vaciar papelera"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Días"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Vaciar spam"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Días"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Desactivado"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Privado"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Por defecto"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Añadirme en CC"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Confirmación de lectura"
+ },
+ {
+  "type": "label",
+  "text": "Nuevos archivos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nueva nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Guardar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancelar",
+  "icon": "close"
+ }
+]

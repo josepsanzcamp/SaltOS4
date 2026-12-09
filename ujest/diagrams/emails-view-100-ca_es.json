@@ -1,0 +1,136 @@
+[
+ {
+  "type": "label",
+  "text": "De"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Per"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Data i hora"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "UIDL"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Prioritat"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Sensibilitat"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Nou"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Respondre"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Reenviar"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Pendent"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Sol·licitar confirmació de recepció"
+ },
+ {
+  "type": "label",
+  "text": "Assumpte"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Missatge"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Font",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "PDF",
+  "icon": "pdf"
+ },
+ {
+  "type": "button",
+  "text": "Marcar",
+  "icon": "bookmark"
+ },
+ {
+  "type": "button",
+  "text": "Respondre",
+  "icon": "reply"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "button",
+  "text": "Moure",
+  "icon": "folder-move"
+ },
+ {
+  "type": "button",
+  "text": "Esborrar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

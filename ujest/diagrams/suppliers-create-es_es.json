@@ -1,0 +1,118 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Activo"
+ },
+ {
+  "type": "label",
+  "text": "Nombre*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "CIF"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Dirección"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ciudad"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Provincia / Estado"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Código postal"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "País"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Correo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Teléfono"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Sitio web"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notas"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipo"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Nuevos archivos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nueva nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancelar",
+  "icon": "close"
+ }
+]

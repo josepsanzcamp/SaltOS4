@@ -1,0 +1,49 @@
+[
+ {
+  "type": "label",
+  "text": "Comanda"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "label",
+  "text": "PID"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora inici"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Aturar"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "STDOUT"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "label",
+  "text": "STDERR"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

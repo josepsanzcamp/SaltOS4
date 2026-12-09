@@ -1,0 +1,10 @@
+[
+ {
+  "type": "list"
+ },
+ {
+  "type": "button",
+  "text": "Ver más correos",
+  "icon": "plus"
+ }
+]

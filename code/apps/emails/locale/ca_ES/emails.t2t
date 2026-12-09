@@ -15,7 +15,7 @@ està estretament integrada amb el mòdul de Comptes de correu electrònic i és
 
 ==Vista de llista==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-list-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-list-ca_es.svg]
 
 La vista de llista mostra els correus entrants com a botons o targetes clicables.
 Cada entrada mostra habitualment:
@@ -35,7 +35,7 @@ El llistat també inclou aquests botons:
 
 El botó de filtre obre el formulari de cerca:
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-list-panel-filter-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-list-panel-filter-ca_es.svg]
 
 El formulari de cerca inclou:
 
@@ -53,7 +53,7 @@ El formulari de cerca inclou:
 
 El botó de carpetes obre un panell amb l'arbre de carpetes, amb els comptes i les seves carpetes. En seleccionar un compte es mostren tots els seus correus excepte els de la paperera i el correu brossa, i en seleccionar una carpeta només es mostren els seus correus.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-list-panel-folders-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-list-panel-folders-ca_es.svg]
 
 El botó Tots mostra els correus de tots els comptes junts a la mateixa llista, excepte els de la paperera i el correu brossa, mantenint els altres filtres del formulari de cerca. El menú Opcions permet crear, reanomenar, moure i esborrar carpetes i, als comptes IMAP, triar les carpetes del servidor que se sincronitzen (Carpetes del servidor), i el menú Buidar elimina definitivament els correus de la paperera o del correu brossa. Les carpetes especials (Safata d'entrada, Enviats, Paperera i Correu brossa) no es poden modificar.
 
@@ -63,7 +63,7 @@ Les carpetes dels comptes POP3 només existeixen a SaltOS. Les carpetes dels com
 
 Aquesta vista mostra el contingut complet del correu, incloent metadades de la capçalera i adjunts.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-view-100-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-view-100-ca_es.svg]
 
 La informació mostrada inclou:
 
@@ -91,7 +91,7 @@ La informació mostrada inclou:
 
 Els usuaris poden respondre un missatge existent o redactar-ne un de nou mitjançant un formulari simplificat.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-create-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-create-ca_es.svg]
 
 El formulari inclou:
 
@@ -115,7 +115,7 @@ En esborrar un correu es mou a la paperera del seu compte, i en esborrar un corr
 
 ==Generació de PDF==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-view-viewpdf-100-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-view-viewpdf-100-ca_es.svg]
 
 Des de la vista individual d’un registre (view), l’usuari pot generar i descarregar un PDF amb totes les dades rellevants d’aquest registre.
 

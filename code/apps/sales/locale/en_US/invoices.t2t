@@ -13,7 +13,7 @@ It also provides traceability for due dates, payment dates, and links to related
 
 ==List view==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-list-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/invoices-list-en_us.svg]
 
 The following fields are displayed in the list view:
 
@@ -34,15 +34,15 @@ This view is used for creating, editing or viewing an invoice.
 
 In **create** mode, the form is empty and allows the user to generate a new invoice, including pro forma invoices.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-create-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/invoices-create-en_us.svg]
 
 In **view** mode, it shows a finalized invoice in read-only mode.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-view-100-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/invoices-view-100-en_us.svg]
 
 In **edit** mode, it allows modifying a draft invoice or correcting information before finalization.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-edit-100-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/invoices-edit-100-en_us.svg]
 
 The form includes the following fields:
 
@@ -84,7 +84,7 @@ Once an invoice is finalized and/or linked to a payment, deletion is restricted.
 
 ==PDF generation==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-view-viewpdf-100-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/invoices-view-viewpdf-100-en_us.svg]
 
 From the individual view of a record (view), the user can generate and download a PDF containing all relevant data of that entry.
 

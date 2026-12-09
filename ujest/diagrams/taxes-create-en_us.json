@@ -1,0 +1,69 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Active"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Default"
+ },
+ {
+  "type": "label",
+  "text": "Name*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Type"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Value"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Description"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New files"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New note"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Create",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel",
+  "icon": "close"
+ }
+]

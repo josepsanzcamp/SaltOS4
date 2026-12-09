@@ -12,7 +12,7 @@ Examples of departments include "Sales", "IT", "HR", or "Logistics".
 
 ==List view==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-hr-departments-list-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/departments-list-en_us.svg]
 
 The following fields are displayed in the list view:
 
@@ -28,15 +28,15 @@ This view is used to create, view or edit departments.
 
 In **create** mode, a new tax rule can be defined.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-hr-departments-create-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/departments-create-en_us.svg]
 
 In **view** mode, tax details are visible but not editable.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-hr-departments-view-100-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/departments-view-100-en_us.svg]
 
 In **edit** mode, existing values can be updated.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-hr-departments-edit-100-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/departments-edit-100-en_us.svg]
 
 The form includes the following fields:
 

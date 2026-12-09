@@ -1,0 +1,26 @@
+[
+ {
+  "type": "title",
+  "text": "workorder_100.pdf"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Download",
+  "icon": "save"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

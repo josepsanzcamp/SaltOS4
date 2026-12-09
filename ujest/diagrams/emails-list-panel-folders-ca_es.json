@@ -1,0 +1,28 @@
+[
+ {
+  "type": "title",
+  "text": "Carpetes"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "tree"
+ },
+ {
+  "type": "button",
+  "text": "Tots",
+  "icon": "collection"
+ },
+ {
+  "type": "button",
+  "text": "Opcions",
+  "icon": "folder"
+ },
+ {
+  "type": "button",
+  "text": "Buidar",
+  "icon": "trash"
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Active"
+ },
+ {
+  "type": "label",
+  "text": "Name*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Code*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Parent"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Notes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Information",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "Edit",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Delete",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

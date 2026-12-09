@@ -1,0 +1,97 @@
+[
+ {
+  "type": "label",
+  "text": "Título*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ubicación"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora de inicio*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora de finalización"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Cliente relacionado"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Participantes*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Agenda*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Temas aprobados"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Temas rechazados"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Temas pendientes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nuevos archivos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nueva nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancelar",
+  "icon": "close"
+ }
+]

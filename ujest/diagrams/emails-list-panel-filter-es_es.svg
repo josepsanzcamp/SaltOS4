@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1096" width="1920" height="1096">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="918" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="1125" y="80" width="111" height="40" rx="20" class="button"/>
+<rect x="1240" y="80" width="116" height="40" rx="20" class="button"/>
+<rect x="1360" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1472" y="80" width="157" height="40" rx="20" class="button"/>
+<rect x="1633" y="80" width="107" height="40" rx="20" class="button"/>
+<rect x="1744" y="80" width="120" height="40" rx="20" class="button"/>
+<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
+<rect x="976" y="136" width="940" height="944" rx="12" class="zone"/>
+</g>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="934" y="105" font-size="14" fill="#dddddd">Buscar</text>
+<text x="1181" y="105" font-size="14" fill="#adadad" text-anchor="middle">Buscar</text>
+<text x="1298" y="105" font-size="14" fill="#adadad" text-anchor="middle">Limpiar</text>
+<text x="1414" y="105" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
+<text x="1551" y="105" font-size="14" fill="#adadad" text-anchor="middle">Enviar/Recibir</text>
+<text x="1687" y="105" font-size="14" fill="#adadad" text-anchor="middle">Mover</text>
+<text x="1804" y="105" font-size="14" fill="#adadad" text-anchor="middle">Eliminar</text>
+<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<rect x="0" y="0" width="1920" height="1080" class="backdrop"/>
+<rect x="0" y="0" width="420" height="1080" rx="12" class="focus"/>
+<rect x="364" y="24" width="40" height="40" rx="20" class="button"/>
+<rect x="24" y="90" width="372" height="48" rx="6" class="field"/>
+<rect x="24" y="164" width="372" height="48" rx="6" class="field"/>
+<path d="M371 185.5 L376 190.5 L381 185.5" class="chevron"/>
+<rect x="24" y="238" width="178" height="48" rx="6" class="field"/>
+<path d="M177 259.5 L182 264.5 L187 259.5" class="chevron"/>
+<rect x="218" y="238" width="178" height="48" rx="6" class="field"/>
+<path d="M371 259.5 L376 264.5 L381 259.5" class="chevron"/>
+<rect x="24" y="312" width="178" height="50" rx="6" class="field"/>
+<rect x="218" y="312" width="178" height="50" rx="6" class="field"/>
+<rect x="24" y="390" width="40" height="24" rx="12" class="field"/>
+<rect x="218" y="390" width="40" height="24" rx="12" class="field"/>
+<rect x="24" y="456" width="40" height="24" rx="12" class="field"/>
+<rect x="218" y="456" width="40" height="24" rx="12" class="field"/>
+<rect x="90" y="510" width="99" height="40" rx="20" class="button"/>
+<rect x="193" y="510" width="104" height="40" rx="20" class="button"/>
+<rect x="301" y="510" width="95" height="40" rx="20" class="button"/>
+<rect x="56" y="616" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="80" y="619" width="90" height="8" rx="4" class="stripe"/>
+<rect x="24" y="665" width="372" height="48" rx="6" class="field"/>
+<path d="M371 686.5 L376 691.5 L381 686.5" class="chevron"/>
+<rect x="62" y="729" width="98" height="40" rx="20" class="button"/>
+<rect x="164" y="729" width="119" height="40" rx="20" class="button"/>
+<rect x="288" y="729" width="108" height="40" rx="20" class="button"/>
+<rect x="24" y="795" width="372" height="48" rx="6" class="field"/>
+<rect x="176" y="859" width="90" height="40" rx="20" class="button"/>
+<rect x="270" y="859" width="126" height="40" rx="20" class="button"/>
+<text x="24" y="50" font-size="22" fill="#222222">Formulario de búsqueda</text>
+<text x="384" y="48" font-size="11" fill="#666666" text-anchor="middle">close</text>
+<text x="36" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Buscar</text>
+<text x="36" y="169" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Cuentas de correo</text>
+<text x="36" y="243" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Buscar en los campos</text>
+<text x="230" y="243" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Fechas típicas</text>
+<text x="36" y="317" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Fecha de inicio</text>
+<text x="230" y="317" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Hasta la fecha</text>
+<text x="76" y="408" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Solo nuevos</text>
+<text x="270" y="408" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Solo pendientes</text>
+<text x="76" y="474" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Con adjuntos</text>
+<text x="270" y="474" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sin adjuntos</text>
+<text x="140" y="535" font-size="14" fill="#333333" text-anchor="middle">Buscar</text>
+<text x="245" y="535" font-size="14" fill="#333333" text-anchor="middle">Limpiar</text>
+<text x="349" y="535" font-size="14" fill="#333333" text-anchor="middle">Cerrar</text>
+<text x="28" y="598" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Filtros guardados</text>
+<text x="36" y="670" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Gestión de filtros</text>
+<text x="111" y="754" font-size="14" fill="#333333" text-anchor="middle">Cargar</text>
+<text x="224" y="754" font-size="14" fill="#333333" text-anchor="middle">Actualizar</text>
+<text x="342" y="754" font-size="14" fill="#333333" text-anchor="middle">Eliminar</text>
+<text x="36" y="800" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nombre del nuevo filtro</text>
+<text x="221" y="884" font-size="14" fill="#333333" text-anchor="middle">Crear</text>
+<text x="333" y="884" font-size="14" fill="#333333" text-anchor="middle">Renombrar</text>
+</svg>

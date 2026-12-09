@@ -1,0 +1,69 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Activo"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Por defecto"
+ },
+ {
+  "type": "label",
+  "text": "Nombre*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipo"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Valor"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Descripción"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nuevos archivos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nueva nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Guardar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancelar",
+  "icon": "close"
+ }
+]

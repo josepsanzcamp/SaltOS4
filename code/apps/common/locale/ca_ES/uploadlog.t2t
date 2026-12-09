@@ -10,7 +10,7 @@ Ajuda a traçar l'origen, l'usuari i el context de cada pujada, i és útil per 
 
 ==Vista de llista==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-uploadlog-list-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/uploadlog-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -24,7 +24,7 @@ Els següents camps es mostren a la vista de llista:
 
 Aquesta vista mostra els detalls complets d'una entrada del registre de pujada.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-uploadlog-view-1-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/uploadlog-view-1-ca_es.svg]
 
 Inclou:
 

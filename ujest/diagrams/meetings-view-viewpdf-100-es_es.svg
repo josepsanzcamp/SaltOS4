@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1144" width="1920" height="1144">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="zone"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="1110" y="64" width="806" height="1016" rx="12" class="zone"/>
+<rect x="1651" y="170" width="243" height="48" rx="6" class="field"/>
+<path d="M1869 191.5 L1874 196.5 L1879 191.5" class="chevron"/>
+<rect x="1530" y="1022" width="128" height="40" rx="20" class="button"/>
+<rect x="1662" y="1022" width="120" height="40" rx="20" class="button"/>
+<rect x="1787" y="1022" width="107" height="40" rx="20" class="button"/>
+</g>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<text x="346" y="110" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="1533" y="101" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Ubicación</text>
+<text x="1663" y="175" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Cliente relacionado</text>
+<text x="1594" y="1047" font-size="14" fill="#adadad" text-anchor="middle">Modificar</text>
+<text x="1722" y="1047" font-size="14" fill="#adadad" text-anchor="middle">Eliminar</text>
+<text x="1841" y="1047" font-size="14" fill="#adadad" text-anchor="middle">Cerrar</text>
+<rect x="0" y="0" width="1920" height="1080" class="backdrop"/>
+<rect x="390" y="16" width="1140" height="1112" rx="12" class="focus"/>
+<rect x="1474" y="40" width="40" height="40" rx="20" class="button"/>
+<rect x="1470" y="102" width="36" height="20" rx="10" class="field"/>
+<rect x="414" y="120" width="1092" height="944" rx="4" class="field"/>
+<rect x="438" y="144" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="166" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="188" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="210" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="232" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="254" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="290" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="312" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="334" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="356" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="378" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="400" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="436" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="458" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="480" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="502" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="524" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="546" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="582" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="604" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="626" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="648" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="670" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="692" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="728" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="750" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="772" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="794" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="816" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="838" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="874" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="896" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="918" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="940" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="962" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="984" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="1020" width="887" height="8" rx="4" class="stripe"/>
+<rect x="1262" y="1072" width="132" height="40" rx="20" class="button"/>
+<rect x="1399" y="1072" width="107" height="40" rx="20" class="button"/>
+<text x="414" y="67" font-size="22" fill="#222222">reunion_optimized_bifurcated_capability.pdf</text>
+<text x="1494" y="64" font-size="11" fill="#666666" text-anchor="middle">close</text>
+<text x="1328" y="1097" font-size="14" fill="#333333" text-anchor="middle">Descargar</text>
+<text x="1453" y="1097" font-size="14" fill="#333333" text-anchor="middle">Cerrar</text>
+</svg>

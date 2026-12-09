@@ -11,7 +11,7 @@ Este módulo es esencial para la detección de errores y para verificar que las 
 
 ==Vista de lista==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-cronlog-list-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/cronlog-list-es_es.svg]
 
 Los siguientes campos se muestran en la vista de lista:
 
@@ -25,7 +25,7 @@ Los siguientes campos se muestran en la vista de lista:
 
 Esta vista muestra el resultado completo de una ejecución de tarea cron individual.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-cronlog-view-1-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/cronlog-view-1-es_es.svg]
 
 Incluye:
 

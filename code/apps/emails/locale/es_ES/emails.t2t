@@ -15,7 +15,7 @@ está estrechamente integrada con el módulo de Cuentas de correo electrónico y
 
 ==Vista de lista==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-list-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-list-es_es.svg]
 
 La vista de lista muestra los correos entrantes como botones o tarjetas clicables.
 Cada entrada muestra normalmente:
@@ -35,7 +35,7 @@ El listado también incluye estos botones:
 
 El botón de filtro abre el formulario de búsqueda:
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-list-panel-filter-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-list-panel-filter-es_es.svg]
 
 El formulario de búsqueda incluye:
 
@@ -53,7 +53,7 @@ El formulario de búsqueda incluye:
 
 El botón de carpetas abre un panel con el árbol de carpetas, con las cuentas y sus carpetas. Al seleccionar una cuenta se muestran todos sus correos excepto los de la papelera y el correo no deseado, y al seleccionar una carpeta solo se muestran sus correos.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-list-panel-folders-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-list-panel-folders-es_es.svg]
 
 El botón Todos muestra los correos de todas las cuentas juntos en la misma lista, excepto los de la papelera y el correo no deseado, manteniendo los demás filtros del formulario de búsqueda. El menú Opciones permite crear, renombrar, mover y borrar carpetas y, en las cuentas IMAP, elegir las carpetas del servidor que se sincronizan (Carpetas del servidor), y el menú Vaciar elimina definitivamente los correos de la papelera o del correo no deseado. Las carpetas especiales (Bandeja de entrada, Enviados, Papelera y Correo no deseado) no se pueden modificar.
 
@@ -63,7 +63,7 @@ Las carpetas de las cuentas POP3 solo existen en SaltOS. Las carpetas de las cue
 
 Esta vista muestra el contenido completo del mensaje, incluyendo metadatos y archivos adjuntos.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-view-100-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-view-100-es_es.svg]
 
 La información mostrada incluye:
 
@@ -91,7 +91,7 @@ La información mostrada incluye:
 
 Los usuarios pueden responder a un mensaje existente o redactar uno nuevo desde un formulario simplificado.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-create-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-create-es_es.svg]
 
 El formulario de respuesta o redacción incluye:
 
@@ -115,7 +115,7 @@ Al eliminar un correo se mueve a la papelera de su cuenta, y al eliminar un corr
 
 ==Generación de PDF==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-emails-emails-view-viewpdf-100-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/emails-view-viewpdf-100-es_es.svg]
 
 Desde la vista individual de un registro (view), el usuario puede generar y descargar un PDF con todos los datos relevantes de ese registro.
 

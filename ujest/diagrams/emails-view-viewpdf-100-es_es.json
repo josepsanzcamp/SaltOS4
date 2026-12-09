@@ -1,0 +1,26 @@
+[
+ {
+  "type": "title",
+  "text": "correo_100_catching_up.pdf"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Descargar",
+  "icon": "save"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

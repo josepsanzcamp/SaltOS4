@@ -1,0 +1,98 @@
+[
+ {
+  "type": "label",
+  "text": "Title*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Location"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Start Time*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "End Time"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Related Customer"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Participants*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Agenda*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Topics Approved"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Topics Rejected"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Topics Pending"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Information",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "PDF",
+  "icon": "pdf"
+ },
+ {
+  "type": "button",
+  "text": "Edit",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Delete",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

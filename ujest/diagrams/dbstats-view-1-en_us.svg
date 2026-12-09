@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1096" width="1920" height="1096">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="zone"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="662" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="869" y="86" width="112" height="40" rx="20" class="button"/>
+<rect x="984" y="86" width="104" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="140" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="339" y="215" width="40" height="8" rx="4" class="stripe"/>
+<rect x="666" y="215" width="63" height="8" rx="4" class="stripe"/>
+<rect x="754" y="215" width="64" height="8" rx="4" class="stripe"/>
+<rect x="845" y="215" width="51" height="8" rx="4" class="stripe"/>
+<rect x="930" y="215" width="88" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="247" x2="1087" y2="247" class="grid"/>
+<rect x="952" y="300" width="136" height="40" rx="20" class="button"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">List - DB stats</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Dashboard</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Customers</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Leads</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Meetings</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Quotes</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Customer Types</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Lead Status</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Quote Status</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Invoices</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Products</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Workorders</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Invoice Status</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Payment methods</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Product Categories</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Product Types</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Taxes</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Purchase</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Suppliers</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Purchase Status</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Supplier Types</text>
+<text x="346" y="110" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="678" y="111" font-size="14" fill="#dddddd">Search</text>
+<text x="925" y="111" font-size="14" fill="#adadad" text-anchor="middle">Search</text>
+<text x="1036" y="111" font-size="14" fill="#adadad" text-anchor="middle">Reset</text>
+<text x="339" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Source</text>
+<text x="666" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Count</text>
+<text x="754" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Avg</text>
+<text x="845" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Sum</text>
+<text x="930" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Datetime</text>
+<text x="1063" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="1020" y="325" font-size="14" fill="#adadad" text-anchor="middle">Load more</text>
+<rect x="1110" y="64" width="806" height="1016" rx="12" class="focus"/>
+<rect x="1132" y="96" width="762" height="48" rx="6" class="field"/>
+<rect x="1132" y="170" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="170" width="243" height="48" rx="6" class="field"/>
+<rect x="1651" y="170" width="243" height="48" rx="6" class="field"/>
+<rect x="1132" y="244" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="244" width="243" height="48" rx="6" class="field"/>
+<rect x="1651" y="244" width="243" height="48" rx="6" class="field"/>
+<rect x="1791" y="308" width="103" height="40" rx="20" class="button"/>
+<text x="1144" y="101" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Source</text>
+<text x="1144" y="175" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Count</text>
+<text x="1403" y="175" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Min</text>
+<text x="1663" y="175" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Max</text>
+<text x="1144" y="249" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Avg</text>
+<text x="1403" y="249" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sum</text>
+<text x="1663" y="249" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Datetime</text>
+<text x="1843" y="333" font-size="14" fill="#333333" text-anchor="middle">Close</text>
+</svg>

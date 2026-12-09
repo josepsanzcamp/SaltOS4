@@ -1,0 +1,145 @@
+[
+ {
+  "type": "title",
+  "text": "Search form"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "label",
+  "text": "Search"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Emails accounts"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Search in fields"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Common dates"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "From date"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Until date"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Only new"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Only pending"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "With attachments"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Without attachments"
+ },
+ {
+  "type": "button",
+  "text": "Search",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Reset",
+  "icon": "close"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ },
+ {
+  "type": "label",
+  "text": "Saved filters"
+ },
+ {
+  "type": "tree"
+ },
+ {
+  "type": "label",
+  "text": "Manage filters"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "text": "Load",
+  "icon": "bookmark"
+ },
+ {
+  "type": "button",
+  "text": "Update",
+  "icon": "bookmark-check"
+ },
+ {
+  "type": "button",
+  "text": "Delete",
+  "icon": "bookmark-remove"
+ },
+ {
+  "type": "label",
+  "text": "New filter name"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Create",
+  "icon": "bookmark-add"
+ },
+ {
+  "type": "button",
+  "text": "Rename",
+  "icon": "bookmarks"
+ }
+]

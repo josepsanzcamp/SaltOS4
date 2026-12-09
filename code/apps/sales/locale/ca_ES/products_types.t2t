@@ -12,7 +12,7 @@ Alguns tipus habituals poden incloure "Maquinari", "Programari", "Serveis" o "Ac
 
 ==Vista de llista==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-products-types-list-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/products_types-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -27,15 +27,15 @@ Aquesta vista s'utilitza per crear, consultar o editar registres de tipus de pro
 
 En el mode **crear**, es pot definir un nou tipus.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-products-types-create-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/products_types-create-ca_es.svg]
 
 En el mode **visualització**, es mostren els detalls però no es poden editar.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-products-types-view-10-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/products_types-view-10-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar els valors existents.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-products-types-edit-10-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/products_types-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 

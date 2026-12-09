@@ -1,0 +1,168 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Activo"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Por defecto"
+ },
+ {
+  "type": "label",
+  "text": "Nombre*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Código"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Prefijo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Dirección"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ciudad"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Provincia / Estado"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Código postal"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "País"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Teléfono"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Correo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Sitio web"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "IBAN"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "SWIFT/BIC"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Régimen fiscal"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Código actividad"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Modo de impuesto"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Modo de retención"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Notas adicionales"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nuevos archivos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nueva nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancelar",
+  "icon": "close"
+ }
+]

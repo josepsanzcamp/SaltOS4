@@ -1,0 +1,39 @@
+[
+ {
+  "type": "button",
+  "icon": "filter"
+ },
+ {
+  "type": "button",
+  "text": "New",
+  "icon": "plus"
+ },
+ {
+  "type": "field",
+  "hint": "Search"
+ },
+ {
+  "type": "button",
+  "text": "Search",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Reset",
+  "icon": "close"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Name",
+   "Code",
+   "Description",
+   ""
+  ]
+ },
+ {
+  "type": "button",
+  "text": "Load more",
+  "icon": "plus"
+ }
+]

@@ -1,0 +1,85 @@
+[
+ {
+  "type": "label",
+  "text": "Data"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Treballador"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Client"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Descripció*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hores*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Preu"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Total"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Factura"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Nous fitxers"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nova nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]

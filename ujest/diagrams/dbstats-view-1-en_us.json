@@ -1,0 +1,56 @@
+[
+ {
+  "type": "label",
+  "text": "Source"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Count"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Min"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Max"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Avg"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Sum"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Datetime"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

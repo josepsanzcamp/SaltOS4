@@ -1,0 +1,26 @@
+[
+ {
+  "type": "title",
+  "text": "reunio_optimized_bifurcated_capability.pdf"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Descarregar",
+  "icon": "save"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

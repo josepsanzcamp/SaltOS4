@@ -1,0 +1,164 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Active"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Default"
+ },
+ {
+  "type": "label",
+  "text": "Name*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Code"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Prefix"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Address"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "City"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Province / State"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Zip"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Country"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Phone"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Email"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Website"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "IBAN"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "SWIFT/BIC"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Fiscal Regime"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Activity Code"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tax mode"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Withholding mode"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Additional Notes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Information",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "Edit",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Delete",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

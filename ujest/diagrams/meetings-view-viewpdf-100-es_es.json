@@ -1,0 +1,26 @@
+[
+ {
+  "type": "title",
+  "text": "reunion_optimized_bifurcated_capability.pdf"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Descargar",
+  "icon": "save"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

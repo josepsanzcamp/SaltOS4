@@ -11,7 +11,7 @@ This module ensures consistency and traceability across the billing process.
 
 ==List view==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-payment-methods-list-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/payment_methods-list-en_us.svg]
 
 The following fields are displayed in the list view:
 
@@ -27,15 +27,15 @@ This view is used to create, view or edit payment method records.
 
 In **create** mode, a new payment method is added.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-payment-methods-create-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/payment_methods-create-en_us.svg]
 
 In **view** mode, fields are shown in read-only mode.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-payment-methods-view-10-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/payment_methods-view-10-en_us.svg]
 
 In **edit** mode, the details can be modified.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-payment-methods-edit-10-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/payment_methods-edit-10-en_us.svg]
 
 The form includes the following fields:
 

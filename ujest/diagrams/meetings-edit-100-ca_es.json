@@ -1,0 +1,97 @@
+[
+ {
+  "type": "label",
+  "text": "Títol*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ubicació"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora d'inici*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora de finalització"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Client relacionat"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Participants*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Agenda*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Temes aprovats"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Temes rebutjats"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Temes pendents"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nous fitxers"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nova nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Desar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]

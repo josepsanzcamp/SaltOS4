@@ -1,0 +1,140 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Actiu"
+ },
+ {
+  "type": "label",
+  "text": "Nom*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "CIF"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Adreça"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ciutat"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Província / Estat"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Codi postal"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "País"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Correu"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Telèfon"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Lloc web"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Contacte"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Origen"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Estat"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Assignat a"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Nous fitxers"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nova nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Desar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]

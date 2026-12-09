@@ -1,0 +1,41 @@
+[
+ {
+  "type": "button",
+  "icon": "filter"
+ },
+ {
+  "type": "button",
+  "text": "New user",
+  "icon": "plus"
+ },
+ {
+  "type": "field",
+  "hint": "Search"
+ },
+ {
+  "type": "button",
+  "text": "Search",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Reset",
+  "icon": "close"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Username",
+   "Name",
+   "Description",
+   "Group",
+   "Active",
+   ""
+  ]
+ },
+ {
+  "type": "button",
+  "text": "More users",
+  "icon": "plus"
+ }
+]

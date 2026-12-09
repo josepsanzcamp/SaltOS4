@@ -1,0 +1,47 @@
+[
+ {
+  "type": "button",
+  "icon": "filter"
+ },
+ {
+  "type": "button",
+  "text": "Nou",
+  "icon": "plus"
+ },
+ {
+  "type": "field",
+  "hint": "Cercar"
+ },
+ {
+  "type": "button",
+  "text": "Cercar",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "PDF",
+  "icon": "pdf"
+ },
+ {
+  "type": "button",
+  "text": "Netejar",
+  "icon": "close"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "",
+   "Client",
+   "CIF",
+   "Pressupost",
+   "Data",
+   "Total",
+   ""
+  ]
+ },
+ {
+  "type": "button",
+  "text": "Carregar més",
+  "icon": "plus"
+ }
+]

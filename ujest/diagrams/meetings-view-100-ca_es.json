@@ -1,0 +1,98 @@
+[
+ {
+  "type": "label",
+  "text": "Títol*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ubicació"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora d'inici*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora de finalització"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Client relacionat"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Participants*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Agenda*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Temes aprovats"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Temes rebutjats"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Temes pendents"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Informació",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "PDF",
+  "icon": "pdf"
+ },
+ {
+  "type": "button",
+  "text": "Modificar",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Esborrar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

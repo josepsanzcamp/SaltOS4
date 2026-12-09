@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1096" width="1920" height="1096">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="312" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="356" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="400" y="80" width="152" height="40" rx="20" class="button"/>
+<rect x="918" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="1125" y="80" width="111" height="40" rx="20" class="button"/>
+<rect x="1240" y="80" width="116" height="40" rx="20" class="button"/>
+<rect x="1360" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1472" y="80" width="157" height="40" rx="20" class="button"/>
+<rect x="1633" y="80" width="107" height="40" rx="20" class="button"/>
+<rect x="1744" y="80" width="120" height="40" rx="20" class="button"/>
+<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
+<rect x="310" y="142" width="660" height="2520" rx="8" class="table"/>
+<rect x="327" y="167" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="200" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="241" x2="969" y2="241" class="grid"/>
+<rect x="327" y="266" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="298" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="340" x2="969" y2="340" class="grid"/>
+<rect x="327" y="366" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="400" width="454" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="443" x2="969" y2="443" class="grid"/>
+<rect x="327" y="468" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="500" width="500" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="542" x2="969" y2="542" class="grid"/>
+<rect x="327" y="567" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="599" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="641" x2="969" y2="641" class="grid"/>
+<rect x="327" y="666" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="698" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="740" x2="969" y2="740" class="grid"/>
+<rect x="327" y="765" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="797" width="454" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="839" x2="969" y2="839" class="grid"/>
+<rect x="327" y="865" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="899" width="500" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="942" x2="969" y2="942" class="grid"/>
+<rect x="327" y="967" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="999" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1041" x2="969" y2="1041" class="grid"/>
+<rect x="327" y="1066" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="1098" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1140" x2="969" y2="1140" class="grid"/>
+<rect x="327" y="167" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="200" width="23" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="241" x2="345" y2="241" class="grid"/>
+<rect x="327" y="266" width="17" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="298" width="26" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="340" x2="345" y2="340" class="grid"/>
+<rect x="327" y="366" width="12" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="400" width="19" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="443" x2="345" y2="443" class="grid"/>
+<rect x="327" y="468" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="500" width="21" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="542" x2="345" y2="542" class="grid"/>
+<rect x="327" y="567" width="17" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="599" width="23" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="641" x2="345" y2="641" class="grid"/>
+<rect x="327" y="666" width="12" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="698" width="26" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="740" x2="345" y2="740" class="grid"/>
+<rect x="327" y="765" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="797" width="19" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="839" x2="345" y2="839" class="grid"/>
+<rect x="327" y="865" width="17" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="899" width="21" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="942" x2="345" y2="942" class="grid"/>
+<rect x="327" y="967" width="12" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="999" width="23" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1041" x2="345" y2="1041" class="grid"/>
+<rect x="327" y="1066" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="1098" width="26" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1140" x2="345" y2="1140" class="grid"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Lista de correos</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<text x="332" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="376" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">folder</text>
+<text x="476" y="105" font-size="14" fill="#adadad" text-anchor="middle">Nuevo correo</text>
+<text x="934" y="105" font-size="14" fill="#dddddd">Buscar</text>
+<text x="1181" y="105" font-size="14" fill="#adadad" text-anchor="middle">Buscar</text>
+<text x="1298" y="105" font-size="14" fill="#adadad" text-anchor="middle">Limpiar</text>
+<text x="1414" y="105" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
+<text x="1551" y="105" font-size="14" fill="#adadad" text-anchor="middle">Enviar/Recibir</text>
+<text x="1687" y="105" font-size="14" fill="#adadad" text-anchor="middle">Mover</text>
+<text x="1804" y="105" font-size="14" fill="#adadad" text-anchor="middle">Eliminar</text>
+<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<rect x="976" y="136" width="940" height="944" rx="12" class="focus"/>
+<rect x="998" y="168" width="896" height="48" rx="6" class="field"/>
+<path d="M1869 189.5 L1874 194.5 L1879 189.5" class="chevron"/>
+<rect x="998" y="242" width="896" height="48" rx="6" class="field"/>
+<path d="M1869 263.5 L1874 268.5 L1879 263.5" class="chevron"/>
+<rect x="998" y="316" width="896" height="48" rx="6" class="field"/>
+<path d="M1869 337.5 L1874 342.5 L1879 337.5" class="chevron"/>
+<rect x="998" y="390" width="896" height="48" rx="6" class="field"/>
+<path d="M1869 411.5 L1874 416.5 L1879 411.5" class="chevron"/>
+<rect x="998" y="466" width="40" height="24" rx="12" class="field"/>
+<rect x="1454" y="464" width="212" height="48" rx="6" class="field"/>
+<path d="M1641 485.5 L1646 490.5 L1651 485.5" class="chevron"/>
+<rect x="1682" y="464" width="212" height="48" rx="6" class="field"/>
+<path d="M1869 485.5 L1874 490.5 L1879 485.5" class="chevron"/>
+<rect x="998" y="538" width="896" height="48" rx="6" class="field"/>
+<rect x="998" y="626" width="896" height="165" rx="4" class="field"/>
+<line x1="998" y1="662" x2="1894" y2="662" class="grid"/>
+<rect x="1022" y="686" width="636" height="8" rx="4" class="stripe"/>
+<rect x="1022" y="708" width="721" height="8" rx="4" class="stripe"/>
+<rect x="1022" y="730" width="806" height="8" rx="4" class="stripe"/>
+<rect x="1022" y="752" width="678" height="8" rx="4" class="stripe"/>
+<rect x="998" y="817" width="896" height="88" rx="6" class="field"/>
+<rect x="1659" y="921" width="107" height="40" rx="20" class="button"/>
+<rect x="1770" y="921" width="124" height="40" rx="20" class="button"/>
+<text x="1010" y="173" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">De*</text>
+<text x="1010" y="247" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Para*</text>
+<text x="1010" y="321" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">CC</text>
+<text x="1010" y="395" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">CCO</text>
+<text x="1050" y="484" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Solicitar confirmación de recepción</text>
+<text x="1466" y="469" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Prioridad</text>
+<text x="1694" y="469" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sensibilidad</text>
+<text x="1010" y="543" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Asunto*</text>
+<text x="1002" y="617" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Mensaje*</text>
+<text x="1010" y="822" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Adjuntos</text>
+<text x="1713" y="946" font-size="14" fill="#333333" text-anchor="middle">Enviar</text>
+<text x="1832" y="946" font-size="14" fill="#333333" text-anchor="middle">Cancelar</text>
+</svg>

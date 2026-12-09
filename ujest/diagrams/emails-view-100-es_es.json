@@ -1,0 +1,136 @@
+[
+ {
+  "type": "label",
+  "text": "De"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Para"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Fecha y hora"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "UIDL"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Prioridad"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Sensibilidad"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Nuevo"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Responder"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Reenviar"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Pendiente"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Solicitar confirmación de recepción"
+ },
+ {
+  "type": "label",
+  "text": "Asunto"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Mensaje"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Fuente",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "PDF",
+  "icon": "pdf"
+ },
+ {
+  "type": "button",
+  "text": "Marcar",
+  "icon": "bookmark"
+ },
+ {
+  "type": "button",
+  "text": "Responder",
+  "icon": "reply"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "button",
+  "text": "Mover",
+  "icon": "folder-move"
+ },
+ {
+  "type": "button",
+  "text": "Eliminar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

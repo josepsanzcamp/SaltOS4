@@ -1,0 +1,136 @@
+[
+ {
+  "type": "label",
+  "text": "From"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "To"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Datetime"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "UIDL"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Priority"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Sensitivity"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "New"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Reply"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Forward"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Wait"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Request confirmation of receipt"
+ },
+ {
+  "type": "label",
+  "text": "Subject"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Message"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Source",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "PDF",
+  "icon": "pdf"
+ },
+ {
+  "type": "button",
+  "text": "Mark",
+  "icon": "bookmark"
+ },
+ {
+  "type": "button",
+  "text": "Reply",
+  "icon": "reply"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "button",
+  "text": "Move",
+  "icon": "folder-move"
+ },
+ {
+  "type": "button",
+  "text": "Delete",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

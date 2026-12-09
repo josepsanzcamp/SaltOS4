@@ -1,0 +1,54 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Actiu"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Per defecte"
+ },
+ {
+  "type": "label",
+  "text": "Nom*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Descripció"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nous fitxers"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nova nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Desar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]

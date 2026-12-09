@@ -1,0 +1,88 @@
+[
+ {
+  "type": "label",
+  "text": "De*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Para*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "CC"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "CCO"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Solicitar confirmación de recepción"
+ },
+ {
+  "type": "label",
+  "text": "Prioridad"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Sensibilidad"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Asunto*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Mensaje*"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "label",
+  "text": "Adjuntos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Enviar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancelar",
+  "icon": "close"
+ }
+]

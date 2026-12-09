@@ -1,0 +1,64 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Activo"
+ },
+ {
+  "type": "label",
+  "text": "Usuario"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Creado"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Actualizado"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Dirección remota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Agente de usuario"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Token"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Expira"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

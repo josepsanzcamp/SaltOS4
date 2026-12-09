@@ -1,0 +1,43 @@
+[
+ {
+  "type": "label",
+  "text": "Usuario"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Fecha y hora"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Mensaje"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Marca de tiempo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

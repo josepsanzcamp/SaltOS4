@@ -14,7 +14,7 @@ debug/slowquerystats flag has been enabled and the application has processed som
 
 ==List view==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-dbstats-list-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/dbstats-list-en_us.svg]
 
 The following fields are displayed in the list view:
 
@@ -28,7 +28,7 @@ The following fields are displayed in the list view:
 
 This view shows detailed information about a single query call site.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-dbstats-view-1-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/dbstats-view-1-en_us.svg]
 
 It includes:
 

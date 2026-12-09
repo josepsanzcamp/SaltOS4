@@ -11,7 +11,7 @@ This module allows administrators to monitor the flow of notifications and diagn
 
 ==List view==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-pushlog-list-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/pushlog-list-en_us.svg]
 
 The following fields are displayed in the list view:
 
@@ -24,7 +24,7 @@ The following fields are displayed in the list view:
 
 This view shows full details of a single push notification.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-pushlog-view-1-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/pushlog-view-1-en_us.svg]
 
 It includes:
 

@@ -12,7 +12,7 @@ It typically includes the company's name, tax code, address, logo, and preferred
 
 ==List view==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-company-company-list-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/company-list-en_us.svg]
 
 The following fields are displayed in the list view:
 
@@ -30,15 +30,15 @@ This view is used to define or edit the company profile.
 
 In **create** mode, the form is empty and ready to enter new data.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-company-company-create-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/company-create-en_us.svg]
 
 In **view** mode, the fields are filled with the selected record and cannot be edited.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-company-company-view-1-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/company-view-1-en_us.svg]
 
 In **edit** mode, the form is pre-filled and allows modifications.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-company-company-edit-1-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/company-edit-1-en_us.svg]
 
 The form includes the following fields:
 

@@ -12,7 +12,7 @@ Common statuses may include "Draft", "Pending", "Paid", or "Cancelled".
 
 ==List view==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-status-list-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/invoices_status-list-en_us.svg]
 
 The following fields are displayed in the list view:
 
@@ -27,15 +27,15 @@ This view is used to create, view or edit invoice status entries.
 
 In **create** mode, a new tax rule can be defined.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-status-create-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/invoices_status-create-en_us.svg]
 
 In **view** mode, tax details are visible but not editable.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-status-view-10-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/invoices_status-view-10-en_us.svg]
 
 In **edit** mode, existing values can be updated.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-status-edit-10-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/invoices_status-edit-10-en_us.svg]
 
 The form includes the following fields:
 

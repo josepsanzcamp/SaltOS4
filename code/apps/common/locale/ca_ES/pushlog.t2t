@@ -11,7 +11,7 @@ Aquest mòdul permet als administradors monitorar el flux de notificacions i dia
 
 ==Vista de llista==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-pushlog-list-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/pushlog-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -24,7 +24,7 @@ Els següents camps es mostren a la vista de llista:
 
 Aquesta vista mostra els detalls complets d'una única notificació push.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-pushlog-view-1-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/pushlog-view-1-ca_es.svg]
 
 Inclou:
 

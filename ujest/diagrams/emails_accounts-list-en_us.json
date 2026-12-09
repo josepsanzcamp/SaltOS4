@@ -1,0 +1,41 @@
+[
+ {
+  "type": "button",
+  "icon": "filter"
+ },
+ {
+  "type": "button",
+  "text": "New email account",
+  "icon": "plus"
+ },
+ {
+  "type": "field",
+  "hint": "Search"
+ },
+ {
+  "type": "button",
+  "text": "Search",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Reset",
+  "icon": "close"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "",
+   "User",
+   "Name",
+   "Email",
+   "Enabled",
+   ""
+  ]
+ },
+ {
+  "type": "button",
+  "text": "See more emails",
+  "icon": "plus"
+ }
+]

@@ -1,0 +1,271 @@
+[
+ {
+  "type": "title",
+  "text": "Main configuration"
+ },
+ {
+  "type": "label",
+  "text": "User*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Name*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Email*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Signature"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "title",
+  "text": "Incoming server configuration"
+ },
+ {
+  "type": "label",
+  "text": "Host"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Port"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Extra"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Insecure"
+ },
+ {
+  "type": "label",
+  "text": "User"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Password"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "label",
+  "text": "Protocol"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Copy in Sent"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Delete"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Days"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Test",
+  "icon": "plug"
+ },
+ {
+  "type": "title",
+  "text": "Outgoing server configuration"
+ },
+ {
+  "type": "label",
+  "text": "Host"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Port"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Extra"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Insecure"
+ },
+ {
+  "type": "label",
+  "text": "User"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Password"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "button",
+  "text": "Test",
+  "icon": "plug"
+ },
+ {
+  "type": "title",
+  "text": "Extra configuration"
+ },
+ {
+  "type": "label",
+  "text": "Empty trash"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Days"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Empty junk"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Days"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Disabled"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Privated"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Default"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Add me to CC"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Confirm reading to"
+ },
+ {
+  "type": "label",
+  "text": "New files"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New note"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Save",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel",
+  "icon": "close"
+ }
+]

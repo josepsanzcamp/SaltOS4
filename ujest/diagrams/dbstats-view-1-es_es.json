@@ -1,0 +1,56 @@
+[
+ {
+  "type": "label",
+  "text": "Origen"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Recuento"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Mín"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Máx"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Media"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Suma"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Fecha y hora"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

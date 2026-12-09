@@ -10,7 +10,7 @@ Ayuda a rastrear el origen, el usuario y el contexto de cada carga, y resulta ú
 
 ==Vista de lista==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-uploadlog-list-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/uploadlog-list-es_es.svg]
 
 Los siguientes campos se muestran en la vista de lista:
 
@@ -24,7 +24,7 @@ Los siguientes campos se muestran en la vista de lista:
 
 Esta vista muestra los detalles completos de una entrada del registro de subidas.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-uploadlog-view-1-es-es-light-1-snap.png]
+[../../../../../ujest/diagrams/uploadlog-view-1-es_es.svg]
 
 Incluye:
 

@@ -1,0 +1,29 @@
+[
+ {
+  "type": "label",
+  "text": "Certificate file (.p12, .pfx)*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Password file*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "button",
+  "text": "Create",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel",
+  "icon": "close"
+ }
+]

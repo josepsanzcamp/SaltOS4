@@ -1,0 +1,36 @@
+[
+ {
+  "type": "button",
+  "icon": "filter"
+ },
+ {
+  "type": "field",
+  "hint": "Search"
+ },
+ {
+  "type": "button",
+  "text": "Search",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Reset",
+  "icon": "close"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Source",
+   "Count",
+   "Avg",
+   "Sum",
+   "Datetime",
+   ""
+  ]
+ },
+ {
+  "type": "button",
+  "text": "Load more",
+  "icon": "plus"
+ }
+]
