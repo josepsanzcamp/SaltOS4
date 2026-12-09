@@ -52,6 +52,7 @@ saltos.form.dashboard = data => {
     // Precompute the four possible layouts (one per breakpoint), all
     // derived from the same base x,y,w,h (default or saved config), so
     // the initial render and any later resize use the same source.
+    const defaults = [];
     const options12 = {};
     const options8 = {};
     const options4 = {};
@@ -71,6 +72,13 @@ saltos.form.dashboard = data => {
             'w': w,
             'h': h,
         };
+        defaults.push({
+            id: id,
+            x: Number(x),
+            y: Number(y),
+            w: Number(w),
+            h: Number(h),
+        });
         if (id in extra) {
             option = extra[id];
         }
@@ -124,7 +132,8 @@ saltos.form.dashboard = data => {
                 {w: 480,  c: 1}
             ]
         },
-        handle: '.widget-drag-handle',
+        staticGrid: true,
+        alwaysShowResizeHandle: true,
     });
     div.grid = grid;
     grid.batchUpdate();
@@ -138,33 +147,43 @@ saltos.form.dashboard = data => {
         const content = widget.querySelector('.grid-stack-item-content');
         content.append(...saltos.form.layout({[i]: _widgets[i]}, true));
         saltos.render.dashboard_cell(content, saltos.core.fix_key(i));
-
-        if (grid.getColumn() === 12) {
-            const handle = document.createElement('div');
-            handle.className = 'widget-drag-handle';
-            handle.append(saltos.render.icon('move'));
-            widget.append(handle);
-        }
-    }
-
-    if (grid.getColumn() === 12) {
-        grid.enable();
-    } else {
-        grid.disable();
     }
 
     grid.batchUpdate(false);
+
+    const resize = element => {
+        element.querySelectorAll('*').forEach(item => {
+            if (item.chart) {
+                item.chart.resize();
+            }
+        });
+    };
+
+    // The layout is the default layout if all the widgets use their default position and size
+    const is_default = layout => {
+        const temp = {};
+        for (const item of layout) {
+            temp[item.id] = item;
+        }
+        return defaults.every(item => item.id in temp &&
+            ['x', 'y', 'w', 'h'].every(key => Number(temp[item.id][key]) === item[key]));
+    };
+
+    // The switch of the default layout, created only when the edit mode is available, it is
+    // disabled while checked because it can only be checked to restore the default layout
+    let reset = null;
+    const set_default = bool => {
+        const input = reset.querySelector('input');
+        input.checked = bool;
+        input.disabled = bool;
+    };
 
     const save = (event, element) => {
         if (grid.getColumn() != 12) {
             return;
         }
 
-        element.querySelectorAll('*').forEach(item => {
-            if (item.chart) {
-                item.chart.resize();
-            }
-        });
+        resize(element);
 
         const layout = grid.save(false).map(i => ({
             id: i.id,
@@ -173,6 +192,9 @@ saltos.form.dashboard = data => {
             'w': i.w || 1,
             'h': i.h || 1,
         }));
+        if (reset) {
+            set_default(is_default(layout));
+        }
         saltos.app.ajax({
             url: 'app/dashboard/config',
             data: {
@@ -187,5 +209,49 @@ saltos.form.dashboard = data => {
 
     grid.on('dragstop', save);
     grid.on('resizestop', save);
+
+    // The dashboard is static by default, the edit mode is only available with 12 columns
+    if (grid.getColumn() !== 12) {
+        saltos.render.navbar_extra(null);
+        return;
+    }
+
+    const toolbar = saltos.core.html(`<div></div>`);
+
+    // The default switch shows if the layout is the default layout, checking it restores the
+    // default layout and it is unchecked and enabled when the layout changes
+    reset = saltos.gettext.render.field('switch', {
+        label: 'Default',
+        onchange: event => {
+            set_default(true);
+            saltos.app.ajax({
+                url: 'app/dashboard/config',
+                data: {
+                    'name': 'default',
+                    'val': null,
+                },
+                success: response => {
+                    grid.load(defaults, false);
+                    resize(div);
+                    saltos.window.send('saltos.dashboard.update');
+                },
+            });
+        },
+    });
+    set_default(is_default(Object.values(options12)));
+    saltos.render.set_visible(reset, false);
+    toolbar.append(reset);
+
+    const edit = saltos.gettext.render.field('switch', {
+        label: 'Customize',
+        onchange: event => {
+            const bool = edit.querySelector('input').checked;
+            grid.setStatic(!bool);
+            saltos.render.set_visible(reset, bool);
+        },
+    });
+    toolbar.append(edit);
+
+    saltos.render.navbar_extra(toolbar);
 
 };

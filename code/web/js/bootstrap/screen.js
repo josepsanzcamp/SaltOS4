@@ -367,9 +367,11 @@ saltos.bootstrap.__screen_multicol = () => {
 /**
  * Screen clear
  *
- * This function removes the current screen, returns false if the screen does not exist.
+ * This function removes the current screen and the extra contents of the navbar, returns false
+ * if the screen does not exist.
  */
 saltos.bootstrap.screen_clear = () => {
+    saltos.bootstrap.navbar_extra(null);
     const obj = document.getElementById('screen');
     if (!obj) {
         return false;

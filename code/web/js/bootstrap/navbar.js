@@ -278,3 +278,34 @@ saltos.bootstrap.navbar_title = title => {
     }
     return true;
 };
+
+/**
+ * Navbar extra
+ *
+ * This function sets the extra contents of the screen in the navbar, placed as the first item
+ * of the right menu, the new contents replace the previous ones and the screen clear removes
+ * them, returns false if the navbar is not found.
+ *
+ * @obj => the element used as extra contents, null to remove the current contents
+ */
+saltos.bootstrap.navbar_extra = obj => {
+    const navbar = document.getElementById('navbar');
+    if (!navbar) {
+        return false;
+    }
+    let extra = document.getElementById('extra1');
+    if (!extra && !obj) {
+        return true;
+    }
+    if (!extra) {
+        extra = saltos.core.html(`
+            <li id="extra1" class="nav-item d-flex align-items-center gap-3 me-3"></li>
+        `);
+        navbar.lastChild.prepend(extra);
+    }
+    extra.replaceChildren(...(obj ? [obj] : []));
+    if (obj) {
+        obj.classList.add('d-flex', 'align-items-center', 'gap-3');
+    }
+    return true;
+};

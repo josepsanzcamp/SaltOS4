@@ -83,6 +83,19 @@
     text-overflow: ellipsis;
 }
 
+.md-topbar-extra {
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-4);
+    flex: none;
+}
+
+.md-topbar-extra > * {
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-4);
+}
+
 .md-topbar-actions {
     display: flex;
     align-items: center;

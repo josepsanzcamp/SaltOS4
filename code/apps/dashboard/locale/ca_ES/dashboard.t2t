@@ -24,20 +24,20 @@ El dashboard pot incloure:
 - Widgets que mostren contingut en temps real (ex: calendari, correus, gràfics)
 - Gràfics i panells informatius
 
-Tots els elements es poden reorganitzar fàcilment mitjançant **arrossegar i deixar anar**.
+
+Per defecte el dashboard és només d'ús: els elements no es poden moure ni redimensionar.
 
 ==Personalització del dashboard==
 
-La configuració del dashboard ara està integrada a la mateixa aplicació **Dashboard**.
-
-Ja no existeix una aplicació independent de configuració ni el botó amb icona d'engranatge a la part superior dreta.
-
-L'organització dels elements es fa directament sobre la vista principal utilitzant **GridStack**, permetent:
+L'interruptor **Personalitzar**, a la barra superior, activa el mode edició, que permet:
 
 - Moure widgets i blocs mitjançant arrossegar i deixar anar
 - Redimensionar elements segons l'espai disponible
-- Reorganitzar lliurement la disposició visual
+- Tornar a la disposició original amb l'interruptor **Per defecte**, que queda marcat mentre no es faci cap canvi
 
-Els canvis realitzats es **guarden automàticament** a la configuració de l'usuari, sense necessitat de cap acció addicional.
 
-Aquesta configuració és específica per a cada usuari i s'aplica automàticament en futurs accessos.
+En desactivar l'interruptor, el dashboard torna a quedar fix.
+
+Els canvis es **guarden automàticament** a la configuració de l'usuari i s'apliquen en futurs accessos.
+
+El mode edició només està disponible en pantalles amples.

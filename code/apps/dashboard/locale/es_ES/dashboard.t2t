@@ -24,20 +24,20 @@ El dashboard puede incluir:
 - Widgets que muestran contenido en tiempo real (ej: calendario, correos, gráficos)
 - Gráficos y paneles informativos
 
-Todos los elementos pueden reorganizarse fácilmente mediante **arrastrar y soltar**.
+
+Por defecto el dashboard es de solo uso: los elementos no se pueden mover ni redimensionar.
 
 ==Personalización del dashboard==
 
-La configuración del dashboard ahora está integrada en la propia aplicación **Dashboard**.
-
-Ya no existe una aplicación independiente de configuración ni el botón con icono de engranaje en la parte superior derecha.
-
-La organización de los elementos se realiza directamente sobre la vista principal usando **GridStack**, permitiendo:
+El interruptor **Personalizar**, en la barra superior, activa el modo edición, que permite:
 
 - Mover widgets y bloques mediante arrastrar y soltar
 - Redimensionar elementos según el espacio disponible
-- Reorganizar libremente la disposición visual
+- Volver a la disposición original con el interruptor **Por defecto**, que queda marcado mientras no se haga ningún cambio
 
-Los cambios realizados se **guardan automáticamente** en la configuración del usuario, sin necesidad de acciones adicionales.
 
-Esta configuración es específica para cada usuario y se aplica automáticamente en futuros accesos.
+Al desactivar el interruptor, el dashboard vuelve a quedar fijo.
+
+Los cambios se **guardan automáticamente** en la configuración del usuario y se aplican en futuros accesos.
+
+El modo edición solo está disponible en pantallas anchas.

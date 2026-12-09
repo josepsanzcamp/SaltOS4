@@ -22,9 +22,11 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <g clip-path="url(#window)" opacity="0.5">
 <rect x="0" y="0" width="1920" height="64" class="bar"/>
 <circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="1658" y="19" width="40" height="24" rx="12" class="field"/>
 <rect x="0" y="64" width="300" height="1016" class="bar"/>
 </g>
 <text x="250" y="38" font-size="22" fill="#a7a7a7">Panell</text>
+<text x="1710" y="37" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Personalitzar</text>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
 <text x="12" y="97" font-size="14" fill="#bbbbbb">Panell</text>
 <text x="12" y="186" font-size="14" fill="#bbbbbb">Clients</text>

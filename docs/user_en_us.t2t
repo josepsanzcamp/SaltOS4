@@ -1,5 +1,5 @@
 User Manual
-SaltOS 4.2 r2864
+SaltOS 4.2 r2866
 December 2026
 
 
@@ -29,23 +29,23 @@ The dashboard may include:
 - Widgets that display real-time content (e.g. calendar, emails, charts)
 - Charts and information panels
 
-All elements can be easily reorganized using **drag and drop**.
+
+By default the dashboard is for use only: the elements cannot be moved or resized.
 
 ++Dashboard customization++
 
-Dashboard configuration is now integrated directly into the **Dashboard** application itself.
-
-There is no longer a separate configuration application or a gear icon button in the top-right corner.
-
-The layout is managed directly from the main view using **GridStack**, allowing users to:
+The **Customize** switch, in the top bar, enables the edit mode, which allows to:
 
 - Move widgets and blocks using drag and drop
 - Resize elements according to the available space
-- Freely reorganize the visual layout
+- Go back to the original layout with the **Default** switch, which stays checked until a change is made
 
-Any changes made are **saved automatically** in the user's own configuration, with no additional action required.
 
-This configuration is user-specific and is automatically applied on future accesses.
+Turning the switch off makes the dashboard fixed again.
+
+Changes are **saved automatically** in the user's own configuration and applied on future accesses.
+
+The edit mode is only available on wide screens.
 
 
 
