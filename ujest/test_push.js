@@ -206,9 +206,11 @@ describe('saltos.favicon.fn', () => {
      * the function is activated
      */
     test('should start interval if bool is true and executing is false', () => {
+        document.head.append(saltos.core.html('<link rel="icon" href="img/logo_blue.svg">'));
         document.visibilityState = 'unknown';
         saltos.favicon.run();
         expect(saltos.favicon.executing).toBe(true);
+        expect(saltos.favicon.href).toContain('img/logo_blue.svg');
     });
 
     /**
