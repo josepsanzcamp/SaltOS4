@@ -34,7 +34,7 @@
                     <label type="login-title" label="Please login"/>
                     <text id="user" label="Username" required="true" autofocus="true" rounded="pill" onenter="focus" arg="pass"/>
                     <password id="pass" label="Password" required="true" rounded="pill" onenter="login.authenticate"/>
-                    <button type="login" onclick="login.authenticate" label="Login" icon="box-arrow-in-right" col_type="login-button"/>
+                    <button type="login" onclick="login.authenticate" label="Login" icon="login" col_type="login-button"/>
                 </container>
                 <container id="renew-box" auto="true" type="login none" col_type="login">
                     <image col_type="login-image" color="none" type="login" shadow="none" rounded="top">
@@ -45,7 +45,7 @@
                     <label type="login-text" label="Your password has expired, please set a new one to continue"/>
                     <password id="newpass" label="New password" rounded="pill" onenter="focus" arg="renewpass" autocomplete="false"/>
                     <password id="renewpass" label="Retype password" rounded="pill" onenter="login.renew" autocomplete="false"/>
-                    <button type="login" onclick="login.renew" label="Set new password" icon="check-lg" col_type="login-button"/>
+                    <button type="login" onclick="login.renew" label="Set new password" icon="check" col_type="login-button"/>
                 </container>
             </div>
         </layout>

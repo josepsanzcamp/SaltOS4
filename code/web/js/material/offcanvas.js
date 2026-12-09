@@ -123,7 +123,7 @@ saltos.material.offcanvas = (args, callback) => {
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" id="${args.id}_label">${args.title}</h5>
                 <button type="button" class="btn md-icon-btn" data-md-dismiss="offcanvas"
-                    aria-label="${args.close}">${saltos.material.__icon_html('x-lg')}</button>
+                    aria-label="${args.close}">${saltos.material.__symbol_html('close')}</button>
             </div>
             <div class="offcanvas-body"></div>
         </dialog>

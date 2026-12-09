@@ -383,7 +383,7 @@ saltos.bootstrap.__list_item = (field, val) => {
                 <div class="text-nowrap ms-1">
                     <span class="badge rounded-pill ${color}">
                         ${val.header_text}
-                        <i class="bi bi-${val.header_icon}"></i>
+                        ${saltos.bootstrap.__icon_html(val.header_icon)}
                     </span>
                 </div>
             `));
@@ -399,7 +399,7 @@ saltos.bootstrap.__list_item = (field, val) => {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
                     <span class="badge rounded-pill ${color}">
-                        <i class="bi bi-${val.header_icon}"></i>
+                        ${saltos.bootstrap.__icon_html(val.header_icon)}
                     </span>
                 </div>
             `));
@@ -425,7 +425,7 @@ saltos.bootstrap.__list_item = (field, val) => {
                 <div class="text-nowrap ms-1">
                     <span class="badge rounded-pill ${color}">
                         ${val.body_text}
-                        <i class="bi bi-${val.body_icon}"></i>
+                        ${saltos.bootstrap.__icon_html(val.body_icon)}
                     </span>
                 </div>
             `));
@@ -441,7 +441,7 @@ saltos.bootstrap.__list_item = (field, val) => {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
                     <span class="badge rounded-pill ${color}">
-                        <i class="bi bi-${val.body_icon}"></i>
+                        ${saltos.bootstrap.__icon_html(val.body_icon)}
                     </span>
                 </div>
             `));
@@ -467,7 +467,7 @@ saltos.bootstrap.__list_item = (field, val) => {
                 <div class="text-nowrap ms-1">
                     <span class="badge rounded-pill ${color}">
                         ${val.footer_text}
-                        <i class="bi bi-${val.footer_icon}"></i>
+                        ${saltos.bootstrap.__icon_html(val.footer_icon)}
                     </span>
                 </div>
             `));
@@ -483,7 +483,7 @@ saltos.bootstrap.__list_item = (field, val) => {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
                     <span class="badge rounded-pill ${color}">
-                        <i class="bi bi-${val.footer_icon}"></i>
+                        ${saltos.bootstrap.__icon_html(val.footer_icon)}
                     </span>
                 </div>
             `));

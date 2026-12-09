@@ -40,23 +40,23 @@
         <title>Email's list</title>
         <layout append="toolbar">
             <row auto="true" type="toolbar-top" col_size="auto">
-                <button onclick="filter" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
+                <button onclick="filter" tooltip="Show and hide the search form" icon="filter" col_size="auto"/>
                 <button onclick="emails.folders_panel" tooltip="Show and hide the folders" icon="folder" col_size="auto"/>
-                <button ifeval="check_user('emails', 'create')" onclick="create" label="New email" tooltip="To send a new email" icon="plus-lg" color="success"/>
+                <button ifeval="check_user('emails', 'create')" onclick="create" label="New email" tooltip="To send a new email" icon="plus" color="success"/>
                 <div col_size="fill"/>
                 <hidden id="page" value="0"/>
                 <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="copy_search" arg="search_extra" onchange="copy"/>
                 <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
-                <button onclick="emails.reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
-                <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options">
+                <button onclick="emails.reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
+                <dropdown label="PDF" icon="pdf" tooltip="PDF options">
                     <menu>
                         <button label="View" tooltip="To see the email" icon="search" onclick="viewpdf_checkbox"/>
                         <button label="Download" tooltip="To download the email" icon="save" onclick="download_checkbox"/>
                     </menu>
                 </dropdown>
-                <button onclick="emails.server" label="Send/Receive" tooltip="To send and receive emails" icon="envelope"/>
-                <button onclick="emails.move1" label="Move" tooltip="To move the selected emails to another folder" icon="folder-symlink"/>
+                <button onclick="emails.server" label="Send/Receive" tooltip="To send and receive emails" icon="mail"/>
+                <button onclick="emails.move1" label="Move" tooltip="To move the selected emails to another folder" icon="folder-move"/>
                 <button onclick="emails.delete1" color="danger" label="Delete" tooltip="To delete the selected emails" icon="trash" accesskey="ctrl+delete"/>
                 <button onclick="window.open" arg="app/emails_accounts" tooltip="To manage emails accounts" icon="gear"/>
             </row>
@@ -103,8 +103,8 @@
                     <row auto="true" type="buttons" col_size="auto">
                         <div col_size="fill"/>
                         <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
-                        <button onclick="emails.reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
-                        <button onclick="filter" label="Close" tooltip="To close this search form" icon="x-lg"/>
+                        <button onclick="emails.reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
+                        <button onclick="filter" label="Close" tooltip="To close this search form" icon="close"/>
                     </row>
                 </div>
                 <!-- End of the search form -->
@@ -121,10 +121,10 @@
                     <button onclick="emails.folder_all" label="All" tooltip="To see the emails of all the accounts together in the same list, except the trash and the junk" icon="collection"/>
                     <dropdown label="Options" icon="folder">
                         <menu>
-                            <button onclick="emails.folder_create" label="New folder" tooltip="To create a new folder" icon="folder-plus"/>
+                            <button onclick="emails.folder_create" label="New folder" tooltip="To create a new folder" icon="folder-add"/>
                             <button onclick="emails.folder_rename" label="Rename" tooltip="To rename the selected folder" icon="pencil"/>
-                            <button onclick="emails.folder_move" label="Move" tooltip="To move the selected folder inside another folder" icon="folder-symlink"/>
-                            <button onclick="emails.folder_delete" color="danger" label="Delete" tooltip="To delete the selected folder" icon="folder-x"/>
+                            <button onclick="emails.folder_move" label="Move" tooltip="To move the selected folder inside another folder" icon="folder-move"/>
+                            <button onclick="emails.folder_delete" color="danger" label="Delete" tooltip="To delete the selected folder" icon="folder-remove"/>
                             <button onclick="emails.folder_server" label="Server folders" tooltip="To subscribe and unsubscribe the folders of the server" icon="cloud"/>
                         </menu>
                     </dropdown>
@@ -145,7 +145,7 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button id="more" onclick="more" label="See more emails" tooltip="To load more emails in the list" icon="plus-lg"/>
+                <button id="more" onclick="more" label="See more emails" tooltip="To load more emails in the list" icon="plus"/>
             </row>
         </layout>
         <javascript>
@@ -267,8 +267,8 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="emails.send" label="Send" tooltip="To send the email" icon="check-lg" color="success"/>
-                <button onclick="cancel" label="Cancel" tooltip="To cancel the email" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="emails.send" label="Send" tooltip="To send the email" icon="check" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the email" icon="close" autoclose="true" color="danger"/>
             </row>
         </layout>
     </create>
@@ -392,8 +392,8 @@
                 </table>
             </row>
             <row auto="true" type="buttons" col_size="auto">
-                <button onclick="emails.source" label="Source" tooltip="To see the source of this email" icon="file-text"/>
-                <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options">
+                <button onclick="emails.source" label="Source" tooltip="To see the source of this email" icon="document"/>
+                <dropdown label="PDF" icon="pdf" tooltip="PDF options">
                     <menu>
                         <button onclick="viewpdf" label="View" tooltip="To see the email" icon="search"/>
                         <button onclick="download" label="Download" tooltip="To download the email" icon="save"/>
@@ -401,10 +401,10 @@
                 </dropdown>
                 <dropdown label="Mark" icon="bookmark" tooltip="Mark options">
                     <menu>
-                        <button id="new1" onclick="emails.setter" arg="new=1" color="success" label="New" tooltip="To mark this email as new" icon="patch-check"/>
-                        <button id="new0" onclick="emails.setter" arg="new=0" color="success" label="No new" tooltip="To unmark this email as new" icon="patch-check"/>
-                        <button id="wait1" onclick="emails.setter" arg="wait=1" color="primary" label="Wait" tooltip="To mark this email as wait" icon="patch-question"/>
-                        <button id="wait0" onclick="emails.setter" arg="wait=0" color="primary" label="No wait" tooltip="To unmark this email as wait" icon="patch-question"/>
+                        <button id="new1" onclick="emails.setter" arg="new=1" color="success" label="New" tooltip="To mark this email as new" icon="verified"/>
+                        <button id="new0" onclick="emails.setter" arg="new=0" color="success" label="No new" tooltip="To unmark this email as new" icon="verified"/>
+                        <button id="wait1" onclick="emails.setter" arg="wait=1" color="primary" label="Wait" tooltip="To mark this email as wait" icon="question"/>
+                        <button id="wait0" onclick="emails.setter" arg="wait=0" color="primary" label="No wait" tooltip="To unmark this email as wait" icon="question"/>
                     </menu>
                 </dropdown>
                 <div col_size="fill"/>
@@ -415,9 +415,9 @@
                     </menu>
                 </dropdown>
                 <button id="forward" onclick="emails.forward" label="Forward" tooltip="To forward this email" icon="forward"/>
-                <button onclick="emails.move2" label="Move" tooltip="To move this email to another folder" icon="folder-symlink"/>
+                <button onclick="emails.move2" label="Move" tooltip="To move this email to another folder" icon="folder-move"/>
                 <button onclick="emails.delete2" color="danger" label="Delete" tooltip="To delete this email" icon="trash"/>
-                <button onclick="close" label="Close" tooltip="To close this email" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close this email" icon="close" autoclose="true"/>
                 <button onclick="emails.close" col_type="none" accesskey="escape"/>
             </row>
         </layout>
@@ -448,7 +448,7 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="close" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close this list" icon="close" autoclose="true"/>
             </row>
         </layout>
         <javascript>
@@ -485,7 +485,7 @@
                         'id' => check_ids(get_data('route/id')),
                     ])</arg>
                 </button>
-                <button onclick="close" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close this list" icon="close" autoclose="true"/>
             </row>
         </layout>
         <javascript>

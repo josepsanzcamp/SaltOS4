@@ -37,14 +37,14 @@
         <title eval="true">T('List') . ' - ' . T(app2name(get_data('route/app')))</title>
         <layout append="list">
             <row auto="true" type="toolbar" col_size="auto">
-                <button onclick="filter" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
+                <button onclick="filter" tooltip="Show and hide the search form" icon="filter" col_size="auto"/>
                 <div col_size="fill"/>
                 <hidden id="page" value="0"/>
                 <hidden id="order" value="id DESC" onchange="search"/>
                 <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="copy_search" arg="search_extra" onchange="copy"/>
                 <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
-                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
+                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
             <row auto="true" type="form" col_size="12">
@@ -62,7 +62,7 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button id="more" onclick="more" label="Load more" tooltip="To load more registers to the list" icon="plus-lg"/>
+                <button id="more" onclick="more" label="Load more" tooltip="To load more registers to the list" icon="plus"/>
             </row>
         </layout>
         <javascript>
@@ -123,7 +123,7 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="close" label="Close" tooltip="To close the detail of this register" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close the detail of this register" icon="close" autoclose="true"/>
                 <button onclick="close" arg="true" col_type="none" accesskey="escape"/>
             </row>
         </layout>

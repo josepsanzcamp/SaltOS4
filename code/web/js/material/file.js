@@ -164,7 +164,8 @@ saltos.material.__field.file = field => {
                     </div>
                 </td>
                 <td class="p-0" style="width: 1%"><button
-                    class="btn bi-trash border-0" type="button"></button></td>
+                    class="btn border-0" type="button">
+                    ${saltos.material.__symbol_html('delete')}</button></td>
             </tr>
         `);
         // Store the data in the row

@@ -97,10 +97,6 @@
     line-height: 1;
 }
 
-.table.md-table th .btn .bi[data-active="true"] {
-    color: var(--md-sys-color-primary);
-}
-
 /* Checkboxes */
 
 .table.md-table input[type=checkbox] {

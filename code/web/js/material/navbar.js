@@ -101,7 +101,7 @@ saltos.material.navbar = args => {
         const toggle = saltos.material.__button_helper({
             class: 'md-topbar-toggle',
             color: 'none',
-            icon: 'list',
+            icon: 'menu',
             onclick: () => saltos.material.__drawer_toggle(),
         }).querySelector('button');
         toggle.setAttribute('aria-label', 'Menu');
@@ -364,7 +364,7 @@ saltos.material.__topbar_menu = menu => {
             color: 'none',
             disabled: val.disabled,
         }).querySelector('button');
-        button.append(saltos.material.icon('arrow_drop_down'));
+        button.append(saltos.core.html(saltos.material.__symbol_html('arrow_drop_down')));
         temp.prepend(button);
         saltos.material.__menu_popover(button, temp.querySelector('ul'), dropdown_menu_end !== '');
         for (const key2 in val.menu) {

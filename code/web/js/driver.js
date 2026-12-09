@@ -148,7 +148,7 @@ saltos.driver.cancel = arg => {
             buttons: [{
                 label: 'Yes',
                 color: 'success',
-                icon: 'check-lg',
+                icon: 'check',
                 onclick: () => {
                     saltos.autosave.clear('detail');
                     saltos.driver.close(arg);
@@ -156,7 +156,7 @@ saltos.driver.cancel = arg => {
             },{
                 label: 'No',
                 color: 'danger',
-                icon: 'x-lg',
+                icon: 'close',
                 autofocus: true,
                 onclick: () => {},
             }],
@@ -414,7 +414,7 @@ saltos.driver.delete = async arg => {
         buttons: [{
             label: 'Yes',
             color: 'success',
-            icon: 'check-lg',
+            icon: 'check',
             autofocus: true,
             onclick: () => {
                 let app = saltos.hash.decode.public(saltos.hash.get()).app;
@@ -456,7 +456,7 @@ saltos.driver.delete = async arg => {
         },{
             label: 'No',
             color: 'danger',
-            icon: 'x-lg',
+            icon: 'close',
             onclick: () => {},
         }],
         color: 'danger',

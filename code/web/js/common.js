@@ -253,13 +253,13 @@ saltos.common.logout = async () => {
                     buttons: [{
                         label: 'Yes',
                         color: 'success',
-                        icon: 'check-lg',
+                        icon: 'check',
                         autofocus: true,
                         onclick: () => resolve(true),
                     },{
                         label: 'No',
                         color: 'danger',
-                        icon: 'x-lg',
+                        icon: 'close',
                         onclick: () => resolve(false),
                     }],
                     color: 'danger',

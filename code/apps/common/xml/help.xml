@@ -28,8 +28,8 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="help_open" label="Open" tooltip="To open this help in an external window" icon="box-arrow-up-right"/>
-                <button onclick="help" label="Close" tooltip="To close this help" icon="x-lg"/>
+                <button onclick="help_open" label="Open" tooltip="To open this help in an external window" icon="external"/>
+                <button onclick="help" label="Close" tooltip="To close this help" icon="close"/>
             </row>
         </layout>
     </help>

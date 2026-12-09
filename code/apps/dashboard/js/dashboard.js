@@ -142,7 +142,7 @@ saltos.form.dashboard = data => {
         if (grid.getColumn() === 12) {
             const handle = document.createElement('div');
             handle.className = 'widget-drag-handle';
-            handle.append(saltos.render.icon('arrows-move'));
+            handle.append(saltos.render.icon('move'));
             widget.append(handle);
         }
     }

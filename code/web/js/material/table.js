@@ -150,9 +150,9 @@ saltos.material.__field.table = field => {
                     th.append(saltos.core.html(`
                         <span class="md-sort">
                             <button class="btn md-sort-btn ${active_asc}" aria-label="Ascending">
-                                ${saltos.material.__icon_html('caret-up')}</button>
+                                ${saltos.material.__symbol_html('arrow_drop_up')}</button>
                             <button class="btn md-sort-btn ${active_desc}" aria-label="Descending">
-                                ${saltos.material.__icon_html('caret-down')}</button>
+                                ${saltos.material.__symbol_html('arrow_drop_down')}</button>
                         </span>`));
                     const buttons = th.querySelectorAll('button');
                     buttons[0].addEventListener('click', () => {
@@ -300,11 +300,11 @@ saltos.material.__field.table = field => {
                             break;
                         case 'boolean':
                             if (val2 === '1') {
-                                const icon = saltos.material.__icon_html('check-lg');
+                                const icon = saltos.material.__symbol_html('check');
                                 td.append(saltos.core.html(
                                     `<span class="md-bool md-bool-true">${icon}</span>`));
                             } else {
-                                const icon = saltos.material.__icon_html('x-lg');
+                                const icon = saltos.material.__symbol_html('close');
                                 td.append(saltos.core.html(
                                     `<span class="md-bool md-bool-false">${icon}</span>`));
                             }
@@ -356,7 +356,7 @@ saltos.material.__field.table = field => {
                         <div>
                             <button class="btn md-row-menu" type="button" aria-label="Actions"
                                 aria-expanded="false">
-                                ${saltos.material.__icon_html('three-dots-vertical')}
+                                ${saltos.material.__symbol_html('more_vert')}
                             </button>
                             <ul class="dropdown-menu md-menu">
                             </ul>

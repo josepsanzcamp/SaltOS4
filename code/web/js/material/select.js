@@ -216,7 +216,7 @@ saltos.material.__field.multiselect = field => {
         rounded: 'rounded',
     }));
     obj.querySelector('.two').append(saltos.material.__button_helper({
-        icon: 'chevron-double-right',
+        icon: 'double-right',
         color: field.color,
         disabled: field.disabled,
         //tooltip: field.tooltip,
@@ -235,7 +235,7 @@ saltos.material.__field.multiselect = field => {
     }));
     obj.querySelector('.two').append(saltos.core.html('<div class="mb-3"></div>'));
     obj.querySelector('.two').append(saltos.material.__button_helper({
-        icon: 'chevron-double-left',
+        icon: 'double-left',
         color: field.color,
         disabled: field.disabled,
         //tooltip: field.tooltip,
