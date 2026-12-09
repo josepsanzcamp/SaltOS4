@@ -299,10 +299,12 @@ div:has(> .form-label + .md-field-box .is-invalid) > .form-label {
     border-radius: var(--md-sys-shape-corner-extra-small);
 }
 
-/* The fields of the toolbars use the height of the buttons and are centered with them */
+/* The fields of the toolbars use the height of the buttons and are centered with them, and the
+   items that wrap to a new line stay at the right, as the fill col does in the first line */
 
 .row.md-toolbar {
     align-items: center;
+    justify-content: flex-end;
 }
 
 .md-toolbar .md-field-box > .form-control.md-outline,

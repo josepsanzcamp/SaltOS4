@@ -2918,6 +2918,18 @@ body {
     margin-left: calc(-1 * var(--md-space-2));
 }
 
+/* The buttons of the sheets use the padding of the small buttons of M3 Expressive to fit in
+   their narrow width, these rules go before the icon and text variants to keep their own
+   padding and margin */
+
+.md-sheet-dialog .btn.md-btn {
+    padding: 0 var(--md-space-4);
+}
+
+.md-sheet-dialog .btn.md-btn .md-icon {
+    margin-left: calc(-1 * var(--md-space-1));
+}
+
 .btn.md-btn.md-btn-icon {
     min-width: 40px;
     padding: 0 var(--md-space-2);
@@ -3388,10 +3400,12 @@ div:has(> .form-label + .md-field-box .is-invalid) > .form-label {
     border-radius: var(--md-sys-shape-corner-extra-small);
 }
 
-/* The fields of the toolbars use the height of the buttons and are centered with them */
+/* The fields of the toolbars use the height of the buttons and are centered with them, and the
+   items that wrap to a new line stay at the right, as the fill col does in the first line */
 
 .row.md-toolbar {
     align-items: center;
+    justify-content: flex-end;
 }
 
 .md-toolbar .md-field-box > .form-control.md-outline,
