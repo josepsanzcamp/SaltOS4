@@ -37,7 +37,7 @@
                     <item label="Dark" onclick="render.set_mode" arg="dark"/>
                 </menu>
                 <menu type="right">
-                    <item id="username" dropdown_menu_end="true" icon="person">
+                    <item id="username" menu_align="end" icon="person">
                         <label eval="true">execute_query('SELECT name FROM tbl_users WHERE id = ?', [current_user()])</label>
                         <menu>
                             <item label="Profile" onclick="profile"/>

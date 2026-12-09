@@ -1925,6 +1925,7 @@ The complete list of widgets and their arguments is in the web documentation (we
 | `color` | A name of the colors vocabulary (see Colors), with an optional opacity suffix such as `danger-75` |
 | `shadow` | (void) for the default shadow, `none` |
 | `rounded` | (void) for the default corners of each widget, `pill`, `top` |
+| `menu_align` | (void) or `start` for the default side, `end` to open the dropdown menus of the navbar from the end |
 | `class`, `style` | Not allowed, an error is thrown if they are found |
 | `onclick`, `onchange`, `onenter`, `onload`, `onselection`, `onorder` | Functions, a void string means no event, the render never evaluates code, the table calls `onorder` with the new order (`field ASC` or `field DESC`) |
 
