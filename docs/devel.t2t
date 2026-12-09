@@ -1725,6 +1725,7 @@ The values can be combined using spaces, for example `login none`.
 | `toolbar` | Rows that contain the toolbars of the lists |
 | `toolbar-top` | Rows that contain the toolbars placed in the top region of the screen |
 | `buttons` | Rows that contain the buttons of the forms |
+| `flush` | Rows placed at the top of a zone that use all its width, as the lists without toolbar |
 | `form-tester` | First row of the tester screen |
 
 

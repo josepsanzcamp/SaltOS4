@@ -243,6 +243,8 @@ saltos.bootstrap.__field.container = field => {
  * @toolbar     => row used by the toolbars of the lists
  * @toolbar-top => row used by the toolbars placed in the top region of the screen
  * @buttons     => row used by the buttons of the forms
+ * @flush       => row placed at the top of a zone that uses all its width, as the lists without
+ *                 toolbar, the same than form because the zones of this render do not add space
  *
  * The class and style arguments are not allowed, an error is thrown if they are found.
  */
@@ -255,6 +257,7 @@ saltos.bootstrap.__field.row = field => {
         toolbar: 'row g-1 mb-3',
         'toolbar-top': 'row g-1 py-3',
         buttons: 'row g-1',
+        flush: 'row g-3 mb-3',
     };
     if (!(field.type in types)) {
         throw new Error(`Row type ${field.type} not found`);

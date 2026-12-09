@@ -245,6 +245,8 @@ saltos.material.__field.container = field => {
  * @toolbar     => row used by the toolbars of the lists
  * @toolbar-top => row used by the toolbars placed in the top region of the screen
  * @buttons     => row used by the buttons of the forms
+ * @flush       => row placed at the top of a zone that uses all its width, as the lists without
+ *                 toolbar, the render removes the space of the zone at the top and at the sides
  *
  * The class and style arguments are not allowed, an error is thrown if they are found.
  */
@@ -257,6 +259,7 @@ saltos.material.__field.row = field => {
         toolbar: 'row g-1 mb-3 md-toolbar',
         'toolbar-top': 'row g-1 py-3 md-toolbar',
         buttons: 'row g-1',
+        flush: 'row g-0 mb-3 md-flush',
     };
     if (!(field.type in types)) {
         throw new Error(`Row type ${field.type} not found`);

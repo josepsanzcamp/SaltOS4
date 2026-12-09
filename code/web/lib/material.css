@@ -4560,6 +4560,19 @@ dialog.md-sheet-dialog .offcanvas-body {
     margin-bottom: var(--md-space-4);
 }
 
+/* The flush rows use all the width of the zone, they remove the space of the zone at the top and
+   at the sides, and the lists inside them follow the shape of the zone at the top */
+
+#screen[data-surface] :is(#one, #two, #three) > .row.md-flush {
+    margin-top: calc(-1 * var(--md-space-4));
+    margin-right: calc(-1 * var(--md-space-4));
+    margin-left: calc(-1 * var(--md-space-4));
+}
+
+#screen[data-surface] :is(#one, #two, #three) > .row.md-flush .list-group.md-list {
+    border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0;
+}
+
 /* Inside the zones the lists and tables do not use its own border */
 
 #screen[data-surface] :is(#one, #two, #three) .form-control.md-table-box,
