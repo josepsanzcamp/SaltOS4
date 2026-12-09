@@ -1178,7 +1178,7 @@ apps:
   - `description`: visible description.
 
 - **Visual (optional):**
-  - `color`: Bootstrap class (primary, secondary, success, info, warning, danger).
+  - `color`: name of the colors vocabulary (see Colors).
   - `position`: descending order number (higher appears first).
 
 
@@ -1196,7 +1196,7 @@ Note: All visual attributes are optional; if not defined, they are not applied.
 - **Visual (optional):**
   - `group`: group code it belongs to.
   - `position`: order within the group (higher appears first).
-  - `color`: Bootstrap class (same as the group's).
+  - `color`: name of the colors vocabulary (see Colors), the same as the group's, with an optional opacity suffix (for example `primary-75`).
   - `icon`: name of the icon of the app in the icons vocabulary (see Icons), shown in the menu of the navbar.
 
 - **Data:**
@@ -1731,14 +1731,14 @@ The values can be combined using spaces, for example `login none`.
 
 +++Col sizes+++
 
-The `size` attribute of the col, `col_size` in the widgets and in the auto mode, defines the width of the col, as a list of tokens separated by spaces, each token can be a value or a breakpoint and a value separated by a colon:
+The `size` attribute of the col, `col_size` in the widgets and in the auto mode, defines the width of the col, as a list of tokens separated by spaces, each token can be a value or a breakpoint and a value separated by a colon, these values are the grid vocabulary of SaltOS and each render translates them to its own grid:
 
 || Value | Usage |
 | `1` to `12` | Number of columns of the 12 columns of the row |
 | `auto` | Uses the width of its contents |
 | `fill` | Uses the available space |
 
-The breakpoints are `xs`, `sm`, `md`, `lg`, `xl` and `xxl`. The numbers without breakpoint start at `md`, below it the cols are stacked, and `auto` and `fill` without breakpoint apply to all the sizes. Some examples:
+The breakpoints are `xs` (all the sizes), `sm` (from 576px), `md` (from 768px), `lg` (from 992px), `xl` (from 1200px) and `xxl` (from 1400px). The numbers without breakpoint start at `md`, below it the cols are stacked, and `auto` and `fill` without breakpoint apply to all the sizes. Some examples:
 
 || col_size | Meaning |
 | `3` | A quarter of the row from the md breakpoint |
@@ -1764,6 +1764,21 @@ The size and the type can be combined, for example `col_size="xs:6" col_type="em
 
 A type without size uses the automatic width of the cols, unless the type already defines its own width, as `newline` or the login types, for example `col_type="bottom"` defines a col with the automatic width aligned to the bottom of the row.
 
+
++++Colors+++
+
+The `color` attribute of the widgets, the `color` of the manifests and the colors returned by the backend (as the `header_color` of the lists, the color columns of the tables or the cells of the spreadsheets) use the colors vocabulary of SaltOS, each render translates these names to its own colors and throws an error when a name is not found:
+
+|| Value | Usage |
+| `primary` | Default color of the widgets and the main actions |
+| `secondary` | Secondary actions and contents |
+| `success` | Affirmative actions and positive states |
+| `danger` | Negative or destructive actions and error states |
+| `warning` | Warnings and pending states |
+| `info` | Informative contents |
+| `none` | Without color, as the widgets without border |
+
+The void color means the default color of the widget, and the color can contain an opacity suffix between 0 and 100, for example `primary-75`, used by the buttons of the apps in the menu and in the dashboard.
 
 +++Icons+++
 
@@ -1907,7 +1922,7 @@ The complete list of widgets and their arguments is in the web documentation (we
 +++Common attributes+++
 
 || Attribute | Values |
-| `color` | `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `none`, the buttons also accept an opacity suffix such as `danger-75` |
+| `color` | A name of the colors vocabulary (see Colors), with an optional opacity suffix such as `danger-75` |
 | `shadow` | (void) for the default shadow, `none` |
 | `rounded` | (void) for the default corners of each widget, `pill`, `top` |
 | `class`, `style` | Not allowed, an error is thrown if they are found |

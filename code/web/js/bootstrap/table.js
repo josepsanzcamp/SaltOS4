@@ -363,7 +363,8 @@ saltos.bootstrap.__field.table = field => {
                 if (typeof iterator[key2] === 'object' && 'color' in iterator[key2]) {
                     if (iterator[key2].color in val) {
                         if (val[iterator[key2].color] !== '') {
-                            td.classList.add('bg-' + val[iterator[key2].color] + '-subtle');
+                            const color = saltos.bootstrap.__check_color(val[iterator[key2].color]);
+                            td.classList.add(`bg-${color}-subtle`);
                         }
                     }
                 }
@@ -420,7 +421,7 @@ saltos.bootstrap.__field.table = field => {
                         first_action = false;
                     }
                     if ('color' in val2) {
-                        val2.class = `text-${val2.color}`;
+                        val2.class = `text-${saltos.bootstrap.__check_color(val2.color)}`;
                     }
                     val2.color = 'none';
                     val2.rounded = 'rounded-0';

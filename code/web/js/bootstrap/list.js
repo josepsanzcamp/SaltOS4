@@ -376,7 +376,7 @@ saltos.bootstrap.__list_item = (field, val) => {
         }
         let color = 'bg-secondary-subtle text-secondary-emphasis fw-normal';
         if (val.header_color !== '') {
-            color = `text-bg-${val.header_color}`;
+            color = `text-bg-${saltos.bootstrap.__check_color(val.header_color)}`;
         }
         if (val.header_text !== '' && val.header_icon !== '') {
             temp.append(saltos.core.html(`
@@ -418,7 +418,7 @@ saltos.bootstrap.__list_item = (field, val) => {
         }
         let color = 'bg-secondary-subtle text-secondary-emphasis fw-normal';
         if (val.body_color !== '') {
-            color = `text-bg-${val.body_color}`;
+            color = `text-bg-${saltos.bootstrap.__check_color(val.body_color)}`;
         }
         if (val.body_text !== '' && val.body_icon !== '') {
             temp.append(saltos.core.html(`
@@ -460,7 +460,7 @@ saltos.bootstrap.__list_item = (field, val) => {
         }
         let color = 'bg-secondary-subtle text-secondary-emphasis fw-normal';
         if (val.footer_color !== '') {
-            color = `text-bg-${val.footer_color}`;
+            color = `text-bg-${saltos.bootstrap.__check_color(val.footer_color)}`;
         }
         if (val.footer_text !== '' && val.footer_icon !== '') {
             temp.append(saltos.core.html(`

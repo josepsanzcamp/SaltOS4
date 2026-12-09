@@ -68,6 +68,7 @@ saltos.material.toast = args => {
     if (!args.color) {
         args.color = 'primary';
     }
+    saltos.material.__check_color(args.color);
     if (!args.timeout) {
         args.timeout = 5000;
     }

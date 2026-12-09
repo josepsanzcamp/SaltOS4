@@ -128,6 +128,7 @@ saltos.bootstrap.offcanvas = (args, callback) => {
     if (!args.color) {
         args.color = 'primary';
     }
+    saltos.bootstrap.__check_color(args.color);
     const obj = saltos.core.html(`
         <div class="offcanvas offcanvas-${args.pos}" tabindex="-1" id="${args.id}"
             aria-labelledby="${args.id}_label" ${temp}>

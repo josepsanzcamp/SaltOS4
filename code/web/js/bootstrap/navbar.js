@@ -54,6 +54,7 @@ saltos.bootstrap.navbar = args => {
     if (!args.color) {
         args.color = 'primary';
     }
+    saltos.bootstrap.__check_color(args.color);
     let shadow = 'shadow-sm';
     if (args.shadow) {
         shadow = saltos.bootstrap.__widget_class('shadow', args.shadow);

@@ -125,7 +125,7 @@ saltos.material.__field.dropdown = field => {
         }
         let color = '';
         if (val.color  !== '') {
-            color = `text-${val.color}`;
+            color = `text-${saltos.material.__check_color(val.color)}`;
         }
         let temp;
         if (saltos.core.eval_bool(val.divider)) {

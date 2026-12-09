@@ -117,6 +117,7 @@ saltos.material.offcanvas = (args, callback) => {
     if (!args.color) {
         args.color = 'primary';
     }
+    saltos.material.__check_color(args.color);
     const obj = saltos.core.html(`
         <dialog class="md-sheet-dialog md-sheet-${args.pos}" id="${args.id}"
             aria-labelledby="${args.id}_label">

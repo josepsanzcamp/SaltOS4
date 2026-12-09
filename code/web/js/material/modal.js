@@ -110,6 +110,7 @@ saltos.material.modal = (args, callback) => {
     if (!args.color) {
         args.color = 'primary';
     }
+    saltos.material.__check_color(args.color);
     const obj = saltos.core.html(`
         <dialog class="md-modal" id="${args.id}" aria-labelledby="${args.id}_label">
             <div class="modal-dialog md-dialog ${size}">
