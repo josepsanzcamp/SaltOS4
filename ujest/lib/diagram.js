@@ -118,7 +118,8 @@ const measure = `(category => {
         // rows, the indentation of the rows is the position of the texts
         root.querySelectorAll('.jstree').forEach(el => {
             if (!inside(el)) {
-                const items = [...el.querySelectorAll('.jstree-node-text')].map(item => box(item)).filter(item => item);
+                const items = [...el.querySelectorAll('.jstree-node-text')]
+                    .map(item => box(item)).filter(item => item);
                 add('tree', el, {rows: items});
                 done.add(el);
             }
@@ -145,7 +146,8 @@ const measure = `(category => {
         };
         // The pages of the pdf viewer use the container of the viewer as editor
         const editors = new Set();
-        root.querySelectorAll('.jodit, .cm-editor, .CodeMirror, .jss_container, .jexcel_container, iframe, canvas, .pdfViewer')
+        root.querySelectorAll('.jodit, .cm-editor, .CodeMirror, .jss_container, .jexcel_container, ' +
+            'iframe, canvas, .pdfViewer')
             .forEach(el => {
                 const viewer = el.closest('.pdfViewer');
                 editors.add(viewer ? viewer.parentElement : el);
@@ -239,7 +241,11 @@ const measure = `(category => {
     const bottom = Math.max(0, ...front.boxes.map(item => item.y + item.h));
     area.h = Math.max(area.h, focus.scrollHeight, bottom - area.y + 16);
     return {
-        screen: {width: window.innerWidth, height: window.innerHeight, boxes: collect(document.body, true).boxes},
+        screen: {
+            width: window.innerWidth,
+            height: window.innerHeight,
+            boxes: collect(document.body, true).boxes,
+        },
         focus: {...area, dialog: dialog !== null, ...front},
     };
 })`;
@@ -329,8 +335,8 @@ const svg = data => {
         const fill = color => `fill="${faded ? fade(color) : color}"`;
         return {
             title: `font-size="22" ${fill('#222222')}`,
-            label: `font-size="14" ${fill('#555555')} stroke="#fafafa" stroke-width="6" stroke-linejoin="round" ` +
-                'paint-order="stroke"',
+            label: `font-size="14" ${fill('#555555')} stroke="#fafafa" stroke-width="6" ` +
+                'stroke-linejoin="round" paint-order="stroke"',
             hint: `font-size="14" ${fill('#aaaaaa')}`,
             btext: `font-size="14" ${fill('#333333')} text-anchor="middle"`,
             itext: size => `font-size="${size}" ${fill('#666666')} text-anchor="middle"`,
@@ -362,27 +368,28 @@ const svg = data => {
                     front.push(txt(x, y + Math.round(h * 0.75), b.text, st.label));
                     break;
                 case 'field':
-                    back.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(h / 2, 6)}" ` +
-                        'class="field"/>');
+                    back.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" ` +
+                        `rx="${Math.min(h / 2, 6)}" class="field"/>`);
                     if (b.select) {
                         const cx = x + w - 20;
                         const cy = y + Math.round(h / 2);
-                        back.push(`<path d="M${cx - 5} ${cy - 2.5} L${cx} ${cy + 2.5} L${cx + 5} ${cy - 2.5}" ` +
-                            'class="chevron"/>');
+                        back.push(`<path d="M${cx - 5} ${cy - 2.5} L${cx} ${cy + 2.5} ` +
+                            `L${cx + 5} ${cy - 2.5}" class="chevron"/>`);
                     }
                     if (b.hint) {
                         front.push(txt(x + 16, y + Math.round(h / 2) + 5, b.hint, st.hint));
                     }
                     break;
                 case 'check':
-                    back.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w, h) / 2}" ` +
-                        'class="field"/>');
+                    back.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" ` +
+                        `rx="${Math.min(w, h) / 2}" class="field"/>`);
                     break;
                 case 'editor': {
                     back.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="field"/>`);
                     let top = y + 24;
                     if (b.toolbar) {
-                        back.push(`<line x1="${x}" y1="${y + 36}" x2="${x + w}" y2="${y + 36}" class="grid"/>`);
+                        back.push(`<line x1="${x}" y1="${y + 36}" x2="${x + w}" y2="${y + 36}" ` +
+                            'class="grid"/>');
                         top = y + 60;
                     }
                     // The editors with contents use grey lines that simulate the texts, with a
@@ -391,7 +398,8 @@ const svg = data => {
                         for (let i = 0, ly = top; ly + 8 <= y + h - 16; i++, ly += 22) {
                             const last = i % 6 === 5;
                             const lw = Math.round((w - 48) * (last ? 0.35 : 0.75 + ((i * 7) % 5) * 0.05));
-                            back.push(`<rect x="${x + 24}" y="${ly}" width="${lw}" height="8" rx="4" class="stripe"/>`);
+                            back.push(`<rect x="${x + 24}" y="${ly}" width="${lw}" height="8" rx="4" ` +
+                                'class="stripe"/>');
                             if (last) {
                                 ly += 14;
                             }
@@ -411,7 +419,8 @@ const svg = data => {
                         }
                         break;
                     }
-                    back.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" class="button"/>`);
+                    back.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" ` +
+                        'class="button"/>');
                     if (b.text) {
                         front.push(txt(cx, cy + 5, b.text, st.btext));
                     } else if (b.icon) {
@@ -433,10 +442,11 @@ const svg = data => {
                         const cols = b.heads.filter(th => th.text !== '');
                         for (const [i, th] of cols.entries()) {
                             const sw = Math.max(16, Math.min(th.w - 24, 40 + ((i * 37 + j * 23) % 50)));
-                            back.push(`<rect x="${th.x + 12}" y="${r.y + Math.round(r.h / 2) - 4}" width="${sw}" ` +
-                                'height="8" rx="4" class="stripe"/>');
+                            back.push(`<rect x="${th.x + 12}" y="${r.y + Math.round(r.h / 2) - 4}" ` +
+                                `width="${sw}" height="8" rx="4" class="stripe"/>`);
                         }
-                        back.push(`<line x1="${x}" y1="${r.y + r.h}" x2="${x + w}" y2="${r.y + r.h}" class="grid"/>`);
+                        back.push(`<line x1="${x}" y1="${r.y + r.h}" x2="${x + w}" y2="${r.y + r.h}" ` +
+                            'class="grid"/>');
                     }
                     break;
                 case 'sheet': {
@@ -448,22 +458,23 @@ const svg = data => {
                     for (const th of b.heads) {
                         back.push(`<line x1="${th.x}" y1="${y}" x2="${th.x}" y2="${y + h}" class="grid2"/>`);
                         if (th.text) {
-                            front.push(txt(th.x + Math.round(th.w / 2), th.y + Math.round(th.h / 2) + 5, th.text,
-                                st.shead));
+                            front.push(txt(th.x + Math.round(th.w / 2), th.y + Math.round(th.h / 2) + 5,
+                                th.text, st.shead));
                         }
                     }
                     for (const r of b.rows) {
-                        back.push(`<line x1="${x}" y1="${r.y + r.h}" x2="${x + w}" y2="${r.y + r.h}" class="grid2"/>`);
+                        back.push(`<line x1="${x}" y1="${r.y + r.h}" x2="${x + w}" y2="${r.y + r.h}" ` +
+                            'class="grid2"/>');
                     }
                     break;
                 }
                 case 'tree':
                     for (const [j, r] of b.rows.entries()) {
                         const sw = Math.min(r.w - 30, 90 + (j * 37) % 80);
-                        back.push(`<rect x="${r.x}" y="${r.y + Math.round(r.h / 2) - 7}" width="16" height="14" rx="3" ` +
-                            'class="stripe2"/>');
-                        back.push(`<rect x="${r.x + 24}" y="${r.y + Math.round(r.h / 2) - 4}" width="${sw}" ` +
-                            'height="8" rx="4" class="stripe"/>');
+                        back.push(`<rect x="${r.x}" y="${r.y + Math.round(r.h / 2) - 7}" width="16" ` +
+                            'height="14" rx="3" class="stripe2"/>');
+                        back.push(`<rect x="${r.x + 24}" y="${r.y + Math.round(r.h / 2) - 4}" ` +
+                            `width="${sw}" height="8" rx="4" class="stripe"/>`);
                     }
                     break;
                 case 'list':
@@ -471,10 +482,10 @@ const svg = data => {
                     for (const [j, r] of b.rows.entries()) {
                         const sw1 = Math.round(r.w * (0.35 + (j % 3) * 0.08));
                         const sw2 = Math.round(r.w * (0.55 + (j % 4) * 0.07));
-                        back.push(`<rect x="${r.x + 16}" y="${r.y + Math.round(r.h * 0.3) - 5}" width="${sw1}" ` +
-                            'height="10" rx="5" class="stripe2"/>');
-                        back.push(`<rect x="${r.x + 16}" y="${r.y + Math.round(r.h * 0.62) - 4}" width="${sw2}" ` +
-                            'height="8" rx="4" class="stripe"/>');
+                        back.push(`<rect x="${r.x + 16}" y="${r.y + Math.round(r.h * 0.3) - 5}" ` +
+                            `width="${sw1}" height="10" rx="5" class="stripe2"/>`);
+                        back.push(`<rect x="${r.x + 16}" y="${r.y + Math.round(r.h * 0.62) - 4}" ` +
+                            `width="${sw2}" height="8" rx="4" class="stripe"/>`);
                         back.push(`<line x1="${r.x}" y1="${r.y + r.h}" x2="${r.x + r.w}" y2="${r.y + r.h}" ` +
                             'class="grid"/>');
                     }
@@ -490,7 +501,8 @@ const svg = data => {
     const layer1 = draw(screen.boxes.filter(b => !behind(b) || ['bar', 'zone'].includes(b.type)), true);
     // The texts of the screen outside the window are removed, because the documentation does not
     // clip the texts
-    layer1.front = layer1.front.filter(line => parseInt(line.match(/ y="(-?[0-9]+)"/)[1], 10) < screen.height);
+    layer1.front = layer1.front.filter(line =>
+        parseInt(line.match(/ y="(-?[0-9]+)"/)[1], 10) < screen.height);
     const layer2 = draw(focus.boxes, false);
     const backdrop = focus.dialog ?
         `<rect x="0" y="0" width="${width}" height="${screen.height}" class="backdrop"/>` : '';
