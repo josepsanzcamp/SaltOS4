@@ -367,10 +367,17 @@
     cursor: pointer;
 }
 
-.md-dropzone > .form-control.md-file:hover,
-.md-dropzone.md-dragover > .form-control.md-file {
+.md-dropzone > .form-control.md-file:hover:not(:disabled),
+.md-dropzone.md-dragover > .form-control.md-file:not(:disabled) {
     border-color: var(--md-sys-color-primary);
     background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+}
+
+/* The disabled dropzone uses the same soft outline than the other disabled fields */
+
+.md-dropzone > .form-control.md-file:disabled {
+    border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
+    cursor: default;
 }
 
 .md-dropzone.md-dragover::before {
