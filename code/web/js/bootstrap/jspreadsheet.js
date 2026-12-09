@@ -267,6 +267,7 @@ saltos.bootstrap.__field.jspreadsheet = field => {
                 coord.classList.remove('jss_dropdown');
             }
             if ('color' in cell) {
+                saltos.bootstrap.__check_color(cell.color);
                 if (saltos.core.eval_bool(cell.strong)) {
                     coord.classList.add(`bg-${cell.color}`, 'text-white');
                 } else {

@@ -263,7 +263,7 @@ saltos.material.__nav_item = item => {
     const badge = saltos.core.html(`<span class="md-nav-initials" aria-hidden="true">${content}</span>`);
     // The color of the app uses the same variants than the buttons of the dashboard
     if (item.color !== '') {
-        const [color, opacity] = item.color.split('-');
+        const [color, opacity] = saltos.material.__check_color(item.color).split('-');
         badge.classList.add(saltos.material.__button_variant(color).replace('md-btn-', 'md-nav-'));
         if (opacity) {
             badge.style.opacity = opacity / 100;

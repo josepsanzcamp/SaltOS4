@@ -113,6 +113,10 @@ saltos.bootstrap.field = (widget, field) => {
             field[key] = saltos.bootstrap.__widget_class(key, field[key]);
         }
     }
+    // The color argument uses the colors vocabulary
+    if ('color' in field) {
+        saltos.bootstrap.__check_color(field.color);
+    }
     return saltos.bootstrap.__field[widget](field);
 };
 
@@ -569,6 +573,34 @@ saltos.bootstrap.dashboard_cell = (element, type) => {
         element.style.marginRight = '-3px';
         element.classList.replace('rounded', 'rounded-pill');
     }
+};
+
+/**
+ * Colors
+ *
+ * This array contains the colors vocabulary of SaltOS, the apps and the backend use these names
+ * and the render translates them to its own colors
+ */
+saltos.bootstrap.__colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'none'];
+
+/**
+ * Check color helper
+ *
+ * This function throws an error if the color is not a name of the colors vocabulary, the void
+ * color is allowed and means the default color of the widget, and the color can contain an
+ * opacity suffix between 0 and 100, for example primary-75
+ *
+ * @color => the color to check
+ */
+saltos.bootstrap.__check_color = color => {
+    if (color === '') {
+        return color;
+    }
+    const match = /^([a-z]+)(-([0-9]{1,3}))?$/.exec(color);
+    if (!match || !saltos.bootstrap.__colors.includes(match[1]) || parseInt(match[3] || 0, 10) > 100) {
+        throw new Error(`Color ${color} not found`);
+    }
+    return color;
 };
 
 /**

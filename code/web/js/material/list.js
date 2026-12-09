@@ -341,7 +341,7 @@ saltos.material.__list_item = (field, val) => {
         }
         let color = 'md-badge md-badge-neutral';
         if (val.header_color !== '') {
-            color = `md-badge md-badge-${val.header_color}`;
+            color = `md-badge md-badge-${saltos.material.__check_color(val.header_color)}`;
         }
         if (val.header_text !== '' && val.header_icon !== '') {
             temp.append(saltos.core.html(`
@@ -383,7 +383,7 @@ saltos.material.__list_item = (field, val) => {
         }
         let color = 'md-badge md-badge-neutral';
         if (val.body_color !== '') {
-            color = `md-badge md-badge-${val.body_color}`;
+            color = `md-badge md-badge-${saltos.material.__check_color(val.body_color)}`;
         }
         if (val.body_text !== '' && val.body_icon !== '') {
             temp.append(saltos.core.html(`
@@ -425,7 +425,7 @@ saltos.material.__list_item = (field, val) => {
         }
         let color = 'md-badge md-badge-neutral';
         if (val.footer_color !== '') {
-            color = `md-badge md-badge-${val.footer_color}`;
+            color = `md-badge md-badge-${saltos.material.__check_color(val.footer_color)}`;
         }
         if (val.footer_text !== '' && val.footer_icon !== '') {
             temp.append(saltos.core.html(`
