@@ -78,7 +78,7 @@ saltos.bootstrap.__screen_presets = {
         dialog: ['extra'],
     },
     type2emails: {
-        cols: [4, 8],
+        cols: [5, 7],
         hidden: 'three',
         zones: {main: 'one', list: 'one', detail: 'two', extra: 'three'},
         dialog: ['extra'],

@@ -136,7 +136,7 @@
                     </dropdown>
                 </row>
             </div>
-            <row auto="true" type="form" col_size="xs:12">
+            <row auto="true" type="flush" col_size="xs:12">
                 <list id="list" nodata="Data not found" clickable="true" truncate="true" checkbox="true">
                     <actions>
                         <view onclick="open"/>
