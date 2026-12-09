@@ -236,6 +236,7 @@ checkdev:
 	@echo -n phpstan:" "; which phpstan > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n phpunit:" "; which phpunit > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n puppeteer:" "; which puppeteer > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
+	@echo -n rsvg-convert:" "; which rsvg-convert > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n sha384sum:" "; which sha384sum > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n txt2tags:" "; which txt2tags > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n uglifyjs:" "; which uglifyjs > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
@@ -291,7 +292,7 @@ ujest:
 	rm -f ujest/snaps/__diff_output__/*
 	rmdir ujest/snaps/__diff_output__ || true
 	ln -sfn bootstrap.html code/web/index.html
-	cd scripts && jest $(JEST_OPTIONS) --config=jest.config.js $(JEST_FILES); \
+	cd scripts && jest $(JEST_OPTIONS) $(if $(name),-t '$(name)') --config=jest.config.js $(JEST_FILES); \
 	s=$$?; ln -sfn $(INDEX_LINK) ../code/web/index.html; exit $$s
 	php scripts/jest_coverage.php
 

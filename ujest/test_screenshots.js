@@ -49,7 +49,8 @@ let page;
  *
  * This function contains all code executed before all tests, in this case the
  * features provided by this function includes the launch of the browser, set
- * the screen size and start the javascript coverage
+ * the screen size, start the javascript coverage and do the login, the login is done
+ * here and not in a test to allow to filter the tests by name
  */
 beforeAll(async () => {
     puppeteer = await load_puppeteer();
@@ -65,7 +66,15 @@ beforeAll(async () => {
         includeRawScriptCoverage: false,
         useBlockCoverage: true,
     });
-});
+    await page.goto('http://127.0.0.1:8080/#/app/login');
+    await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
+    await page.waitForSelector('#user', timeout);
+    await page.$eval('#user', el => el.value = 'admin');
+    await page.$eval('#pass', el => el.value = 'admin');
+    await page.$$eval('button', buttons => buttons[1].click());
+    await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
+    await page.waitForSelector('.grid-stack', timeout);
+}, 30000);
 
 /**
  * After All
@@ -89,17 +98,21 @@ afterAll(async () => {
  */
 describe('Screenshots', () => {
     /**
-     * Action List
+     * Login screen
      *
-     * This part of the test tries to load the list screen
+     * This part of the test takes the screenshot of the login screen, using a new browser
+     * context without the session of the other tests
      */
     test('users login', async () => {
-        await page.goto('http://127.0.0.1:8080/#/app/login');
+        const context = await browser.createBrowserContext();
+        const login = await context.newPage();
+        await login.setViewport({width: 1920, height: 1080});
+        await login.goto('http://127.0.0.1:8080/#/app/login');
 
-        await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
-        await page.waitForSelector('#user', timeout);
+        await login.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
+        await login.waitForSelector('#user', timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
+        const screenshot = await sharp(await login.screenshot()).png({
             compressionLevel: 9,
             palette: true,
         }).toBuffer();
@@ -109,79 +122,12 @@ describe('Screenshots', () => {
             customSnapshotsDir: `${__dirname}/snaps`,
         });
 
-        await page.$eval('#user', el => el.value = 'admin');
-        await page.$eval('#pass', el => el.value = 'admin');
-        await page.$$eval('button', buttons => buttons[1].click());
-
-        await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
-        await page.waitForSelector('.grid-stack', timeout);
+        await context.close();
     });
 
-    const apps = {
-        'crm': {
-            'customers': ['list', 'create', 'view/100', 'edit/100'],
-            'leads': ['list', 'create', 'view/100', 'edit/100'],
-            'meetings': ['list', 'create', 'view/100', 'edit/100', 'view/viewpdf/100'],
-            'quotes': ['list', 'create', 'view/100', 'edit/100', 'view/viewpdf/100'],
-            'customers_types': ['list', 'create', 'view/10', 'edit/10'],
-            'leads_status': ['list', 'create', 'view/10', 'edit/10'],
-            'quotes_status': ['list', 'create', 'view/10', 'edit/10']
-        },
-        'company': {
-            'company': ['list', 'create', 'view/1', 'edit/1']
-        },
-        'sales': {
-            'invoices': ['list', 'create', 'view/100', 'edit/100', 'view/viewpdf/100'],
-            'products': ['list', 'create', 'view/100', 'edit/100'],
-            'taxes': ['list', 'create', 'view/1', 'edit/1'],
-            'workorders': ['list', 'create', 'view/100', 'edit/100', 'view/viewpdf/100'],
-            'payment_methods': ['list', 'create', 'view/10', 'edit/10'],
-            'invoices_status': ['list', 'create', 'view/10', 'edit/10'],
-            'products_types': ['list', 'create', 'view/10', 'edit/10'],
-            'products_categories': ['list', 'create', 'view/10', 'edit/10']
-        },
-        'dashboard': {
-            'dashboard': [''],
-        },
-        'emails': {
-            'emails': [
-                'list', 'list/?/panel/filter', 'list/?/panel/folders',
-                'create', 'view/100', 'view/viewpdf/100'
-            ],
-            'emails_accounts': ['list', 'create', 'edit/1', 'view/1']
-        },
-        'hr': {
-            'employees': ['list', 'create', 'view/100', 'edit/100'],
-            'departments': ['list', 'create', 'view/100', 'edit/100'],
-            'employees_types': ['list', 'create', 'view/10', 'edit/10']
-        },
-        'users': {
-            'users': ['list', 'create', 'view/1', 'edit/1'],
-            'groups': ['list', 'create', 'view/1', 'edit/1']
-        },
-        'common': {
-            'pushlog': ['list', 'view/1'],
-            'cronlog': ['list', 'view/1'],
-            'uploadlog': ['list', 'view/1'],
-            'configlog': ['list', 'create', 'view/10', 'edit/10'],
-            'trashlog': ['list', 'view/1'],
-            'tokenslog': ['list', 'view/1'],
-            'fileslog': ['list'],
-            'dbstats': ['list', 'view/1']
-        },
-        'purchases': {
-            'suppliers': ['list', 'create', 'view/100', 'edit/100'],
-            'purchase': ['list', 'create', 'view/100', 'edit/100'],
-            'suppliers_types': ['list', 'create', 'view/10', 'edit/10'],
-            'purchase_status': ['list', 'create', 'view/10', 'edit/10']
-        },
-        'certs': {
-            'certs': ['list', 'create', 'view/ab877d2027f7c71d9935999cce1b802b']
-        }
-    };
+    const {apps, langs} = require('./lib/screens.js');
 
     const allApps = [];
-    const langs = ['en_US', 'ca_ES', 'es_ES'];
     const modes = ['light', 'dark'];
     for (const lang in langs) {
         for (const mode in modes) {

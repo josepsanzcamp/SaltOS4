@@ -91,7 +91,7 @@ saltos.material.toast = args => {
                 <small>${args.subtitle}</small>
             </div>
             <button type="button" class="btn md-icon-btn" data-md-dismiss="toast"
-                aria-label="${args.close}">${saltos.material.__symbol_html('close')}</button>
+                aria-label="${args.close}">${saltos.material.__icon_html('close')}</button>
         </div>
     `);
     // The container is a popover to be shown over the open dialogs of the top layer

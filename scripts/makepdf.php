@@ -11,6 +11,88 @@ function ob_passthru($cmd)
     return ob_get_clean();
 }
 
+/**
+ * Svg to latex
+ *
+ * This function converts a svg diagram into latex code, the shapes of the svg are converted to
+ * a vectorial pdf file using rsvg-convert and the texts are written by latex over the shapes,
+ * using the font of the document, this keeps the pdf files small because the font is embedded
+ * only once, the texts use the attributes x, y, font-size, fill, text-anchor, font-weight and
+ * stroke (used as background color), the picture uses all the width of the page without
+ * exceeding its height
+ *
+ * @file => the svg file
+ */
+function svg2latex($file)
+{
+    $cache = __DIR__ . '/../code/data/cache/' . md5(realpath($file));
+    $doc = new DOMDocument();
+    $doc->load($file);
+    $width = intval($doc->documentElement->getAttribute('width'));
+    $height = intval($doc->documentElement->getAttribute('height'));
+    $texts = [];
+    foreach (iterator_to_array($doc->getElementsByTagName('text')) as $node) {
+        $texts[] = [
+            'x' => floatval($node->getAttribute('x')),
+            'y' => floatval($node->getAttribute('y')),
+            'size' => floatval($node->getAttribute('font-size') ?: 14),
+            'fill' => $node->getAttribute('fill'),
+            'anchor' => $node->getAttribute('text-anchor'),
+            'bold' => $node->getAttribute('font-weight') === 'bold',
+            'back' => $node->getAttribute('stroke'),
+            'text' => $node->textContent,
+        ];
+        $node->parentNode->removeChild($node);
+    }
+    if (!file_exists("$cache.pdf") || filemtime("$cache.pdf") < filemtime($file)) {
+        $doc->save("$cache.svg");
+        ob_passthru("rsvg-convert -f pdf -o $cache.pdf $cache.svg");
+        unlink("$cache.svg");
+    }
+    $color = function ($color) {
+        $color = ltrim($color ?: '#000000', '#');
+        if (strlen($color) === 3) {
+            $color = $color[0] . $color[0] . $color[1] . $color[1] . $color[2] . $color[2];
+        }
+        return strtoupper($color);
+    };
+    $escape = function ($text) {
+        return strtr($text, [
+            '\\' => '\\textbackslash{}', '{' => '\\{', '}' => '\\}', '$' => '\\$', '&' => '\\&',
+            '#' => '\\#', '^' => '\\^{}', '_' => '\\_', '~' => '\\~{}', '%' => '\\%',
+        ]);
+    };
+    $latex = [
+        '\\begin{center}\\begin{adjustbox}{max width=\\textwidth,max height=0.85\\textheight}',
+        '\\setlength{\\unitlength}{1bp}\\begin{picture}(' . $width . ',' . $height . ')',
+        '\\put(0,0){\\includegraphics[width=' . $width . 'bp,height=' . $height . 'bp]' .
+            '{' . $cache . '.pdf}}',
+    ];
+    $aligns = ['start' => 'lb', 'middle' => 'b', 'end' => 'rb'];
+    foreach ($texts as $text) {
+        $size = $text['size'];
+        $body = '\\fontsize{' . $size . 'bp}{' . $size . 'bp}\\selectfont';
+        if ($text['bold']) {
+            $body .= '\\bfseries';
+        }
+        $body .= '\\textcolor[HTML]{' . $color($text['fill']) . '}{' . $escape($text['text']) . '}';
+        $x = $text['x'];
+        if ($text['back'] !== '') {
+            // The background keeps the texts readable over the lines, as the labels of the fields
+            $back = $color($text['back']);
+            $body = '\\setlength{\\fboxsep}{1bp}\\colorbox[HTML]{' . $back . '}{' . $body . '}';
+            $x -= 1;
+        }
+        // The smash removes the height and the depth of the text to align its baseline
+        $body = '\\smash{' . $body . '}';
+        $align = $aligns[$text['anchor'] ?: 'start'];
+        $y = $height - $text['y'];
+        $latex[] = "\\put($x,$y){\\makebox(0,0)[$align]{" . $body . '}}';
+    }
+    $latex[] = '\\end{picture}\\end{adjustbox}\\end{center}';
+    return implode("\n", $latex);
+}
+
 // Prepare the files to use and output variables
 if (!isset($argv)) {
     die();
@@ -75,6 +157,7 @@ $buffer1 = [
     '\\usepackage[a4paper,margin=1cm,includefoot,footskip=1cm]{geometry}',
     '\\usepackage{listings}',
     '\\usepackage{xcolor}',
+    '\\usepackage{adjustbox}',
     '\\usepackage{sectsty}',
     '\\allsectionsfont{\\color{myblue}}',
     '\\definecolor{myblue}{RGB}{39,128,227}',
@@ -107,11 +190,15 @@ $pos = strpos($buffer, '\\includegraphics{');
 while ($pos !== false) {
     $pos2 = strpos($buffer, '}', $pos);
     $data = substr($buffer, $pos + 17, $pos2 - $pos - 17);
-    $size = getimagesize($data);
-    if ($size[0] >= 800) {
-        $latex = "\\begin{center}\\includegraphics[width=1\\textwidth]{" . $data . "}\\end{center}";
+    if (substr($data, -4) === '.svg') {
+        $latex = svg2latex($data);
     } else {
-        $latex = "\\begin{center}\\includegraphics[width=0.5\\textwidth]{" . $data . "}\\end{center}";
+        $size = getimagesize($data);
+        if ($size[0] >= 800) {
+            $latex = "\\begin{center}\\includegraphics[width=1\\textwidth]{" . $data . "}\\end{center}";
+        } else {
+            $latex = "\\begin{center}\\includegraphics[width=0.5\\textwidth]{" . $data . "}\\end{center}";
+        }
     }
     $buffer = substr_replace($buffer, $latex, $pos, $pos2 - $pos + 1);
     $pos = strpos($buffer, '\\includegraphics{', $pos);
