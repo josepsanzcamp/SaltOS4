@@ -11,7 +11,7 @@ and verifying that uploads are being processed correctly.
 
 ==List view==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-uploadlog-list-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/uploadlog-list-en_us.svg]
 
 The following fields are displayed in the list view:
 
@@ -25,7 +25,7 @@ The following fields are displayed in the list view:
 
 This view shows full details of a single uploaded file log entry.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-uploadlog-view-1-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/uploadlog-view-1-en_us.svg]
 
 It includes:
 

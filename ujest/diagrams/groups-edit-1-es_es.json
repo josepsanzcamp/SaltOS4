@@ -1,0 +1,104 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Activo"
+ },
+ {
+  "type": "label",
+  "text": "Código*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nombre*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Descripción*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Usuarios"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "icon": "double-right"
+ },
+ {
+  "type": "button",
+  "icon": "double-left"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Aplicaciones y permisos"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "",
+   "main",
+   "menu",
+   "Crear",
+   "widget",
+   "action",
+   "config",
+   "Ayuda",
+   "Información",
+   "list/user",
+   "list/group",
+   "list/all",
+   "view/user",
+   "view/group",
+   "view/all",
+   "edit/user",
+   "edit/group",
+   "edit/all",
+   "delete/user",
+   "delete/group",
+   "delete/all"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Nuevos archivos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nueva nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Guardar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancelar",
+  "icon": "close"
+ }
+]

@@ -1,0 +1,145 @@
+[
+ {
+  "type": "title",
+  "text": "Formulario de búsqueda"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "label",
+  "text": "Buscar"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Cuentas de correo"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Buscar en los campos"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Fechas típicas"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Fecha de inicio"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hasta la fecha"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Solo nuevos"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Solo pendientes"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Con adjuntos"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Sin adjuntos"
+ },
+ {
+  "type": "button",
+  "text": "Buscar",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Limpiar",
+  "icon": "close"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ },
+ {
+  "type": "label",
+  "text": "Filtros guardados"
+ },
+ {
+  "type": "tree"
+ },
+ {
+  "type": "label",
+  "text": "Gestión de filtros"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "text": "Cargar",
+  "icon": "bookmark"
+ },
+ {
+  "type": "button",
+  "text": "Actualizar",
+  "icon": "bookmark-check"
+ },
+ {
+  "type": "button",
+  "text": "Eliminar",
+  "icon": "bookmark-remove"
+ },
+ {
+  "type": "label",
+  "text": "Nombre del nuevo filtro"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "bookmark-add"
+ },
+ {
+  "type": "button",
+  "text": "Renombrar",
+  "icon": "bookmarks"
+ }
+]

@@ -1,0 +1,40 @@
+[
+ {
+  "type": "button",
+  "icon": "filter"
+ },
+ {
+  "type": "button",
+  "text": "Nou grup",
+  "icon": "plus"
+ },
+ {
+  "type": "field",
+  "hint": "Cercar"
+ },
+ {
+  "type": "button",
+  "text": "Cercar",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Netejar",
+  "icon": "close"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Codi",
+   "Nom",
+   "Descripció",
+   "Actiu",
+   ""
+  ]
+ },
+ {
+  "type": "button",
+  "text": "Més grups",
+  "icon": "plus"
+ }
+]

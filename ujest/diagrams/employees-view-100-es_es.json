@@ -1,0 +1,144 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Activo"
+ },
+ {
+  "type": "label",
+  "text": "Nombre*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "NIF"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Departamento"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Cargo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora de inicio"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora de finalización"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Dirección"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ciudad"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Provincia / Estado"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Código postal"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "País"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Correo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Teléfono"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notas"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipo"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Usuario"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "text": "Información",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "Modificar",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Eliminar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

@@ -1,0 +1,148 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Active"
+ },
+ {
+  "type": "label",
+  "text": "Name*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "NIF"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Department"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Job Title"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Start time"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "End time"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Address"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "City"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Province / State"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Zip"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Country"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Email"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Phone"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Type"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "User"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "New files"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New note"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Save",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel",
+  "icon": "close"
+ }
+]

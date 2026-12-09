@@ -1,0 +1,26 @@
+[
+ {
+  "type": "title",
+  "text": "proforma_bp2025_0020_walker_foster_and_medina.pdf"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Download",
+  "icon": "save"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

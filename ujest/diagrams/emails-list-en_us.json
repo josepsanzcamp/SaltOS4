@@ -1,0 +1,10 @@
+[
+ {
+  "type": "list"
+ },
+ {
+  "type": "button",
+  "text": "See more emails",
+  "icon": "plus"
+ }
+]

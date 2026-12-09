@@ -1,0 +1,174 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Actiu"
+ },
+ {
+  "type": "label",
+  "text": "Usuari*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Grup*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Nom*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nova clau"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "label",
+  "text": "Torni a entrar la nova clau"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "label",
+  "text": "Descripció*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora inici*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora final*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Dies"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "icon": "double-right"
+ },
+ {
+  "type": "button",
+  "icon": "double-left"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Grups"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "icon": "double-right"
+ },
+ {
+  "type": "button",
+  "icon": "double-left"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Aplicacions i permisos"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "",
+   "main",
+   "menu",
+   "Crear",
+   "widget",
+   "action",
+   "config",
+   "Ajut",
+   "Informació",
+   "list/user",
+   "list/group",
+   "list/all",
+   "view/user",
+   "view/group",
+   "view/all",
+   "edit/user",
+   "edit/group",
+   "edit/all",
+   "delete/user",
+   "delete/group",
+   "delete/all"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Historic de contrasenyes"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Creat al",
+   "Expira al",
+   "Actiu"
+  ]
+ },
+ {
+  "type": "button",
+  "text": "Informació",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "Modificar",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Esborrar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

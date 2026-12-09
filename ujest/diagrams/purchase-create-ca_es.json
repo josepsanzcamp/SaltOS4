@@ -1,0 +1,112 @@
+[
+ {
+  "type": "label",
+  "text": "Data de la comanda*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Proveïdor*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Descripció*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Subtotal"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Impost"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Total"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Estat"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Codi de la factura"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Data de la factura"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Pagada"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Data de pagament"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nous fitxers"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nova nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]

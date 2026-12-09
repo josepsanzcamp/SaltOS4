@@ -1,0 +1,175 @@
+[
+ {
+  "type": "label",
+  "text": "Empresa"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Estado"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Presupuesto"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Fecha"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Cliente*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "CIF*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Dirección*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ciudad*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Provincia / Estado*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Código postal*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "País*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notas"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Buscador de productos"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Conceptos*"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "Descripción",
+   "Cantidad",
+   "Precio",
+   "Descuento",
+   "Impuesto",
+   "Total"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Impuestos"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "Tipo",
+   "Nombre",
+   "Base",
+   "Total"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Totales"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "Subtotal",
+   "Impuesto",
+   "Total"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Método de pago"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Válido hasta"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nuevos archivos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nueva nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancelar",
+  "icon": "close"
+ }
+]

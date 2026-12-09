@@ -12,7 +12,7 @@ Common types include "Full-time", "Part-time", "Contractor", "Intern", etc.
 
 ==List view==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-hr-employees-types-list-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/employees_types-list-en_us.svg]
 
 The following fields are displayed in the list view:
 
@@ -27,15 +27,15 @@ This view is used to create, view or edit employee type entries.
 
 In **create** mode, a new tax rule can be defined.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-hr-employees-types-create-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/employees_types-create-en_us.svg]
 
 In **view** mode, tax details are visible but not editable.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-hr-employees-types-view-10-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/employees_types-view-10-en_us.svg]
 
 In **edit** mode, existing values can be updated.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-hr-employees-types-edit-10-en-us-light-1-snap.png]
+[../../../../../ujest/diagrams/employees_types-edit-10-en_us.svg]
 
 The form includes the following fields:
 

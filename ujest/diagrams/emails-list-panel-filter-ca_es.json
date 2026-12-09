@@ -1,0 +1,145 @@
+[
+ {
+  "type": "title",
+  "text": "Formulari de cerca"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "label",
+  "text": "Cercar"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Comptes de correu"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Cercar als camps"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Dates típiques"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Data d'inici"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Fins la data"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Només nou"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Només pendent"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Amb adjunts"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Sense adjunts"
+ },
+ {
+  "type": "button",
+  "text": "Cercar",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Netejar",
+  "icon": "close"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ },
+ {
+  "type": "label",
+  "text": "Filtres guardats"
+ },
+ {
+  "type": "tree"
+ },
+ {
+  "type": "label",
+  "text": "Gestió dels filtres"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "text": "Carregar",
+  "icon": "bookmark"
+ },
+ {
+  "type": "button",
+  "text": "Actualitzar",
+  "icon": "bookmark-check"
+ },
+ {
+  "type": "button",
+  "text": "Esborrar",
+  "icon": "bookmark-remove"
+ },
+ {
+  "type": "label",
+  "text": "Nom del nou filtre"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "bookmark-add"
+ },
+ {
+  "type": "button",
+  "text": "Renombrar",
+  "icon": "bookmarks"
+ }
+]

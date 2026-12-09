@@ -1,0 +1,234 @@
+[
+ {
+  "type": "title",
+  "text": "CRM"
+ },
+ {
+  "type": "title",
+  "text": "Sales"
+ },
+ {
+  "type": "title",
+  "text": "Purchases"
+ },
+ {
+  "type": "button",
+  "text": "Customers",
+  "icon": "people"
+ },
+ {
+  "type": "button",
+  "text": "Leads",
+  "icon": "person-add"
+ },
+ {
+  "type": "button",
+  "text": "Meetings",
+  "icon": "calendar"
+ },
+ {
+  "type": "button",
+  "text": "Quotes",
+  "icon": "file"
+ },
+ {
+  "type": "button",
+  "text": "Invoices",
+  "icon": "receipt"
+ },
+ {
+  "type": "button",
+  "text": "Products",
+  "icon": "box"
+ },
+ {
+  "type": "button",
+  "text": "Workorders",
+  "icon": "tools"
+ },
+ {
+  "type": "button",
+  "text": "Taxes",
+  "icon": "percent"
+ },
+ {
+  "type": "button",
+  "text": "Suppliers",
+  "icon": "truck"
+ },
+ {
+  "type": "button",
+  "text": "Purchase",
+  "icon": "cart"
+ },
+ {
+  "type": "button",
+  "text": "Supplier Types",
+  "icon": "tags"
+ },
+ {
+  "type": "button",
+  "text": "Purchase Status",
+  "icon": "checklist"
+ },
+ {
+  "type": "button",
+  "text": "Customer Types",
+  "icon": "tags"
+ },
+ {
+  "type": "button",
+  "text": "Lead Status",
+  "icon": "checklist"
+ },
+ {
+  "type": "button",
+  "text": "Quote Status",
+  "icon": "checklist"
+ },
+ {
+  "type": "button",
+  "text": "Emails",
+  "icon": "mail"
+ },
+ {
+  "type": "button",
+  "text": "Payment methods",
+  "icon": "credit-card"
+ },
+ {
+  "type": "button",
+  "text": "Invoice Status",
+  "icon": "checklist"
+ },
+ {
+  "type": "button",
+  "text": "Product Types",
+  "icon": "tags"
+ },
+ {
+  "type": "button",
+  "text": "Product Categories",
+  "icon": "boxes"
+ },
+ {
+  "type": "title",
+  "text": "HR"
+ },
+ {
+  "type": "list"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Employees",
+  "icon": "badge"
+ },
+ {
+  "type": "button",
+  "text": "Departments",
+  "icon": "hierarchy"
+ },
+ {
+  "type": "button",
+  "text": "Employee Types",
+  "icon": "tags"
+ },
+ {
+  "type": "button",
+  "text": "DB stats",
+  "icon": "chart"
+ },
+ {
+  "type": "title",
+  "text": "Core"
+ },
+ {
+  "type": "button",
+  "text": "Push log",
+  "icon": "bell"
+ },
+ {
+  "type": "button",
+  "text": "Cron log",
+  "icon": "history"
+ },
+ {
+  "type": "button",
+  "text": "Upload log",
+  "icon": "cloud-upload"
+ },
+ {
+  "type": "button",
+  "text": "Config log",
+  "icon": "sliders"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Trash log",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Tokens log",
+  "icon": "key"
+ },
+ {
+  "type": "button",
+  "text": "Files log",
+  "icon": "folder"
+ },
+ {
+  "type": "button",
+  "text": "Tester",
+  "icon": "bug"
+ },
+ {
+  "type": "button",
+  "text": "Users",
+  "icon": "person"
+ },
+ {
+  "type": "button",
+  "text": "Groups",
+  "icon": "group"
+ },
+ {
+  "type": "button",
+  "text": "Certificates",
+  "icon": "verified"
+ },
+ {
+  "type": "button",
+  "text": "Company Info",
+  "icon": "building"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Customer",
+   "Date",
+   "Total",
+   "Closed",
+   "Paid",
+   ""
+  ]
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "editor"
+ }
+]

@@ -14,7 +14,7 @@ apareix buit fins que s'activa el paràmetre debug/slowquerystats i l'aplicació
 
 ==Vista de llistat==
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-dbstats-list-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/dbstats-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llistat:
 
@@ -28,7 +28,7 @@ Els següents camps es mostren a la vista de llistat:
 
 Aquesta vista mostra informació detallada sobre un punt de crida de consulta concret.
 
-[../../../../../ujest/snaps/test-screenshots-js-screenshots-common-dbstats-view-1-ca-es-light-1-snap.png]
+[../../../../../ujest/diagrams/dbstats-view-1-ca_es.svg]
 
 Inclou:
 

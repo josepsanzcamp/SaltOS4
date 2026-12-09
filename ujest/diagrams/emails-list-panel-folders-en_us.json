@@ -1,0 +1,28 @@
+[
+ {
+  "type": "title",
+  "text": "Folders"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "tree"
+ },
+ {
+  "type": "button",
+  "text": "All",
+  "icon": "collection"
+ },
+ {
+  "type": "button",
+  "text": "Options",
+  "icon": "folder"
+ },
+ {
+  "type": "button",
+  "text": "Empty",
+  "icon": "trash"
+ }
+]

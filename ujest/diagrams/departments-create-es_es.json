@@ -1,0 +1,62 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Activo"
+ },
+ {
+  "type": "label",
+  "text": "Nombre*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Código*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Padre"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Notas"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nuevos archivos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nueva nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancelar",
+  "icon": "close"
+ }
+]

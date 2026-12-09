@@ -1,0 +1,64 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Active"
+ },
+ {
+  "type": "label",
+  "text": "User"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Created"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Updated"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Remote Address"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "User Agent"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Token"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Expires"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

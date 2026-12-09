@@ -1,0 +1,46 @@
+[
+ {
+  "type": "button",
+  "icon": "filter"
+ },
+ {
+  "type": "button",
+  "text": "New",
+  "icon": "plus"
+ },
+ {
+  "type": "field",
+  "hint": "Search"
+ },
+ {
+  "type": "button",
+  "text": "Search",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "PDF",
+  "icon": "pdf"
+ },
+ {
+  "type": "button",
+  "text": "Reset",
+  "icon": "close"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "",
+   "Title",
+   "Location",
+   "Start Time",
+   "Customer",
+   ""
+  ]
+ },
+ {
+  "type": "button",
+  "text": "Load more",
+  "icon": "plus"
+ }
+]

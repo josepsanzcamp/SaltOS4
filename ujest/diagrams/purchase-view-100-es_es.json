@@ -1,0 +1,108 @@
+[
+ {
+  "type": "label",
+  "text": "Fecha del pedido*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Proveedor*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Descripción*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Subtotal"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Impuesto"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Total"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Estado"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Código de la factura"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Fecha de la factura"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Pagada"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Fecha de pago"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notas"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Información",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "Modificar",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Eliminar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

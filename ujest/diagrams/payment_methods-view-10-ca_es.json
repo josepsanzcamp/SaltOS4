@@ -1,0 +1,50 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Actiu"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Per defecte"
+ },
+ {
+  "type": "label",
+  "text": "Nom*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Descripció"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Informació",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "Modificar",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Esborrar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

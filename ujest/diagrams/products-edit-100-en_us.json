@@ -1,0 +1,170 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Active"
+ },
+ {
+  "type": "label",
+  "text": "Name*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Code*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Type"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Price"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Cost"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Margin"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tax"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Withholding"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Description*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Category"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Measure unit"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Brand"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Model"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Barcode"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Stock"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Min stock"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Max stock"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Location"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Image Url"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New files"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New note"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Save",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel",
+  "icon": "close"
+ }
+]

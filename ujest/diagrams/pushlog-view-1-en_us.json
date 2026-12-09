@@ -1,0 +1,43 @@
+[
+ {
+  "type": "label",
+  "text": "User"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Datetime"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Type"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Message"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Timestamp"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

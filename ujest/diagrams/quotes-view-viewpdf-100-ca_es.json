@@ -1,0 +1,26 @@
+[
+ {
+  "type": "title",
+  "text": "pressupost_bq2025_0020_cohen_hill_and_smith.pdf"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Descarregar",
+  "icon": "save"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

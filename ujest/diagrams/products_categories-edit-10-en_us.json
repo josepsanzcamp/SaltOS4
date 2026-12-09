@@ -1,0 +1,33 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Active"
+ },
+ {
+  "type": "label",
+  "text": "Name*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Description"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Save",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel",
+  "icon": "close"
+ }
+]

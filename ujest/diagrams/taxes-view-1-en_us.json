@@ -1,0 +1,65 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Active"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Default"
+ },
+ {
+  "type": "label",
+  "text": "Name*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Type"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Value"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Description"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Information",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "Edit",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Delete",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

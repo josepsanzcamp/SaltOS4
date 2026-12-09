@@ -1,0 +1,39 @@
+[
+ {
+  "type": "label",
+  "text": "User"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Key*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Value*"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Edit",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Delete",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

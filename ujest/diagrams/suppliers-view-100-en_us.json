@@ -1,0 +1,114 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Active"
+ },
+ {
+  "type": "label",
+  "text": "Name*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "CIF"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Address"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "City"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Province / State"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Zip"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Country"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Email"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Phone"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Website"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Type"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "text": "Information",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "Edit",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Delete",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

@@ -1,0 +1,234 @@
+[
+ {
+  "type": "title",
+  "text": "CRM"
+ },
+ {
+  "type": "title",
+  "text": "Ventas"
+ },
+ {
+  "type": "title",
+  "text": "Compras"
+ },
+ {
+  "type": "button",
+  "text": "Clientes",
+  "icon": "people"
+ },
+ {
+  "type": "button",
+  "text": "Oportunidades",
+  "icon": "person-add"
+ },
+ {
+  "type": "button",
+  "text": "Reuniones",
+  "icon": "calendar"
+ },
+ {
+  "type": "button",
+  "text": "Presupuestos",
+  "icon": "file"
+ },
+ {
+  "type": "button",
+  "text": "Facturas",
+  "icon": "receipt"
+ },
+ {
+  "type": "button",
+  "text": "Productos",
+  "icon": "box"
+ },
+ {
+  "type": "button",
+  "text": "Órdenes trabajo",
+  "icon": "tools"
+ },
+ {
+  "type": "button",
+  "text": "Impuestos",
+  "icon": "percent"
+ },
+ {
+  "type": "button",
+  "text": "Proveedores",
+  "icon": "truck"
+ },
+ {
+  "type": "button",
+  "text": "Compra",
+  "icon": "cart"
+ },
+ {
+  "type": "button",
+  "text": "Tipos proveedores",
+  "icon": "tags"
+ },
+ {
+  "type": "button",
+  "text": "Estado compra",
+  "icon": "checklist"
+ },
+ {
+  "type": "button",
+  "text": "Tipos clientes",
+  "icon": "tags"
+ },
+ {
+  "type": "button",
+  "text": "Estado oportunidad",
+  "icon": "checklist"
+ },
+ {
+  "type": "button",
+  "text": "Estado presupuesto",
+  "icon": "checklist"
+ },
+ {
+  "type": "button",
+  "text": "Correos",
+  "icon": "mail"
+ },
+ {
+  "type": "button",
+  "text": "Métodos pago",
+  "icon": "credit-card"
+ },
+ {
+  "type": "button",
+  "text": "Estado factura",
+  "icon": "checklist"
+ },
+ {
+  "type": "button",
+  "text": "Tipos productos",
+  "icon": "tags"
+ },
+ {
+  "type": "button",
+  "text": "Categorías productos",
+  "icon": "boxes"
+ },
+ {
+  "type": "title",
+  "text": "RRHH"
+ },
+ {
+  "type": "list"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Empleados",
+  "icon": "badge"
+ },
+ {
+  "type": "button",
+  "text": "Departamentos",
+  "icon": "hierarchy"
+ },
+ {
+  "type": "button",
+  "text": "Tipos empleados",
+  "icon": "tags"
+ },
+ {
+  "type": "button",
+  "text": "DB stats",
+  "icon": "chart"
+ },
+ {
+  "type": "title",
+  "text": "Núcleo"
+ },
+ {
+  "type": "button",
+  "text": "Push log",
+  "icon": "bell"
+ },
+ {
+  "type": "button",
+  "text": "Cron log",
+  "icon": "history"
+ },
+ {
+  "type": "button",
+  "text": "Upload log",
+  "icon": "cloud-upload"
+ },
+ {
+  "type": "button",
+  "text": "Configuración",
+  "icon": "sliders"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Trash log",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Tokens log",
+  "icon": "key"
+ },
+ {
+  "type": "button",
+  "text": "Files log",
+  "icon": "folder"
+ },
+ {
+  "type": "button",
+  "text": "Tester",
+  "icon": "bug"
+ },
+ {
+  "type": "button",
+  "text": "Usuarios",
+  "icon": "person"
+ },
+ {
+  "type": "button",
+  "text": "Grupos",
+  "icon": "group"
+ },
+ {
+  "type": "button",
+  "text": "Certificados",
+  "icon": "verified"
+ },
+ {
+  "type": "button",
+  "text": "Empresa",
+  "icon": "building"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Customer",
+   "Fecha",
+   "Total",
+   "Closed",
+   "Paid",
+   ""
+  ]
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "editor"
+ }
+]

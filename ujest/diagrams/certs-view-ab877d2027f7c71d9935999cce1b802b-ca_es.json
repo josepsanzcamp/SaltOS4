@@ -1,0 +1,33 @@
+[
+ {
+  "type": "label",
+  "text": "Nom"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Assumpte"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "label",
+  "text": "Informació"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Esborrar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

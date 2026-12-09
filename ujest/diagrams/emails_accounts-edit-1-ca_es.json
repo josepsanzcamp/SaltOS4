@@ -1,0 +1,271 @@
+[
+ {
+  "type": "title",
+  "text": "Configuració principal"
+ },
+ {
+  "type": "label",
+  "text": "Usuari*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Nom*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Correu*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Signatura"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "title",
+  "text": "Configuració servidor entrant"
+ },
+ {
+  "type": "label",
+  "text": "Servidor"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Port"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Extra"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Insegur"
+ },
+ {
+  "type": "label",
+  "text": "Usuari"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Contrasenya"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "label",
+  "text": "Protocol"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Còpia a Enviats"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Esborrar"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Dies"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Provar",
+  "icon": "plug"
+ },
+ {
+  "type": "title",
+  "text": "Configuració servidor sortint"
+ },
+ {
+  "type": "label",
+  "text": "Servidor"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Port"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Extra"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Insegur"
+ },
+ {
+  "type": "label",
+  "text": "Usuari"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Contrasenya"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "button",
+  "text": "Provar",
+  "icon": "plug"
+ },
+ {
+  "type": "title",
+  "text": "Configuració adicional"
+ },
+ {
+  "type": "label",
+  "text": "Buidar paperera"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Dies"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Buidar brossa"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Dies"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Desactivat"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Privat"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Per defecte"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Afegeix-me a CC"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Confirmació de lectura"
+ },
+ {
+  "type": "label",
+  "text": "Nous fitxers"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nova nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Desar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]

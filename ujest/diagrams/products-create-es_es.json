@@ -1,0 +1,170 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Activo"
+ },
+ {
+  "type": "label",
+  "text": "Nombre*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Código*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipo"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Precio"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Coste"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Margen"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Impuesto"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Retención"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Descripción*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Categoría"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Unidad de medida"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Marca"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Modelo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Código de barras"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Stock"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Stock mínimo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Stock máximo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ubicación"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "URL de la imagen"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nuevos archivos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nueva nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancelar",
+  "icon": "close"
+ }
+]

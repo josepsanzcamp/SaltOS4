@@ -1,0 +1,15 @@
+[
+ {
+  "type": "title",
+  "text": "Error"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

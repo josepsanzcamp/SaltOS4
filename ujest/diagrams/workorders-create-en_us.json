@@ -1,0 +1,85 @@
+[
+ {
+  "type": "label",
+  "text": "Date"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Worker"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Client"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Description*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hours*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Price"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Total"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Invoice"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "New files"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New note"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Create",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel",
+  "icon": "close"
+ }
+]

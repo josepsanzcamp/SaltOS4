@@ -1,0 +1,233 @@
+[
+ {
+  "type": "label",
+  "text": "Empresa"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Estat"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Tancada"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Pagada"
+ },
+ {
+  "type": "label",
+  "text": "Proforma"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Data"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Factura"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Data"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Client*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "CIF*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Adreça*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ciutat*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Província / Estat*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Codi postal*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "País*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Impost"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Retenció"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Cercador de productes"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Conceptes*"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "Descripció",
+   "Quantitat",
+   "Preu",
+   "Descompte",
+   "Total"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Impostos"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "Tipus",
+   "Nom",
+   "Base",
+   "Total"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Totals"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "Subtotal",
+   "Impost",
+   "Retenció",
+   "Total"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Mètode de pagament"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Data de venciment"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Pagada"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Data de pagament"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nous fitxers"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nova nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Desar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]

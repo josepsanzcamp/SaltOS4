@@ -1,0 +1,166 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Actiu"
+ },
+ {
+  "type": "label",
+  "text": "Nom*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Codi*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipus"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Preu"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Cost"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Marge"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Impost"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Retenció"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Descripció*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Categoria"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Unitat de mesura"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Marca"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Model"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Codi de barres"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Estoc"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Estoc mínim"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Estoc màxim"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ubicació"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "URL de la imatge"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Informació",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "Modificar",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Esborrar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

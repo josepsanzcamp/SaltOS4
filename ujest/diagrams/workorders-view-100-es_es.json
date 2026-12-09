@@ -1,0 +1,86 @@
+[
+ {
+  "type": "label",
+  "text": "Fecha"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Trabajador"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Cliente"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Descripción*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Horas*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Precio"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Total"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Factura"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "text": "Información",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "PDF",
+  "icon": "pdf"
+ },
+ {
+  "type": "button",
+  "text": "Modificar",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Eliminar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

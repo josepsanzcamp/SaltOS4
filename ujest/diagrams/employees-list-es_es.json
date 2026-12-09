@@ -1,0 +1,40 @@
+[
+ {
+  "type": "button",
+  "icon": "filter"
+ },
+ {
+  "type": "button",
+  "text": "Nuevo",
+  "icon": "plus"
+ },
+ {
+  "type": "field",
+  "hint": "Buscar"
+ },
+ {
+  "type": "button",
+  "text": "Buscar",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Limpiar",
+  "icon": "close"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Nombre",
+   "Departamento",
+   "Cargo",
+   "Activo",
+   ""
+  ]
+ },
+ {
+  "type": "button",
+  "text": "Cargar más",
+  "icon": "plus"
+ }
+]

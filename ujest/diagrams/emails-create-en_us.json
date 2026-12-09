@@ -1,0 +1,88 @@
+[
+ {
+  "type": "label",
+  "text": "From*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "To*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "CC"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "BCC"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Request confirmation of receipt"
+ },
+ {
+  "type": "label",
+  "text": "Priority"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Sensitivity"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Subject*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Message*"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "label",
+  "text": "Attachments"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Send",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel",
+  "icon": "close"
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "type": "label",
+  "text": "Fitxer de certificat (.p12, .pfx)*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Fitxer de contrasenya*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]

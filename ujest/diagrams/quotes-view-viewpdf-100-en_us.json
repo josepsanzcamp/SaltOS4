@@ -1,0 +1,26 @@
+[
+ {
+  "type": "title",
+  "text": "quote_bq2025_0020_cohen_hill_and_smith.pdf"
+ },
+ {
+  "type": "button",
+  "icon": "close"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Download",
+  "icon": "save"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

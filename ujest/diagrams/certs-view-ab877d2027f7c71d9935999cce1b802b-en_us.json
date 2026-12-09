@@ -1,0 +1,33 @@
+[
+ {
+  "type": "label",
+  "text": "Name"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Subject"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "label",
+  "text": "Information"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Delete",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

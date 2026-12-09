@@ -1,0 +1,166 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Active"
+ },
+ {
+  "type": "label",
+  "text": "Username*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Group*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Name*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New password"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "label",
+  "text": "Retype new password"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button"
+ },
+ {
+  "type": "label",
+  "text": "Description*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Start time*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "End time*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Days"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "icon": "double-right"
+ },
+ {
+  "type": "button",
+  "icon": "double-left"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Groups"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "icon": "double-right"
+ },
+ {
+  "type": "button",
+  "icon": "double-left"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Applications and permissions"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "",
+   "main",
+   "menu",
+   "Create",
+   "widget",
+   "action",
+   "config",
+   "Help",
+   "Information",
+   "list/user",
+   "list/group",
+   "list/all",
+   "view/user",
+   "view/group",
+   "view/all",
+   "edit/user",
+   "edit/group",
+   "edit/all",
+   "delete/user",
+   "delete/group",
+   "delete/all"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "New files"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New note"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Create",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel",
+  "icon": "close"
+ }
+]

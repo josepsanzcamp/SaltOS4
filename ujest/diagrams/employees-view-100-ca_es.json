@@ -1,0 +1,144 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Actiu"
+ },
+ {
+  "type": "label",
+  "text": "Nom*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "NIF"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Departament"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Càrrec"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora inici"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hora final"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Adreça"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Ciutat"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Província / Estat"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Codi postal"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "País"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Correu"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Telèfon"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipus"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Usuari"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "text": "Informació",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "Modificar",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Esborrar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

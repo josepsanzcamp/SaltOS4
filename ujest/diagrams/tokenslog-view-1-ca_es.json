@@ -1,0 +1,64 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Actiu"
+ },
+ {
+  "type": "label",
+  "text": "Usuari"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Creat"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Actualitzat"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Adreça remota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Agent d'usuari"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Testimoni"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Expira"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

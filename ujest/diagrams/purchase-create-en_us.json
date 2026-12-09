@@ -1,0 +1,112 @@
+[
+ {
+  "type": "label",
+  "text": "Order date*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Supplier*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Description*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Subtotal"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tax"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Total"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Status"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Invoice Code"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Invoice Date"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Paid"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Paid date"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New files"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "New note"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Create",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel",
+  "icon": "close"
+ }
+]

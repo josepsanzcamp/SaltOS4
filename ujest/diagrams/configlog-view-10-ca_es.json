@@ -1,0 +1,39 @@
+[
+ {
+  "type": "label",
+  "text": "Usuari"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Clau*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Valor*"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Modificar",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Esborrar",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

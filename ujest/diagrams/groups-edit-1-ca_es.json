@@ -1,0 +1,104 @@
+[
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Actiu"
+ },
+ {
+  "type": "label",
+  "text": "Codi*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nom*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Descripció*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Usuaris"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "button",
+  "icon": "double-right"
+ },
+ {
+  "type": "button",
+  "icon": "double-left"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Aplicacions i permisos"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "",
+   "main",
+   "menu",
+   "Crear",
+   "widget",
+   "action",
+   "config",
+   "Ajut",
+   "Informació",
+   "list/user",
+   "list/group",
+   "list/all",
+   "view/user",
+   "view/group",
+   "view/all",
+   "edit/user",
+   "edit/group",
+   "edit/all",
+   "delete/user",
+   "delete/group",
+   "delete/all"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Nous fitxers"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nova nota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Desar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]

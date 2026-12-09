@@ -1,0 +1,41 @@
+[
+ {
+  "type": "button",
+  "icon": "filter"
+ },
+ {
+  "type": "button",
+  "text": "Nou usuari",
+  "icon": "plus"
+ },
+ {
+  "type": "field",
+  "hint": "Cercar"
+ },
+ {
+  "type": "button",
+  "text": "Cercar",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Netejar",
+  "icon": "close"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Usuari",
+   "Nom",
+   "Descripció",
+   "Grup",
+   "Actiu",
+   ""
+  ]
+ },
+ {
+  "type": "button",
+  "text": "Més usuaris",
+  "icon": "plus"
+ }
+]

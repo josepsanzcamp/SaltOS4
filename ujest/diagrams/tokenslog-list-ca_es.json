@@ -1,0 +1,35 @@
+[
+ {
+  "type": "button",
+  "icon": "filter"
+ },
+ {
+  "type": "field",
+  "hint": "Cercar"
+ },
+ {
+  "type": "button",
+  "text": "Cercar",
+  "icon": "search"
+ },
+ {
+  "type": "button",
+  "text": "Netejar",
+  "icon": "close"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Usuari",
+   "Creat",
+   "Testimoni",
+   "Actiu",
+   ""
+  ]
+ },
+ {
+  "type": "button",
+  "text": "Carregar més",
+  "icon": "plus"
+ }
+]

@@ -1,0 +1,234 @@
+[
+ {
+  "type": "label",
+  "text": "Company"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Status"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Closed"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Paid"
+ },
+ {
+  "type": "label",
+  "text": "Proforma"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Date"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Invoice"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Date"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Customer*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "CIF*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Address*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "City*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Province / State*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Zip*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Country*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Notes"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tax"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Withholding"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Products search"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Concepts*"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "Description",
+   "Quantity",
+   "Price",
+   "Discount",
+   "Total"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Taxes"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "Type",
+   "Name",
+   "Base",
+   "Total"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Totals"
+ },
+ {
+  "type": "sheet",
+  "heads": [
+   "Subtotal",
+   "Tax",
+   "Withholding",
+   "Total"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Payment method"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Due date"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Paid"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Paid date"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Information",
+  "icon": "document"
+ },
+ {
+  "type": "button",
+  "text": "PDF",
+  "icon": "pdf"
+ },
+ {
+  "type": "button",
+  "text": "Edit",
+  "icon": "pencil"
+ },
+ {
+  "type": "button",
+  "text": "Delete",
+  "icon": "trash"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

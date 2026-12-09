@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Panel</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<rect x="304" y="64" width="1612" height="-52" rx="12" class="focus"/>
+<rect x="312" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="446" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="581" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="715" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="849" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="984" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="1118" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="1252" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="1387" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="1521" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="1655" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="1790" y="180" width="118" height="40" rx="20" class="button"/>
+<rect x="312" y="230" width="118" height="40" rx="20" class="button"/>
+<rect x="446" y="230" width="118" height="40" rx="20" class="button"/>
+<rect x="581" y="230" width="118" height="40" rx="20" class="button"/>
+<rect x="715" y="230" width="118" height="40" rx="20" class="button"/>
+<rect x="849" y="230" width="118" height="40" rx="20" class="button"/>
+<rect x="984" y="230" width="118" height="40" rx="20" class="button"/>
+<rect x="1118" y="230" width="118" height="40" rx="20" class="button"/>
+<rect x="1252" y="230" width="118" height="40" rx="20" class="button"/>
+<rect x="312" y="280" width="521" height="787" rx="8" class="table"/>
+<rect x="328" y="304" width="182" height="10" rx="5" class="stripe2"/>
+<rect x="328" y="337" width="287" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="378" x2="833" y2="378" class="grid"/>
+<rect x="328" y="403" width="224" height="10" rx="5" class="stripe2"/>
+<rect x="328" y="435" width="323" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="477" x2="833" y2="477" class="grid"/>
+<rect x="328" y="503" width="266" height="10" rx="5" class="stripe2"/>
+<rect x="328" y="537" width="359" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="580" x2="833" y2="580" class="grid"/>
+<rect x="328" y="605" width="182" height="10" rx="5" class="stripe2"/>
+<rect x="328" y="637" width="396" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="679" x2="833" y2="679" class="grid"/>
+<rect x="328" y="704" width="224" height="10" rx="5" class="stripe2"/>
+<rect x="328" y="736" width="287" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="778" x2="833" y2="778" class="grid"/>
+<rect x="328" y="803" width="266" height="10" rx="5" class="stripe2"/>
+<rect x="328" y="835" width="323" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="877" x2="833" y2="877" class="grid"/>
+<rect x="328" y="902" width="182" height="10" rx="5" class="stripe2"/>
+<rect x="328" y="934" width="359" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="976" x2="833" y2="976" class="grid"/>
+<rect x="328" y="1002" width="224" height="10" rx="5" class="stripe2"/>
+<rect x="328" y="1036" width="396" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="1079" x2="833" y2="1079" class="grid"/>
+<rect x="849" y="280" width="521" height="238" rx="4" class="field"/>
+<rect x="1387" y="330" width="118" height="40" rx="20" class="button"/>
+<rect x="1521" y="330" width="118" height="40" rx="20" class="button"/>
+<rect x="1655" y="330" width="118" height="40" rx="20" class="button"/>
+<rect x="1790" y="330" width="118" height="40" rx="20" class="button"/>
+<rect x="1387" y="480" width="118" height="40" rx="20" class="button"/>
+<rect x="1521" y="480" width="118" height="40" rx="20" class="button"/>
+<rect x="1655" y="480" width="118" height="40" rx="20" class="button"/>
+<rect x="1790" y="480" width="118" height="40" rx="20" class="button"/>
+<rect x="849" y="530" width="521" height="238" rx="4" class="field"/>
+<rect x="1387" y="530" width="118" height="40" rx="20" class="button"/>
+<rect x="1521" y="530" width="118" height="40" rx="20" class="button"/>
+<rect x="1655" y="530" width="118" height="40" rx="20" class="button"/>
+<rect x="1790" y="530" width="118" height="40" rx="20" class="button"/>
+<rect x="1387" y="580" width="118" height="40" rx="20" class="button"/>
+<rect x="1521" y="580" width="118" height="40" rx="20" class="button"/>
+<rect x="1655" y="580" width="118" height="40" rx="20" class="button"/>
+<rect x="1790" y="580" width="118" height="40" rx="20" class="button"/>
+<rect x="1387" y="630" width="521" height="238" rx="4" class="field"/>
+<rect x="312" y="680" width="521" height="387" rx="8" class="table"/>
+<line x1="312" y1="725" x2="833" y2="725" class="grid"/>
+<rect x="324" y="750" width="40" height="8" rx="4" class="stripe"/>
+<rect x="506" y="750" width="70" height="8" rx="4" class="stripe"/>
+<rect x="600" y="750" width="64" height="8" rx="4" class="stripe"/>
+<rect x="690" y="750" width="43" height="8" rx="4" class="stripe"/>
+<rect x="757" y="750" width="28" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="782" x2="833" y2="782" class="grid"/>
+<rect x="324" y="807" width="63" height="8" rx="4" class="stripe"/>
+<rect x="506" y="807" width="50" height="8" rx="4" class="stripe"/>
+<rect x="600" y="807" width="66" height="8" rx="4" class="stripe"/>
+<rect x="690" y="807" width="43" height="8" rx="4" class="stripe"/>
+<rect x="757" y="807" width="28" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="839" x2="833" y2="839" class="grid"/>
+<rect x="324" y="864" width="86" height="8" rx="4" class="stripe"/>
+<rect x="506" y="864" width="70" height="8" rx="4" class="stripe"/>
+<rect x="600" y="864" width="60" height="8" rx="4" class="stripe"/>
+<rect x="690" y="864" width="43" height="8" rx="4" class="stripe"/>
+<rect x="757" y="864" width="28" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="896" x2="833" y2="896" class="grid"/>
+<rect x="324" y="921" width="59" height="8" rx="4" class="stripe"/>
+<rect x="506" y="921" width="46" height="8" rx="4" class="stripe"/>
+<rect x="600" y="921" width="66" height="8" rx="4" class="stripe"/>
+<rect x="690" y="921" width="43" height="8" rx="4" class="stripe"/>
+<rect x="757" y="921" width="28" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="953" x2="833" y2="953" class="grid"/>
+<rect x="324" y="978" width="82" height="8" rx="4" class="stripe"/>
+<rect x="506" y="978" width="69" height="8" rx="4" class="stripe"/>
+<rect x="600" y="978" width="56" height="8" rx="4" class="stripe"/>
+<rect x="690" y="978" width="43" height="8" rx="4" class="stripe"/>
+<rect x="757" y="978" width="28" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="1010" x2="833" y2="1010" class="grid"/>
+<rect x="324" y="1035" width="55" height="8" rx="4" class="stripe"/>
+<rect x="506" y="1035" width="42" height="8" rx="4" class="stripe"/>
+<rect x="600" y="1035" width="66" height="8" rx="4" class="stripe"/>
+<rect x="690" y="1035" width="43" height="8" rx="4" class="stripe"/>
+<rect x="757" y="1035" width="28" height="8" rx="4" class="stripe"/>
+<line x1="312" y1="1067" x2="833" y2="1067" class="grid"/>
+<rect x="849" y="780" width="521" height="238" rx="4" class="field"/>
+<rect x="1387" y="880" width="253" height="138" rx="4" class="field"/>
+<rect x="1655" y="880" width="253" height="138" rx="4" class="field"/>
+<text x="328" y="116" font-size="22" fill="#222222">CRM</text>
+<text x="865" y="116" font-size="22" fill="#222222">Ventas</text>
+<text x="1403" y="116" font-size="22" fill="#222222">Compras</text>
+<text x="371" y="205" font-size="14" fill="#333333" text-anchor="middle">Clientes</text>
+<text x="505" y="205" font-size="14" fill="#333333" text-anchor="middle">Oportunidades</text>
+<text x="640" y="205" font-size="14" fill="#333333" text-anchor="middle">Reuniones</text>
+<text x="774" y="205" font-size="14" fill="#333333" text-anchor="middle">Presupuestos</text>
+<text x="908" y="205" font-size="14" fill="#333333" text-anchor="middle">Facturas</text>
+<text x="1043" y="205" font-size="14" fill="#333333" text-anchor="middle">Productos</text>
+<text x="1177" y="205" font-size="14" fill="#333333" text-anchor="middle">Órdenes trabajo</text>
+<text x="1311" y="205" font-size="14" fill="#333333" text-anchor="middle">Impuestos</text>
+<text x="1446" y="205" font-size="14" fill="#333333" text-anchor="middle">Proveedores</text>
+<text x="1580" y="205" font-size="14" fill="#333333" text-anchor="middle">Compra</text>
+<text x="1714" y="205" font-size="14" fill="#333333" text-anchor="middle">Tipos proveedores</text>
+<text x="1849" y="205" font-size="14" fill="#333333" text-anchor="middle">Estado compra</text>
+<text x="371" y="255" font-size="14" fill="#333333" text-anchor="middle">Tipos clientes</text>
+<text x="505" y="255" font-size="14" fill="#333333" text-anchor="middle">Estado oportunidad</text>
+<text x="640" y="255" font-size="14" fill="#333333" text-anchor="middle">Estado presupuesto</text>
+<text x="774" y="255" font-size="14" fill="#333333" text-anchor="middle">Correos</text>
+<text x="908" y="255" font-size="14" fill="#333333" text-anchor="middle">Métodos pago</text>
+<text x="1043" y="255" font-size="14" fill="#333333" text-anchor="middle">Estado factura</text>
+<text x="1177" y="255" font-size="14" fill="#333333" text-anchor="middle">Tipos productos</text>
+<text x="1311" y="255" font-size="14" fill="#333333" text-anchor="middle">Categorías productos</text>
+<text x="1403" y="266" font-size="22" fill="#222222">RRHH</text>
+<text x="1446" y="355" font-size="14" fill="#333333" text-anchor="middle">Empleados</text>
+<text x="1580" y="355" font-size="14" fill="#333333" text-anchor="middle">Departamentos</text>
+<text x="1714" y="355" font-size="14" fill="#333333" text-anchor="middle">Tipos empleados</text>
+<text x="1849" y="355" font-size="14" fill="#333333" text-anchor="middle">DB stats</text>
+<text x="1403" y="416" font-size="22" fill="#222222">Núcleo</text>
+<text x="1446" y="505" font-size="14" fill="#333333" text-anchor="middle">Push log</text>
+<text x="1580" y="505" font-size="14" fill="#333333" text-anchor="middle">Cron log</text>
+<text x="1714" y="505" font-size="14" fill="#333333" text-anchor="middle">Upload log</text>
+<text x="1849" y="505" font-size="14" fill="#333333" text-anchor="middle">Configuración</text>
+<text x="1446" y="555" font-size="14" fill="#333333" text-anchor="middle">Trash log</text>
+<text x="1580" y="555" font-size="14" fill="#333333" text-anchor="middle">Tokens log</text>
+<text x="1714" y="555" font-size="14" fill="#333333" text-anchor="middle">Files log</text>
+<text x="1849" y="555" font-size="14" fill="#333333" text-anchor="middle">Tester</text>
+<text x="1446" y="605" font-size="14" fill="#333333" text-anchor="middle">Usuarios</text>
+<text x="1580" y="605" font-size="14" fill="#333333" text-anchor="middle">Grupos</text>
+<text x="1714" y="605" font-size="14" fill="#333333" text-anchor="middle">Certificados</text>
+<text x="1849" y="605" font-size="14" fill="#333333" text-anchor="middle">Empresa</text>
+<text x="324" y="708" font-size="14" fill="#444444" font-weight="bold">Customer</text>
+<text x="506" y="708" font-size="14" fill="#444444" font-weight="bold">Fecha</text>
+<text x="600" y="708" font-size="14" fill="#444444" font-weight="bold">Total</text>
+<text x="690" y="708" font-size="14" fill="#444444" font-weight="bold">Closed</text>
+<text x="757" y="708" font-size="14" fill="#444444" font-weight="bold">Paid</text>
+<text x="809" y="708" font-size="14" fill="#444444" font-weight="bold"></text>
+</svg>

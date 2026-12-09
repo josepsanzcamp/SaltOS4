@@ -1,0 +1,56 @@
+[
+ {
+  "type": "label",
+  "text": "Origen"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Recompte"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Mín"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Màx"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Mitjana"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Suma"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Data i hora"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

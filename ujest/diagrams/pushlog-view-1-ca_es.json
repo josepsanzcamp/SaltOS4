@@ -1,0 +1,43 @@
+[
+ {
+  "type": "label",
+  "text": "Usuari"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Data i hora"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipus"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Missatge"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Marca temporal"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

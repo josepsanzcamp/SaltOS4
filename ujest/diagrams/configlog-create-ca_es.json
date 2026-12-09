@@ -1,0 +1,34 @@
+[
+ {
+  "type": "label",
+  "text": "Usuari"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Clau*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Valor*"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "button",
+  "text": "Crear",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]

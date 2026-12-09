@@ -1,0 +1,88 @@
+[
+ {
+  "type": "label",
+  "text": "De*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Per*"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "CC"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "BCC"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Sol·licitar confirmació de recepció"
+ },
+ {
+  "type": "label",
+  "text": "Prioritat"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Sensibilitat"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Assumpte*"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Missatge*"
+ },
+ {
+  "type": "editor"
+ },
+ {
+  "type": "label",
+  "text": "Adjunts"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Enviar",
+  "icon": "check"
+ },
+ {
+  "type": "button",
+  "text": "Cancel·lar",
+  "icon": "close"
+ }
+]
