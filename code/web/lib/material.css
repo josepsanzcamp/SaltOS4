@@ -3883,6 +3883,13 @@ body.md-drawer-open .md-drawer {
         border-radius: var(--md-sys-shape-corner-full);
     }
 
+    /* The initials are smaller than the icons, they are centered in the space of the icons to
+       keep the labels aligned */
+
+    body.md-drawer-open .md-drawer .md-nav-initials:not(:has(.md-icon)) {
+        margin: 0 calc((56px - 32px) / 2);
+    }
+
     body.md-drawer-open .md-drawer .md-nav-item:hover .md-nav-initials:has(.md-icon) {
         background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent) !important;
     }
