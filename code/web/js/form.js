@@ -633,7 +633,7 @@ saltos.form.navbar = navbar => {
                     // Trick to allow to put attr in the value node intended to use the eval=true
                     { // This curly brackets allow to limit the scope of the temp const
                         const temp = ['label', 'id', 'icon', 'disabled',
-                                      'active', 'onclick', 'dropdown_menu_end'];
+                                      'active', 'onclick', 'menu_align'];
                         for (const i in temp) {
                             const j = temp[i];
                             if (typeof val2.value === 'object' &&

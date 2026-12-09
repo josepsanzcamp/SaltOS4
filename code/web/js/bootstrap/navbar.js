@@ -117,7 +117,8 @@ saltos.bootstrap.navbar = args => {
  * @disabled          => this boolean allow to disable this menu entry
  * @active            => this boolean marks the option as active
  * @onclick           => the callback used when the user select the menu
- * @dropdown_menu_end => this trick allow to open the dropdown menu from the end to start
+ * @menu_align        => alignment of the dropdown menu, start (default) or end to open it from
+ *                      the end to the start
  * @menu              => with this option, you can specify an array with the contents of the dropdown menu
  *
  * @label    => label of the menu
@@ -153,7 +154,7 @@ saltos.bootstrap.menu = args => {
     for (const key in args.menu) {
         const val = args.menu[key];
         saltos.core.check_params(val, ['label', 'icon',
-            'disabled', 'active', 'onclick', 'dropdown_menu_end', 'id']);
+            'disabled', 'active', 'onclick', 'menu_align', 'id']);
         saltos.core.check_params(val, ['menu'], []);
         let disabled = '';
         if (saltos.core.eval_bool(val.disabled)) {
@@ -164,17 +165,14 @@ saltos.bootstrap.menu = args => {
             active = 'active';
         }
         if (val.menu.length) {
-            let dropdown_menu_end = '';
-            if (saltos.core.eval_bool(val.dropdown_menu_end)) {
-                dropdown_menu_end = 'dropdown-menu-end';
-            }
+            const menu_end = saltos.bootstrap.__widget_class('menu_align', val.menu_align);
             const temp = saltos.core.html(`
                 <li class="nav-item dropdown">
                     <button id="${val.id}" class="nav-link dropdown-toggle ${disabled} ${active}"
                         role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         ${val.label}
                     </button>
-                    <ul class="dropdown-menu ${rounded} ${shadow} ${dropdown_menu_end} dropdown-menu-scroll">
+                    <ul class="dropdown-menu ${rounded} ${shadow} ${menu_end} dropdown-menu-scroll">
                     </ul>
                 </li>
             `);

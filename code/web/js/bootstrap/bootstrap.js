@@ -627,6 +627,7 @@ saltos.bootstrap.__check_color = color => {
  * @modal   => xl for the extra large modals, used by the modal_size argument
  * @rounded => pill for the fully rounded corners and top for the rounded top corners
  * @shadow  => none to remove the default shadow of the widget
+ * @menu_align => start or end, the side used to open the dropdown menus of the navbar
  *
  * @widget => the name of the widget or the argument
  * @type   => the type or the neutral value
@@ -683,6 +684,11 @@ saltos.bootstrap.__widget_class = (widget, type) => {
         shadow: {
             '': '',
             none: 'shadow-none',
+        },
+        menu_align: {
+            '': '',
+            start: '',
+            end: 'dropdown-menu-end',
         },
     };
     if (!(widget in types)) {

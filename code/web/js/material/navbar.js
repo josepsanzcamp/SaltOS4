@@ -209,7 +209,8 @@ saltos.material.__initials = label => {
  * @disabled          => this boolean allow to disable this menu entry
  * @active            => this boolean marks the option as active
  * @onclick           => the callback used when the user select the menu
- * @dropdown_menu_end => this trick allow to open the dropdown menu from the end to start
+ * @menu_align        => alignment of the dropdown menu, start (default) or end to open it from
+ *                      the end to the start
  * @menu              => with this option, you can specify an array with the contents of the dropdown menu
  *
  * @label    => label of the menu
@@ -335,7 +336,7 @@ saltos.material.__topbar_menu = menu => {
     for (const key in menu) {
         const val = menu[key];
         saltos.core.check_params(val, ['label', 'icon',
-            'disabled', 'active', 'onclick', 'dropdown_menu_end', 'id']);
+            'disabled', 'active', 'onclick', 'menu_align', 'id']);
         saltos.core.check_params(val, ['menu'], []);
         if (!val.menu.length) {
             obj.append(saltos.material.__button_helper({
@@ -348,13 +349,10 @@ saltos.material.__topbar_menu = menu => {
             }));
             continue;
         }
-        let dropdown_menu_end = '';
-        if (saltos.core.eval_bool(val.dropdown_menu_end)) {
-            dropdown_menu_end = 'dropdown-menu-end';
-        }
+        const menu_end = saltos.material.__widget_class('menu_align', val.menu_align);
         const temp = saltos.core.html(`
             <div class="dropdown">
-                <ul class="dropdown-menu md-menu ${dropdown_menu_end}"></ul>
+                <ul class="dropdown-menu md-menu ${menu_end}"></ul>
             </div>
         `);
         const button = saltos.material.__button_helper({
@@ -366,7 +364,7 @@ saltos.material.__topbar_menu = menu => {
         }).querySelector('button');
         button.append(saltos.core.html(saltos.material.__symbol_html('arrow_drop_down')));
         temp.prepend(button);
-        saltos.material.__menu_popover(button, temp.querySelector('ul'), dropdown_menu_end !== '');
+        saltos.material.__menu_popover(button, temp.querySelector('ul'), menu_end !== '');
         for (const key2 in val.menu) {
             const val2 = val.menu[key2];
             saltos.core.check_params(val2, ['label', 'icon',
