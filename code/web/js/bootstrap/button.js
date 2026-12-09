@@ -120,7 +120,7 @@ saltos.bootstrap.__button_helper = field => {
     const button = obj.querySelector('button');
     button.saltos = {};
     if (field.icon !== '') {
-        button.prepend(saltos.core.html(`<i class="bi bi-${field.icon}"></i>`));
+        button.prepend(saltos.bootstrap.icon(field.icon));
     }
     if (field.label !== '' && field.icon !== '') {
         button.querySelector('i').classList.add('me-1');

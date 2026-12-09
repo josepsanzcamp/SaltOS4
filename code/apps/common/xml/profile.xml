@@ -39,7 +39,7 @@
             </row>
             <row auto="true" type="toolbar" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="profile" label="Close" tooltip="Close this screen" icon="x-lg"/>
+                <button onclick="profile" label="Close" tooltip="Close this screen" icon="close"/>
             </row>
             <hr/>
             <row auto="true" type="form" col_size="12">
@@ -49,8 +49,8 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="profile.authupdate" label="Update" tooltip="Update the password" icon="check-lg"/>
-                <button onclick="profile" label="Close" tooltip="Close this screen" icon="x-lg"/>
+                <button onclick="profile.authupdate" label="Update" tooltip="Update the password" icon="check"/>
+                <button onclick="profile" label="Close" tooltip="Close this screen" icon="close"/>
             </row>
         </layout>
         <javascript>

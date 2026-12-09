@@ -19,7 +19,7 @@
         <brand eval="true">get_config('brand')</brand>
         <items>
             <menu type="left">
-                <item label="Dashboard" icon="house" onclick="window.open" arg="app/dashboard">
+                <item label="Dashboard" icon="home" onclick="window.open" arg="app/dashboard">
                     <active eval="true">get_data("route/app") === "dashboard"</active>
                 </item>
                 <item label="Applications">

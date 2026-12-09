@@ -40,21 +40,21 @@
         <title eval="true">T('List') . ' - ' . T(app2name(get_data('route/app')))</title>
         <layout append="list">
             <row auto="true" type="toolbar" col_size="auto">
-                <button onclick="filter" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
-                <button onclick="create" label="New" tooltip="To create a new register" icon="plus-lg" color="success" ifeval="check_user(get_data('route/app'), 'create')"/>
+                <button onclick="filter" tooltip="Show and hide the search form" icon="filter" col_size="auto"/>
+                <button onclick="create" label="New" tooltip="To create a new register" icon="plus" color="success" ifeval="check_user(get_data('route/app'), 'create')"/>
                 <div col_size="fill"/>
                 <hidden id="page" value="0"/>
                 <hidden id="order" value="id DESC" onchange="search"/>
                 <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="copy_search" arg="search_extra" onchange="copy"/>
                 <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
-                <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options">
+                <dropdown label="PDF" icon="pdf" tooltip="PDF options">
                     <menu>
                         <button label="View" tooltip="To see the quote" icon="search" onclick="viewpdf_checkbox"/>
                         <button label="Download" tooltip="To download the quote" icon="save" onclick="download_checkbox"/>
                     </menu>
                 </dropdown>
-                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
+                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
             </row>
             <div id="filter" type="panel" title="Search form">
                 <!-- Begin of the search form -->
@@ -74,8 +74,8 @@
                     <row auto="true" type="buttons" col_size="auto">
                         <div col_size="fill"/>
                         <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
-                        <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
-                        <button onclick="filter" label="Close" tooltip="To close this search form" icon="x-lg"/>
+                        <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
+                        <button onclick="filter" label="Close" tooltip="To close this search form" icon="close"/>
                     </row>
                 </div>
                 <!-- End of the search form -->
@@ -90,14 +90,14 @@
                         <div col_size="fill"/>
                         <button onclick="filter.button" arg="load" label="Load" tooltip="To load the selected filter" icon="bookmark"/>
                         <button onclick="filter.button" arg="update" label="Update" tooltip="To update the selected filter" icon="bookmark-check"/>
-                        <button onclick="filter.button" arg="delete" label="Delete" tooltip="To delete the selected filter" icon="bookmark-x"/>
+                        <button onclick="filter.button" arg="delete" label="Delete" tooltip="To delete the selected filter" icon="bookmark-remove"/>
                     </row>
                     <row auto="true" type="form" col_size="xs:6">
                         <text label="New filter name" col_size="xs:12" ignore="true"/>
                     </row>
                     <row auto="true" type="buttons" col_size="auto">
                         <div col_size="fill"/>
-                        <button onclick="filter.button" arg="create" label="Create" tooltip="To create a new filter" icon="bookmark-plus"/>
+                        <button onclick="filter.button" arg="create" label="Create" tooltip="To create a new filter" icon="bookmark-add"/>
                         <button onclick="filter.button" arg="rename" label="Rename" tooltip="To rename the selected filter with the new name" icon="bookmarks"/>
                     </row>
                 </div>
@@ -121,7 +121,7 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button id="more" onclick="more" label="Load more" tooltip="To load more registers to the list" icon="plus-lg"/>
+                <button id="more" onclick="more" label="Load more" tooltip="To load more registers to the list" icon="plus"/>
             </row>
         </layout>
         <javascript>
@@ -362,8 +362,8 @@
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="insert" label="Create" tooltip="To create the new register" icon="check-lg" color="success"/>
-                <button onclick="cancel" label="Cancel" tooltip="To cancel the new register creation" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="insert" label="Create" tooltip="To create the new register" icon="check" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the new register creation" icon="close" autoclose="true" color="danger"/>
             </row>
         </layout>
         <javascript>
@@ -405,13 +405,13 @@
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
             <row auto="true" type="buttons" col_size="auto">
-                <dropdown label="Info" icon="file-text" tooltip="Information of this register" ifeval="check_user(get_data('route/app'), 'info')">
+                <dropdown label="Info" icon="document" tooltip="Information of this register" ifeval="check_user(get_data('route/app'), 'info')">
                     <menu>
-                        <button onclick="version" label="History" tooltip="To see the history of the changes" icon="file-text" ifeval="app2version(get_data('route/app'))"/>
-                        <button onclick="log" label="Log" tooltip="To see the history of the changes" icon="file-text" ifeval="app2log(get_data('route/app'))"/>
+                        <button onclick="version" label="History" tooltip="To see the history of the changes" icon="document" ifeval="app2version(get_data('route/app'))"/>
+                        <button onclick="log" label="Log" tooltip="To see the history of the changes" icon="document" ifeval="app2log(get_data('route/app'))"/>
                     </menu>
                 </dropdown>
-                <dropdown label="PDF" icon="filetype-pdf" tooltip="PDF options">
+                <dropdown label="PDF" icon="pdf" tooltip="PDF options">
                     <menu>
                         <button onclick="viewpdf" label="View" tooltip="To see the quote" icon="search"/>
                         <button onclick="download" label="Download" tooltip="To download the quote" icon="save"/>
@@ -420,7 +420,7 @@
                 <div col_size="fill"/>
                 <button onclick="edit" label="Edit" tooltip="To edit this register" icon="pencil" ifeval="check_user(get_data('route/app'), 'edit')"/>
                 <button onclick="delete" color="danger" label="Delete" tooltip="To delete this register" icon="trash" ifeval="check_user(get_data('route/app'), 'delete')"/>
-                <button onclick="close" label="Close" tooltip="To close the detail of this register" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close the detail of this register" icon="close" autoclose="true"/>
                 <button onclick="close" arg="true" col_type="none" accesskey="escape"/>
             </row>
         </layout>
@@ -458,8 +458,8 @@
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="update" label="Save" tooltip="To save the changes of this register" icon="check-lg" color="success"/>
-                <button onclick="cancel" label="Cancel" tooltip="To cancel the register modification" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="update" label="Save" tooltip="To save the changes of this register" icon="check" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the register modification" icon="close" autoclose="true" color="danger"/>
             </row>
         </layout>
     </edit>

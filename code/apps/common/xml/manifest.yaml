@@ -46,7 +46,7 @@ apps:
       group: core
       position: 2
       color: primary-75
-      icon: clock-history
+      icon: history
       layout: "9,8,1,1"
       folder: common
 
@@ -141,6 +141,6 @@ apps:
       group: core
       position: 2
       color: primary-75
-      icon: bar-chart
+      icon: chart
       layout: "11,5,1,1"
       folder: common

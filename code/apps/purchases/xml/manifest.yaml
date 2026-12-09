@@ -100,6 +100,6 @@ apps:
       group: purchases
       position: 2
       color: warning-75
-      icon: list-check
+      icon: checklist
       layout: "11,2,1,1"
       folder: purchases

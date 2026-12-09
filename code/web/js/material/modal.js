@@ -117,7 +117,7 @@ saltos.material.modal = (args, callback) => {
                     <div class="modal-header">
                         <h1 class="modal-title" id="${args.id}_label">${args.title}</h1>
                         <button type="button" class="btn md-icon-btn" data-md-dismiss="modal"
-                            aria-label="${args.close}">${saltos.material.__icon_html('x-lg')}</button>
+                            aria-label="${args.close}">${saltos.material.__symbol_html('close')}</button>
                     </div>
                     <div class="modal-body">
                     </div>

@@ -122,7 +122,7 @@ saltos.bootstrap.__field.dropdown = field => {
     }
     // Add the icon and tooltip
     if (field.icon !== '') {
-        obj.querySelector('button').prepend(saltos.core.html(`<i class="bi bi-${field.icon}"></i>`));
+        obj.querySelector('button').prepend(saltos.bootstrap.icon(field.icon));
     }
     if (field.label !== '' && field.icon !== '') {
         obj.querySelector('i').classList.add('me-1');
@@ -156,7 +156,7 @@ saltos.bootstrap.__field.dropdown = field => {
                 </button></li>`);
             if (val.icon) {
                 temp.querySelector('button').prepend(
-                    saltos.core.html(`<i class="bi bi-${val.icon}"></i>`));
+                    saltos.bootstrap.icon(val.icon));
             }
             if (val.label && val.icon) {
                 temp.querySelector('i').classList.add('me-1');

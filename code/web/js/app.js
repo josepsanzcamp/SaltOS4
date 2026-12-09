@@ -45,7 +45,7 @@ saltos.app.modal = (title, message, extra = {}) => {
         extra.buttons = [{
             label: 'Close',
             color: 'success',
-            icon: 'x-lg',
+            icon: 'close',
             autofocus: true,
             onclick: () => {},
         }];

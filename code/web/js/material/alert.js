@@ -76,7 +76,7 @@ saltos.material.__field.alert = field => {
         obj.classList.add('alert-dismissible', 'fade', 'show');
         obj.append(saltos.core.html(`
             <button type="button" class="btn md-icon-btn" data-md-dismiss="alert"
-                aria-label="Close">${saltos.material.__icon_html('x-lg')}</button>
+                aria-label="Close">${saltos.material.__symbol_html('close')}</button>
         `));
         obj.querySelector('[data-md-dismiss]').addEventListener('click', () => obj.remove());
         // The follow code allow to use the full width of the contents, this is a fix that solves

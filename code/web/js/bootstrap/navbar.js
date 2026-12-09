@@ -178,7 +178,7 @@ saltos.bootstrap.menu = args => {
                 </li>
             `);
             if (val.icon) {
-                temp.querySelector('button').prepend(saltos.core.html(`<i class="bi bi-${val.icon}"></i>`));
+                temp.querySelector('button').prepend(saltos.bootstrap.icon(val.icon));
             }
             if (val.label && val.icon) {
                 temp.querySelector('i').classList.add('me-1');
@@ -205,7 +205,7 @@ saltos.bootstrap.menu = args => {
                         </button></li>`);
                     if (val2.icon) {
                         temp2.querySelector('button').prepend(
-                            saltos.core.html(`<i class="bi bi-${val2.icon}"></i>`));
+                            saltos.bootstrap.icon(val2.icon));
                     }
                     if (val2.label && val2.icon) {
                         temp2.querySelector('i').classList.add('me-1');
@@ -224,7 +224,7 @@ saltos.bootstrap.menu = args => {
                 </li>
             `);
             if (val.icon) {
-                temp.querySelector('button').prepend(saltos.core.html(`<i class="bi bi-${val.icon}"></i>`));
+                temp.querySelector('button').prepend(saltos.bootstrap.icon(val.icon));
             }
             if (val.label && val.icon) {
                 temp.querySelector('i').classList.add('me-1');

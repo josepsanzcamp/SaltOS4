@@ -322,7 +322,7 @@ saltos.bootstrap.__field.table = field => {
                     switch (type) {
                         case 'icon':
                             if (val2) {
-                                const temp = saltos.core.html(`<i class="bi bi-${val2}"></i>`);
+                                const temp = saltos.bootstrap.icon(val2);
                                 td.append(temp);
                             }
                             break;

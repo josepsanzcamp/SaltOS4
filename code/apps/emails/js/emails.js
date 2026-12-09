@@ -410,7 +410,7 @@ saltos.emails.folder_create = () => {
         buttons: [{
             label: 'Create',
             color: 'success',
-            icon: 'check-lg',
+            icon: 'check',
             onclick: () => {
                 saltos.emails.__folder_action({
                     action: 'create',
@@ -422,7 +422,7 @@ saltos.emails.folder_create = () => {
         },{
             label: 'Cancel',
             color: 'danger',
-            icon: 'x-lg',
+            icon: 'close',
             onclick: () => {},
         }],
     });
@@ -473,7 +473,7 @@ saltos.emails.folder_server = () => {
                 buttons: [{
                     label: 'Save',
                     color: 'success',
-                    icon: 'check-lg',
+                    icon: 'check',
                     onclick: () => {
                         const ids = fields.filter(([id, field]) => {
                             return document.getElementById(`server_folder_${id}`).checked;
@@ -487,7 +487,7 @@ saltos.emails.folder_server = () => {
                 },{
                     label: 'Cancel',
                     color: 'danger',
-                    icon: 'x-lg',
+                    icon: 'close',
                     onclick: () => {},
                 }],
             });
@@ -525,7 +525,7 @@ saltos.emails.folder_rename = () => {
         buttons: [{
             label: 'Rename',
             color: 'success',
-            icon: 'check-lg',
+            icon: 'check',
             onclick: () => {
                 saltos.emails.__folder_action({
                     action: 'rename',
@@ -536,7 +536,7 @@ saltos.emails.folder_rename = () => {
         },{
             label: 'Cancel',
             color: 'danger',
-            icon: 'x-lg',
+            icon: 'close',
             onclick: () => {},
         }],
     });
@@ -578,7 +578,7 @@ saltos.emails.folder_move = () => {
         buttons: [{
             label: 'Move',
             color: 'success',
-            icon: 'check-lg',
+            icon: 'check',
             onclick: () => {
                 saltos.emails.__folder_action({
                     action: 'move',
@@ -589,7 +589,7 @@ saltos.emails.folder_move = () => {
         },{
             label: 'Cancel',
             color: 'danger',
-            icon: 'x-lg',
+            icon: 'close',
             onclick: () => {},
         }],
     });
@@ -632,7 +632,7 @@ saltos.emails.folder_delete = () => {
                 buttons: [{
                     label: 'Yes',
                     color: 'success',
-                    icon: 'check-lg',
+                    icon: 'check',
                     onclick: () => {
                         document.getElementById('folder_id').value = '0';
                         saltos.emails.__folder_action({
@@ -643,7 +643,7 @@ saltos.emails.folder_delete = () => {
                 },{
                     label: 'No',
                     color: 'danger',
-                    icon: 'x-lg',
+                    icon: 'close',
                     onclick: () => {},
                 }],
                 color: 'danger',
@@ -683,7 +683,7 @@ saltos.emails.folder_empty = folder => {
                 buttons: [{
                     label: 'Yes',
                     color: 'success',
-                    icon: 'check-lg',
+                    icon: 'check',
                     onclick: () => {
                         saltos.emails.__folder_action({
                             action: 'empty',
@@ -694,7 +694,7 @@ saltos.emails.folder_empty = folder => {
                 },{
                     label: 'No',
                     color: 'danger',
-                    icon: 'x-lg',
+                    icon: 'close',
                     onclick: () => {},
                 }],
                 color: 'danger',
@@ -770,7 +770,7 @@ saltos.emails.__move = ids => {
                 buttons: [{
                     label: 'Move',
                     color: 'success',
-                    icon: 'check-lg',
+                    icon: 'check',
                     autofocus: true,
                     onclick: () => {
                         saltos.app.ajax({
@@ -789,7 +789,7 @@ saltos.emails.__move = ids => {
                 },{
                     label: 'Cancel',
                     color: 'danger',
-                    icon: 'x-lg',
+                    icon: 'close',
                     onclick: () => {},
                 }],
             });
@@ -864,7 +864,7 @@ saltos.emails.delete1 = () => {
         buttons: [{
             label: 'Yes',
             color: 'success',
-            icon: 'check-lg',
+            icon: 'check',
             autofocus: true,
             onclick: () => {
                 saltos.app.ajax({
@@ -883,7 +883,7 @@ saltos.emails.delete1 = () => {
         },{
             label: 'No',
             color: 'danger',
-            icon: 'x-lg',
+            icon: 'close',
             onclick: () => {},
         }],
         color: 'danger',
@@ -900,7 +900,7 @@ saltos.emails.delete2 = () => {
         buttons: [{
             label: 'Yes',
             color: 'success',
-            icon: 'check-lg',
+            icon: 'check',
             autofocus: true,
             onclick: () => {
                 const id = saltos.hash.decode.public(saltos.hash.get()).id;
@@ -921,7 +921,7 @@ saltos.emails.delete2 = () => {
         },{
             label: 'No',
             color: 'danger',
-            icon: 'x-lg',
+            icon: 'close',
             onclick: () => {},
         }],
         color: 'danger',

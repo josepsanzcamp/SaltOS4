@@ -28,7 +28,7 @@ const files = `bootstrap/bootstrap,core,gettext,storage`.split(',');
 for (const file of files) {
     require(`../code/web/js/${file}.js`);
 }
-const files2 = `input,table,button,select,alert,modal,toast,navbar,offcanvas,dropdown`.split(',');
+const files2 = `icons,input,table,button,select,alert,modal,toast,navbar,offcanvas,dropdown`.split(',');
 for (const file of files2) {
     require(`../code/web/js/bootstrap/${file}.js`);
 }

@@ -553,17 +553,6 @@ saltos.bootstrap.loading = action => {
 };
 
 /**
- * Icon
- *
- * This function returns an icon element using the name of the icon.
- *
- * @name => the name of the icon
- */
-saltos.bootstrap.icon = name => {
-    return saltos.core.html(`<i class="bi bi-${name}"></i>`);
-};
-
-/**
  * Dashboard cell
  *
  * This function decorates a cell of the dashboard depending on the type of its contents.

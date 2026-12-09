@@ -83,14 +83,14 @@ saltos.material.toast = args => {
     const obj = saltos.core.html(`
         <div id="${args.id}" class="toast md-snackbar md-snackbar-${args.color}" role="alert"
             aria-live="assertive" aria-atomic="true" hash="x${hash}">
-            <span class="md-snackbar-icon">${saltos.material.__icon_html(icon)}</span>
+            <span class="md-snackbar-icon">${saltos.material.__symbol_html(icon)}</span>
             <div class="md-snackbar-text">
                 <span class="visually-hidden">${args.title}</span>
                 <div class="toast-body"></div>
                 <small>${args.subtitle}</small>
             </div>
             <button type="button" class="btn md-icon-btn" data-md-dismiss="toast"
-                aria-label="${args.close}">${saltos.material.__icon_html('x-lg')}</button>
+                aria-label="${args.close}">${saltos.material.__symbol_html('close')}</button>
         </div>
     `);
     // The container is a popover to be shown over the open dialogs of the top layer

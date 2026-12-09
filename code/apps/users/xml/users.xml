@@ -37,15 +37,15 @@
         <title>Users list</title>
         <layout append="list">
             <row auto="true" type="toolbar" col_size="auto">
-                <button onclick="filter" tooltip="Show and hide the search form" icon="funnel" col_size="auto"/>
-                <button ifeval="check_user('users', 'create')" onclick="create" label="New user" tooltip="To create a new user" icon="plus-lg" color="success"/>
+                <button onclick="filter" tooltip="Show and hide the search form" icon="filter" col_size="auto"/>
+                <button ifeval="check_user('users', 'create')" onclick="create" label="New user" tooltip="To create a new user" icon="plus" color="success"/>
                 <div col_size="fill"/>
                 <hidden id="page" value="0"/>
                 <hidden id="order" value="id DESC" onchange="search"/>
                 <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="copy_search" arg="search_extra" onchange="copy"/>
                 <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
-                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
+                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
             <row auto="true" type="form" col_size="xs:12">
@@ -66,7 +66,7 @@
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button id="more" onclick="more" label="More users" tooltip="To see more users in the list" icon="plus-lg"/>
+                <button id="more" onclick="more" label="More users" tooltip="To see more users in the list" icon="plus"/>
             </row>
         </layout>
         <javascript>
@@ -200,8 +200,8 @@
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="insert" label="Create" tooltip="To create the new user" icon="check-lg" color="success"/>
-                <button onclick="cancel" label="Cancel" tooltip="To cancel the new user" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="insert" label="Create" tooltip="To create the new user" icon="check" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the new user" icon="close" autoclose="true" color="danger"/>
             </row>
         </layout>
     </create>
@@ -246,16 +246,16 @@
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/files.xml')['_form']</row>
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
             <row auto="true" type="buttons" col_size="auto">
-                <dropdown label="Info" icon="file-text" tooltip="Information of this register" ifeval="check_user(get_data('route/app'), 'info')">
+                <dropdown label="Info" icon="document" tooltip="Information of this register" ifeval="check_user(get_data('route/app'), 'info')">
                     <menu>
-                        <button onclick="version" label="History" tooltip="To see the history of the changes" icon="file-text" ifeval="app2version(get_data('route/app'))"/>
-                        <button onclick="log" label="Log" tooltip="To see the history of the changes" icon="file-text" ifeval="app2log(get_data('route/app'))"/>
+                        <button onclick="version" label="History" tooltip="To see the history of the changes" icon="document" ifeval="app2version(get_data('route/app'))"/>
+                        <button onclick="log" label="Log" tooltip="To see the history of the changes" icon="document" ifeval="app2log(get_data('route/app'))"/>
                     </menu>
                 </dropdown>
                 <div col_size="fill"/>
                 <button onclick="edit" label="Edit" tooltip="To modify this user" icon="pencil"/>
                 <button onclick="delete" color="danger" label="Delete" tooltip="To delete this user" icon="trash"/>
-                <button onclick="close" label="Close" tooltip="To close this window" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close this window" icon="close" autoclose="true"/>
                 <button onclick="close" arg="true" col_type="none" accesskey="escape"/>
             </row>
         </layout>
@@ -292,8 +292,8 @@
             <row auto="true" type="form" col_size="6" eval="true">xmlfile2array('apps/common/xml/notes.xml')['_form']</row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="update" label="Save" tooltip="To save the user changes" icon="check-lg" color="success"/>
-                <button onclick="cancel" label="Cancel" tooltip="To cancel the user modification" icon="x-lg" autoclose="true" color="danger"/>
+                <button onclick="update" label="Save" tooltip="To save the user changes" icon="check" color="success"/>
+                <button onclick="cancel" label="Cancel" tooltip="To cancel the user modification" icon="close" autoclose="true" color="danger"/>
             </row>
         </layout>
     </edit>

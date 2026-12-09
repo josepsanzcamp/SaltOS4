@@ -26,7 +26,7 @@
             <brand eval="true">get_config('brand')</brand>
             <items>
                 <menu type="left">
-                    <item label="Dashboard" icon="house" onclick="window.open" arg="app/dashboard"/>
+                    <item label="Dashboard" icon="home" onclick="window.open" arg="app/dashboard"/>
                     <item label="Applications">
                         <menu require="apps/dashboard/php/dashboard.php" eval="true">__navbar_helper()</menu>
                     </item>

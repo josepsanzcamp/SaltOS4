@@ -89,7 +89,7 @@
                         'id' => check_ids(get_data('route/id')),
                     ])</arg>
                 </button>
-                <button onclick="close" label="Close" tooltip="To close this list" icon="x-lg" autoclose="true"/>
+                <button onclick="close" label="Close" tooltip="To close this list" icon="close" autoclose="true"/>
             </row>
         </layout>
         <javascript>

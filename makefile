@@ -23,7 +23,7 @@ JS_BOOT   = $(JS_CORE) $(filter-out $(JS_CORE),$(wildcard code/web/js/$(render)/
 CSS_LIB_bootstrap := lib/icons/bootstrap-icons.min.css lib/atkinson/atkinson.min.css
 JS_LIB_bootstrap  := lib/bootstrap/bootstrap.bundle.min.js lib/md5/md5.min.js \
 	lib/sourcemap/sourcemapped-stacktrace.min.js lib/interactjs/interact.min.js lib/topbar/topbar.min.js
-CSS_LIB_material  := $(CSS_LIB_bootstrap) lib/symbols/symbols.css $(patsubst %,css/material/%.css, \
+CSS_LIB_material  := lib/atkinson/atkinson.min.css lib/symbols/symbols.css $(patsubst %,css/material/%.css, \
 	themes tokens compat reboot structure grid base button field navbar overlay screen table widget utilities)
 JS_LIB_material   := $(filter-out lib/bootstrap/%,$(JS_LIB_bootstrap))
 

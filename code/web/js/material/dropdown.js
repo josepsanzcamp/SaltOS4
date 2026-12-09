@@ -79,7 +79,7 @@ saltos.material.__field.dropdown = field => {
                     class="btn md-btn ${variant} md-dropdown-toggle" aria-expanded="false"
                     data-bs-accesskey="${field.accesskey}" data-bs-title="${field.tooltip}">
                         <span class="md-btn-label">${field.label}</span>
-                        ${saltos.material.__icon_html('arrow_drop_down')}
+                        ${saltos.material.__symbol_html('arrow_drop_down')}
                 </button>
             </div>
         `);
@@ -96,7 +96,7 @@ saltos.material.__field.dropdown = field => {
                 </button>
                 <button type="button" ${disabled} aria-label="Menu"
                     class="btn md-btn ${variant} md-btn-icon md-dropdown-toggle" aria-expanded="false">
-                        ${saltos.material.__icon_html('arrow_drop_down')}
+                        ${saltos.material.__symbol_html('arrow_drop_down')}
                 </button>
             </div>
         `);

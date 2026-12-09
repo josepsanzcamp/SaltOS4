@@ -14,7 +14,7 @@ apps:
     - id: 2
       active: 1
       group: core
-      icon: house
+      icon: home
       code: dashboard
       name: Dashboard
       description: Dashboard app

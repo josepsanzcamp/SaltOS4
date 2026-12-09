@@ -58,7 +58,7 @@ apps:
       group: crm
       position: 1
       color: success
-      icon: person-plus
+      icon: person-add
       layout: "1,2,1,1"
       folder: crm
 
@@ -79,7 +79,7 @@ apps:
       group: crm
       position: 1
       color: success
-      icon: calendar-event
+      icon: calendar
       layout: "2,2,1,1"
       folder: crm
 
@@ -101,7 +101,7 @@ apps:
       group: crm
       position: 1
       color: success
-      icon: file-earmark-text
+      icon: file
       layout: "3,2,1,1"
       folder: crm
 
@@ -143,7 +143,7 @@ apps:
       group: crm
       position: 2
       color: success-75
-      icon: list-check
+      icon: checklist
       layout: "1,3,1,1"
       folder: crm
 
@@ -164,6 +164,6 @@ apps:
       group: crm
       position: 2
       color: success-75
-      icon: list-check
+      icon: checklist
       layout: "2,3,1,1"
       folder: crm

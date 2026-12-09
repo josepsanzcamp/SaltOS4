@@ -107,8 +107,9 @@ saltos.material.__field.password = field => {
                     ${disabled} ${readonly} ${required} ${autofocus} ${autocomplete}
                     aria-label="${field.placeholder}" aria-describedby="${field.id}_button"
                     data-bs-accesskey="${field.accesskey}" data-bs-title="${field.tooltip}" />
-                <button class="btn md-field-trailing bi-eye-slash" type="button"
-                    id="${field.id}_button" data-bs-title="${field.tooltip}"></button>
+                <button class="btn md-field-trailing" type="button"
+                    id="${field.id}_button" data-bs-title="${field.tooltip}">
+                    ${saltos.material.__symbol_html('visibility_off')}</button>
             </div>
         </div>
     `);
@@ -148,11 +149,11 @@ saltos.material.__field.password = field => {
         switch (input.type) {
             case 'password':
                 input.type = 'text';
-                button.classList.replace('bi-eye-slash', 'bi-eye');
+                button.replaceChildren(saltos.core.html(saltos.material.__symbol_html('visibility')));
                 break;
             case 'text':
                 input.type = 'password';
-                button.classList.replace('bi-eye', 'bi-eye-slash');
+                button.replaceChildren(saltos.core.html(saltos.material.__symbol_html('visibility_off')));
                 break;
         }
     });

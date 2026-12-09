@@ -17,108 +17,81 @@
 /**
  * Material icons module
  *
- * The apps and the backend use the names of the Bootstrap Icons set, this file maps these
- * names to the Material Symbols subset included in lib/symbols, the names without mapping
- * use the Bootstrap Icons font as fallback
+ * The apps and the backend use the neutral names of the icons vocabulary of SaltOS, this file
+ * maps these names to the Material Symbols subset included in lib/symbols, the unknown names
+ * throw an error
  */
 
 /**
  * Icons
  *
- * This object maps the names of the Bootstrap Icons to the names of the Material Symbols
+ * This object maps the names of the icons vocabulary to the names of the Material Symbols, the
+ * Bootstrap render contains the same names in its own map
  */
 saltos.material.__icons = {
-    'after':                'arrow_forward',
-    'arrow-clockwise':      'refresh',
-    'arrows-move':          'open_with',
-    'bar-chart':            'bar_chart',
-    'before':               'arrow_back',
-    'bell':                 'notifications',
-    'bookmark':             'bookmark',
-    'bookmark-check':       'bookmark_added',
-    'bookmark-plus':        'bookmark_add',
-    'bookmark-x':           'bookmark_remove',
-    'bookmarks':            'bookmarks',
-    'box-arrow-in-right':   'login',
-    'box-arrow-right':      'logout',
-    'box-arrow-up-right':   'open_in_new',
-    'box-seam':             'inventory_2',
-    'boxes':                'category',
-    'bug':                  'bug_report',
-    'building':             'domain',
-    'button':               'smart_button',
-    'calendar':             'calendar_today',
-    'calendar-event':       'event',
-    'caret-down':           'arrow_drop_down',
-    'caret-down-fill':      'arrow_drop_down',
-    'caret-up':             'arrow_drop_up',
-    'caret-up-fill':        'arrow_drop_up',
-    'cart':                 'shopping_cart',
-    'check-lg':             'check',
-    'chevron-double-left':  'keyboard_double_arrow_left',
-    'chevron-double-right': 'keyboard_double_arrow_right',
-    'clock':                'schedule',
-    'clock-history':        'schedule',
-    'cloud':                'cloud',
-    'cloud-upload':         'cloud_upload',
-    'collection':           'collections_bookmark',
-    'copy':                 'content_copy',
-    'credit-card':          'credit_card',
-    'diagram-3':            'account_tree',
-    'download':             'download',
-    'envelope':             'mail',
-    'exclamation-triangle': 'warning',
-    'eye':                  'visibility',
-    'eye-slash':            'visibility_off',
-    'file-earmark-text':    'request_quote',
-    'file-text':            'description',
-    'filetype-pdf':         'picture_as_pdf',
-    'folder':               'folder',
-    'folder-plus':          'create_new_folder',
-    'folder-symlink':       'drive_file_move',
-    'folder-x':             'folder_off',
-    'forward':              'forward',
-    'funnel':               'filter_alt',
-    'gear':                 'settings',
-    'grid':                 'apps',
-    'grid-3x3-gap':         'apps',
-    'house':                'home',
-    'info-circle':          'info',
-    'key':                  'key',
-    'link':                 'link',
-    'list':                 'menu',
-    'list-check':           'checklist',
-    'moon':                 'dark_mode',
-    'palette':              'palette',
-    'paperclip':            'attach_file',
-    'patch-check':          'verified',
-    'patch-question':       'help',
-    'pencil':               'edit',
-    'people':               'group',
-    'people-fill':          'groups',
-    'percent':              'percent',
-    'person':               'person',
-    'person-badge':         'badge',
-    'person-plus':          'person_add',
-    'plug':                 'power',
-    'plus-lg':              'add',
-    'printer':              'print',
-    'receipt':              'receipt_long',
-    'reply':                'reply',
-    'reply-all':            'reply_all',
-    'save':                 'save',
-    'search':               'search',
-    'sliders':              'tune',
-    'star':                 'star',
-    'sun':                  'light_mode',
-    'tags':                 'sell',
-    'three-dots':           'more_horiz',
-    'three-dots-vertical':  'more_vert',
-    'tools':                'build',
-    'trash':                'delete',
-    'truck':                'local_shipping',
-    'upload':               'upload_file',
-    'x-lg':                 'close',
+    'badge':           'badge',
+    'bell':            'notifications',
+    'bookmark':        'bookmark',
+    'bookmark-add':    'bookmark_add',
+    'bookmark-check':  'bookmark_added',
+    'bookmark-remove': 'bookmark_remove',
+    'bookmarks':       'bookmarks',
+    'box':             'inventory_2',
+    'boxes':           'category',
+    'bug':             'bug_report',
+    'building':        'domain',
+    'calendar':        'event',
+    'cart':            'shopping_cart',
+    'chart':           'bar_chart',
+    'check':           'check',
+    'checklist':       'checklist',
+    'close':           'close',
+    'cloud':           'cloud',
+    'cloud-upload':    'cloud_upload',
+    'collection':      'collections_bookmark',
+    'credit-card':     'credit_card',
+    'document':        'description',
+    'double-left':     'keyboard_double_arrow_left',
+    'double-right':    'keyboard_double_arrow_right',
+    'external':        'open_in_new',
+    'file':            'request_quote',
+    'filter':          'filter_alt',
+    'folder':          'folder',
+    'folder-add':      'create_new_folder',
+    'folder-move':     'drive_file_move',
+    'folder-remove':   'folder_off',
+    'forward':         'forward',
+    'gear':            'settings',
+    'group':           'groups',
+    'hierarchy':       'account_tree',
+    'history':         'schedule',
+    'home':            'home',
+    'key':             'key',
+    'login':           'login',
+    'mail':            'mail',
+    'menu':            'menu',
+    'move':            'open_with',
+    'paperclip':       'attach_file',
+    'pdf':             'picture_as_pdf',
+    'pencil':          'edit',
+    'people':          'group',
+    'percent':         'percent',
+    'person':          'person',
+    'person-add':      'person_add',
+    'plug':            'power',
+    'plus':            'add',
+    'question':        'help',
+    'receipt':         'receipt_long',
+    'reply':           'reply',
+    'reply-all':       'reply_all',
+    'save':            'save',
+    'search':          'search',
+    'sliders':         'tune',
+    'tags':            'sell',
+    'tools':           'build',
+    'trash':           'delete',
+    'truck':           'local_shipping',
+    'verified':        'verified',
 };
 
 /**
@@ -244,25 +217,38 @@ saltos.material.__symbols = {
 };
 
 /**
+ * Symbol html
+ *
+ * This function returns the html code of a symbol of the subset, it is used by the render to
+ * paint its own icons, as the arrows of the menus or the close buttons
+ *
+ * @symbol => the name of the Material Symbol
+ */
+saltos.material.__symbol_html = symbol => {
+    if (!(symbol in saltos.material.__symbols)) {
+        throw new Error(`Symbol ${symbol} not found`);
+    }
+    return `<span class="md-icon" aria-hidden="true">${saltos.material.__symbols[symbol]}</span>`;
+};
+
+/**
  * Icon html
  *
- * This function returns the html code of an icon, the name can be a Bootstrap Icons name or a
- * Material Symbols name, the unknown names use the Bootstrap Icons font
+ * This function returns the html code of an icon of the icons vocabulary
  *
  * @name => the name of the icon
  */
 saltos.material.__icon_html = name => {
-    const symbol = name in saltos.material.__icons ? saltos.material.__icons[name] : name;
-    if (symbol in saltos.material.__symbols) {
-        return `<span class="md-icon" aria-hidden="true">${saltos.material.__symbols[symbol]}</span>`;
+    if (!(name in saltos.material.__icons)) {
+        throw new Error(`Icon ${name} not found`);
     }
-    return `<i class="bi bi-${name}"></i>`;
+    return saltos.material.__symbol_html(saltos.material.__icons[name]);
 };
 
 /**
  * Icon
  *
- * This function returns an icon element using the name of the icon.
+ * This function returns an icon element using the name of the icon of the icons vocabulary
  *
  * @name => the name of the icon
  */

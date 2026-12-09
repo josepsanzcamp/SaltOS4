@@ -31,8 +31,8 @@
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
                 <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
-                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="x-lg"/>
-                <button onclick="filter" label="Close" tooltip="To close this search form" icon="x-lg"/>
+                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
+                <button onclick="filter" label="Close" tooltip="To close this search form" icon="close"/>
             </row>
         </div>
         <!-- End of the search form -->
@@ -47,14 +47,14 @@
                 <div col_size="fill"/>
                 <button onclick="filter.button" arg="load" label="Load" tooltip="To load the selected filter" icon="bookmark"/>
                 <button onclick="filter.button" arg="update" label="Update" tooltip="To update the selected filter" icon="bookmark-check"/>
-                <button onclick="filter.button" arg="delete" label="Delete" tooltip="To delete the selected filter" icon="bookmark-x"/>
+                <button onclick="filter.button" arg="delete" label="Delete" tooltip="To delete the selected filter" icon="bookmark-remove"/>
             </row>
             <row auto="true" type="form" col_size="xs:6">
                 <text label="New filter name" col_size="xs:12" ignore="true"/>
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>
-                <button onclick="filter.button" arg="create" label="Create" tooltip="To create a new filter" icon="bookmark-plus"/>
+                <button onclick="filter.button" arg="create" label="Create" tooltip="To create a new filter" icon="bookmark-add"/>
                 <button onclick="filter.button" arg="rename" label="Rename" tooltip="To rename the selected filter with the new name" icon="bookmarks"/>
             </row>
         </div>
