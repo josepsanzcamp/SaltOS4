@@ -61,6 +61,18 @@
     margin-left: calc(-1 * var(--md-space-2));
 }
 
+/* The buttons of the sheets use the padding of the small buttons of M3 Expressive to fit in
+   their narrow width, these rules go before the icon and text variants to keep their own
+   padding and margin */
+
+.md-sheet-dialog .btn.md-btn {
+    padding: 0 var(--md-space-4);
+}
+
+.md-sheet-dialog .btn.md-btn .md-icon {
+    margin-left: calc(-1 * var(--md-space-1));
+}
+
 .btn.md-btn.md-btn-icon {
     min-width: 40px;
     padding: 0 var(--md-space-2);
