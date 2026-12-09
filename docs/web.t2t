@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r2837
+SaltOS 4.2 r2864
 December 2026
 
 
@@ -58,7 +58,8 @@ saltos.actions.resolve = attr
 
 This function replaces the names of the registered actions found in the event attributes, an
 unknown action is an error
-(onclick, onchange, onenter, and the onload and onselection of the jspreadsheet)
+(onclick, onchange, onenter, the onload and onselection of the jspreadsheet and the onorder
+of the table)
 by the functions that the render can use directly, the arg attribute is removed because it
 is only used by this module, the id of the field is passed to the action to allow it to
 use the field, the actions of the rows receive the arg of each row instead of the arg
@@ -811,6 +812,8 @@ the type argument.
 - @toolbar     => row used by the toolbars of the lists
 - @toolbar-top => row used by the toolbars placed in the top region of the screen
 - @buttons     => row used by the buttons of the forms
+- @flush       => row placed at the top of a zone that uses all its width, as the lists without
+                toolbar, the same than form because the zones of this render do not add space
 
 
 The class and style arguments are not allowed, an error is thrown if they are found.
@@ -986,17 +989,6 @@ This function shows and hides the loading indicator of the user interface, the a
 - @action => the desired action
 
 
-+++Icon+++
-
-```
-saltos.bootstrap.icon = name
-```
-
-This function returns an icon element using the name of the icon.
-
-- @name => the name of the icon
-
-
 +++Dashboard cell+++
 
 ```
@@ -1007,6 +999,29 @@ This function decorates a cell of the dashboard depending on the type of its con
 
 - @element => the element of the cell
 - @type    => the type of the widget contained in the cell
+
+
++++Colors+++
+
+```
+saltos.bootstrap.__colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'none'];
+```
+
+This array contains the colors vocabulary of SaltOS, the apps and the backend use these names
+and the render translates them to its own colors
+
+
++++Check color helper+++
+
+```
+saltos.bootstrap.__check_color = color
+```
+
+This function throws an error if the color is not a name of the colors vocabulary, the void
+color is allowed and means the default color of the widget, and the color can contain an
+opacity suffix between 0 and 100, for example primary-75
+
+- @color => the color to check
 
 
 +++Widget class helper+++
@@ -1036,6 +1051,7 @@ of the widget, the types are:
 - @modal   => xl for the extra large modals, used by the modal_size argument
 - @rounded => pill for the fully rounded corners and top for the rounded top corners
 - @shadow  => none to remove the default shadow of the widget
+- @menu_align => start or end, the side used to open the dropdown menus of the navbar
 
 
 - @widget => the name of the widget or the argument
@@ -1628,6 +1644,50 @@ in addition, too join all information in a data structure of the input of type f
 The difference between this control and the older controls is that they send the files to
 the server and store the information related to the file on the server to be processed after
 the real upload action.
+
+
+++Bootstrap icons module++
+
+```
+web/js/bootstrap/icons.js
+```
+
+The apps and the backend use the neutral names of the icons vocabulary of SaltOS, this file
+maps these names to the Bootstrap Icons font included in lib/icons, the unknown names throw
+an error
+
+
++++Icons+++
+
+```
+saltos.bootstrap.__icons = {
+```
+
+This object maps the names of the icons vocabulary to the names of the Bootstrap Icons, the
+Material render contains the same names in its own map
+
+
++++Icon html+++
+
+```
+saltos.bootstrap.__icon_html = name
+```
+
+This function returns the html code of an icon of the icons vocabulary, the element contains
+the name of the icon in the data-icon attribute, used by the diagrams of the screens
+
+- @name => the name of the icon
+
+
++++Icon+++
+
+```
+saltos.bootstrap.icon = name
+```
+
+This function returns an icon element using the name of the icon of the icons vocabulary
+
+- @name => the name of the icon
 
 
 ++Bootstrap helper module++
@@ -2374,7 +2434,8 @@ This function creates a menu intended to be used in the navbar
 - @disabled          => this boolean allow to disable this menu entry
 - @active            => this boolean marks the option as active
 - @onclick           => the callback used when the user select the menu
-- @dropdown_menu_end => this trick allow to open the dropdown menu from the end to start
+- @menu_align        => alignment of the dropdown menu, start (default) or end to open it from
+                     the end to the start
 - @menu              => with this option, you can specify an array with the contents of the dropdown menu
 
 
@@ -2580,7 +2641,8 @@ saltos.bootstrap.__screen_presets = {
 
 This object defines the screens that the render can build, each preset contains the widths of
 the columns, the fluid and hidden options used by the skeleton, and the zones, that is, the
-element of the skeleton used by each category of contents:
+element of the skeleton used by each category of contents, type1cards is the same than
+type1fluid in this render, the surface option is used by the renders that paint the zones:
 
 - @main   => the only contents of the screens without list, as the dashboard
 - @list   => the list of the app
@@ -2980,6 +3042,8 @@ Returns a table using the follow params:
 - @color    => the color of the widget (primary, secondary, success, danger, warning, info, none)
 - @nodata   => text used when no data is found
 - @actions  => each row of the data can contain an array with the actions of each row
+- @onorder  => the callback executed when the user clicks the order buttons of the header, it
+             receives the new order (field ASC or field DESC)
 
 
 Each action can contain:
@@ -5235,6 +5299,2983 @@ window.addEventListener('beforeunload', event
 ```
 
 This function allow to SaltOS to update the contents when hash change
+
+
+++Material helper module++
+
+```
+web/js/material/alert.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @alert       => id, type, title, text, body, value, label, color
+
+
++++Alert constructor helper+++
+
+```
+saltos.material.__field.alert = field
+```
+
+This component allow to set boxes type alert in the contents, only requires:
+
+- @id    => the id used to set the reference for to the object
+- @type  => the type of the alert, used to get the extra classes of the alert
+- @title => title used in the body of the alert, not used if void
+- @text  => text used in the body of the alert, not used if void
+- @body  => this option allow to specify an specific html to the body of the alert, intended
+          to personalize the body's alert
+- @close => boolean to specify if you want to add the dismissible option to the alert
+- @label => this parameter is used as text for the label
+- @color => the color of the widget (primary, secondary, success, danger, warning, info, none)
+
+
+Note:
+
+I have added the dismissible option using the close attribute, too I have added a modification
+for the style to allow the content to use the original size of the alert, in a future, I don't
+know if I maintain this or I remove it, but at the moment, this is added by default
+
+
+++Material helper module++
+
+```
+web/js/material/button.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @button      => id, type, DS, AF, AK, label, onclick, tooltip, color, autoclose
+- @link        => id, DS, AK, value, onclick, tooltip, label, color
+
+
++++Button constructor helper+++
+
+```
+saltos.material.__field.button = field
+```
+
+This function returns a button object, the extra classes of the button are computed by the
+render using the type argument, the other arguments are the same of the button helper.
+
+- @type => the type of the button, used to get the extra classes
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Button helper+++
+
+```
+saltos.material.__button_helper = field
+```
+
+This function returns a button object, it is used by the render to construct the buttons
+of the widgets using the class argument, you can pass the follow arguments:
+
+- @id        => the id used by the object
+- @class     => internal use of the render, allow to add more classes to the default btn class
+- @disabled  => this parameter raise the disabled flag
+- @autofocus => this parameter raise the autofocus flag
+- @label     => label to be used as text in the contents of the buttons
+- @onclick   => callback function that is executed when the button is pressed
+- @tooltip   => this parameter raise the title flag
+- @accesskey => the key used as accesskey parameter
+- @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @addbr     => this special feature adds a void label with a new line tag to align the button with
+              the other elements that are label+widget
+
+
+Notes:
+
+The buttons adds the focus-ring classes to use this new feature that solves issues suck as
+hidden focus when you try to focus a button inside a modal, for example.
+
+
++++Button variant helper+++
+
+```
+saltos.material.__button_variant = color
+```
+
+This function maps the color argument of the buttons to the Material button variants: the
+affirmative actions (success) use the tonal button, the default actions (primary) use the tonal
+button with the primary container and the negative actions (danger) use the error tonal button,
+the filled button is kept for the main action of a screen (as the login button)
+
+- @color => the color of the button
+
+
++++Link constructor helper+++
+
+```
+saltos.material.__field.link = field
+```
+
+This function creates a field similar of text but with the appearance of a link using a button,
+the object can receive the follow arguments:
+
+- @id        => the id used by the object
+- @class     => internal use of the render, allow to add more classes to the default form-select
+- @disabled  => this parameter raise the disabled flag
+- @autofocus => this parameter raise the autofocus flag
+- @label     => label to be used as text in the contents of the buttons
+- @onclick   => callback function that is executed when the button is pressed
+- @tooltip   => this parameter raise the title flag
+- @accesskey => the key used as accesskey parameter
+- @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @addbr     => this special feature adds a void label with a new line tag to align the button with
+              the other elements that are label+widget
+
+
+Notes:
+
+This object is not a real link, it's a button that uses the btn-link class to get the link
+appearance
+
+
+++Material helper module++
+
+```
+web/js/material/checkbox.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @checkbox    => id, DS, RO, AK, label, value, tooltip, color, OC
+- @switch      => id, DS, RO, AK, label, value, tooltip, color, OC
+
+
++++Checkbox constructor helper+++
+
+```
+saltos.material.__field.checkbox = field
+```
+
+This function returns a checkbox object, you can pass the follow arguments:
+
+- @id        => the id used by the object
+- @class     => internal use of the render, allow to add more classes to the default form-check
+- @disabled  => this parameter raise the disabled flag
+- @readonly  => this parameter raise the readonly flag
+- @required  => this parameter raise the required flag
+- @label     => this parameter is used as label for the checkbox
+- @value     => this parameter is used to check or unckeck the checkbox, the value
+              must contain a number that raise as true or false in the if condition
+- @tooltip   => this parameter raise the title flag
+- @accesskey => the key used as accesskey parameter
+- @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onchange  => the function executed when onchange event is detected
+
+
+Notes:
+
+This widget returns their value by setting a zero or one (0/1) value on the value of the input.
+
+
++++Switch constructor helper+++
+
+```
+saltos.material.__field.switch = field
+```
+
+This function returns a switch object, you can pass the follow arguments:
+
+- @id        => the id used by the object
+- @class     => internal use of the render, allow to add more classes to the default
+              form-check and form-switch
+- @disabled  => this parameter raise the disabled flag
+- @readonly  => this parameter raise the readonly flag
+- @label     => this parameter is used as label for the switch
+- @value     => this parameter is used to check or unckeck the switch, the value
+              must contain a number that raise as true or false in the if condition
+- @tooltip   => this parameter raise the title flag
+- @accesskey => the key used as accesskey parameter
+- @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onchange  => the function executed when onchange event is detected
+
+
+Notes:
+
+This widget uses the checkbox constructor
+
+
+++Material helper module++
+
+```
+web/js/material/codemirror.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @codemirror  => id, PL, value, DS, RO, RQ, AF, AK, rows, mode, label, color, height, OC
+
+
++++Codemirror constructor helper+++
+
+```
+saltos.material.__field.codemirror = field
+```
+
+This function returns a textarea object with the codemirror plugin enabled
+
+- @mode        => used to define the mode parameter of the codemirror
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @label       => this parameter is used as text for the label
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @height      => the height used as style.minHeight parameter
+- @onchange    => the function executed when onchange event is detected
+- @indent      => enables the indent feature, only available for xml, json, css and sql
+
+
+Notes:
+
+This widget requires the codemirror library and can be loaded automatically using the require
+feature:
+
+- @lib/codemirror/codemirror.min.css
+- @lib/codemirror/codemirror.min.js
+
+
+The returned object contains a textarea with the saltos property that contains codemirror and
+set_value, the first contains the codemirror object and the second is a function used to update
+the value of the codemirror, intended to load new data.
+
+
++++Indent helper+++
+
+```
+saltos.material.__indent_helper = (str, mode)
+```
+
+This function allow to indent the string using the mode, this function is
+intended to be used inside the codemirror widget, allowing to indent the
+contents like xml, json, css or sql
+
+- @str  => string that you want to indent
+- @mode => mode used to indent (xml, json, css or sql)
+
+
+++Material helper module++
+
+```
+web/js/material/dropdown.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+
++++Dropdown constructor helper+++
+
+```
+saltos.material.__field.dropdown = field
+```
+
+This function returns a dropdown object, you can pass the follow arguments:
+
+- @id        => the id used by the object
+- @class     => internal use of the render, allow to add more classes to the default btn-group
+- @disabled  => this parameter raise the disabled flag
+- @label     => label to be used as text in the contents of the buttons
+- @onclick   => callback function that is executed when the button is pressed
+- @split     => to use a split button instead of single button
+- @tooltip   => this parameter raise the title flag
+- @icon      => the icon used in the main button
+- @accesskey => the key used as accesskey parameter
+- @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @menu      => with this option, you can specify an array with the contents of the dropdown menu
+
+
+- @label     => label of the menu
+- @icon      => icon of the menu
+- @disabled  => this boolean allow to disable this menu entry
+- @active    => this boolean marks the option as active
+- @onclick   => the callback used when the user select the menu
+- @divider   => you can set this boolean to true to convert the element into a divider
+- @tooltip   => this parameter raise the title flag
+- @accesskey => the key used as accesskey parameter
+- @color     => the color of the item (primary, secondary, success, danger, warning, info, none)
+
+
+Notes:
+
+The tooltip can not be applied to the dropdown button because causes an internal error,
+in this case, the tooltip only are applied in the first button of the split button and
+all items of the menu, as brief, tootip only can be applied in all real actions buttons
+and not in the dropdown button that opens the real dropdown menu
+
+
+++Material helper module++
+
+```
+web/js/material/echarts.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @echarts => id, mode, data, value, label, color
+
+
++++ECharts constructor helper+++
+
+```
+saltos.material.__field.echarts = field
+```
+
+This function creates a chart using the chart.js library, to do this requires de follow arguments:
+
+- @id    => element id
+- @data  => the data used to plot the graph, see the chart.setOption of the echarts library
+- @ratio => aspect ratio used in the plot
+- @label => this parameter is used as text for the label
+
+
+Notes:
+
+This widget requires the echarts library and can be loaded automatically using the require
+feature:
+
+- @lib/echarts/echarts.min.js
+
+
+++Material helper module++
+
+```
+web/js/material/file.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @file        => id, DS, RQ, AF, AK, multiple, tooltip, label, color, OC
+
+
++++File constructor helper+++
+
+```
+saltos.material.__field.file = field
+```
+
+This function returns an input object of type password, you can pass some arguments as:
+
+- @id        => the id used by the object
+- @class     => internal use of the render, allow to add more classes to the default form-control
+- @disabled  => this parameter raise the disabled flag
+- @required  => this parameter raise the required flag
+- @autofocus => this parameter raise the autofocus flag
+- @multiple  => this parameter raise the multiple flag, intended to select more files at time
+- @tooltip   => this parameter raise the title flag
+- @accesskey => the key used as accesskey parameter
+- @label     => this parameter is used as text for the label
+- @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onchange  => the function executed when onchange event is detected
+
+
+Notes:
+
+This control allow to select file from the tradicional input, and automatically, send it
+to the server using the addfiles action, add a row in the widget's table to show information
+about the new file and allow too to delete it using the trash button.
+
+To get the data, the controls store each file information in each added row of the table and
+in addition, too join all information in a data structure of the input of type file.
+
+The difference between this control and the older controls is that they send the files to
+the server and store the information related to the file on the server to be processed after
+the real upload action.
+
+
+++Material icons module++
+
+```
+web/js/material/icons.js
+```
+
+The apps and the backend use the neutral names of the icons vocabulary of SaltOS, this file
+maps these names to the Material Symbols subset included in lib/symbols, the unknown names
+throw an error
+
+
++++Icons+++
+
+```
+saltos.material.__icons = {
+```
+
+This object maps the names of the icons vocabulary to the names of the Material Symbols, the
+Bootstrap render contains the same names in its own map
+
+
++++Symbols+++
+
+```
+saltos.material.__symbols = {
+```
+
+This object contains the codepoint of each symbol of the subset, see lib/symbols/names.txt
+
+
++++Symbol html+++
+
+```
+saltos.material.__symbol_html = (symbol, name = '')
+```
+
+This function returns the html code of a symbol of the subset, it is used by the render to
+paint its own icons, as the arrows of the menus or the close buttons
+
+- @symbol => the name of the Material Symbol
+- @name   => the name of the icon of the icons vocabulary, stored in the data-icon attribute
+
+
++++Icon html+++
+
+```
+saltos.material.__icon_html = name
+```
+
+This function returns the html code of an icon of the icons vocabulary, the element contains
+the name of the icon in the data-icon attribute, used by the diagrams of the screens
+
+- @name => the name of the icon
+
+
++++Icon+++
+
+```
+saltos.material.icon = name
+```
+
+This function returns an icon element using the name of the icon of the icons vocabulary
+
+- @name => the name of the icon
+
+
+++Material helper module++
+
+```
+web/js/material/iframe.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @iframe      => id, src, srcdoc, height, label, color
+
+
++++Iframe constructor helper+++
+
+```
+saltos.material.__field.iframe = field
+```
+
+This function returns an iframe object, you can pass the follow arguments:
+
+- @id     => the id used by the object
+- @src    => the value used as src parameter
+- @srcdoc => the value used as srcdoc parameter
+- @class  => internal use of the render, allow to add more classes to the default form-control
+- @height => the height used as style.minHeight parameter
+- @label  => this parameter is used as text for the label
+- @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @invert => enable the invert feature in the widget contents
+
+
+Notes:
+
+This function allow to put contents in the srcdoc, as an extra feature, this content is
+embedded with a doctype with html, head and body, includes the default saltos font and
+to provide a security layer, this function creates an iframe with a sandbox and add to
+the srcdoc a meta to configure the CSP that must apply to the contents
+
+To fix some issues with the iframe that adds some space between the bottom of the iframe
+and the parent container, we must to add the d-block to convert it from inline to block
+
+
++++Srcdoc helper+++
+
+```
+saltos.material.__iframe_srcdoc_helper = html
+```
+
+This function adds the needed environment to the html to improve the
+render of the html, this function is intended to be used inside the
+iframw widget
+
+- @html => the code that you need to process
+
+
+++Material helper module++
+
+```
+web/js/material/image.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @image       => id, type, value, alt, tooltip, width, height, label, color
+
+
++++Image constructor helper+++
+
+```
+saltos.material.__field.image = field
+```
+
+This function returns an image object, you can pass some arguments as:
+
+- @id      => the id used to set the reference for to the object
+- @type    => the type of the image, used to get the classes of the img element
+- @value   => the value used as src parameter
+- @alt     => this parameter is used as text for the alt parameter
+- @tooltip => this parameter raise the title flag
+- @label   => this parameter is used as text for the label
+- @width   => this parameter is used as width for the image
+- @height  => this parameter is used as height for the image
+- @color   => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @invert  => enable the invert feature in the widget contents
+- @onclick   => callback function that is executed when the button is pressed
+
+
+++Material helper module++
+
+```
+web/js/material/input.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @text        => id, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OE, OC
+- @hidden      => id, PL, value, DS, RO, RQ, AF, AK, tooltip, color, OE, OC
+- @integer     => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @float       => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @color       => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @date        => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @time        => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+- @datetime    => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+
+
++++Text constructor helper+++
+
+```
+saltos.material.__field.text = field
+```
+
+This function returns an input object of type text, you can pass the same arguments
+that for the input object of type text
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @label       => this parameter is used as text for the label
+- @datalist    => array with options for the datalist, used as autocomplete for the text input
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onenter     => the function executed when enter key is pressed
+- @onchange    => the function executed when onchange event is detected
+
+
++++Hidden constructor helper+++
+
+```
+saltos.material.__field.hidden = field
+```
+
+This function returns an input object of type hidden, you can pass the same arguments
+that for the input object of type text
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @color       => the color of the widget (primary, secondary, success, danger, warning,
+                info, none)
+- @onenter     => the function executed when enter key is pressed
+- @onchange    => the function executed when onchange event is detected
+- @data        => this widget can store data in the data attribute, usefull to store
+                an array or object with data
+
+
+Notes:
+
+This function allow the previous parameters but for hidden inputs, only id
+and value are usually used, in some cases can be interesting to use the
+class to identify a group of hidden input
+
+
++++Integer constructor helper+++
+
+```
+saltos.material.__field.integer = field
+```
+
+This function returns an input object of type integer, you can pass the same arguments
+that for the input object of type text
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @label       => this parameter is used as text for the label
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onenter     => the function executed when enter key is pressed
+- @onchange    => the function executed when onchange event is detected
+
+
+Notes:
+
+This widget requires the imask library and can be loaded automatically using the require
+feature:
+
+- @lib/imaskjs/imask.min.js
+
+
++++Float constructor helper+++
+
+```
+saltos.material.__field.float = field
+```
+
+This function returns an input object of type float, you can pass the same arguments
+that for the input object of type text
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @label       => this parameter is used as text for the label
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onenter     => the function executed when enter key is pressed
+- @onchange    => the function executed when onchange event is detected
+
+
+Notes:
+
+This widget requires the imask library and can be loaded automatically using the require
+feature:
+
+- @lib/imaskjs/imask.min.js
+
+
++++Color constructor helper+++
+
+```
+saltos.material.__field.color = field
+```
+
+This function returns an input object of type color, you can pass the same
+arguments that for the input object of type text
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @label       => this parameter is used as text for the label
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onenter     => the function executed when enter key is pressed
+- @onchange    => the function executed when onchange event is detected
+
+
+Notes:
+
+Ths color input launch a warning if value is not in the format #rrggbb,
+for this reason it is set to #000000 if value is void
+
+
++++Date constructor helper+++
+
+```
+saltos.material.__field.date = field
+```
+
+This function returns an input object of type date, you can pass the same arguments
+that for the input object of type text
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @label       => this parameter is used as text for the label
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onenter     => the function executed when enter key is pressed
+- @onchange    => the function executed when onchange event is detected
+
+
++++Time constructor helper+++
+
+```
+saltos.material.__field.time = field
+```
+
+This function returns an input object of type time, you can pass the same arguments
+that for the input object of type text
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @label       => this parameter is used as text for the label
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onenter     => the function executed when enter key is pressed
+- @onchange    => the function executed when onchange event is detected
+
+
++++Datetime constructor helper+++
+
+```
+saltos.material.__field.datetime = field
+```
+
+This function returns an input object of type datetime, you can pass the same arguments
+that for the input object of type text
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @label       => this parameter is used as text for the label
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onenter     => the function executed when enter key is pressed
+- @onchange    => the function executed when onchange event is detected
+
+
++++Private text constructor helper+++
+
+```
+saltos.material.__text_helper = field
+```
+
+This function returns an input object of type text, you can pass some arguments as:
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onenter     => the function executed when enter key is pressed
+- @onchange    => the function executed when onchange event is detected
+- @autosave    => allow to disable the autosave feature for this field, true by default
+
+
+Notes:
+
+This function is intended to be used by other helpers of the form_field constructor
+
+
+++Material helper module++
+
+```
+web/js/material/joditeditor.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @joditeditor => id, PL, value, DS, RO, RQ, AF, AK, rows, label, color, height, OC
+
+
++++Joditeditor constructor helper+++
+
+```
+saltos.material.__field.joditeditor = field
+```
+
+This function returns a textarea object with the joditeditor plugin enabled
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @label       => this parameter is used as text for the label
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @height      => the height used as style.minHeight parameter
+- @onchange    => the function executed when onchange event is detected
+
+
+Notes:
+
+This widget requires the joditeditor library and can be loaded automatically using the require
+feature:
+
+- @lib/joditeditor/jodit.fat.min.css
+- @lib/joditeditor/jodit.fat.min.js
+
+
+The returned object contains a textarea with the saltos property that contains joditeditor and
+set_value, the first contains the joditeditor object and the second is a function used to update
+the value of the joditeditor, intended to load new data.
+
+
+++Material helper module++
+
+```
+web/js/material/jspreadsheet.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @jspreadsheet => id, label, required, disabled, height, scroll, color, shadow, rounded,
+                 data, numcols, numrows, autoWidth, fitWidth, rowHeaders, rowHeaderWidth,
+                 columns, rows, cells, minSpareRows, minSpareCols, onload, onchange, onselection
+
+
++++Jspreadsheet constructor helper+++
+
+```
+saltos.material.__field.jspreadsheet = field
+```
+
+This function returns a spreadsheet object using the jspreadsheet library, the value of the
+widget is stored in a hidden input that uses the original id, you can pass the follow
+arguments:
+
+- @id             => the id used by the object
+- @label          => this parameter is used as text for the label
+- @required       => this parameter raise the required flag
+- @disabled       => this parameter raise the disabled flag
+- @height         => the height of the widget, 100% as default
+- @scroll         => the widget uses its own scroll, true as default, use false to allow that
+                   the dropdowns of the cells are shown outside of the widget
+- @color          => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @data           => 2D array with the data of the spreadsheet
+- @numcols        => number of cols used when data is void, 26 as default
+- @numrows        => number of rows used when data is void, 20 as default
+- @autoWidth      => computes the width of each col using its contents
+- @fitWidth       => adjusts the width of the cols to use all the width of the widget
+- @rowHeaders     => shows the headers of the rows, true as default
+- @rowHeaderWidth => the width of the headers of the rows, 50 as default
+- @columns        => the columns specification passed to the library
+- @rows           => the rows specification passed to the library
+- @cells          => array of cells, each cell contains the col and the row, and can contain
+                   readOnly to protect the cell, color to paint the cell using a subtle color,
+                   strong to use the intense version of the color and wrap to break the long
+                   words, the className attribute is not allowed
+- @minSpareRows   => number of void rows added at the end of the data
+- @minSpareCols   => number of void cols added at the end of the data
+- @onload         => the function executed when the spreadsheet is loaded
+- @onchange       => the function executed when some cell is changed
+- @onselection    => the function executed when some cells are selected
+
+
+Notes:
+
+The set_col_visible function of the input allows to show or hide a column using its position,
+the hidden columns are not used by the fitWidth feature to compute the widths of the columns.
+
+
+++Material helper module++
+
+```
+web/js/material/jstree.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @jstree      => id, open, onclick, data
+
+
++++JS Tree constructor helper+++
+
+```
+saltos.material.__field.jstree = field
+```
+
+This function returns a jstree object using the follow parameters:
+
+- @id      => the id used to set the reference for to the object
+- @class    => internal use of the render, allow to add more classes to the default
+             table table-striped table-hover
+- @open    => the open boolean that open all nodes
+- @onclick => the callback that receives the id as argument of the selected item
+- @nodata   => text used when no data is found
+- @label    => this parameter is used as text for the label
+- @data    => the data used to make the tree, must to be an array with nodes
+
+
+Each node must contain the follow items:
+
+- @id       => the id of the node (used in the onclick callback)
+- @text     => the text of the node
+- @children => an array with the nodes childrens
+
+
+++Material helper module++
+
+```
+web/js/material/list.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @list        => id, header, extra, data, footer, clickable, active, disabled, label
+
+
++++List widget constructor helper+++
+
+```
+saltos.material.__field.list = field
+```
+
+Returns a list widget using the follow params:
+
+- @id       => the id used to set the reference for to the object
+- @class    => internal use of the render, allow to add more classes to the default list-group
+- @clickable => this parameter allow to enable or disable the buttons in the list
+- @data     => 2D array with the data used to mount the list
+- @truncate => this parameter add the text-truncate to all texts of the items
+- @checkbox => add a checkbox in the first cell of each row, for mono or multi selection
+- @nodata   => text used when no data is found
+- @label    => this parameter is used as text for the label
+
+
+Each item in the data can contain:
+
+- @header   => string with the header to use
+- @body     => string with the data to use
+- @footer   => string with the footer to use
+- @onclick  => the onclick function that receives as argument the url to access the action
+- @url      => this parameter is used as argument for the onclick function
+- @active    => this parameter raise the active flag
+- @disabled  => this parameter raise the disabled flag
+- @highlight => this parameter highlights the item, for example the unread emails
+- @actions   => this parameter allow to recicle the actions feature of the list action
+- @id        => the id used to set the reference for each checkbox
+
+
+As an extra fields, the widget allow to provide multiple texts and icons
+
+- @header_text  => an small text added at the end of the same line of the header
+- @header_icon  => an small icon added at the end of the same line of the header
+- @header_color => the color used in the previous small text and icon
+- @body_text    => an small text added at the end of the same line of the body
+- @body_icon    => an small icon added at the end of the same line of the body
+- @body_color   => the color used in the previous small text and icon
+- @footer_text  => an small text added at the end of the same line of the footer
+- @footer_icon  => an small icon added at the end of the same line of the footer
+- @footer_color => the color used in the previous small text and icon
+
+
+Notes:
+
+The clickable parameter is used to raise the construction of the widget and items,
+depending of this parameter, the function uses a dir or an ul element to do the list
+
+When the items use the checkbox feature, the list provides the set_active(id), get_item(id)
+and update_item(id, changes) features, to mark an item as active, to get the data of an item
+and to paint again an item with some changes, without accessing the elements of the list
+
+
++++List item helper+++
+
+```
+saltos.material.__list_item = (field, val)
+```
+
+This function returns an item of the list widget using the field of the list and the data
+of the item, it is used to construct the items and to paint them again when the data of an
+item changes using the update_item feature of the list.
+
+- @field => the field of the list
+- @val   => the data of the item
+
+
+++Material helper module++
+
+```
+web/js/material/material.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+
++++Material helper object+++
+
+```
+saltos.material = {};
+```
+
+This object stores all Material functions and data, the design and the authorship of this render
+are explained in the "Material render design and authorship" section of docs/devel.t2t
+
+
++++Render object+++
+
+```
+saltos.render = saltos.material;
+```
+
+The rest of the system (the frontend logic and the apps) uses the render through this object,
+this render defines it as an alias of saltos.material, to replace the render, another render
+must define the saltos.render object with the same interface.
+
+
++++Form fields constructor+++
+
+```
+saltos.material.field = (widget, field)
+```
+
+This function and their helpers, allow the creation of the interface using the bootstrap
+widgets, the widget argument is the name of the widget and the field argument contains the
+specification of the widget, the widgets that can be called are the follow:
+
+- @div         => id, type
+- @container   => id, type
+- @row         => id, type
+- @col         => id, size, type
+- @hr          => id, type
+- @label       => id, type, label, tooltip
+- @placeholder => id, color, height, label
+
+
+Notes:
+
+To do more small the previous list, we have used the follow abreviations:
+
+- @PL => placeholder
+- @DS => disabled
+- @RO => readonly
+- @RQ => required
+- @AF => autofocus
+- @AK => accesskey
+- @OE => onenter
+- @OC => onchange
+
+
+The saltos.material.__field object is part of this constructor and act with the constructor
+as a helper, the idea is that the user must to call the constructor and the helpers are
+only for internal use.
+
+The class and style arguments are reserved to the render, the constructor throws an error if
+they are found, the class arguments documented in the helpers are only used internally when
+a widget is constructed by other widget of the render.
+
+
++++Reject class and style helper+++
+
+```
+saltos.material.__reject_class_style = (args, name)
+```
+
+This function throws an error if the arguments contain the class or the style attributes,
+these attributes are reserved to the render, the apps and the frontend must use the neutral
+attributes, as the *_type attributes, that are translated by the render.
+
+- @args => the arguments of the widget or component
+- @name => the name of the widget or component, used in the error message
+
+
++++Form_field constructor helper object+++
+
+```
+saltos.material.__field = {};
+```
+
+This object allow to the constructor to use a rational structure for a quick access of each helper
+
+
++++Div constructor helper+++
+
+```
+saltos.material.__field.div = field
+```
+
+This function returns a div object, the class of the div is computed by the render using the
+type argument.
+
+- @id   => the id used by the object
+- @type => the type of the div, used to get the class
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Div helper+++
+
+```
+saltos.material.__div_helper = field
+```
+
+This function returns a div object using the class and style arguments, it is used by the
+render to construct the div, container, row and col objects.
+
+- @id    => the id used by the object
+- @class => the class used in the div object
+- @style => the style used in the div object
+
+
+Notes:
+
+As special feature for div containes suck as cols, rows and containers, the unused arguments of fields
+are set as data-bs-{subfield} in the object to be accesed from the obj directly, this allow to set for
+example the data-bs-title or other parameter in a div container to be used futher
+
+
++++Container constructor helper+++
+
+```
+saltos.material.__field.container = field
+```
+
+This function returns a container object, the class and the style of the container are
+computed by the render using the type argument.
+
+- @id   => the id used by the object
+- @type => the type of the container, a list of the follow tokens separated by spaces:
+
+
+- @(void) => default container that uses all the width
+- @login  => box used by the login screens
+- @none   => the container is hidden
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Row constructor helper+++
+
+```
+saltos.material.__field.row = field
+```
+
+This function returns a row object, the class of the row is computed by the render using
+the type argument.
+
+- @id   => the id used by the object
+- @type => the type of the row, one of the follow values:
+
+
+- @(void)      => default row without gutters configuration
+- @form        => row used by the fields of the forms
+- @form-tester => row used by the first fields of the tester screen, the same than form
+                because the zones of this render already add the space at the top
+- @toolbar     => row used by the toolbars of the lists
+- @toolbar-top => row used by the toolbars placed in the top region of the screen
+- @buttons     => row used by the buttons of the forms
+- @flush       => row placed at the top of a zone that uses all its width, as the lists without
+                toolbar, the render removes the space of the zone at the top and at the sides
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Col constructor helper+++
+
+```
+saltos.material.__field.col = field
+```
+
+This function returns a col object, the class of the col is computed by the render using
+the size and type arguments.
+
+- @id   => the id used by the object
+- @size => the size of the col, used to get the class
+- @type => the type of the col, used to get the class
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Col class helper+++
+
+```
+saltos.material.__col_class = (size, type)
+```
+
+This function translates the size and type attributes of a col into the classes used by the
+col element, if both are void, the default col class is used, it is used by the col widget.
+
+- @size => the size of the col, a list of tokens separated by spaces, each token can be a
+         value or a breakpoint and a value separated by a colon, the breakpoints are xs, sm,
+         md, lg, xl and xxl, the default breakpoint is md for the numbers and xs for the
+         words, the values are:
+
+
+- @1..12 => the number of columns of the 12 columns of the row
+- @auto  => the col uses the width of its contents
+- @fill  => the col uses the available space
+
+
+- @type => the type of the col, a list of tokens separated by spaces, without breakpoints,
+         the values are:
+
+
+- @none         => the col is hidden
+- @empty        => the col does not add vertical space, used with empty cols
+- @newline      => an empty col that uses all the row to break the line
+- @bottom       => the col is aligned to the bottom of the row
+- @login        => col used by the fields of the login box
+- @login-image  => col used by the image of the login box
+- @login-button => col used by the button of the login box
+
+
+Examples: size 3 => col-md-3, size xs:6 => col-6, size auto => col-auto,
+size sm:6 md:4 lg:3 => col-sm-6 col-md-4 col-lg-3, type newline => col-12 m-0,
+size xs:6 and type empty => col-6 m-0, size md:auto and type bottom => col-md-auto align-self-end
+
+A type without size and without its own width uses the automatic width, for example, type
+bottom => col align-self-end.
+
+
++++HR constructor helper+++
+
+```
+saltos.material.__field.hr = field
+```
+
+This function returns a hr object, the class of the hr is computed by the render using the
+type argument.
+
+- @id   => the id used by the object
+- @type => the type of the hr, used to get the class
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Set visible+++
+
+```
+saltos.material.set_visible = (element, visible)
+```
+
+This function shows or hides an element of the user interface, it is intended to be used by
+the apps to change the visibility of the elements without knowing how the render does it.
+
+- @element => the element to show or hide
+- @visible => true to show the element and false to hide it
+
+
++++Get wrapper+++
+
+```
+saltos.material.get_wrapper = element
+```
+
+This function returns the element that wraps a widget, the col of the layout for the widgets
+placed in a row, or the item of the menu for the options of a menu, it is intended to be used
+by the apps to remove or hide a widget with its wrapper without knowing the structure used by
+the render, returns null if the widget is not wrapped.
+
+- @element => the element of the widget
+
+
++++Checkbox ids+++
+
+```
+saltos.material.checkbox_ids = obj
+```
+
+This function returns the values of the selected checkboxes of the widgets that contain
+checkboxes, like the list and the table widgets.
+
+- @obj => the widget that contains the checkboxes
+
+
++++Set valid+++
+
+```
+saltos.material.set_valid = (color, focus, valid)
+```
+
+This function paints an element as valid or invalid, it is used by the check required feature
+to show the state of the required fields.
+
+- @color => the element to colorize
+- @focus => the element that receives the focus, if it is the same that the color element, the
+          validation state of the input is used, otherwise a colored border is used
+- @valid => true for a valid field and false for an invalid field
+
+
++++Get attr+++
+
+```
+saltos.material.get_attr = (element, key)
+```
+
+This function returns an attribute of the specification of a container element, like the
+title of a div used as panel, these attributes are stored by the render in the element when
+it is created, returns null if the attribute is not found.
+
+- @element => the element that contains the attribute
+- @key     => the name of the attribute
+
+
++++Raw error+++
+
+```
+saltos.material.raw_error = text
+```
+
+This function returns the element used to show an error that is not a JSON response, for
+example, the raw output of a fatal error of the server, the text is painted as html.
+
+- @text => the text of the error
+
+
++++Loading+++
+
+```
+saltos.material.loading = action
+```
+
+This function shows and hides the loading indicator of the user interface, the actions are:
+
+- @show    => shows the loading indicator
+- @hide    => hides the loading indicator
+- @isshown => returns true if the loading indicator is shown
+
+
+- @action => the desired action
+
+
++++Dashboard cell+++
+
+```
+saltos.material.dashboard_cell = (element, type)
+```
+
+This function decorates a cell of the dashboard depending on the type of its contents.
+
+- @element => the element of the cell
+- @type    => the type of the widget contained in the cell
+
+
++++Colors+++
+
+```
+saltos.material.__colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'none'];
+```
+
+This array contains the colors vocabulary of SaltOS, the apps and the backend use these names
+and the render translates them to its own colors
+
+
++++Check color helper+++
+
+```
+saltos.material.__check_color = color
+```
+
+This function throws an error if the color is not a name of the colors vocabulary, the void
+color is allowed and means the default color of the widget, and the color can contain an
+opacity suffix between 0 and 100, for example primary-75
+
+- @color => the color to check
+
+
++++Widget class helper+++
+
+```
+saltos.material.__widget_class = (widget, type)
+```
+
+This function translates the type attribute of a widget, for example the type attribute
+of the hr widget, and the neutral values of the rounded and shadow arguments of all the
+widgets, into the classes used by the widgets, the void value always means the default
+of the widget, the types are:
+
+- @hr      => form for the separators placed inside the rows of the forms, without margins
+            because the row already adds the space
+- @table   => small for the compact tables
+- @menu    => left for the navbar menu placed at the left and right for the navbar menu
+            placed at the right
+- @div     => panel for the hidden divs that contain the contents of a panel, spacer for the
+            divs that add vertical space between blocks and login for the background of the
+            login screen
+- @image   => login for the image of the login box
+- @label   => login-title and login-text for the title and the text of the login box
+- @button  => login for the button of the login box, modal for the buttons of the modals and
+            dashboard for the buttons of the dashboard
+- @alert   => dashboard for the alerts of the dashboard, that use all the height of the cell
+- @modal   => xl for the extra large modals, used by the modal_size argument
+- @rounded => pill for the fully rounded corners and top for the rounded top corners
+- @shadow  => none to remove the default shadow of the widget
+- @menu_align => start or end, the side used to open the dropdown menus of the navbar
+
+
+- @widget => the name of the widget or the argument
+- @type   => the type or the neutral value
+
+
++++Label constructor helper+++
+
+```
+saltos.material.__field.label = field
+```
+
+This function returns a label object, you can pass some arguments as:
+
+- @id       => the id used to set the reference for to the object
+- @type     => the type of the label, used to get the extra classes of the label
+- @label    => this parameter is used as text for the label
+- @tooltip  => this parameter raise the title flag
+- @required => this parameter add a red bold asterisk to the end of the label
+
+
++++Placeholder helper+++
+
+```
+saltos.material.__field.placeholder = field
+```
+
+This function returns a grey area that uses all space with the placeholder glow effect
+
+- @id     => id used in the original object, it must be replaced when the data will be available
+- @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @height => the height used as style.height parameter
+- @label  => this parameter is used as text for the label
+
+
++++Determines whether the current color mode is the dark mode.+++
+
+```
+saltos.material.__is_dark_helper = ()
+```
+
+- @returns {boolean} True if the active mode is "dark", otherwise false.
+
+
++++Returns the current UI mode based on the color mode.+++
+
+```
+saltos.material.__get_mode_helper = ()
+```
+
+- @returns {string} "dark" if dark mode is active, otherwise "light".
+
+
++++Generates a storage key for a button based on its field ID and the current mode.+++
+
+```
+saltos.material.__button_key_helper = field_id
+```
+
+- @param {string} field_id - The unique identifier of the field.
+- @returns {string} A composed key in the format "field_id/mode".
+
+
++++Retrieves the stored button value for the given field and current mode.+++
+
+```
+saltos.material.__button_value_helper = field_id
+```
+
+
+- @param {string} field_id - The unique identifier of the field.
+- @returns {boolean} The stored boolean value, or the current theme mode as default.
+
+
++++Label helper+++
+
+```
+saltos.material.__label_helper = field
+```
+
+This function is a helper for label field, it is intended to returns the label object
+or a void string, this is because if no label is present in the field argument, then
+an empty string is returned, in the reception of the result, generally this is added
+to an object and it is ignored because an empty string is not an element, this thing
+is used by the optimizer to removes the unnecessary envelopment
+
+- @field => the field that contains the label to be added if needed
+
+
++++Label Combine+++
+
+```
+saltos.material.__label_combine = (field, old)
+```
+
+This function combine the label with the object, to do it, tries to create a new
+container object to put the label and the passed object, and then tries to optimize
+to detect if the label is void
+
+- @field => the field that contains the label
+- @old   => the object
+
+
+Notes:
+
+This function acts as helper to add a label by the constructors that not implement
+any specific label container, in the other cases, each constructor must to implement
+their code because each case is different
+
+
++++Onclick helper+++
+
+```
+saltos.material.__onclick_helper = (obj, fn)
+```
+
+This function is a helper function that adds the onclick event listener to the obj,
+the fn must be a function, a void string means that no event is added.
+
+- @obj   => the object where you want to add the onclick event
+- @fn    => the function that must be executed when onclick
+
+
++++Onchange helper+++
+
+```
+saltos.material.__onchange_helper = (obj, fn)
+```
+
+This function is a helper function that adds the onchange event listener to the obj,
+the fn must be a function, a void string means that no event is added.
+
+- @obj   => the object where you want to add the onchange event
+- @fn    => the function that must be executed when onchange
+
+
++++Onenter helper+++
+
+```
+saltos.material.__onenter_helper = (obj, fn)
+```
+
+This function adds the event and detects the enter key in order to execute fn, the fn
+must be a function, a void string means that no event is added.
+
+- @obj => the object that you want to enable the onenter feature
+- @fn  => the function executed when the onenter is raised
+
+
++++Accesskey listener+++
+
+```
+window.addEventListener('keydown', event
+```
+
+This function is intended to improve the default accesskey in the object by
+adding features suck as combinations of keys like ctrl+shift+f or ctrl+delete
+
+- @obj => the object that you want to enable the accesskey feature
+
+
++++Private saltos object helper+++
+
+```
+saltos.material.__saltos_helper = (element, field)
+```
+
+This function returns the saltos object of a data input field, this object must be stored in
+element.saltos and is used to store all features and internals added by the widgets to the
+element, the returned object marks the element as data input field and contains the original
+value and the default features, that can be replaced by the widget.
+
+- @element => the element that you want to mark as data input field
+- @field   => the field used to create the element, used to get the original value
+
+
+Notes:
+
+The data input fields are used by functions such as saltos.driver.reset, saltos.app.get_data,
+saltos.app.check_required and saltos.app.form_disabled.
+
+The widgets that are not data input fields must not use this function, they only need to
+create the saltos object using element.saltos = {}.
+
+The widgets that are constructed using other widgets must not use this function, because
+the element already contains the saltos object and it would be replaced, losing the features
+added by the original widget.
+
+The returned object contains:
+
+- @is_input       => true, used to identify the data input fields
+- @old_value      => the original value, updated by saltos.form.data when sync is enabled
+- @set_value      => function that receives the value and sets it in the element
+- @set_disabled   => function that receives a boolean and enables or disables the element
+- @get_data       => function that returns the current and the original values as [val, old],
+                   normalized to allow to saltos.app.get_data to compare both values in a
+                   reliable way
+- @check_required => function used by saltos.app.check_required that returns an object with
+                   value (the value to check), color (the element to colorize), focus (the
+                   element to focus) and extra (an optional function that receives the value,
+                   used to colorize other elements)
+
+
+++Material helper module++
+
+```
+web/js/material/modal.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+
++++Modal constructor helper object+++
+
+```
+saltos.material.__modal = {};
+```
+
+This object is used to store the element and the instance of the modal
+
+
++++Modal constructor helper+++
+
+```
+saltos.material.modal = (args, callback)
+```
+
+This function creates a Material dialog (modal) and open it, offers two ways of usage:
+
+1) you can pass a string to get a quick action
+
+- @close   => this string close the current modal
+- @isopen  => this string is used to check if some modal is open at the moment
+- @body    => this string returns the body element of the current modal, or null
+- @title   => this string returns the title element of the current modal, or null
+- @onhide  => this string, with a callback as second argument, executes the callback when
+            the current modal starts to close
+- @onhidden => this string, with a callback as second argument, executes the callback when
+             the current modal is closed and removed
+
+
+2) you can pass an object with the follow items, intended to open a new modal
+
+- @id      => the id used by the object
+- @modal_size => the size of the modal, xl for the extra large modals, void for the default
+- @title   => title used by the modal
+- @close   => text used in the close button for aria purposes
+- @body    => the content used in the modal's body
+- @footer  => the content used in the modal's footer
+- @static  => forces the modal to be static (prevent close by clicking outside the modal or
+            by pressing the escape key)
+- @color   => the color of the widget (primary, secondary, success, danger, warning, info, none)
+
+
+Returns a boolean that indicates if the modal can be open or not
+
+Notes:
+
+This modal will be destroyed (instance and element) when it closes, too is important
+to undestand that only one modal is allowed at each moment.
+
+Body and footer allow to use a string containing a html fragment or an object, and
+the footer too detects that the string contains something different to void, and if
+void content is detected, then the footer is removed.
+
+As an extra bonus, this widget has some tricks to improve the style of the footer, as
+you can see in the modal-footer part by removing the border and the top padding.
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
+++Material native module++
+
+```
+web/js/material/native.js
+```
+
+This file contains the native replacements of the Bootstrap plugins used by the render: the
+overlays (modal and offcanvas) use the dialog element, the menus and the tooltips use the
+Popover API, all the overlays dispatch the md.show, md.shown, md.hide and md.hidden events.
+
+
++++Overlay helper+++
+
+```
+saltos.material.__overlay = (obj, locked)
+```
+
+This function programs a dialog element as overlay and returns an instance with the show,
+hide and dispose methods, the dialog is shown as a modal dialog in the top layer, the
+elements with the data-md-dismiss attribute close the overlay.
+
+- @obj    => the dialog element
+- @locked => true to prevent the close by clicking outside or by pressing the escape key
+
+
++++Popover id helper+++
+
+```
+saltos.material.__popover_id = obj
+```
+
+This function returns the id of an element, creating a new one if the element has no id.
+
+- @obj => the element
+
+
++++Position helper+++
+
+```
+saltos.material.__position = (obj, anchor, args)
+```
+
+This function places a floating element near an anchor element, below the anchor by default
+or above if there is no space, aligned to the start or to the end of the anchor, and always
+inside the viewport.
+
+- @obj    => the floating element
+- @anchor => the anchor element
+- @args   => an object with the side (bottom, top or right) and the align (start, center or end)
+
+
++++Menu helper+++
+
+```
+saltos.material.__menu_popover = (button, menu, end)
+```
+
+This function programs a button that opens a menu using the Popover API, the menu is closed
+when the user selects an item, clicks outside, presses the escape key or scrolls a container
+of the button.
+
+- @button => the button that opens the menu
+- @menu   => the menu element
+- @end    => true to align the menu to the end of the button
+
+
++++Close popovers helper+++
+
+```
+saltos.material.__close_popovers = ()
+```
+
+This function closes all the menus and tooltips, used when the user scrolls a container
+because the floating elements do not follow their anchors.
+
+
++++Tooltip helper+++
+
+```
+saltos.material.__tooltip_helper = obj
+```
+
+This function shows the data-bs-title attribute of the element as a tooltip after a small
+delay when the mouse is over the element, the tooltip is hidden when the mouse leaves the
+element, or when the element is clicked or focused.
+
+- @obj => the element that contains the tooltip
+
+
++++Tooltip hide+++
+
+```
+saltos.material.tooltip_hide = ()
+```
+
+This function is intended to hide all running tooltips, it's used when some widgets
+replaces the old elements by new elements, if the tooltip is show when the transition
+happens, it's necessary to remove it to prevent a blocking elements in the user
+interface.
+
+
+++Material navbar module++
+
+```
+web/js/material/navbar.js
+```
+
+This file contains the navbar of the Material render: a top app bar with the toggle of the
+navigation drawer, the brand, the title of the screen and the actions (the right menus), and
+a navigation drawer with the left menus, where the dropdowns are shown as sections.
+
+
++++Navbar constructor helper+++
+
+```
+saltos.material.navbar = args
+```
+
+This component creates a navbar intended to be used as header
+
+- @id    => the id used by the object
+- @brand => contains an object with the label, image, width, height and onclick to be used
+- @color => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @pos   => position of the navbar, can be fixed-top, fixed-bottom, sticky-top, sticky-bottom
+- @shadow => the shadow of the navbar, a neutral value
+
+
+- @label  => text used in the brand
+- @image  => filename of the brand image
+- @alt    => alt text used in the brand image
+- @width  => width of the brand image
+- @height => height of the brand image
+- @onclick   => callback function that is executed when the button is pressed
+
+
+- @items => contains an array with the objects that will be added to the navbar, the menus
+          of type left go to the navigation drawer and the other items go to the top bar
+
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Drawer default helper+++
+
+```
+saltos.material.__drawer_default = ()
+```
+
+This function returns the initial state of the navigation drawer: in the narrow screens the
+drawer is modal and starts closed, in the wide screens the drawer is open or collapsed as a
+navigation rail, using the state stored by the user, by default open only in the very wide
+screens to keep the space of the screens with columns.
+
+
++++Drawer wide helper+++
+
+```
+saltos.material.__drawer_wide = ()
+```
+
+This function returns true if the screen is wide enough to show the drawer beside the contents.
+
+
++++Drawer toggle helper+++
+
+```
+saltos.material.__drawer_toggle = state
+```
+
+This function changes the state of the navigation drawer, in the wide screens the drawer
+switches between open and rail and the state is stored, in the narrow screens the drawer
+switches between open and closed, without argument it toggles the current state.
+
+- @state => open, rail or closed, undefined to toggle
+
+
++++Initials helper+++
+
+```
+saltos.material.__initials = label
+```
+
+This function returns the initials of a label, used by the items of the navigation drawer
+that do not have an icon: the first letter of the first two words, or the first two letters
+of the label if it only contains one word.
+
+- @label => the label of the item
+
+
++++Menu constructor helper+++
+
+```
+saltos.material.menu = args
+```
+
+This function creates a menu intended to be used in the navbar, the menus of type left are
+shown in the navigation drawer, where the dropdowns are shown as sections that start with a
+divider and the disabled items without onclick are shown as subheaders, the other menus are
+shown in the top bar.
+
+- @type      => the type of the menu (left or right)
+- @menu      => an array with the follow elements:
+
+
+- @label             => label of the menu
+- @id                => id used in the button element
+- @icon              => icon of the menu
+- @disabled          => this boolean allow to disable this menu entry
+- @active            => this boolean marks the option as active
+- @onclick           => the callback used when the user select the menu
+- @menu_align        => alignment of the dropdown menu, start (default) or end to open it from
+                     the end to the start
+- @menu              => with this option, you can specify an array with the contents of the dropdown menu
+
+
+- @label    => label of the menu
+- @id       => id used in the button element
+- @icon     => icon of the menu
+- @disabled => this boolean allow to disable this menu entry
+- @active   => this boolean marks the option as active
+- @onclick  => the callback used when the user select the menu
+- @divider  => you can set this boolean to true to convert the element into a divider
+
+
++++Nav item helper+++
+
+```
+saltos.material.__nav_item = item
+```
+
+This function returns an item of the navigation drawer
+
+- @item => the item of the menu
+
+
++++Drawer menu helper+++
+
+```
+saltos.material.__drawer_menu = menu
+```
+
+This function returns the contents of a left menu for the navigation drawer
+
+- @menu => the array with the items of the menu
+
+
++++Top bar menu helper+++
+
+```
+saltos.material.__topbar_menu = menu
+```
+
+This function returns the contents of a right menu for the top bar, the items with a menu
+are shown as a button that opens a dropdown menu
+
+- @menu => the array with the items of the menu
+
+
++++Navbar title+++
+
+```
+saltos.material.navbar_title = title
+```
+
+This function sets the title of the screen in the top bar, returns false if the navbar is
+not found.
+
+- @title => the text of the title, already translated
+
+
+++Material helper module++
+
+```
+web/js/material/offcanvas.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+
++++Offcanvas constructor helper object+++
+
+```
+saltos.material.__offcanvas = {};
+```
+
+This object is used to store the element and the instance of the offcanvas
+
+
++++Offcanvas constructor helper+++
+
+```
+saltos.material.offcanvas = (args, callback)
+```
+
+This function creates a Material sheet (offcanvas) and open it, offers two ways of usage:
+
+1) you can pass a string to get a quick action
+
+- @close  => this string close the current offcanvas
+- @isopen => this string is used to check if some offcanvas is open at the moment
+- @body   => this string returns the body element of the current offcanvas, or null
+- @title  => this string returns the title element of the current offcanvas, or null
+- @onhide => this string, with a callback as second argument, executes the callback when
+           the current offcanvas starts to close
+- @onhidden => this string, with a callback as second argument, executes the callback when
+             the current offcanvas is closed and removed
+
+
+2) you can pass an object with the follow items, intended to open a new offcanvas
+
+- @id       => the id used by the object
+- @pos      => allow to specify the position of the offcanvac (start, end, top or bottom)
+- @title    => title used by the offcanvas
+- @close    => text used in the close button for aria purposes
+- @body     => the content used in the offcanvas's body
+- @static   => forces the offcanvas to be static (prevent close by clicking outside the
+             offcanvas or by pressing the escape key)
+- @backdrop => to configure the backdrop feature (true or false)
+- @keyboard => to configure the keyboard feature (true or false)
+- @color    => the color of the widget (primary, secondary, success, danger, warning, info, none)
+
+
+Returns a boolean that indicates if the offcanvas can be open or not
+
+Notes:
+
+This offcanvas will be destroyed (instance and element) when it closes, too is important
+to undestand that only one offcanvas is allowed at each moment.
+
+Body allow to use a string containing a html fragment or an object, as the modal body.
+
+The class and style arguments are not allowed, an error is thrown if they are found.
+
+
+++Material helper module++
+
+```
+web/js/material/password.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @password    => id, PL, value, DS, RO, RQ, AF, AK, tooltip, label, color, OE, OC
+
+
++++Password constructor helper+++
+
+```
+saltos.material.__field.password = field
+```
+
+This function returns an input object of type password, you can pass some arguments as:
+
+- @id           => the id used by the object
+- @class        => internal use of the render, allow to add more classes to the default form-control
+- @placeholder  => the text used as placeholder parameter
+- @value        => the value used as value parameter
+- @disabled     => this parameter raise the disabled flag
+- @readonly     => this parameter raise the readonly flag
+- @required     => this parameter raise the required flag
+- @autofocus    => this parameter raise the autofocus flag
+- @tooltip      => this parameter raise the title flag
+- @accesskey    => the key used as accesskey parameter
+- @label        => this parameter is used as text for the label
+- @color        => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onenter      => the function executed when enter key is pressed
+- @onchange     => the function executed when onchange event is detected
+- @autocomplete => set to false to enable the hiddens passwords trick
+
+
+Notes:
+
+This widget add an icon to the end of the widget with an slashed eye, this allow to
+see the entered password to verify it, in reality, this button swaps the input between
+password and text type, allowing to do visible or not the contents of the input
+
+Setting the field.autocomplete=false enable the feature that tries to disable the
+autocomplete provided by the browsers password adding the autocomplete="new-password"
+
+
+++Material helper module++
+
+```
+web/js/material/pdfjs.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @pdfjs       => id, value, label, color
+
+
++++Pdfjs constructor helper+++
+
+```
+saltos.material.__field.pdfjs = field
+```
+
+This function creates and returns a pdfviewer object, to do this they use the pdf.js library.
+
+- @id     => the id used to set the reference for to the object
+- @class  => allow to set the class to the div object used to allocate the widget
+- @src    => the file that contains the pdf document
+- @srcdoc => the data that contains the pdf document
+- @label  => this parameter is used as text for the label
+- @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @invert => enable the invert feature in the widget contents
+
+
+Notes:
+
+This widget requires the pdfjs library and can be loaded automatically using the require
+feature:
+
+- @lib/pdfjs/pdf.min.mjs
+- @lib/pdfjs/pdf.worker.min.mjs
+
+
+The last file (the worker) is loaded by the library and not by SaltOS, is for this reason
+that this file not appear in the next requires
+
+Change scale causes issues in scrollTop when pdfjs is used inside a modal, to prevent this,
+the two updates to the pdfViewer.currentScaleValue = 'update' will add a control to fix
+that modal scrollTop is the same.
+
+
+++Material helper module++
+
+```
+web/js/material/screen.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+
++++Screen presets+++
+
+```
+saltos.material.__screen_presets = {
+```
+
+This object defines the screens that the render can build, each preset contains the widths of
+the columns, the fluid, hidden and surface options used by the skeleton (the zones are shown
+as surfaces unless surface is false, used by the screens whose contents are already cards),
+and the zones, that is, the element of the skeleton used by each category of contents:
+
+- @main   => the only contents of the screens without list, as the dashboard
+- @list   => the list of the app
+- @detail => the register opened in the app (create, view and edit)
+- @extra  => the secondary contents of the register (pdf viewer, history, log, ...)
+
+
+The categories that use the same element than the list can not be shown at the same time
+than the list, and the categories of the dialog array are shown using a modal.
+
+
++++Common zones+++
+
+```
+saltos.material.__screen_zones = {
+```
+
+This object defines the element used by the categories of contents that are the same in all
+the screens:
+
+- @header  => the header of the screen, used by the navbar
+- @toolbar => the toolbar of the top of the screen
+
+
+The help and panel categories use the body of the open modal and offcanvas.
+
+
++++Screen constructor helper+++
+
+```
+saltos.material.screen = type
+```
+
+This function returns the skeleton of the screen used by the driver using the preset of the
+type, the skeleton contains the header, top, bottom and footer areas and the columns of the
+preset, a screen with one column uses a centered container (all the width if fluid) and
+sticky header and footer, a screen with more columns uses all the width and each column has
+its own vertical scroll.
+
+If the window is not wide enough for the screens with more than one column, the type1 screen
+is used instead.
+
+The screen is added to the body of the document, returns false if a screen already exists.
+
+- @type => the type of the screen, one of the presets
+
+
++++Screen build helper+++
+
+```
+saltos.material.__screen_build = type
+```
+
+This function returns the skeleton of the screen using the preset of the type.
+
+- @type => the type of the screen, one of the presets
+
+
++++Zone+++
+
+```
+saltos.material.zone = category
+```
+
+This function returns the element used by a category of contents in the current screen, or
+null if the screen does not contain the category.
+
+- @category => the category of contents (main, list, detail, extra, header, toolbar, help or panel)
+
+
++++Zone title+++
+
+```
+saltos.material.zone_title = category
+```
+
+This function returns the element used to show the title of a category of contents, or null
+if the category does not have a title in the current screen, as the categories shown in the
+columns of the screen.
+
+- @category => the category of contents (detail, extra, help or panel)
+
+
++++Zone empty+++
+
+```
+saltos.material.zone_empty = category
+```
+
+This function returns true if the zone of the category does not contain contents, the
+placeholder of the zones is not considered as contents.
+
+- @category => the category of contents
+
+
++++Zone show+++
+
+```
+saltos.material.zone_show = (category, args = {})
+```
+
+This function shows the contents of a category that are loaded in the zone of the category,
+the categories shown using a dialog are moved to a modal, the other categories are already
+visible in the screen.
+
+- @category => the category of contents (detail or extra)
+- @args     => the texts used by the dialog, as the close text
+
+
++++Zone close+++
+
+```
+saltos.material.zone_close = category
+```
+
+This function closes the contents of a category, the categories shown using a dialog close
+the modal, the other categories show a placeholder in their zone.
+
+- @category => the category of contents (detail or extra)
+
+
++++Zone inline+++
+
+```
+saltos.material.zone_inline = category
+```
+
+This function returns true if the category of contents can be shown at the same time than the
+list in the current screen, otherwise, the contents must be opened in a new window.
+
+- @category => the category of contents (detail or extra)
+
+
++++Screen multicol helper+++
+
+```
+saltos.material.__screen_multicol = ()
+```
+
+This function returns true if the size of the window allows to use the screens with more
+than one column, otherwise the driver must use the screens with one column.
+
+
++++Screen clear+++
+
+```
+saltos.material.screen_clear = ()
+```
+
+This function removes the current screen, returns false if the screen does not exist.
+
+
++++Screen update+++
+
+```
+saltos.material.screen_update = key
+```
+
+This function updates the screen after loading contents: the height of the columns with
+vertical scroll, the vertical padding of the columns depending on the contents of the top
+and bottom areas, and the resizable columns.
+
+- @key => the key used to store the sizes of the resizable columns, generally the app
+
+
++++Screen cols helper+++
+
+```
+saltos.material.__screen_cols = (elements, sizes)
+```
+
+This function gets or sets the widths of the columns of a screen with more than one column,
+without sizes returns an array with the current widths (0 if unknown), with sizes applies them.
+
+- @elements => an array with the elements of the columns
+- @sizes    => an array with the widths of the columns in a 12 grid
+
+
++++Screen padding helper+++
+
+```
+saltos.material.__screen_padding = (elements, top, bottom)
+```
+
+This function sets the vertical padding of the columns of the screen depending on the
+existence of contents in the top and bottom areas.
+
+- @elements => an array with the elements of the columns
+- @top      => true if the top area has contents
+- @bottom   => true if the bottom area has contents
+
+
++++Screen styles helper+++
+
+```
+saltos.material.__screen_styles = ()
+```
+
+This function returns the style object that contains the tricks to do that the screen with
+verticals scrolls runs as expected, the height used by the header, top, bottom and footer
+areas is computed using the current elements.
+
+
++++Screen placeholder helper+++
+
+```
+saltos.material.__screen_placeholder = arg
+```
+
+This function sets a placeholder object in the element identified by the arg, it is shown as
+the empty state of Material, a small logo in the middle of the zone painted with the outline
+variant color of the theme
+
+- @id      => the id of the element where do you want to put the placeholder
+- @color   => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @shadow  => the shadow of the widget, a neutral value
+- @rounded => the rounded of the widget, a neutral value
+
+
++++Initializes the column resizing feature for screen layouts with two or three columns.+++
+
+```
+saltos.material.__screen_resizable = key
+```
+
+- Skips initialization if the resizable styles are already added to the DOM.
+- Only applies to layouts of type `type2` or `type3` (multi-column).
+- Injects a `<style>` element that defines the appearance and behavior of the resizable handles.
+- Delegates the actual resizing logic to internal helper functions:
+  - `saltos.material.__screen_resizable_2cols()` for two-column layouts
+  - `saltos.material.__screen_resizable_3cols()` for three-column layouts
+
+
+Notes:
+- The resizable handle is 16px wide and visually centered on the column edge.
+- On hover, the handle shows a dashed border and background highlight.
+
+
+- @key => the key used to store the sizes of the columns, the app as default
+
+
++++Enables dynamic resizing of two-column layouts (type2).+++
+
+```
+saltos.material.__screen_resizable_2cols = key
+```
+
+- Targets elements with IDs `one` and `two`, assumed to be columns inside a shared parent row.
+- Loads previous column sizes from `saltos.storage`, if available, or infers them from the classes.
+- Applies the column widths using the __screen_cols function.
+- Injects a draggable handle between the two columns using the `interact` library.
+
+
+Behavior:
+- When dragging the handle:
+  - Calculates new column sizes based on pointer position (1–11 for col1, rest for col2).
+  - Enforces a minimum size of 1 column for each.
+  - Updates classes dynamically and saves the result per app hash.
+- Respects window resizes and updates the handle position accordingly.
+
+
+Storage key format: `saltos.driver.resizable/{key}`, where `{key}` is the key passed by the driver.
+
+- @key => the key used to store the sizes of the columns
+
+
++++Enables dynamic resizing of three-column layouts (type3).+++
+
+```
+saltos.material.__screen_resizable_3cols = key
+```
+
+- Targets elements with IDs `one`, `two`, and `three`, assumed to be columns inside a shared parent row.
+- Loads saved column sizes from `saltos.storage` or infers them from the classes (__screen_cols).
+- Applies calculated column widths via __screen_cols.
+
+
+Behavior:
+- Creates two draggable handles (`handle1` between columns 1 and 2, and `handle2` between columns 2 and 3).
+- When dragging:
+  - `handle1`: adjusts the size of column 1 (`col1`), recalculates `col2` keeping `col3` fixed.
+  - `handle2`: adjusts the size of column 2 (`col2`), recalculates `col3` keeping `col1` fixed.
+- Enforces constraints to ensure each column has at least 1 unit (out of 12 total).
+- Updates handle positions on window resize and after drag end.
+- Saves current sizes per app hash to persistent storage.
+
+
+Storage key format: `saltos.driver.resizable/{key}`, where `{key}` is the key passed by the driver.
+
+- @key => the key used to store the sizes of the columns
+
+
+++Material helper module++
+
+```
+web/js/material/select.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @select      => id, DS, RQ, AF, AK, rows, multiple, size, value, tooltip, label, color, OC
+- @multiselect => id, DS, RQ, AF, AK, rows, multiple, size, value, multiple, tooltip, label, color
+
+
++++Select constructor helper+++
+
+```
+saltos.material.__field.select = field
+```
+
+This function returns a select object, you can pass the follow arguments:
+
+- @id        => the id used by the object
+- @class     => internal use of the render, allow to add more classes to the default form-select
+- @disabled  => this parameter raise the disabled flag
+- @required  => this parameter raise the required flag
+- @autofocus => this parameter raise the autofocus flag
+- @multiple  => this parameter enables the multiple selection feature of the select
+- @size      => this parameter allow to see the options list opened with n (size) entries
+- @value     => the value used to detect the selected option
+- @tooltip   => this parameter raise the title flag
+- @accesskey => the key used as accesskey parameter
+- @rows      => this parameter contains the list of options, each option must be an object
+              with label and value entries
+- @label     => this parameter is used as text for the label
+- @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onchange  => the function executed when onchange event is detected
+
+
++++Multiselect constructor helper+++
+
+```
+saltos.material.__field.multiselect = field
+```
+
+This function returns a multiselect object, you can pass the follow arguments:
+
+- @id        => the id used by the object
+- @class     => internal use of the render, allow to add more classes to the default form-select
+- @disabled  => this parameter raise the disabled flag
+- @required  => this parameter raise the required flag
+- @size      => this parameter allow to see the options list opened with n (size) entries
+- @value     => the value used as src parameter
+- @tooltip   => this parameter raise the title flag
+- @accesskey => the key used as accesskey parameter
+- @rows      => this parameter contains the list of options, each option must be an object
+              with label and value entries
+- @label     => this parameter is used as text for the label
+- @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @separator => the separator string used to split and join the values
+- @onchange  => the function executed when onchange event is detected
+
+
+Notes:
+
+This widget is created joinin 2 selects and 2 buttons, the user must get the value
+using the hidden input that is builded using the original id passed by argument.
+
+Warning:
+
+Detected a bug with this widget in chrome in mobile browsers
+
+
+++Material helper module++
+
+```
+web/js/material/table.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @table       => id, type, header, data, footer, value, label, color
+
+
++++Table constructor helper+++
+
+```
+saltos.material.__field.table = field
+```
+
+Returns a table using the follow params:
+
+- @id       => the id used to set the reference for to the object
+- @type     => the type of the table, used to get the extra classes of the table
+- @header   => array with the header to use
+- @data     => 2D array with the data used to mount the body table
+- @footer   => array with the footer to use
+- @checkbox => add a checkbox in the first cell of each row, for mono or multi selection
+- @dropdown => a boolean value to force the usage of the dropdown feature, void for auto detection
+- @label    => this parameter is used as text for the label
+- @color    => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @nodata   => text used when no data is found
+- @actions  => each row of the data can contain an array with the actions of each row
+- @onorder  => the callback executed when the user clicks the order buttons of the header, it
+             receives the new order (field ASC or field DESC)
+
+
+Each action can contain:
+
+- @app     => the application that must be used to check the permissions
+- @action  => the accion that must to be used to check the permissions
+- @value   => the text used as label in the button of the action
+- @icon    => the icon used in the button of the action
+- @tooltip => the tooltip used in the button of the action
+- @onclick => the onclick function that receives as argument the arg to access the action
+
+
+Notes:
+
+This function defines the yellow color used for the hover and active rows.
+
+The header field must be an object with the labels, types, aligns, ..., of each field,
+if the header is ommited, then the data will be painted using the default order of the
+data without filters, the recomendation is to use header to specify which fields must
+to be painted, the order, the type and the alignment.
+
+The actions will be added using a dropdown menu if more than one action appear in the
+the row data, the idea of this feature is to prevent that the icons uses lot of space
+of the row data, and for this reason, it will define the dropdown variable that enables
+or not the contraction feature
+
+The elements of the data cells can contains an object with the widget as key and the field
+specification used by the saltos.material.field constructor as value, for example
+{text: {id: 'name', value: 'John'}}, it is useful to convert some fields to inputs
+instead of simple text, too is able to use the type attribute in the header specification
+to identify if you want to use a column with some special type as for example, the icons,
+the types are text (default), icon (the value is the name of the icon), boolean (the value
+is 1 for true and other values for false, painted as a green check or a red cross), html
+and link, the color attribute in the header specification contains the name of the data
+field that contains the background color of the cell
+
+
+++Material helper module++
+
+```
+web/js/material/tags.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @tags        => id, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OC
+- @onetag      => id, PL, value, DS, RO, RQ, AF, AK, datalist, tooltip, label, color, OC
+
+
++++Tags constructor helper+++
+
+```
+saltos.material.__field.tags = field
+```
+
+This function creates a text input that allow to manage tags, each tag is paint as a badge
+and each tag can be deleted, the result is stored in a text using a comma separated values
+
+- @id          => the id used by the object
+- @value       => comma separated values
+- @datalist    => array with options for the datalist, used as autocomplete for the text input
+- @label       => this parameter is used as text for the label
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @separator   => the separator string used to split and join the tags
+- @onchange    => the function executed when onchange event is detected
+- @create      => allow to specify if the widget can create new items
+
+
+Notes:
+
+This widget contains a datalist with ajax autoload, this allow to send requests
+to the desired path to retrieve the contents of the datalist for the autocomplete,
+this request uses an historical keyword that can be retrieved in the json/term
+
+This widget uses the tom-select plugin, more info in their project website:
+- https://tom-select.js.org/
+
+
++++One tag constructor helper+++
+
+```
+saltos.material.__field.onetag = field
+```
+
+This function creates a select that allow to be used as a text input like a select widget and allow
+to create new items writing directly inside of the widget.
+
+- @id          => the id used by the object
+- @value       => the value of this field
+- @datalist    => array with options for the datalist, used as autocomplete for the text input
+- @label       => this parameter is used as text for the label
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onchange    => the function executed when onchange event is detected
+- @create      => allow to specify if the widget can create new items
+
+
+Notes:
+
+This widget contains a datalist with ajax autoload, this allow to send requests
+to the desired path to retrieve the contents of the datalist for the autocomplete,
+this request uses an historical keyword that can be retrieved in the json/term
+
+The get_option function of the element returns the item of the datalist used by the
+selected option as is, with all its fields, or null if no option is selected
+
+This widget uses the tom-select plugin, more info in their project website:
+- https://tom-select.js.org/
+
+
++++Datalist helper+++
+
+```
+saltos.material.__datalist_helper = datalist
+```
+
+This function is a helper function used by the tags and onetag widgets
+and is intended to be used as load function by the tomselect library.
+
+- @datalist => the original datalist that can be an string or an object
+
+
+Notes:
+
+When the datalist is an string, the server is who searches, so the returned
+function contains a score function that only shows the options returned by
+the server for the current query, instead of filtering them again by the
+text and showing the options loaded by the previous queries.
+
+The returned function also contains the items map, that stores the original items
+of the datalist by value, as are received, to be used by the get_option feature.
+
+
++++Value helper+++
+
+```
+saltos.material.__value_helper = (value, separator)
+```
+
+This function is a helper function used by the tags widget and is intended
+to be used to convert a string into an array using the separator for split.
+
+- @value     => the original value that must to be processed
+- @separator => the separator string used in the split
+
+
+++Material helper module++
+
+```
+web/js/material/textarea.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+- @textarea    => id, PL, value, DS, RO, RQ, AF, AK, rows, tooltip, label, color, height, OC
+
+
++++Textarea constructor helper+++
+
+```
+saltos.material.__field.textarea = field
+```
+
+This function returns a textarea object with the autogrow plugin enabled
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @accesskey   => the key used as accesskey parameter
+- @label       => this parameter is used as text for the label
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @height      => the height used as style.minHeight parameter
+- @onchange    => the function executed when onchange event is detected
+
+
+Notes:
+
+This widget requires the autoheight library and can be loaded automatically using the require
+feature:
+
+- @lib/autoheight/autoheight.min.js
+
+
++++Private textarea constructor helper+++
+
+```
+saltos.material.__textarea_helper = field
+```
+
+This function returns a textarea object, you can pass the follow arguments:
+
+- @id          => the id used by the object
+- @class       => internal use of the render, allow to add more classes to the default form-control
+- @placeholder => the text used as placeholder parameter
+- @value       => the value used as value parameter
+- @disabled    => this parameter raise the disabled flag
+- @readonly    => this parameter raise the readonly flag
+- @required    => this parameter raise the required flag
+- @autofocus   => this parameter raise the autofocus flag
+- @tooltip     => this parameter raise the title flag
+- @color       => the color of the widget (primary, secondary, success, danger, warning, info, none)
+- @onchange    => the function executed when onchange event is detected
+- @autosave    => allow to disable the autosave feature for this field, true by default
+
+
+Notes:
+
+This function is intended to be used by other helpers of the form_field constructor
+
+
+++Material themes module++
+
+```
+web/js/material/themes.js
+```
+
+This file contains the color modes and the themes of the Material render, the colors of each
+theme are the color roles defined in css/material/themes.css, selected by the data-md-theme
+and data-md-mode attributes of the html element
+
+
++++Window match media+++
+
+```
+saltos.material.window_match_media = window.matchMedia('(prefers-color-scheme: dark)');
+```
+
+This function returns an object intended to monitorize the color mode of the system
+
+
++++Set data mode+++
+
+```
+saltos.material.set_data_mode = e
+```
+
+This function sets the data-md-mode attribute to enable or disable the dark mode, the
+data-bs-theme attribute is also set because the dark stylesheets of some third party libraries
+(tom-select, jstree and jspreadsheet) use it, the render only uses data-md-mode
+
+
++++Check color mode+++
+
+```
+saltos.material.check_mode = mode
+```
+
+This function checks the color mode
+
+- @mode => Can be auto, light or dark
+
+
++++Set color mode+++
+
+```
+saltos.material.set_mode = mode
+```
+
+This function sets the color mode
+
+- @mode => Can be auto, light or dark
+
+
++++Get color mode+++
+
+```
+saltos.material.get_mode = ()
+```
+
+Retrieve the color mode stored in the localStorage
+
+
++++Themes+++
+
+```
+saltos.material.themes = [
+```
+
+This array contains the themes of the render, the same names than the Bootstrap render to
+keep the theme stored in the profile of the users, the default theme is blue
+
+
++++Check theme+++
+
+```
+saltos.material.check_theme = theme
+```
+
+This function checks the theme and returns its name, or a void string if not found
+
+- @theme => Can be default or one of the themes
+
+
++++Get themes+++
+
+```
+saltos.material.get_themes = ()
+```
+
+This function returns the themes offered to the user, as an array of objects with the label
+and the value of each theme
+
+
++++Set theme+++
+
+```
+saltos.material.set_theme = theme
+```
+
+This function sets the theme, the void or unknown themes use the default theme of the render
+
+- @theme => Can be default or one of the themes
+
+
++++Get theme+++
+
+```
+saltos.material.get_theme = ()
+```
+
+Retrieve the theme stored in the localStorage
+
+
+++Material helper module++
+
+```
+web/js/material/toast.js
+```
+
+This file contains useful functions related to the Material widgets, allow to create widgets and
+other plugins such as plots or rich editors
+
+
++++Toast constructor helper+++
+
+```
+saltos.material.toast = args
+```
+
+This function creates a Material snackbar (toast) and show it, and can accept the follow params:
+
+- @id       => the id used by the object
+- @title    => title used by the toast
+- @subtitle => small text used by the toast
+- @close    => text used in the close button for aria purposes
+- @body     => the content used in the toast's body
+- @color    => the color of the widget (primary, secondary, success, danger, warning, info, none)
+
+
+Returns a boolean that indicates if the toast can be created (see the hash note)
+
+Notes:
+
+The toast will be destroyed (instance and element) when it closes.
+
+All toasts are added to a toast-container placed in the body of the document, this container
+is created automatically if it not exists when the first toast need it.
+
+Each toast includes a hash to prevent the creation of repeated toasts.
+
+Body allow to use a string containing a html fragment or an object, as the modal body.
+
+The class and style arguments are not allowed, an error is thrown if they are found.
 
 
 ++Object helper module++

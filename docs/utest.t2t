@@ -1,6 +1,6 @@
 Phpunit Test Documentation
-SaltOS 4.2 r2820
-November 2026
+SaltOS 4.2 r2864
+December 2026
 
 
 
@@ -1159,6 +1159,31 @@ public function test_quotes_numbering(array $json): void
 This test performs some tests to validate the correctness of the
 numbering of the quotes, the next code must be computed using the
 numeric value of the codes of the current year, and not their text
+
+
++++quotes products test+++
+
+```
+public function test_quotes_products(array $json): void
+```
+
+This test performs some tests to validate the products search used by
+the quotes form, that searches the active products by name, code and
+barcode, and the storage of the product of each line, that is the last
+column of the lines matrix and is optional
+
+
++++quotes companies test+++
+
+```
+public function test_quotes_companies(array $json): void
+```
+
+This test performs some tests to validate the multi-company support of
+the quotes: the new documents use the requested company when it is
+active and the default company otherwise, the stored documents can not
+change their company, each company has its own serie of codes with its
+prefix, and the list can be filtered by company
 
 
 ++Test cron++
@@ -3540,6 +3565,31 @@ This test performs some tests to validate the correctness of the
 unmake_matrix_data function when the lines are using taxes and
 withholdings, the withholdings must be stored in the lines, in the
 taxes breakdown using the withholding type and in the totals
+
+
++++invoices products test+++
+
+```
+public function test_invoices_products(array $json): void
+```
+
+This test performs some tests to validate the products search used by
+the invoices form, that searches the active products by name, code and
+barcode, and the storage of the product of each line, that is the last
+column of the lines matrix and is optional
+
+
++++invoices companies test+++
+
+```
+public function test_invoices_companies(array $json): void
+```
+
+This test performs some tests to validate the multi-company support of
+the invoices: the new documents use the requested company when it is
+active and the default company otherwise, the stored documents can not
+change their company, each company has its own serie of codes with its
+prefix, and the list can be filtered by company
 
 
 +++taxes test+++

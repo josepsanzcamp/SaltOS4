@@ -1,5 +1,5 @@
 Applications Documentation
-SaltOS 4.2 r2831
+SaltOS 4.2 r2864
 December 2026
 
 
@@ -707,7 +707,7 @@ saltos.quotes.cols = {
 
 This object defines the position of each column in the lines matrix, the tax and the
 withholding columns are always present in the matrix but are hidden when the mode
-defined by the company is not by line.
+defined by the company is not by line, the product column is always hidden.
 
 
 +++Types+++
@@ -729,6 +729,8 @@ saltos.quotes.onchange = (instance, cell, x, y, value)
 This function is triggered after the user modifies any cell in the "lines" matrix
 (quote lines). It performs the following operations:
 
+- Removes the product of the line when the user changes its description, because the
+  description can be moved to other lines and the product must not follow it.
 - Validates and normalizes quantity, price, and discount values:
     - Ensures quantity, price and discount are numeric.
     - Defaults discount to 0 if empty but qty and price are valid.
@@ -768,6 +770,76 @@ mode, it copies the selected value to all computed lines and recalculates the ta
 and the totals, this allow to use the same structure of data for all modes.
 
 - @type => The type of the select that has changed, can be tax or withholding
+
+
++++Get modes+++
+
+```
+saltos.quotes.get_modes = ()
+```
+
+This function returns the modes of the company used by the document, the tax and the
+withholding modes can be 0 (not used), 1 (one by document) or 2 (by line), the modes
+are read from the selected company, and the modes sent with the data of the document
+are used when the company is not found in the active companies.
+
+
++++Apply modes+++
+
+```
+saltos.quotes.apply_modes = ()
+```
+
+This function shows or hides the parts of the form that depend on the modes of the company,
+the layout contains all parts and this function adapts it to the modes of the document:
+
+- The select of each type is shown when the mode is one by document.
+- The column of each type in the lines is shown when the mode is by line.
+- The taxes box and the subtotal are shown when some type is used, otherwise the spacer is
+  shown instead of the taxes box.
+- The column of each type in the totals is shown when the type is used.
+
+
++++Company selected+++
+
+```
+saltos.quotes.oncompany = ()
+```
+
+This function is executed when the user selects the company of a new document, it adapts
+the form to the modes of the company and the lines to the new modes: the values of the
+types not used are removed, the values of the types used by document are replaced by the
+value of the select, and the values of the types used by line are kept.
+
+
++++Lock company+++
+
+```
+saltos.quotes.lock = ()
+```
+
+This function disables the select of the company when the document is edited, because the
+company of a stored document can not be changed.
+
+
++++Product selected+++
+
+```
+saltos.quotes.onproduct = id
+```
+
+This function is executed when the user selects a product in the search field, it fills the
+first empty line of the lines matrix with the data of the selected product (as returned by
+the products search), and clears the search field to allow to select the next product:
+
+- The product, the description (name and code of the product), the quantity (one) and
+  the price.
+- The tax and the withholding of the product, only when the mode is by line, otherwise the
+  defaults are used as in the lines written by the user.
+- Finally, the taxes and the totals are recalculated.
+
+
+- @id => the id of the search field
 
 
 +++Actions+++
@@ -810,17 +882,19 @@ data and the current state of the database.
 +++Get next code+++
 
 ```
-function get_next_code($table, $field, $prefix)
+function get_next_code($table, $field, $prefix, $company_id)
 ```
 
 This function returns the next code of a serie, the codes are composed by
 a prefix that contains the year and a correlative number, the number is
-computed using the numeric value of the codes that begin by the prefix,
-by this reason the serie is restarted when the year changes.
+computed using the numeric value of the codes of the company that begin by
+the prefix, by this reason the serie is restarted when the year changes and
+each company has its own serie.
 
-- @table  => the table that contains the codes
-- @field  => the field that contains the codes
-- @prefix => the prefix of the serie, for example PF2026-
+- @table      => the table that contains the codes
+- @field      => the field that contains the codes
+- @prefix     => the prefix of the serie, for example PF2026-
+- @company_id => the company that owns the serie
 
 
 +++Generates or completes quote and final quote metadata.+++
@@ -898,7 +972,8 @@ and then formats them into a widget-based structure suitable for rendering
 on the dashboard, including alerts, buttons, and separators.
 
 Each group of apps is preceded by an alert (group title and description),
-followed by buttons for each app, and a horizontal rule (`<hr>`) at the end.
+followed by buttons for each app with its color and icon, and a horizontal rule (`<hr>`)
+at the end.
 
 - @return array An array of widgets (alerts, buttons, hr) to render the dashboard
 
@@ -915,7 +990,8 @@ This function generates the main application menu for the navbar by:
 - Mapping the group metadata from `tbl_apps_groups`
 - Creating a linear structure of `<item>` elements including:
   - Group labels (disabled items)
-  - App entries with onclick handlers
+  - App entries with onclick handlers, the color and the icon of the app, the current
+    app is marked as active
   - A divider after each group
 
 
@@ -4352,7 +4428,7 @@ saltos.invoices.cols = {
 
 This object defines the position of each column in the lines matrix, the tax and the
 withholding columns are always present in the matrix but are hidden when the mode
-defined by the company is not by line.
+defined by the company is not by line, the product column is always hidden.
 
 
 +++Types+++
@@ -4374,6 +4450,8 @@ saltos.invoices.onchange = (instance, cell, x, y, value)
 This function is triggered after the user modifies any cell in the "lines" matrix
 (invoice lines). It performs the following operations:
 
+- Removes the product of the line when the user changes its description, because the
+  description can be moved to other lines and the product must not follow it.
 - Validates and normalizes quantity, price, and discount values:
     - Ensures quantity, price and discount are numeric.
     - Defaults discount to 0 if empty but qty and price are valid.
@@ -4413,6 +4491,76 @@ mode, it copies the selected value to all computed lines and recalculates the ta
 and the totals, this allow to use the same structure of data for all modes.
 
 - @type => The type of the select that has changed, can be tax or withholding
+
+
++++Get modes+++
+
+```
+saltos.invoices.get_modes = ()
+```
+
+This function returns the modes of the company used by the document, the tax and the
+withholding modes can be 0 (not used), 1 (one by document) or 2 (by line), the modes
+are read from the selected company, and the modes sent with the data of the document
+are used when the company is not found in the active companies.
+
+
++++Apply modes+++
+
+```
+saltos.invoices.apply_modes = ()
+```
+
+This function shows or hides the parts of the form that depend on the modes of the company,
+the layout contains all parts and this function adapts it to the modes of the document:
+
+- The select of each type is shown when the mode is one by document.
+- The column of each type in the lines is shown when the mode is by line.
+- The taxes box and the subtotal are shown when some type is used, otherwise the spacer is
+  shown instead of the taxes box.
+- The column of each type in the totals is shown when the type is used.
+
+
++++Company selected+++
+
+```
+saltos.invoices.oncompany = ()
+```
+
+This function is executed when the user selects the company of a new document, it adapts
+the form to the modes of the company and the lines to the new modes: the values of the
+types not used are removed, the values of the types used by document are replaced by the
+value of the select, and the values of the types used by line are kept.
+
+
++++Lock company+++
+
+```
+saltos.invoices.lock = ()
+```
+
+This function disables the select of the company when the document is edited, because the
+company of a stored document can not be changed.
+
+
++++Product selected+++
+
+```
+saltos.invoices.onproduct = id
+```
+
+This function is executed when the user selects a product in the search field, it fills the
+first empty line of the lines matrix with the data of the selected product (as returned by
+the products search), and clears the search field to allow to select the next product:
+
+- The product, the description (name and code of the product), the quantity (one) and
+  the price.
+- The tax and the withholding of the product, only when the mode is by line, otherwise the
+  defaults are used as in the lines written by the user.
+- Finally, the taxes and the totals are recalculated.
+
+
+- @id => the id of the search field
 
 
 +++Actions+++
@@ -4551,17 +4699,19 @@ data and the current state of the database.
 +++Get next code+++
 
 ```
-function get_next_code($table, $field, $prefix)
+function get_next_code($table, $field, $prefix, $company_id)
 ```
 
 This function returns the next code of a serie, the codes are composed by
 a prefix that contains the year and a correlative number, the number is
-computed using the numeric value of the codes that begin by the prefix,
-by this reason the serie is restarted when the year changes.
+computed using the numeric value of the codes of the company that begin by
+the prefix, by this reason the serie is restarted when the year changes and
+each company has its own serie.
 
-- @table  => the table that contains the codes
-- @field  => the field that contains the codes
-- @prefix => the prefix of the serie, for example PF2026-
+- @table      => the table that contains the codes
+- @field      => the field that contains the codes
+- @prefix     => the prefix of the serie, for example PF2026-
+- @company_id => the company that owns the serie
 
 
 +++Generates or completes proforma and final invoice metadata.+++
@@ -4610,10 +4760,46 @@ All functions that request a type as argument expect tax or withholding,
 that are the names used as prefix by the fields of each type.
 
 
++++Get default company+++
+
+```
+function get_default_company()
+```
+
+This function returns the id of the company used by the new documents, that
+is the active company marked as default, or the first active company if
+no company is marked, or zero if there is no active company.
+
+
++++Get companies master+++
+
+```
+function get_companies_master()
+```
+
+This function returns the active companies with the id, the name and the
+modes of each company, used by the select of the documents and by the
+client to adapt the form to the modes of the selected company.
+
+
++++Get document company+++
+
+```
+function get_document_company($document, $company_id = 0)
+```
+
+This function returns the id of the company of the document, the stored
+documents use their company and can not change it, the new documents use
+the requested company when it is active, otherwise the default company.
+
+- @document   => the stored row of the document, void for the new documents
+- @company_id => the company requested by the client for the new documents
+
+
 +++Get taxes modes+++
 
 ```
-function get_taxes_modes()
+function get_taxes_modes($company_id = 0)
 ```
 
 This function returns an array with the mode used by each type, the keys
@@ -4622,6 +4808,9 @@ of the array are tax and withholding and the values can be as follow:
 - 0 => the type is not used, nothing is requested to the user
 - 1 => the user selects only one value for the entire document
 - 2 => the user selects one value for each line of the document
+
+
+- @company_id => the id of the company, the default company is used if void
 
 
 +++Get taxes master+++
@@ -4644,37 +4833,24 @@ function get_taxes_column($type, $title)
 
 This function returns the definition of the column used by the lines of
 the documents, the column is a dropdown with the values of the requested
-type when the mode is by line, otherwise the column is hidden, this allow
-to use the same structure of data for all modes.
+type, and the client hides it when the mode of the company is not by line,
+this allow to use the same layout and structure of data for all modes.
 
 - @type  => the type of the column, can be tax or withholding
 - @title => the title of the column
 
 
-+++Get taxes total column+++
++++Make taxes modes data+++
 
 ```
-function get_taxes_total_column($type, $title)
+function make_taxes_modes_data($company_id = 0)
 ```
 
-This function returns the definition of the column used by the totals of
-the documents, the column is hidden when the type is not used.
+This function returns the modes of the company as data of the documents,
+the tax_mode and the withholding_mode fields are used by the client to
+show or hide the parts of the layout that depend on the modes.
 
-- @type  => the type of the column, can be tax or withholding
-- @title => the title of the column
-
-
-+++Get taxes subtotal column+++
-
-```
-function get_taxes_subtotal_column($title)
-```
-
-This function returns the definition of the subtotal column used by the
-totals of the documents, the column is hidden when the taxes and the
-withholdings are not used, because the subtotal is the same that the total.
-
-- @title => the title of the column
+- @company_id => the id of the company, the default company is used if void
 
 
 +++Get taxes rows+++
@@ -4710,9 +4886,10 @@ function make_taxes_data($lines)
 This function returns the data of the lines used by the documents, the
 argument is the list of the lines with the description, quantity, price,
 discount, tax_id, tax_value, withholding_id, withholding_value and total
-fields, and the returned array contains the matrix of the lines with the
-description, quantity, price, discount, tax, withholding and total, and
-the values used by the selects of the one by document mode, that only are set
+fields, and optionally the product_id field, and the returned array contains
+the matrix of the lines with the description, quantity, price, discount, tax,
+withholding, total and product (only when the lines contain it), and the
+values used by the selects of the one by document mode, that only are set
 when all lines of the document are using the same value.
 
 - @lines => the list of the lines of the document

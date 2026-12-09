@@ -1,5 +1,5 @@
 Manual d'usuari
-SaltOS 4.2 r2842
+SaltOS 4.2 r2864
 December 2026
 
 
@@ -20,7 +20,7 @@ A diferència de la versió anterior, el dashboard ara ocupa el **100% de la pan
 
 ++Vista principal++
 
-[../ujest/snaps/test-screenshots-js-screenshots-dashboard-dashboard-ca-es-light-1-snap.png]
+[../ujest/diagrams/dashboard-main-ca_es.svg]
 
 El dashboard pot incloure:
 
@@ -60,7 +60,7 @@ mòduls com pressupostos, factures, reunions i correus.
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-customers-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/customers-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -77,15 +77,15 @@ Aquesta vista s'utilitza per crear, editar o consultar una fitxa de client.
 
 En el mode **crear**, el formulari està buit i preparat per introduir dades noves.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-customers-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/customers-create-ca_es.svg]
 
 En el mode **visualització**, els camps estan plens amb la fitxa seleccionada i no es poden editar.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-customers-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/customers-view-100-ca_es.svg]
 
 En el mode **edició**, el formulari està preomplert i permet modificacions.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-customers-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/customers-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -124,7 +124,7 @@ Classificar els clients ajuda a personalitzar l’atenció, filtrar les dades i 
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-customers-types-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/customers_types-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -139,15 +139,15 @@ Aquesta vista permet gestionar els tipus de client.
 
 En el mode **crear**, es pot afegir un nou tipus.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-customers-types-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/customers_types-create-ca_es.svg]
 
 En el mode **visualització**, només es mostren les dades sense possibilitat d’edició.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-customers-types-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/customers_types-view-10-ca_es.svg]
 
 En el mode **edició**, es poden modificar les dades existents.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-customers-types-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/customers_types-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -176,7 +176,7 @@ i convertir interessats en clients quan sigui oportú.
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-leads-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/leads-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -192,15 +192,15 @@ Aquesta vista s'utilitza per crear, editar o consultar un interessat.
 
 En el mode **crear**, el formulari està buit i preparat per introduir dades noves.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-leads-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/leads-create-ca_es.svg]
 
 En el mode **visualització**, els camps es mostren amb la informació seleccionada i no es poden editar.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-leads-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/leads-view-100-ca_es.svg]
 
 En el mode **edició**, el formulari està preomplert i permet fer modificacions.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-leads-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/leads-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -234,7 +234,7 @@ Els estats ajuden a fer seguiment dels leads segons el seu grau d'interès, qual
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-leads-status-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/leads_status-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -249,15 +249,15 @@ Aquesta vista permet gestionar els estats dels interessats.
 
 En el mode **crear**, pots afegir un estat nou.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-leads-status-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/leads_status-create-ca_es.svg]
 
 En el mode **visualització**, es mostra la informació de l'estat.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-leads-status-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/leads_status-view-10-ca_es.svg]
 
 En el mode **edició**, es poden modificar els valors.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-leads-status-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/leads_status-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -285,7 +285,7 @@ Aquest mòdul afavoreix la col·laboració i garanteix la traçabilitat de les d
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-meetings-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/meetings-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -301,15 +301,15 @@ Aquesta vista s'utilitza per crear, editar o consultar una reunió.
 
 En el mode **crear**, el formulari està buit i preparat per introduir una nova reunió.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-meetings-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/meetings-create-ca_es.svg]
 
 En el mode **visualització**, els camps són només de lectura i mostren els detalls de la reunió.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-meetings-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/meetings-view-100-ca_es.svg]
 
 En el mode **edició**, es poden modificar els detalls de la reunió.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-meetings-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/meetings-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -334,7 +334,7 @@ Aquesta acció no es pot desfer i pot requerir permisos específics.
 
 ++Generació de PDF++
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-meetings-view-viewpdf-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/meetings-view-viewpdf-100-ca_es.svg]
 
 Des de la vista individual d’un registre (view), l’usuari pot generar i descarregar un PDF amb totes les dades rellevants d’aquest registre.
 
@@ -352,7 +352,7 @@ Aquests pressupostos poden convertir-se fàcilment en factures un cop acceptats 
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-quotes-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/quotes-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -371,15 +371,15 @@ Aquesta vista s'utilitza per crear, editar o consultar un pressupost.
 
 En el mode **crear**, el formulari està buit i preparat per introduir un nou pressupost.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-quotes-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/quotes-create-ca_es.svg]
 
 En el mode **visualització**, els camps són només de lectura i mostren el detall del pressupost.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-quotes-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/quotes-view-100-ca_es.svg]
 
 En el mode **edició**, es poden modificar les dades existents del pressupost.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-quotes-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/quotes-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -414,7 +414,7 @@ Aquesta acció no es pot desfer i pot requerir permisos especials.
 
 ++Generació de PDF++
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-quotes-view-viewpdf-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/quotes-view-viewpdf-100-ca_es.svg]
 
 Des de la vista individual d’un registre (view), l’usuari pot generar i descarregar un PDF amb totes les dades rellevants d’aquest registre.
 
@@ -432,7 +432,7 @@ Els estats ajuden a fer seguiment dels pressupostos i a organitzar el procés co
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-quotes-status-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/quotes_status-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -447,15 +447,15 @@ Aquesta vista permet crear, editar o consultar un estat de pressupost.
 
 En el mode **crear**, es pot definir un nou estat.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-quotes-status-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/quotes_status-create-ca_es.svg]
 
 En el mode **visualització**, es mostra el detall de l'estat sense possibilitat d'edició.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-quotes-status-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/quotes_status-view-10-ca_es.svg]
 
 En el mode **edició**, es poden modificar els valors existents.
 
-[../ujest/snaps/test-screenshots-js-screenshots-crm-quotes-status-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/quotes_status-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -483,7 +483,7 @@ També gestiona proformes, venciments i registre de cobraments.
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/invoices-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -504,15 +504,15 @@ Aquesta vista s'utilitza per crear, consultar o editar una factura.
 
 En el mode **crear**, el formulari permet generar una nova factura o proforma.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/invoices-create-ca_es.svg]
 
 En el mode **visualització**, es mostren tots els detalls sense opció d'edició.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/invoices-view-100-ca_es.svg]
 
 En el mode **edició**, es poden modificar les dades de la factura.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/invoices-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -554,7 +554,7 @@ Aquesta acció és irreversible.
 
 ++Generació de PDF++
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-view-viewpdf-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/invoices-view-viewpdf-100-ca_es.svg]
 
 Des de la vista individual d’un registre (view), l’usuari pot generar i descarregar un PDF amb totes les dades rellevants d’aquest registre.
 
@@ -588,7 +588,7 @@ Aquests estats s’utilitzen per fer seguiment del cobrament i per classificar l
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-status-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/invoices_status-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -603,15 +603,15 @@ Aquesta vista permet crear, editar o consultar estats de factura.
 
 En el mode **crear**, pots afegir un nou estat.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-status-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/invoices_status-create-ca_es.svg]
 
 En el mode **visualització**, només es mostren els detalls.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-status-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/invoices_status-view-10-ca_es.svg]
 
 En el mode **edició**, pots modificar el contingut.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-invoices-status-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/invoices_status-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -639,7 +639,7 @@ Aquest mòdul garanteix la coherència i la traçabilitat en tot el procés de f
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-payment-methods-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/payment_methods-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -655,15 +655,15 @@ Aquesta vista s'utilitza per crear, consultar o editar mètodes de pagament.
 
 En el mode **crear**, s'afegeix un nou mètode de pagament.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-payment-methods-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/payment_methods-create-ca_es.svg]
 
 En el mode **visualització**, els camps es mostren en mode només lectura.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-payment-methods-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/payment_methods-view-10-ca_es.svg]
 
 En el mode **edició**, es poden modificar els detalls.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-payment-methods-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/payment_methods-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -691,7 +691,7 @@ Els productes es poden vincular a pressupostos, factures i compres, fent d'aques
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/products-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -706,15 +706,15 @@ Aquesta vista s'utilitza per crear, editar o consultar una entrada de producte.
 
 En el mode **crear**, el formulari està buit per introduir un nou producte.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/products-create-ca_es.svg]
 
 En el mode **visualització**, tots els camps són només de lectura i mostren informació detallada.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/products-view-100-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar o corregir les dades del producte.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/products-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -760,7 +760,7 @@ Exemples de categories poden incloure "Producte", "Servei", "Subscripció" o "Pa
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-categories-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/products_categories-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -775,15 +775,15 @@ Aquesta vista s'utilitza per crear, consultar o editar registres de categoria de
 
 En el mode **crear**, es pot definir una nova categoria.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-categories-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/products_categories-create-ca_es.svg]
 
 En el mode **visualització**, els detalls de la categoria es mostren però no es poden editar.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-categories-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/products_categories-view-10-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar els valors existents.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-categories-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/products_categories-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -811,7 +811,7 @@ Alguns tipus habituals poden incloure "Maquinari", "Programari", "Serveis" o "Ac
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-types-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/products_types-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -826,15 +826,15 @@ Aquesta vista s'utilitza per crear, consultar o editar registres de tipus de pro
 
 En el mode **crear**, es pot definir un nou tipus.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-types-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/products_types-create-ca_es.svg]
 
 En el mode **visualització**, es mostren els detalls però no es poden editar.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-types-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/products_types-view-10-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar els valors existents.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-products-types-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/products_types-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -861,7 +861,7 @@ Cada registre inclou el nom, el percentatge i l'estat, garantint una aplicació 
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-taxes-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/taxes-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -879,15 +879,15 @@ Aquesta vista s'utilitza per crear, consultar o editar impostos.
 
 En el mode **crear**, es pot definir una nova norma fiscal.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-taxes-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/taxes-create-ca_es.svg]
 
 En el mode **visualització**, es mostren els detalls fiscals però no es poden editar.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-taxes-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/taxes-view-1-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar els valors existents.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-taxes-edit-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/taxes-edit-1-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -917,7 +917,7 @@ i notes o fitxers adjunts associats. Aquest mòdul és essencial per gestionar a
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-workorders-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/workorders-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -932,15 +932,15 @@ Aquesta vista s'utilitza per crear, editar o consultar una ordre de treball.
 
 En el mode **crear**, el formulari permet registrar una nova tasca a realitzar.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-workorders-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/workorders-create-ca_es.svg]
 
 En el mode **visualització**, la informació es mostra en mode només de lectura.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-workorders-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/workorders-view-100-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar les dades segons l'evolució o el retorn.
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-workorders-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/workorders-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -963,7 +963,7 @@ Abans de l'eliminació es mostra un avís de confirmació.
 
 ++Generació de PDF++
 
-[../ujest/snaps/test-screenshots-js-screenshots-sales-workorders-view-viewpdf-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/workorders-view-viewpdf-100-ca_es.svg]
 
 Des de la vista individual d’un registre (view), l’usuari pot generar i descarregar un PDF amb totes les dades rellevants d’aquest registre.
 
@@ -981,7 +981,7 @@ Aquest mòdul garanteix la traçabilitat de les despeses i està vinculat al mò
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-purchase-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/purchase-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -997,15 +997,15 @@ Aquesta vista s'utilitza per crear, editar o consultar un registre de compra.
 
 En el mode **crear**, el formulari serveix per introduir una nova compra vinculada a un proveïdor.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-purchase-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/purchase-create-ca_es.svg]
 
 En el mode **visualització**, es mostren els detalls de la compra registrada en mode només lectura.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-purchase-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/purchase-view-100-ca_es.svg]
 
 En el mode **edició**, es pot actualitzar la informació si cal.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-purchase-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/purchase-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1043,7 +1043,7 @@ Aquests estats ajuden a fer seguiment del procés de compres i milloren la clare
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-purchase-status-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/purchase_status-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1058,15 +1058,15 @@ Aquesta vista s'utilitza per crear, consultar o editar estats de compra.
 
 En el mode **crear**, el formulari serveix per introduir un nou estat.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-purchase-status-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/purchase_status-create-ca_es.svg]
 
 En el mode **visualització**, es mostren els detalls de l'estat en mode només lectura.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-purchase-status-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/purchase_status-view-10-ca_es.svg]
 
 En el mode **edició**, es pot actualitzar la informació si cal.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-purchase-status-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/purchase_status-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1093,7 +1093,7 @@ Aquest mòdul està vinculat als processos de compra, permetent associar proveï
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-suppliers-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/suppliers-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1110,15 +1110,15 @@ Aquesta vista s'utilitza per crear, editar o consultar registres de proveïdors.
 
 En el mode **crear**, el formulari està buit per afegir un nou proveïdor.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-suppliers-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/suppliers-create-ca_es.svg]
 
 En el mode **visualització**, els camps es mostren en mode només lectura.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-suppliers-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/suppliers-view-100-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar les dades del proveïdor.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-suppliers-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/suppliers-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1158,7 +1158,7 @@ Exemples de tipus inclouen "Distribuïdor", "Fabricant", "Prestador de serveis",
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-suppliers-types-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/suppliers_types-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1173,15 +1173,15 @@ Aquesta vista s'utilitza per crear, consultar o editar tipus de proveïdor.
 
 En el mode **crear**, es pot definir un nou tipus.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-suppliers-types-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/suppliers_types-create-ca_es.svg]
 
 En el mode **visualització**, els detalls del tipus són visibles però no editables.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-suppliers-types-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/suppliers_types-view-10-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar els valors existents.
 
-[../ujest/snaps/test-screenshots-js-screenshots-purchases-suppliers-types-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/suppliers_types-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1209,7 +1209,7 @@ Exemples de departaments poden ser "Vendes", "Informàtica", "RRHH" o "Logístic
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-departments-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/departments-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1225,15 +1225,15 @@ Aquesta vista s'utilitza per crear, consultar o editar departaments.
 
 En el mode **crear**, es pot definir un nou departament.
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-departments-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/departments-create-ca_es.svg]
 
 En el mode **visualització**, els detalls del departament són visibles però no editables.
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-departments-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/departments-view-100-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar els valors existents.
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-departments-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/departments-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1262,7 +1262,7 @@ Aquest mòdul s'utilitza habitualment en processos de RRHH per organitzar el per
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-employees-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/employees-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1278,15 +1278,15 @@ Aquesta vista s'utilitza per crear, consultar o editar fitxes d'empleats.
 
 En el mode **crear**, s'afegeix un nou perfil d'empleat.
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-employees-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/employees-create-ca_es.svg]
 
 En el mode **visualització**, es mostra el perfil en format només lectura.
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-employees-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/employees-view-100-ca_es.svg]
 
 En el mode **edició**, es pot actualitzar la fitxa de l'empleat.
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-employees-edit-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/employees-edit-100-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1328,7 +1328,7 @@ Alguns tipus habituals inclouen "Jornada completa", "Temps parcial", "Autònom",
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-employees-types-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/employees_types-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1343,15 +1343,15 @@ Aquesta vista s'utilitza per crear, consultar o editar tipus d'empleat.
 
 En el mode **crear**, es pot definir un nou tipus d'empleat.
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-employees-types-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/employees_types-create-ca_es.svg]
 
 En el mode **visualització**, els detalls del tipus són visibles però no editables.
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-employees-types-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/employees_types-view-10-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar els valors existents.
 
-[../ujest/snaps/test-screenshots-js-screenshots-hr-employees-types-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/employees_types-edit-10-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1381,7 +1381,7 @@ i garantir que la infraestructura de seguretat estigui actualitzada.
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-certs-certs-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/certs-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1394,7 +1394,7 @@ Aquesta vista s'utilitza per afegir, revisar o actualitzar la informació d'un c
 
 En **mode creació**, el formulari està buit i llest per introduir noves dades.
 
-[../ujest/snaps/test-screenshots-js-screenshots-certs-certs-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/certs-create-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1404,7 +1404,7 @@ El formulari inclou els següents camps:
 
 En **mode vista**, els camps estan omplerts amb el registre seleccionat i no es poden editar.
 
-[../ujest/snaps/test-screenshots-js-screenshots-certs-certs-view-ab-877-d-2027-f-7-c-71-d-9935999-cce-1-b-802-b-ca-es-light-1-snap.png]
+[../ujest/diagrams/certs-view-ab877d2027f7c71d9935999cce1b802b-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1431,7 +1431,7 @@ Normalment inclou el nom, el codi fiscal, l'adreça, el logotip i l'idioma prefe
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-company-company-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/company-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1449,15 +1449,15 @@ Aquesta vista s'utilitza per definir o editar el perfil de l'empresa.
 
 En el mode **crear**, el formulari està buit i preparat per introduir noves dades.
 
-[../ujest/snaps/test-screenshots-js-screenshots-company-company-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/company-create-ca_es.svg]
 
 En el mode **visualització**, els camps es mostren omplerts però no editables.
 
-[../ujest/snaps/test-screenshots-js-screenshots-company-company-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/company-view-1-ca_es.svg]
 
 En el mode **edició**, el formulari es mostra preomplert i permet modificacions.
 
-[../ujest/snaps/test-screenshots-js-screenshots-company-company-edit-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/company-edit-1-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1505,7 +1505,7 @@ està estretament integrada amb el mòdul de Comptes de correu electrònic i és
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-emails-emails-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/emails-list-ca_es.svg]
 
 La vista de llista mostra els correus entrants com a botons o targetes clicables.
 Cada entrada mostra habitualment:
@@ -1525,7 +1525,7 @@ El llistat també inclou aquests botons:
 
 El botó de filtre obre el formulari de cerca:
 
-[../ujest/snaps/test-screenshots-js-screenshots-emails-emails-list-panel-filter-ca-es-light-1-snap.png]
+[../ujest/diagrams/emails-list-panel-filter-ca_es.svg]
 
 El formulari de cerca inclou:
 
@@ -1543,7 +1543,7 @@ El formulari de cerca inclou:
 
 El botó de carpetes obre un panell amb l'arbre de carpetes, amb els comptes i les seves carpetes. En seleccionar un compte es mostren tots els seus correus excepte els de la paperera i el correu brossa, i en seleccionar una carpeta només es mostren els seus correus.
 
-[../ujest/snaps/test-screenshots-js-screenshots-emails-emails-list-panel-folders-ca-es-light-1-snap.png]
+[../ujest/diagrams/emails-list-panel-folders-ca_es.svg]
 
 El botó Tots mostra els correus de tots els comptes junts a la mateixa llista, excepte els de la paperera i el correu brossa, mantenint els altres filtres del formulari de cerca. El menú Opcions permet crear, reanomenar, moure i esborrar carpetes i, als comptes IMAP, triar les carpetes del servidor que se sincronitzen (Carpetes del servidor), i el menú Buidar elimina definitivament els correus de la paperera o del correu brossa. Les carpetes especials (Safata d'entrada, Enviats, Paperera i Correu brossa) no es poden modificar.
 
@@ -1553,7 +1553,7 @@ Les carpetes dels comptes POP3 només existeixen a SaltOS. Les carpetes dels com
 
 Aquesta vista mostra el contingut complet del correu, incloent metadades de la capçalera i adjunts.
 
-[../ujest/snaps/test-screenshots-js-screenshots-emails-emails-view-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/emails-view-100-ca_es.svg]
 
 La informació mostrada inclou:
 
@@ -1581,7 +1581,7 @@ La informació mostrada inclou:
 
 Els usuaris poden respondre un missatge existent o redactar-ne un de nou mitjançant un formulari simplificat.
 
-[../ujest/snaps/test-screenshots-js-screenshots-emails-emails-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/emails-create-ca_es.svg]
 
 El formulari inclou:
 
@@ -1605,7 +1605,7 @@ En esborrar un correu es mou a la paperera del seu compte, i en esborrar un corr
 
 ++Generació de PDF++
 
-[../ujest/snaps/test-screenshots-js-screenshots-emails-emails-view-viewpdf-100-ca-es-light-1-snap.png]
+[../ujest/diagrams/emails-view-viewpdf-100-ca_es.svg]
 
 Des de la vista individual d’un registre (view), l’usuari pot generar i descarregar un PDF amb totes les dades rellevants d’aquest registre.
 
@@ -1629,7 +1629,7 @@ Aquest mòdul permet integrar proveïdors externs i admet autenticació, carpete
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-emails-emails-accounts-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/emails_accounts-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1645,15 +1645,15 @@ Aquesta vista s'utilitza per crear, consultar o editar un compte de correu.
 
 En el mode **crear**, es configura un compte nou des de zero.
 
-[../ujest/snaps/test-screenshots-js-screenshots-emails-emails-accounts-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/emails_accounts-create-ca_es.svg]
 
 En el mode **visualització**, es mostren les dades del compte però no es poden modificar.
 
-[../ujest/snaps/test-screenshots-js-screenshots-emails-emails-accounts-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/emails_accounts-view-1-ca_es.svg]
 
 En el mode **edició**, es poden corregir o actualitzar els paràmetres.
 
-[../ujest/snaps/test-screenshots-js-screenshots-emails-emails-accounts-edit-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/emails_accounts-edit-1-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1714,7 +1714,7 @@ Els grups simplifiquen l'administració del control d'accés permetent gestionar
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-users-groups-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/groups-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1730,15 +1730,15 @@ Aquesta vista s'utilitza per crear, consultar o editar grups d'usuaris.
 
 En el mode **crear**, es defineix un nou grup.
 
-[../ujest/snaps/test-screenshots-js-screenshots-users-groups-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/groups-create-ca_es.svg]
 
 En el mode **visualització**, es mostren els detalls del grup i els permisos assignats.
 
-[../ujest/snaps/test-screenshots-js-screenshots-users-groups-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/groups-view-1-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar el nom, la descripció i el conjunt de permisos.
 
-[../ujest/snaps/test-screenshots-js-screenshots-users-groups-edit-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/groups-edit-1-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1768,7 +1768,7 @@ Aquest mòdul és essencial per al control d'accés, la personalització i el re
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-users-users-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/users-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1785,15 +1785,15 @@ Aquesta vista s'utilitza per crear, consultar o editar comptes d'usuari.
 
 En el mode **crear**, el formulari permet registrar un usuari nou amb credencials d'accés.
 
-[../ujest/snaps/test-screenshots-js-screenshots-users-users-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/users-create-ca_es.svg]
 
 En el mode **visualització**, es mostren les dades del compte sense possibilitat d'edició.
 
-[../ujest/snaps/test-screenshots-js-screenshots-users-users-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/users-view-1-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar les dades o restablir les credencials.
 
-[../ujest/snaps/test-screenshots-js-screenshots-users-users-edit-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/users-edit-1-ca_es.svg]
 
 El formulari inclou els següents camps:
 
@@ -1830,7 +1830,7 @@ Aquest mòdul és essencial per a administradors que volen auditar canvis i asse
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-configlog-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/configlog-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1844,15 +1844,15 @@ Aquesta vista mostra els detalls complets d'un registre de canvi de configuraci�
 
 En el mode **crear**, el formulari està buit i llest per introduir noves dades.
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-configlog-create-ca-es-light-1-snap.png]
+[../ujest/diagrams/configlog-create-ca_es.svg]
 
 En el mode **visualització**, els camps es mostren amb la informació del registre seleccionat i no es poden editar.
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-configlog-view-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/configlog-view-10-ca_es.svg]
 
 En el mode **edició**, el formulari està preomplert i permet modificacions.
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-configlog-edit-10-ca-es-light-1-snap.png]
+[../ujest/diagrams/configlog-edit-10-ca_es.svg]
 
 Inclou:
 
@@ -1879,7 +1879,7 @@ Aquest mòdul és essencial per diagnosticar errors i verificar que les operacio
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-cronlog-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/cronlog-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -1893,7 +1893,7 @@ Els següents camps es mostren a la vista de llista:
 
 Aquesta vista mostra el resultat complet d'una execució individual d'una tasca cron.
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-cronlog-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/cronlog-view-1-ca_es.svg]
 
 Inclou:
 
@@ -1926,7 +1926,7 @@ apareix buit fins que s'activa el paràmetre debug/slowquerystats i l'aplicació
 
 ++Vista de llistat++
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-dbstats-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/dbstats-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llistat:
 
@@ -1940,7 +1940,7 @@ Els següents camps es mostren a la vista de llistat:
 
 Aquesta vista mostra informació detallada sobre un punt de crida de consulta concret.
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-dbstats-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/dbstats-view-1-ca_es.svg]
 
 Inclou:
 
@@ -1969,7 +1969,7 @@ Aquest mòdul proporciona una traçabilitat completa de l'activitat documental, 
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-fileslog-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/fileslog-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -2008,7 +2008,7 @@ Aquest mòdul permet als administradors monitorar el flux de notificacions i dia
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-pushlog-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/pushlog-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -2021,7 +2021,7 @@ Els següents camps es mostren a la vista de llista:
 
 Aquesta vista mostra els detalls complets d'una única notificació push.
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-pushlog-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/pushlog-view-1-ca_es.svg]
 
 Inclou:
 
@@ -2050,7 +2050,7 @@ Aquest mòdul permet als administradors monitorar l'accés al sistema i detectar
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-tokenslog-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/tokenslog-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -2064,7 +2064,7 @@ Els següents camps es mostren a la vista de llista:
 
 Aquesta vista mostra tota la informació relacionada amb un accés concret mitjançant token.
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-tokenslog-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/tokenslog-view-1-ca_es.svg]
 
 Inclou:
 
@@ -2096,7 +2096,7 @@ Aquest mòdul és clau per a la traçabilitat i ajuda a identificar eliminacions
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-trashlog-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/trashlog-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -2109,7 +2109,7 @@ Els següents camps es mostren a la vista de llista:
 
 Aquesta vista mostra tota la informació registrada sobre un element eliminat.
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-trashlog-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/trashlog-view-1-ca_es.svg]
 
 Inclou:
 
@@ -2143,7 +2143,7 @@ Ajuda a traçar l'origen, l'usuari i el context de cada pujada, i és útil per 
 
 ++Vista de llista++
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-uploadlog-list-ca-es-light-1-snap.png]
+[../ujest/diagrams/uploadlog-list-ca_es.svg]
 
 Els següents camps es mostren a la vista de llista:
 
@@ -2157,7 +2157,7 @@ Els següents camps es mostren a la vista de llista:
 
 Aquesta vista mostra els detalls complets d'una entrada del registre de pujada.
 
-[../ujest/snaps/test-screenshots-js-screenshots-common-uploadlog-view-1-ca-es-light-1-snap.png]
+[../ujest/diagrams/uploadlog-view-1-ca_es.svg]
 
 Inclou:
 
