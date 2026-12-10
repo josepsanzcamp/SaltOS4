@@ -32,6 +32,10 @@ wget https://cdn.jsdelivr.net/npm/pdfjs-dist@$version/legacy/web/pdf_viewer.min.
 
 rm -f pdf_viewer.min.css
 wget https://cdn.jsdelivr.net/npm/pdfjs-dist@$version/legacy/web/pdf_viewer.min.css
+sed -i 's|url("images/loading-icon.gif")|url("lib/pdfjs/loading-icon.gif")|' pdf_viewer.min.css
+
+rm -f loading-icon.gif
+wget https://cdn.jsdelivr.net/npm/pdfjs-dist@$version/legacy/web/images/loading-icon.gif
 
 #wget -O AGENTS.md https://raw.githubusercontent.com/mozilla/pdf.js/refs/heads/master/AGENTS.md
 #wget -O EXPORT    https://raw.githubusercontent.com/mozilla/pdf.js/refs/heads/master/EXPORT

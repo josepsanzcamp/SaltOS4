@@ -6458,7 +6458,7 @@ button.hasPopupMenu {
   content: "";
   width: 100%;
   height: 100%;
-  background: url("images/loading-icon.gif") center no-repeat;
+  background: url("lib/pdfjs/loading-icon.gif") center no-repeat;
   display: none;
   transition-property: display;
   transition-delay: var(--loading-icon-delay);
