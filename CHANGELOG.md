@@ -46,6 +46,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Download button of the PDF view of a whole email or register downloads the file.
 - The widgets that use libraries (editors, spreadsheets, charts, PDF viewers, tags) release their memory, listeners and workers when they leave the screen.
 - The states of the emails (New, Read...) are translated in all the pages of the list and in the dashboard widget.
+- The PDF viewer loads its loading icon, the CSS of pdfjs pointed to a missing path.
 
 ## [4.2] - 2026-11-13
 
