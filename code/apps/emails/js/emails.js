@@ -1086,53 +1086,6 @@ saltos.emails.forward = () => {
 };
 
 /**
- * Driver search
- *
- * This function implement the search feature associated to tables and lists
- * using the filters fields
- *
- * Additionally, translates the `body_text` field of each result
- * before rendering the list.
- *
- * @arg => 'params' to replace the hash instead of adding a new entry to the history
- */
-saltos.driver.search = arg => {
-    document.getElementById('page').value = '0';
-    saltos.backup.restore('toolbar+list');
-    const data = saltos.app.get_data(true);
-    saltos.filter.update('last', data);
-    const fn = arg === 'params' ? saltos.hash.set : saltos.hash.add;
-    fn(null, {
-        ...saltos.app.get_data(),
-        panel: saltos.hash.get(true).params.panel,
-    });
-    const app = saltos.hash.decode.public(saltos.hash.get()).app;
-    // Restore the more button
-    const obj = document.getElementById('more');
-    if (obj && 'saltos' in obj && typeof obj.saltos.set_disabled === 'function') {
-        obj.saltos.set_disabled(false);
-    }
-    // Continue
-    saltos.app.ajax({
-        url: saltos.hash.encode.private({
-            app,
-            action: 'list',
-            subaction: 'data',
-        }),
-        data: data,
-        success: response => {
-            for (const i in response.data) {
-                if (response.data[i].body_text !== '') {
-                    response.data[i].body_text = T(response.data[i].body_text);
-                }
-            }
-            document.getElementById('list').saltos.set_value(response);
-            saltos.render.zone('list').scrollTop = 0;
-        },
-    });
-};
-
-/**
  * Actions
  *
  * These actions are the ones used by the layouts of this app
