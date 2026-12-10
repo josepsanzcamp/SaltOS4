@@ -174,13 +174,17 @@ saltos.bootstrap.__field.iframe = field => {
         });
         button.querySelector('input').style.marginLeft = '0px';
         obj.prepend(button);
-        new MutationObserver(() => {
+        const observer = new MutationObserver(() => {
             const button_value = saltos.bootstrap.__button_value_helper(field.id);
             button.querySelector('input').checked = button_value;
             button.querySelector('input').dispatchEvent(new Event('change'));
-        }).observe(document.documentElement, {
+        });
+        observer.observe(document.documentElement, {
             attributes: true,
             attributeFilter: ['data-bs-theme'],
+        });
+        saltos.core.on_destroy(element, () => {
+            observer.disconnect();
         });
     }
     return obj;

@@ -638,6 +638,58 @@ saltos.core.require = (files, callback) => {
 };
 
 /**
+ * On destroy feature
+ *
+ * This function adds a cleanup function to the destroy array of the element, used by the widgets
+ * that create instances of libraries, observers or global listeners that must be released when
+ * the element is removed from the DOM, the cleanups are executed by the destroy feature.
+ *
+ * @element => the element of the widget
+ * @fn      => the cleanup function
+ *
+ * Notes:
+ *
+ * If the element was already destroyed, the cleanup is executed now, this happens when the
+ * instance is created after the removal of the element, for example, when the require of the
+ * library ends after the change of screen.
+ */
+saltos.core.on_destroy = (element, fn) => {
+    if (!('saltos' in element)) {
+        element.saltos = {};
+    }
+    if (element.saltos.destroyed) {
+        fn();
+        return;
+    }
+    if (!('destroy' in element.saltos)) {
+        element.saltos.destroy = [];
+    }
+    element.saltos.destroy.push(fn);
+};
+
+/**
+ * Destroy feature
+ *
+ * This function executes the cleanups registered by the on destroy feature in the element and
+ * in all their descendants, in the order of registration, and marks them as destroyed, must be
+ * called before removing or replacing contents of the DOM.
+ *
+ * @obj => the element that contains the widgets to destroy
+ */
+saltos.core.destroy = obj => {
+    for (const item of [obj, ...obj.querySelectorAll('*')]) {
+        if (!('saltos' in item) || item.saltos.destroyed) {
+            continue;
+        }
+        item.saltos.destroyed = true;
+        if ('destroy' in item.saltos) {
+            item.saltos.destroy.forEach(fn => fn());
+            delete item.saltos.destroy;
+        }
+    }
+};
+
+/**
  * Eval Bool
  *
  * This function returns a boolean depending on the input evaluation, the main idea

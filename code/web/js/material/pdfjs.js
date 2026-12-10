@@ -84,6 +84,7 @@ saltos.material.__field.pdfjs = field => {
     }
     obj.src = src;
     const element = obj;
+    element.saltos = {};
     // Add the placeholder
     const placeholder = saltos.material.__field.placeholder({
         color: color,
@@ -113,7 +114,13 @@ saltos.material.__field.pdfjs = field => {
             container: element,
             eventBus: eventBus,
         });
-        pdfjsLib.getDocument(src).promise.then(pdf => {
+        const task = pdfjsLib.getDocument(src);
+        saltos.core.on_destroy(element, () => {
+            // The reset of the viewer releases the text layers stored by pdfjs
+            pdfViewer.setDocument(null);
+            task.destroy();
+        });
+        task.promise.then(pdf => {
             if (!pdf.numPages) {
                 return;
             }
@@ -139,12 +146,20 @@ saltos.material.__field.pdfjs = field => {
             eventBus.on('pagesloaded', arg => {
                 //~ console.log('pagesloaded');
             });
-            window.addEventListener('resize', () => {
+            const resize = () => {
                 if (pdfViewer.pdfDocument) {
                     pdfViewer.currentScaleValue = 'page-width';
                 }
+            };
+            window.addEventListener('resize', resize);
+            saltos.core.on_destroy(element, () => {
+                window.removeEventListener('resize', resize);
             });
         }, error => {
+            // The destroy of the task aborts the load of the document
+            if (element.saltos.destroyed) {
+                return;
+            }
             throw error;
         });
     });
@@ -184,13 +199,17 @@ saltos.material.__field.pdfjs = field => {
         });
         button.querySelector('input').style.marginLeft = '0px';
         obj.prepend(button);
-        new MutationObserver(() => {
+        const observer = new MutationObserver(() => {
             const button_value = saltos.material.__button_value_helper(field.id);
             button.querySelector('input').checked = button_value;
             button.querySelector('input').dispatchEvent(new Event('change'));
-        }).observe(document.documentElement, {
+        });
+        observer.observe(document.documentElement, {
             attributes: true,
             attributeFilter: ['data-md-mode'],
+        });
+        saltos.core.on_destroy(element, () => {
+            observer.disconnect();
         });
     }
     return obj;

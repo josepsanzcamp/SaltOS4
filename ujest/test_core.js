@@ -937,6 +937,62 @@ describe('saltos.core.require', () => {
 });
 
 /**
+ * Test suite for the destroy feature
+ *
+ * Contains tests for the registration and the execution of the cleanups of the widgets
+ */
+describe('saltos.core.on_destroy/destroy', () => {
+    /**
+     * Test the execution of the cleanups
+     *
+     * Verifies that all the cleanups of the element and their descendants are executed once
+     * and in the order of registration
+     */
+    test('executes the cleanups of the element and their descendants once', () => {
+        const obj = document.createElement('div');
+        const child = document.createElement('span');
+        obj.append(child);
+        const calls = [];
+        saltos.core.on_destroy(obj, () => calls.push('obj'));
+        saltos.core.on_destroy(child, () => calls.push('child1'));
+        saltos.core.on_destroy(child, () => calls.push('child2'));
+        expect(child.saltos.destroy).toHaveLength(2);
+        saltos.core.destroy(obj);
+        expect(calls).toEqual(['obj', 'child1', 'child2']);
+        expect(child.saltos.destroyed).toBe(true);
+        expect('destroy' in child.saltos).toBe(false);
+        saltos.core.destroy(obj);
+        expect(calls).toEqual(['obj', 'child1', 'child2']);
+    });
+
+    /**
+     * Test the registration after the destroy
+     *
+     * Verifies that the cleanup is executed now when the element was already destroyed
+     */
+    test('executes the cleanup now if the element was already destroyed', () => {
+        const obj = document.createElement('div');
+        obj.saltos = {};
+        saltos.core.destroy(obj);
+        const fn = jest.fn();
+        saltos.core.on_destroy(obj, fn);
+        expect(fn).toHaveBeenCalledTimes(1);
+    });
+
+    /**
+     * Test the elements without cleanups
+     *
+     * Verifies that the destroy ignores the elements without the saltos property
+     */
+    test('ignores the elements without cleanups', () => {
+        const obj = document.createElement('div');
+        obj.append(document.createElement('span'));
+        saltos.core.destroy(obj);
+        expect('saltos' in obj).toBe(false);
+    });
+});
+
+/**
  * Test boolean evaluation
  *
  * Verifies proper conversion of various values to boolean

@@ -187,6 +187,7 @@ saltos.material.modal = (args, callback) => {
     });
     obj.addEventListener('md.hidden', event => {
         saltos.material.__modal.instance.dispose();
+        saltos.core.destroy(saltos.material.__modal.obj);
         saltos.material.__modal.obj.remove();
         delete saltos.material.__modal.instance;
         delete saltos.material.__modal.obj;

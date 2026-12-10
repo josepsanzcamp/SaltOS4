@@ -163,6 +163,7 @@ saltos.bootstrap.offcanvas = (args, callback) => {
     });
     obj.addEventListener('hidden.bs.offcanvas', event => {
         saltos.bootstrap.__offcanvas.instance.dispose();
+        saltos.core.destroy(saltos.bootstrap.__offcanvas.obj);
         saltos.bootstrap.__offcanvas.obj.remove();
         delete saltos.bootstrap.__offcanvas.instance;
         delete saltos.bootstrap.__offcanvas.obj;

@@ -205,6 +205,7 @@ saltos.form.layout = (layout, return_as_array) => {
         // Do a backup of the fields using the append key
         saltos.backup.save(append);
         obj = saltos.render.zone(append);
+        saltos.core.destroy(obj);
         obj.replaceChildren(...arr);
     } else {
         obj = document.body;
@@ -389,6 +390,7 @@ saltos.form.__widget_helper = field => {
                 }
                 if (key === 'layout') {
                     const obj = document.getElementById(field.id);
+                    saltos.core.destroy(obj);
                     obj.replaceWith(...saltos.form.layout(val, true));
                 } else {
                     if (saltos.form[key].constructor.name === 'AsyncFunction') {
@@ -694,6 +696,7 @@ saltos.form.navbar = navbar => {
         if (!obj2) {
             throw new Error(`Navbar append ${navbar.append} not found`);
         }
+        saltos.core.destroy(obj2);
         obj2.replaceChildren(obj);
     } else {
         document.body.append(obj);

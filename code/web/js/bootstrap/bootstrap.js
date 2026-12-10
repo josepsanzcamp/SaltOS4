@@ -831,6 +831,27 @@ saltos.bootstrap.__tooltip_helper = obj => {
     obj.addEventListener('show.bs.tooltip', () => {
         saltos.bootstrap.tooltip_hide();
     });
+    // Bootstrap stores the instances in a global map, the dispose releases the element
+    saltos.core.on_destroy(obj, () => {
+        instance.dispose();
+    });
+};
+
+/**
+ * Private dropdown helper
+ *
+ * The dropdown instances are created by bootstrap when the user clicks the toggle and are
+ * stored in a global map, this function disposes the instance when the toggle is destroyed
+ *
+ * @obj => the toggle button of the dropdown
+ */
+saltos.bootstrap.__dropdown_helper = obj => {
+    saltos.core.on_destroy(obj, () => {
+        const instance = bootstrap.Dropdown.getInstance(obj);
+        if (instance) {
+            instance.dispose();
+        }
+    });
 };
 
 /**

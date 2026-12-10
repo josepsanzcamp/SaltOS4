@@ -431,6 +431,7 @@ saltos.material.navbar_extra = obj => {
     if (!navbar) {
         return false;
     }
+    saltos.core.destroy(navbar.querySelector('.md-topbar-extra'));
     navbar.querySelector('.md-topbar-extra').replaceChildren(...(obj ? [obj] : []));
     return true;
 };

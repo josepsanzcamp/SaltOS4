@@ -44,6 +44,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - An unfinished OCR output (tesseract timeout or restart) no longer breaks the indexing.
 - Enter in the retype password field of the profile updates the password.
 - The Download button of the PDF view of a whole email or register downloads the file.
+- The widgets that use libraries (editors, spreadsheets, charts, PDF viewers, tags) release their memory, listeners and workers when they leave the screen.
 
 ## [4.2] - 2026-11-13
 

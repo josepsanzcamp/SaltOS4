@@ -199,11 +199,15 @@ saltos.material.__field.codemirror = field => {
         </style>
     `));
     // Fix for dark mode
-    new MutationObserver(() => {
+    const observer = new MutationObserver(() => {
         element.saltos.codemirror.setOption('theme', detect_theme());
-    }).observe(document.documentElement, {
+    });
+    observer.observe(document.documentElement, {
         attributes: true,
         attributeFilter: ['data-md-mode'],
+    });
+    saltos.core.on_destroy(element, () => {
+        observer.disconnect();
     });
     // Fix for font-size
     obj.append(saltos.core.html(`

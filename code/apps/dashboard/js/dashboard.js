@@ -136,6 +136,10 @@ saltos.form.dashboard = data => {
         alwaysShowResizeHandle: true,
     });
     div.grid = grid;
+    // GridStack adds a global resize listener that is removed by the destroy
+    saltos.core.on_destroy(div, () => {
+        grid.destroy(false);
+    });
     grid.batchUpdate();
 
     for (const i in _widgets) {
