@@ -166,7 +166,7 @@
             set_data('json/offset', intval(get_data('json/page') * get_data('json/limit'))),
         ]</temp>
         <data require="apps/emails/php/filter.php" eval="true">merge_data_actions(
-            execute_query_array("
+            emails_translate_states(execute_query_array("
                 SELECT id, IF(is_outbox, IF(`to` != '', `to`, '-'), IF(`from` != '', `from`, '-')) header,
                     IF(DATE(datetime) = DATE('".current_date()."'), DATE_FORMAT(datetime,'%H:%i:%s'), DATE_FORMAT(datetime,'%d/%m/%y')) header_text,
                     IF(subject!='', subject, '-') body,
@@ -198,7 +198,7 @@
                 AND '.check_sql('emails', 'list').'
                 AND '.make_where_query_emails(get_data('json')).'
                 ORDER BY '.get_data('json/order').'
-                LIMIT '.get_data('json/offset').','.get_data('json/limit')),
+                LIMIT '.get_data('json/offset').','.get_data('json/limit'))),
             xpath_search_first_value('list[id=data]/actions', xmlfile2array('apps/emails/xml/emails.xml'))
         )</data>
         <actions ifeval="false">
@@ -555,7 +555,7 @@
         <layout>
             <list id="last_n_emails" nodata="Data not found" clickable="true" truncate="true">
                 <data require="apps/emails/php/filter.php" eval="true">merge_data_actions(
-                    execute_query_array("
+                    emails_translate_states(execute_query_array("
                         SELECT id, IF(is_outbox, IF(`to` != '', `to`, '-'), IF(`from` != '', `from`, '-')) header,
                             IF(DATE(datetime) = DATE('".current_date()."'), DATE_FORMAT(datetime,'%H:%i:%s'), DATE_FORMAT(datetime,'%d/%m/%y')) header_text,
                             IF(subject!='', subject, '-') body,
@@ -585,7 +585,7 @@
                         WHERE 1 = 1
                         AND ".check_sql('emails', 'list').'
                         ORDER BY id DESC
-                        LIMIT 25'),
+                        LIMIT 25')),
                     xpath_search_first_value('widget[id=last_n_emails]/layout/list/actions', xmlfile2array('apps/emails/xml/emails.xml'))
                 )</data>
                 <actions>
