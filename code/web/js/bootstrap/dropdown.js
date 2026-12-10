@@ -101,6 +101,7 @@ saltos.bootstrap.__field.dropdown = field => {
         // The tooltip is not applied to the dropdown button: bootstrap only allows one instance
         // per element, if the tooltip instance is created first, the dropdown instance is not
         // stored and the menu is not closed when the user selects an item or clicks outside
+        saltos.bootstrap.__dropdown_helper(obj.querySelector('button'));
     } else {
         obj = saltos.core.html(`
             <div class="btn-group ${rounded} ${shadow} ${field.class}" id="${field.id}">
@@ -119,6 +120,7 @@ saltos.bootstrap.__field.dropdown = field => {
         if (field.tooltip !== '') {
             saltos.bootstrap.__tooltip_helper(obj.querySelector('button'));
         }
+        saltos.bootstrap.__dropdown_helper(obj.querySelector('.dropdown-toggle'));
     }
     // Add the icon and tooltip
     if (field.icon !== '') {

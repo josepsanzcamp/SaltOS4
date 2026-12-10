@@ -366,6 +366,20 @@ saltos.bootstrap.__field.jspreadsheet = field => {
             }
         });
         input.saltos.jspreadsheet = _jspreadsheet;
+        saltos.core.on_destroy(input, () => {
+            const spreadsheet = element.spreadsheet;
+            if (!spreadsheet) {
+                return;
+            }
+            if (jspreadsheet.current && jspreadsheet.current.parent === spreadsheet) {
+                jspreadsheet.current = null;
+            }
+            // jsuites adds a window listener that retains the context menu, this cuts the
+            // references from the menu to the spreadsheet
+            spreadsheet.contextMenu.contextmenu.options = {};
+            spreadsheet.contextMenu.remove();
+            jspreadsheet.destroy(element);
+        });
         if (fitWidth) {
             const resizeObserver = new ResizeObserver(() => {
                 if (input.saltos.jspreadsheet && input.saltos.jspreadsheet[0]) {

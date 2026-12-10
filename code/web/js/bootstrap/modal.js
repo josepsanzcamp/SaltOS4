@@ -203,6 +203,7 @@ saltos.bootstrap.modal = (args, callback) => {
     });
     obj.addEventListener('hidden.bs.modal', event => {
         saltos.bootstrap.__modal.instance.dispose();
+        saltos.core.destroy(saltos.bootstrap.__modal.obj);
         saltos.bootstrap.__modal.obj.remove();
         delete saltos.bootstrap.__modal.instance;
         delete saltos.bootstrap.__modal.obj;

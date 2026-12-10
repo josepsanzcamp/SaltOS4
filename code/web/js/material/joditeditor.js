@@ -118,6 +118,9 @@ saltos.material.__field.joditeditor = field => {
             addNewLine: false,
         });
         element.saltos.joditeditor = editor;
+        saltos.core.on_destroy(element, () => {
+            editor.destruct();
+        });
         // Apply the last values received while the instance was not ready
         if ('pending_value' in element.saltos) {
             const value = element.saltos.pending_value;

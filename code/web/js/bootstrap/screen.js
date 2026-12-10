@@ -305,6 +305,7 @@ saltos.bootstrap.zone_show = (category, args = {}) => {
             modal_size: 'xl',
         });
     } else {
+        saltos.core.destroy(saltos.bootstrap.modal('body'));
         saltos.bootstrap.modal('body').replaceChildren(...obj.children);
     }
 };
@@ -376,6 +377,7 @@ saltos.bootstrap.screen_clear = () => {
     if (!obj) {
         return false;
     }
+    saltos.core.destroy(obj);
     obj.remove();
     return true;
 };
@@ -529,6 +531,7 @@ saltos.bootstrap.__screen_placeholder = arg => {
             }
         </style>
     `));
+    saltos.core.destroy(document.getElementById(arg.id));
     document.getElementById(arg.id).replaceChildren(obj);
 };
 
@@ -661,6 +664,10 @@ saltos.bootstrap.__screen_resizable_2cols = key => {
     };
 
     window.addEventListener('resize', updateHandlePosition);
+    saltos.core.on_destroy(handle, () => {
+        window.removeEventListener('resize', updateHandlePosition);
+        interact(handle).unset();
+    });
     updateHandlePosition();
 
     interact(handle).draggable({
@@ -769,6 +776,11 @@ saltos.bootstrap.__screen_resizable_3cols = key => {
     };
 
     window.addEventListener('resize', update_handle_positions);
+    saltos.core.on_destroy(handle1, () => {
+        window.removeEventListener('resize', update_handle_positions);
+        interact(handle1).unset();
+        interact(handle2).unset();
+    });
     update_handle_positions();
 
     interact(handle1).draggable({

@@ -176,6 +176,7 @@ saltos.bootstrap.menu = args => {
                     </ul>
                 </li>
             `);
+            saltos.bootstrap.__dropdown_helper(temp.querySelector('button'));
             if (val.icon) {
                 temp.querySelector('button').prepend(saltos.bootstrap.icon(val.icon));
             }
@@ -303,6 +304,7 @@ saltos.bootstrap.navbar_extra = obj => {
         `);
         navbar.lastChild.prepend(extra);
     }
+    saltos.core.destroy(extra);
     extra.replaceChildren(...(obj ? [obj] : []));
     if (obj) {
         obj.classList.add('d-flex', 'align-items-center', 'gap-3');

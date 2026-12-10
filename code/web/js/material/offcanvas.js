@@ -152,6 +152,7 @@ saltos.material.offcanvas = (args, callback) => {
     });
     obj.addEventListener('md.hidden', event => {
         saltos.material.__offcanvas.instance.dispose();
+        saltos.core.destroy(saltos.material.__offcanvas.obj);
         saltos.material.__offcanvas.obj.remove();
         delete saltos.material.__offcanvas.instance;
         delete saltos.material.__offcanvas.obj;

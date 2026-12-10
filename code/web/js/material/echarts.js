@@ -143,7 +143,12 @@ saltos.material.__field.echarts = field => {
         element.setAttribute('class', `form-control md-chart-box ${rounded} ${shadow} p-0`);
         const chart = echarts.init(element);
         chart.setOption(field.data);
-        window.addEventListener('resize', () => chart.resize());
+        const resize = () => chart.resize();
+        window.addEventListener('resize', resize);
+        saltos.core.on_destroy(element, () => {
+            window.removeEventListener('resize', resize);
+            chart.dispose();
+        });
         element.saltos.chart = chart;
     });
     // Fix for a rounded corners
@@ -179,13 +184,17 @@ saltos.material.__field.echarts = field => {
         </style>
     `));
     // Fix for dark mode
-    new MutationObserver(() => {
+    const observer = new MutationObserver(() => {
         element.saltos.chart.setOption({
             darkMode: saltos.material.__is_dark_helper()
         });
-    }).observe(document.documentElement, {
+    });
+    observer.observe(document.documentElement, {
         attributes: true,
         attributeFilter: ['data-md-mode'],
+    });
+    saltos.core.on_destroy(element, () => {
+        observer.disconnect();
     });
     // Continue
     obj = saltos.material.__label_combine(field, obj);

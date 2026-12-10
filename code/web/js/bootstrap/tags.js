@@ -113,6 +113,9 @@ saltos.bootstrap.__field.tags = field => {
             },
         });
         element.saltos.tomselect = tags;
+        saltos.core.on_destroy(element, () => {
+            tags.destroy();
+        });
         // Apply the last values received while the instance was not ready
         if ('pending_value' in element.saltos) {
             const value = element.saltos.pending_value;
@@ -251,6 +254,9 @@ saltos.bootstrap.__field.onetag = field => {
             },
         });
         element.saltos.tomselect = tags;
+        saltos.core.on_destroy(element, () => {
+            tags.destroy();
+        });
         // Apply the last values received while the instance was not ready
         if ('pending_value' in element.saltos) {
             const value = element.saltos.pending_value;

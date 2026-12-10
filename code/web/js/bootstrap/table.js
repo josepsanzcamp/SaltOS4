@@ -388,6 +388,7 @@ saltos.bootstrap.__field.table = field => {
                     `));
                     // This close all dropdowns when a new dropdown appear
                     td.querySelector('ul').parentElement.addEventListener('show.bs.dropdown', dropdown_close);
+                    saltos.bootstrap.__dropdown_helper(td.querySelector('button'));
                 }
                 let first_action = saltos.core.eval_bool(field.first_action);
                 if (!('actions' in val)) {
