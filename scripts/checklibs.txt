@@ -33,7 +33,7 @@ gridstack|https://github.com/gridstack/gridstack.js/tags.atom|<title>|PHRpdGxlPn
 mailmimeparser|https://github.com/zbateson/mail-mime-parser/tags.atom|<title>|PHRpdGxlPjQuMC45PC90aXRsZT4=
 phpmailer|https://github.com/PHPMailer/PHPMailer/tags.atom|<title>|PHRpdGxlPlBIUE1haWxlciA3LjUuMDwvdGl0bGU+
 
-acorn|https://github.com/acornjs/acorn/tags.atom|<title>|PHRpdGxlPlZlcnNpb24gOC4xOS4wPC90aXRsZT4=
+acorn|https://github.com/acornjs/acorn/tags.atom|<title>|PHRpdGxlPlZlcnNpb24gOC4xOS4yPC90aXRsZT4=
 brotli|https://github.com/kjdev/php-ext-brotli/tags.atom|<title>|PHRpdGxlPjAuMjEuMTwvdGl0bGU+
 browserify|https://github.com/browserify/browserify/tags.atom|<title>|PHRpdGxlPnYxNy4wLjE8L3RpdGxlPg==
 cloc|https://github.com/AlDanial/cloc/tags.atom|<title>|PHRpdGxlPnYyLjEyIC0tIFNlY3VyaXR5IFVwZGF0ZTwvdGl0bGU+

@@ -23,7 +23,8 @@ JS_BOOT   = $(JS_CORE) $(filter-out $(JS_CORE),$(wildcard code/web/js/$(render)/
 CSS_LIB_bootstrap := lib/icons/bootstrap-icons.min.css lib/atkinson/atkinson.min.css
 JS_LIB_bootstrap  := lib/bootstrap/bootstrap.bundle.min.js lib/md5/md5.min.js \
 	lib/sourcemap/sourcemapped-stacktrace.min.js lib/interactjs/interact.min.js lib/topbar/topbar.min.js
-CSS_LIB_material  := lib/atkinson/atkinson.min.css lib/symbols/symbols.css $(patsubst %,css/material/%.css, \
+CSS_LIB_material := lib/atkinson/atkinson.min.css lib/symbols/symbols.css
+CSS_APP_material := $(patsubst %,css/material/%.css, \
 	themes tokens compat reboot structure grid base button field navbar overlay screen table widget utilities)
 JS_LIB_material   := $(filter-out lib/bootstrap/%,$(JS_LIB_bootstrap))
 
@@ -62,6 +63,10 @@ web_render:
 	php scripts/fixpath.php fonts/symbols symbols/fonts/symbols | \
 	php scripts/fixpath.php fonts/bootstrap-icons icons/fonts/bootstrap-icons > code/web/lib/$(render).css
 
+ifneq ($(strip $(CSS_APP_$(render))),)
+	cat $(addprefix code/web/,$(CSS_APP_$(render))) | minify --css > code/web/$(render).css
+endif
+
 	cat $(addprefix code/web/,$(JS_LIB_$(render))) > code/web/lib/$(render).js
 
 	mkdir -p code/web/js/.js
@@ -97,6 +102,7 @@ devel_render:
 	cat code/web/html/$(render).html | \
 	php scripts/debug.php \
 		lib/$(render).css $(CSS_LIB_$(render)) | \
+	$(if $(strip $(CSS_APP_$(render))),php scripts/debug.php $(render).css $(CSS_APP_$(render)),cat) | \
 	php scripts/debug.php \
 		lib/$(render).js $(JS_LIB_$(render)) | \
 	php scripts/debug.php $(render).js \
@@ -110,7 +116,7 @@ clean:
 	[ -L code/web/index.html ] || rm -f code/web/index.html
 	rm -f code/web/index.{js,js.map}
 	rm -f code/web/lib/index.{js,css}
-	rm -f code/web/{bootstrap,material}.{html,js,js.map}
+	rm -f code/web/{bootstrap,material}.{html,css,js,js.map}
 	rm -f code/web/lib/{bootstrap,material}.{js,css}
 	rm -f code/apps/*/js/*.min.{js,js.map}
 	rm -f code/web/proxy.{js,js.map}
@@ -238,6 +244,7 @@ checkdev:
 	@echo -n puppeteer:" "; which puppeteer > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n rsvg-convert:" "; which rsvg-convert > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n sha384sum:" "; which sha384sum > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
+	@echo -n terser:" "; which terser > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n txt2tags:" "; which txt2tags > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n uglifyjs:" "; which uglifyjs > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n wget:" "; which wget > /dev/null && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
