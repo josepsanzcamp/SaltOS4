@@ -94,7 +94,7 @@ function check_server($url)
 
     // access part, each url with the code that the web server must return:
     // 404 for the contents that must not be published in the web directory,
-    // 403 for the directories of the web that must not show its contents and
+    // 403 or 404 for public directories that must not list their contents and
     // 200 for the public contents, that too can define the content type that
     // the web server must return, the last urls detect when all the code is
     // published instead of only the web directory, they must return 404 or
@@ -129,12 +129,12 @@ function check_server($url)
         ["$url/php/action/setup.php", 404],
         ["$url/xml/", 404],
         ["$url/xml/config.xml", 404],
-        ["$web/apps/", 403],
-        ["$web/apps/common/js/", 403],
+        ["$web/apps/", [403, 404]],
+        ["$web/apps/common/js/", [403, 404]],
         ["$web/apps/common/xml/manifest.yaml", 404],
-        ["$web/img/", 403],
-        ["$web/js/", 403],
-        ["$web/lib/", 403],
+        ["$web/img/", [403, 404]],
+        ["$web/js/", [403, 404]],
+        ["$web/lib/", [403, 404]],
         ["$web/lib/pdfjs/pdf.worker.min.mjs", 200, 'javascript'],
         ["$web/../api/index.php", $root ? 200 : [403, 404]],
         ["$web/../api/xml/config.xml", [403, 404]],
