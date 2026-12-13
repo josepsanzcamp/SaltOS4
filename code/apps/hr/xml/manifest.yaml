@@ -78,7 +78,7 @@ apps:
       perms: "*"
       group: hr
       position: 2
-      color: danger-75
+      color: danger
       icon: tags
       layout: "10,5,1,1"
       folder: hr

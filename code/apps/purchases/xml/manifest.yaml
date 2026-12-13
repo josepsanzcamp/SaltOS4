@@ -78,7 +78,7 @@ apps:
       perms: "*"
       group: purchases
       position: 2
-      color: warning-75
+      color: warning
       icon: tags
       layout: "10,2,1,1"
       folder: purchases
@@ -99,7 +99,7 @@ apps:
       perms: "*"
       group: purchases
       position: 2
-      color: warning-75
+      color: warning
       icon: checklist
       layout: "11,2,1,1"
       folder: purchases

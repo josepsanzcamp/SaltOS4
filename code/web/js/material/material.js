@@ -559,9 +559,8 @@ saltos.material.__colors = ['primary', 'secondary', 'success', 'danger', 'warnin
 /**
  * Check color helper
  *
- * This function throws an error if the color is not a name of the colors vocabulary, the void
- * color is allowed and means the default color of the widget, and the color can contain an
- * opacity suffix between 0 and 100, for example primary-75
+ * Throws an error if the color is not in the colors vocabulary.
+ * Empty string is allowed and means the default color of the widget.
  *
  * @color => the color to check
  */
@@ -569,8 +568,7 @@ saltos.material.__check_color = color => {
     if (color === '') {
         return color;
     }
-    const match = /^([a-z]+)(-([0-9]{1,3}))?$/.exec(color);
-    if (!match || !saltos.material.__colors.includes(match[1]) || parseInt(match[3] || 0, 10) > 100) {
+    if (!saltos.material.__colors.includes(color)) {
         throw new Error(`Color ${color} not found`);
     }
     return color;

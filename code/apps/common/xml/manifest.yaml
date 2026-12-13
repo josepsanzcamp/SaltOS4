@@ -30,7 +30,7 @@ apps:
       perms: main,menu,help,listall,viewall
       group: core
       position: 2
-      color: primary-75
+      color: primary
       icon: bell
       layout: "8,8,1,1"
       folder: common
@@ -45,7 +45,7 @@ apps:
       perms: main,menu,help,listall,viewall
       group: core
       position: 2
-      color: primary-75
+      color: primary
       icon: history
       layout: "9,8,1,1"
       folder: common
@@ -60,7 +60,7 @@ apps:
       perms: main,menu,help,listall,viewall
       group: core
       position: 2
-      color: primary-75
+      color: primary
       icon: cloud-upload
       layout: "10,8,1,1"
       folder: common
@@ -75,7 +75,7 @@ apps:
       perms: main,menu,create,help,listall,viewall,editall,deleteall
       group: core
       position: 2
-      color: primary-75
+      color: primary
       icon: sliders
       layout: "11,8,1,1"
       folder: common
@@ -90,7 +90,7 @@ apps:
       perms: main,menu,help,listall,viewall
       group: core
       position: 2
-      color: primary-75
+      color: primary
       icon: trash
       layout: "8,9,1,1"
       folder: common
@@ -105,7 +105,7 @@ apps:
       perms: main,menu,help,listall,viewall
       group: core
       position: 2
-      color: primary-75
+      color: primary
       icon: key
       layout: "9,9,1,1"
       folder: common
@@ -127,7 +127,7 @@ apps:
       perms: main,menu,help,listall,viewall
       group: core
       position: 2
-      color: primary-75
+      color: primary
       icon: folder
       layout: "10,9,1,1"
       folder: common
@@ -140,7 +140,7 @@ apps:
       perms: main,menu,help,listall,viewall
       group: core
       position: 2
-      color: primary-75
+      color: primary
       icon: chart
       layout: "11,5,1,1"
       folder: common

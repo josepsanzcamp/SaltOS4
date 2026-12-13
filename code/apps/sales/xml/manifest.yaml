@@ -79,7 +79,7 @@ apps:
       perms: "*"
       group: sales
       position: 2
-      color: info-75
+      color: info
       icon: percent
       layout: "7,2,1,1"
       folder: sales
@@ -121,7 +121,7 @@ apps:
       perms: "*"
       group: sales
       position: 2
-      color: info-75
+      color: info
       icon: credit-card
       layout: "4,3,1,1"
       folder: sales
@@ -142,7 +142,7 @@ apps:
       perms: "*"
       group: sales
       position: 2
-      color: info-75
+      color: info
       icon: checklist
       layout: "5,3,1,1"
       folder: sales
@@ -163,7 +163,7 @@ apps:
       perms: "*"
       group: sales
       position: 2
-      color: info-75
+      color: info
       icon: tags
       layout: "6,3,1,1"
       folder: sales
@@ -184,7 +184,7 @@ apps:
       perms: "*"
       group: sales
       position: 2
-      color: info-75
+      color: info
       icon: boxes
       layout: "7,3,1,1"
       folder: sales
