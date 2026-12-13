@@ -13,7 +13,7 @@ foreach ($buffer as $key => $val) {
         if (substr($temp[$i], 0, 4) === 'lib/' && substr($temp[$i], -1, 1) !== '/') {
             $hash = md5_file('code/web/' . $temp[$i]);
             if ($hash === false) {
-                throw new RuntimeException("Cannot hash " . $temp[$i]);
+                throw new RuntimeException('Cannot hash ' . $temp[$i]);
             }
             $buffer[$key] = str_replace($temp[$i], $temp[$i] . '?' . $hash, $buffer[$key]);
         }
