@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "tecnickcom/tcpdf",
-            "version": "7.0.32",
-            "version_normalized": "7.0.32.0",
+            "version": "7.0.33",
+            "version_normalized": "7.0.33.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/TCPDF.git",
-                "reference": "f25340c46a6d94d4e8e45f8c0d6c8eba0e3d8f33"
+                "reference": "670a665e7a25e0bb719546ec8762c4fd16eb7b3d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/TCPDF/zipball/f25340c46a6d94d4e8e45f8c0d6c8eba0e3d8f33",
-                "reference": "f25340c46a6d94d4e8e45f8c0d6c8eba0e3d8f33",
+                "url": "https://api.github.com/repos/tecnickcom/TCPDF/zipball/670a665e7a25e0bb719546ec8762c4fd16eb7b3d",
+                "reference": "670a665e7a25e0bb719546ec8762c4fd16eb7b3d",
                 "shasum": ""
             },
             "require": {
@@ -31,8 +31,8 @@
                 "ext-zlib": "Recommended for compressed streams and related features.",
                 "tecnickcom/tc-lib-pdf": "Modern replacement for TCPDF for new projects."
             },
-            "time": "2026-12-13T16:34:07+00:00",
-            "published-time": "2026-12-13T16:35:21+00:00",
+            "time": "2026-12-13T20:35:22+00:00",
+            "published-time": "2026-12-13T20:38:34+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
