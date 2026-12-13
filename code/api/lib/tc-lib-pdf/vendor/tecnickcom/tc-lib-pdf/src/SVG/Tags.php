@@ -45,6 +45,7 @@ trait Tags
      *
      * @param \XMLParser $_parser The XML parser calling the handler.
      * @param string $name Name of the element for which this handler is called.
+     * @param int $soid ID of the current SVG object.
      *
      * @return void
      *
@@ -56,16 +57,14 @@ trait Tags
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
-    protected function handleSVGTagEnd(\XMLParser $_parser, string $name): void
+    protected function handleSVGTagEnd(\XMLParser $_parser, string $name, int $soid): void
     {
         $name = $this->removeTagNamespace($name);
 
         $svgobjs = &$this->svgobjs;
-        $soidkey = \array_key_last($svgobjs);
-        if ($soidkey === null || !isset($svgobjs[(int) $soidkey])) {
+        if (!isset($svgobjs[$soid])) {
             return;
         }
-        $soid = (int) $soidkey;
 
         $svgobj = &$this->getSVGObjRef($soid);
 
@@ -413,14 +412,11 @@ trait Tags
         \XMLParser $parser,
         string $name,
         array $attr,
-        int $soid = -1,
+        int $soid,
         bool $clipmode = false,
         array $ctm = self::TMXID, // identity matrix
     ): void {
         $svgobjs = &$this->svgobjs;
-        if ($soid < 0) {
-            $soid = (int) \array_key_last($svgobjs);
-        }
         if (!isset($svgobjs[$soid])) {
             return;
         }
@@ -577,11 +573,9 @@ trait Tags
 
         // Style of the enclosing element: the top of the stack, since only the
         // container tags ('svg', 'g' and the text tags) push their own style.
+        // Every entry of the stack is a normalized style.
         $psid = (int) (\array_key_last($this->svgobjs[$soid]['styles']) ?? 0);
-        $prev_svgstyle = self::DEFSVGSTYLE;
-        if (isset($this->svgobjs[$soid]['styles'][$psid])) {
-            $prev_svgstyle = \array_merge(self::DEFSVGSTYLE, $this->svgobjs[$soid]['styles'][$psid]);
-        }
+        $prev_svgstyle = $this->svgobjs[$soid]['styles'][$psid] ?? self::DEFSVGSTYLE;
         $attrval = [];
 
         if (
@@ -613,9 +607,14 @@ trait Tags
         }
 
         // Class constants are read once: in a trait each read is a runtime lookup.
-        $inhProps = self::SVGINHPROP;
+        $inhProps = \array_flip(self::SVGINHPROP);
+        $declmaps = [];
+        foreach ($declblocks as $block) {
+            $declmaps[] = $this->getSVGDeclarationMap($block);
+        }
+
         foreach ($prev_svgstyle as $key => $val) {
-            if (\in_array($key, $inhProps, true)) {
+            if (isset($inhProps[$key])) {
                 // inherit previous value
                 $svgstyle[$key] = $val;
             }
@@ -630,20 +629,10 @@ trait Tags
             // A declaration outranks the presentation attribute for the same
             // property (SVG 1.1 section 6.4).
             $locked = false;
-            foreach ($declblocks as $block) {
-                $attrval = [];
-                $found = AsciiPattern::matchAllFolded(
-                    '/[;\"\t\n\x0B\f\r ]{1}' . \strtolower($key) . '[\t\n\x0B\f\r ]*:[\t\n\x0B\f\r ]*([^;\"]*)/s',
-                    $block,
-                    $attrval,
-                );
-                if ($found === false || $found < 1) {
-                    continue;
-                }
-
+            foreach ($declmaps as $declmap) {
                 // A property declared more than once in one block keeps the last
                 // of its values, unless an earlier one is important.
-                foreach ($attrval[1] ?? [] as $raw) {
+                foreach ($declmap[$key] ?? [] as $raw) {
                     $decl = \trim($raw);
                     $important = AsciiPattern::matchFolded('/![\t\n\x0B\f\r ]*important$/', $decl) === 1;
                     if ($important) {
@@ -671,9 +660,7 @@ trait Tags
 
         $svgstyle['transfmatrix'] = $tmx;
         $this->normalizeSVGStyleArray($svgstyle);
-        $this->normalizeSVGStyleArray($prev_svgstyle);
         /** @var TSVGStyle $svgstyle */
-        /** @var TSVGStyle $prev_svgstyle */
 
         if ($prev_svgstyle['display'] === 'none') {
             // Nothing inside an element that is not rendered is rendered either,
@@ -694,6 +681,37 @@ trait Tags
             $visibility === 'hidden' || $visibility === 'collapse' || $display === 'none';
 
         return [$svgstyle, $prev_svgstyle, $tmx];
+    }
+
+    /**
+     * Returns the values of each property declared in a declaration block, in the order
+     * they are declared, indexed by the property name in lower case. A declaration starts
+     * after a semicolon, a quote or a whitespace and ends at the next semicolon or quote.
+     *
+     * @param string $block Declaration block, prefixed with ';'.
+     *
+     * @return array<string, list<string>>
+     */
+    protected function getSVGDeclarationMap(string $block): array
+    {
+        $matches = [];
+        if (
+            \preg_match_all(
+                '/[;\"\t\n\x0B\f\r ]([A-Za-z-]+)[\t\n\x0B\f\r ]*:[\t\n\x0B\f\r ]*([^;\"]*)/',
+                $block,
+                $matches,
+                \PREG_SET_ORDER,
+            ) < 1
+        ) {
+            return [];
+        }
+
+        $map = [];
+        foreach ($matches as $match) {
+            $map[\strtolower($match[1] ?? '')][] = $match[2] ?? '';
+        }
+
+        return $map;
     }
 
     /**

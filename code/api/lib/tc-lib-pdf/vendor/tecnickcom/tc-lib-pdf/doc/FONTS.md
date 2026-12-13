@@ -89,8 +89,12 @@ A `TrueTypeUnicode` font is written as a composite (Type0) font with the `Identi
 Consequences for a document:
 
 - Characters above U+FFFF are rendered, given the font conversion described below.
-- No `CIDToGIDMap` stream is embedded.
+- A glyph drawn for more than one text gets one code per text: the extra codes are mapped to the glyph by a `CIDToGIDMap` stream.
 - The `.ctg.z` file of a font is read when the text is encoded, not only when the font is embedded. It must stay next to the `.json` definition file.
+
+### Shaped Text
+
+Text shaped by an OpenType shaping engine in the application (glyph indices with positions) is drawn with `getShapedTextLine()` and `addShapedTextLine()`. See [SHAPED_TEXT.md](SHAPED_TEXT.md).
 
 ### Supplementary-Plane Characters
 
@@ -109,7 +113,7 @@ php vendor/tecnickcom/tc-lib-pdf-font/util/convert.php \
 
 The fonts bundled with `tc-lib-pdf-font` are converted with `--encoding_id=1` and therefore cover the BMP only. To use a supplementary-plane character, convert a font that contains it with `--encoding_id=10` and point `K_PATH_FONTS` to the output directory.
 
-A character with no glyph in the font is drawn as `.notdef`, as with any other missing character. PDF/UA and the PDF/A levels A and U forbid `.notdef`: in these modes the character is left out of the text and takes no space in the line layout, and `getWarnings()` reports it.
+A character with no glyph in the font is drawn as `.notdef`, as with any other missing character. PDF/UA, PDF/A-1a and every PDF/A-2 and PDF/A-3 level forbid `.notdef`: in these modes the character is left out of the text and takes no space in the line layout, and `getWarnings()` reports it.
 
 ### Font Selection and the Current Font
 
