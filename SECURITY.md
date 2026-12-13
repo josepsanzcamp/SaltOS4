@@ -6,8 +6,9 @@ We actively provide security updates **only for the latest release** of SaltOS 4
 
 | Version | Supported          | Notes |
 | ------- | ------------------ | ----- |
-| >= 4.1  | :white_check_mark: Yes | Current stable release (MIT License). Active security support. |
-| 4.0     | :x: No             | End of Life. Users must upgrade to 4.1+ for security fixes. |
+| >= 4.2  | :white_check_mark: Yes | Current stable release (MIT License). Active security support. |
+| 4.1     | :x: No             | End of Life. Users must upgrade to 4.2+ for security fixes. |
+| 4.0     | :x: No             | End of Life. Users must upgrade to 4.2+ for security fixes. |
 | < 4.0   | :x: No             | Legacy versions (GPL-3.0). Unsupported. |
 
 ## Reporting a Vulnerability

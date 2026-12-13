@@ -274,6 +274,7 @@ function calculate_total(items) {
 
 - **4 spaces** indentation (YAML and XML)
 - Lowercase field names with underscores
+- Layout events use action names registered in `saltos.actions` (e.g. `onclick="search"`), not inline JavaScript
 
 ```yaml
 # Good
@@ -303,7 +304,7 @@ SaltOS4/
 │   │   ├── xml/                # Core schemas and config
 │   │   ├── locale/             # Translations (ca_ES, en_US, es_ES)
 │   │   └── lib/                # External PHP libraries
-│   │       ├── tcpdf/          # PDF generation
+│   │       ├── tcpdf/          # PDF generation (TCPDF & tc-lib-pdf)
 │   │       ├── phpspreadsheet/ # Excel support
 │   │       ├── yaml/           # YAML parser
 │   │       └── ...
@@ -329,8 +330,9 @@ SaltOS4/
 │   │   ├── common/             # Shared functionality
 │   │   └── tester/             # Internal testing tools
 │   ├── web/                    # Frontend (PWA)
-│   │   ├── index.html          # Entry point (link to bootstrap.html or material.html)
+│   │   ├── index.html          # Entry point (link to material.html or bootstrap.html)
 │   │   ├── js/                 # JavaScript core
+│   │   ├── css/                # Stylesheets (including native Material 3 CSS)
 │   │   ├── lib/                # External JS libraries
 │   │   │   ├── bootstrap/
 │   │   │   ├── joditeditor/
@@ -338,7 +340,7 @@ SaltOS4/
 │   │   │   ├── codemirror/
 │   │   │   ├── pdfjs/
 │   │   │   └── ...
-│   │   ├── html/               # HTML templates
+│   │   ├── html/               # HTML templates (material.html, bootstrap.html)
 │   │   ├── img/                # Images/icons
 │   │   ├── api/                # index.php that jumps to the real API
 │   │   └── apps/               # Links to the public files of the apps

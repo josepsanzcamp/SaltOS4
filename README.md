@@ -229,7 +229,7 @@ The two renders are built independently:
 | Application definitions | Shared | Shared |
 | Business logic | Shared | Shared |
 
-The selected render is controlled by `code/web/index.html`, which points to the corresponding HTML entry point.
+The selected render is controlled by `code/web/index.html`, which points to the corresponding HTML entry point (`material.html` or `bootstrap.html`).
 
 Material is the default selection for new builds. Existing instances can retain their selected render.
 
@@ -323,11 +323,13 @@ After changing the web server configuration, validate it with `setup/server`. A 
 
 ### Docker Profiles
 
-SaltOS 4 provides the following Docker profiles:
+SaltOS 4 provides two main runtime Docker profiles:
 - `devel`: lightweight development environment using SQLite and the PHP built-in server.
 - `server`: production-oriented environment using nginx, PHP-FPM and MariaDB.
-- `demos`: isolated demo instances.
-- `test`: integration testing with additional database and email services.
+
+Additional profiles are also included for testing and public demo hosting:
+- `test`: external services for integration testing (SQL Server, PostgreSQL, GreenMail and Dovecot).
+- `demos`: maintainer-only profile used to host isolated demo instances.
 
 ### Development with Docker
 
@@ -353,7 +355,7 @@ make serverstart
 
 The containers publish plain HTTP on their port 80, mapped to port 8080 on the host. HTTPS must be provided by an external layer, such as a reverse proxy.
 
-Container management, test profiles and the complete command reference are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
+Container management, test and demo profiles, and the complete command reference are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -372,7 +374,7 @@ Container management, test profiles and the complete command reference are docum
 ┌────────────────────────▼───────────────────────────────┐
 │                     PHP API Layer                      │
 │                                                        │
-│       Router · Auth · Permissions · Versioning           │
+│       Router · Auth · Permissions · Versioning         │
 │       Database · Business Logic                        │
 └────────────────────────┬───────────────────────────────┘
                          │

@@ -7,9 +7,9 @@ SaltOS 4 is a declarative framework for building enterprise business application
 The system auto-generates:
 
 - REST API (HTTP + CLI compatible)
-- Responsive Web SPA (vanilla JS)
+- Responsive Web SPA (vanilla JS; Material Design 3 default render + Bootstrap 5 alternative render)
 - Automatic schema synchronization
-- Version tracking with blockchain-style integrity
+- Version tracking with hash-chain integrity
 - Audit logging
 - Multi-database support
 - Offline support via Service Worker (cache and request queueing)
@@ -43,7 +43,7 @@ code/
     api/        PHP backend (REST + CLI engine)
     apps/       Declarative app modules (YAML/XML + JS + PHP)
     data/       Runtime storage (files, logs, cache, uploads)
-    web/        Frontend SPA (vanilla JS, Bootstrap)
+    web/        Frontend SPA (vanilla JS, Material Design 3 + Bootstrap 5)
 
 docs/           .t2t documentation sources
 scripts/        Automation tools (doc generation, helpers)
@@ -96,7 +96,7 @@ All requests follow:
 
 1. Token validation
 2. Permission validation
-3. Action dispatch
+3. Action dispatch (`decode_route()` / `encode_route()`, reading `route/*` rather than legacy `rest/*` positions)
 4. JSON serialization
 
 Do NOT:
@@ -109,23 +109,26 @@ Do NOT:
 
 ## Frontend (web/)
 
-Vanilla JavaScript SPA.
+Vanilla JavaScript SPA with two independent renders: Material Design 3 (`material.html`, default) and Bootstrap 5 (`bootstrap.html`, alternative).
 
 Core files:
 
 - core.js → low-level utilities (AJAX, DOM, error handling)
-- app.js → view logic, layout, routing
+- app.js → view logic, layout, routing (`saltos.hash.decode` / `saltos.hash.encode`), action dispatch (`saltos.actions`)
 - proxy.js → service worker (offline, caching, queueing)
 
 Important:
 
 - No server-side rendering
 - UI generated dynamically from backend definitions
+- Layout events use action names registered in `saltos.actions` (and `<javascript>` uses `<action>` instead of `<inline>`); renders do not evaluate inline JS code
+- List widget uses `clickable` instead of `onclick`, and render color/theme helpers use `*_mode` / `*_theme`
 - Production builds require `make web`
 
 Agents must NOT:
 
 - Modify index.html manually for logic
+- Put inline JavaScript in layout events or `<javascript>` blocks
 - Break service worker registration
 - Introduce server dependencies in frontend
 
@@ -162,9 +165,16 @@ generic advice):
   depending on the active driver - put engine-specific SQL there, not in
   plain string concatenation.
 - **`code/web/index.html` is a link** to the static shell of the render used
-  by the instance (`bootstrap.html` or `material.html`, built from the
-  templates of `code/web/html/`), all view logic lives in `code/web/js/`.
+  by the instance (`material.html` by default or `bootstrap.html`, built from
+  the templates of `code/web/html/`), all view logic lives in `code/web/js/`.
   Don't add logic to the shells, and change the render by changing the link.
+- **Declarative actions and routing.** Layout events invoke action names
+  registered in `saltos.actions` (`onclick="search"`, optional `arg`) and
+  `<javascript>` uses `<action>` instead of `<inline>` - never put raw JS
+  code in layout events. Similarly, hashes preserve filters/panels via
+  `saltos.hash.decode`/`encode` (`#/app/X/?/k1/v1`) and backend XML reads
+  `route/*` via `decode_route()`/`encode_route()` rather than positional
+  `rest/*` offsets.
 - **Only `code/web/` is published** by the web server; `api/`, `apps/` and
   `data/` stay outside of the document root. `code/web/api/index.php` is a
   two-line jump to the real `api/index.php`, and `code/web/apps/` is
