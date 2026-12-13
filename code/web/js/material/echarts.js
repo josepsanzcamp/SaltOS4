@@ -151,38 +151,6 @@ saltos.material.__field.echarts = field => {
         });
         element.saltos.chart = chart;
     });
-    // Fix for a rounded corners
-    let _rounded = 'var(--bs-border-radius)';
-    if (saltos.core.is_number(field.rounded.replace('rounded-', ''))) {
-        const index = parseInt(field.rounded.replace('rounded-', ''), 10);
-        switch (index) {
-            case 0:
-                _rounded = '0';
-                break;
-            case 1:
-                _rounded = 'var(--bs-border-radius-sm)';
-                break;
-            case 2:
-                _rounded = 'var(--bs-border-radius)';
-                break;
-            case 3:
-                _rounded = 'var(--bs-border-radius-lg)';
-                break;
-            case 4:
-                _rounded = 'var(--bs-border-radius-xl)';
-                break;
-            case 5:
-                _rounded = 'var(--bs-border-radius-xxl)';
-                break;
-        }
-    }
-    obj.append(saltos.core.html(`
-        <style>
-            canvas {
-                border-radius: ${_rounded};
-            }
-        </style>
-    `));
     // Fix for dark mode
     const observer = new MutationObserver(() => {
         element.saltos.chart.setOption({

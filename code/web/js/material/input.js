@@ -415,9 +415,9 @@ saltos.material.__text_helper = field => {
     }
     const obj = saltos.core.html(`
         <input type="${field.type}" class="form-control ${rounded} ${border} ${field.class}"
-            placeholder="${field.placeholder}" data-bs-accesskey="${field.accesskey}"
+            placeholder="${field.placeholder}" data-md-accesskey="${field.accesskey}"
             ${disabled} ${readonly} ${required} ${autofocus} ${autosave}
-            id="${field.id}" data-bs-title="${field.tooltip}" value="${field.value}" />
+            id="${field.id}" data-md-title="${field.tooltip}" value="${field.value}" />
     `);
     obj.saltos = saltos.material.__saltos_helper(obj, field);
     if (field.tooltip !== '') {

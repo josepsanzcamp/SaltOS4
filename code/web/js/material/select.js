@@ -95,7 +95,7 @@ saltos.material.__field.select = field => {
         <div class="md-field-box ${shadow} ${width}">
             <select class="form-select ${rounded} ${border} ${height} ${field.class}" id="${field.id}"
                 ${disabled} ${required} ${autofocus} ${multiple} ${size}
-                data-bs-accesskey="${field.accesskey}" data-bs-title="${field.tooltip}"></select>
+                data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}"></select>
         </div>
     `);
     const element = obj.querySelector('select');

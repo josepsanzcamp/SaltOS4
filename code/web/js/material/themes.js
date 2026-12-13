@@ -32,13 +32,10 @@ saltos.material.window_match_media = window.matchMedia('(prefers-color-scheme: d
 /**
  * Set data mode
  *
- * This function sets the data-md-mode attribute to enable or disable the dark mode, the
- * data-bs-theme attribute is also set because the dark stylesheets of some third party libraries
- * (tom-select, jstree and jspreadsheet) use it, the render only uses data-md-mode
+ * Set the color mode for the render and its widgets.
  */
 saltos.material.set_data_mode = e => {
     document.documentElement.dataset.mdMode = e.matches ? 'dark' : '';
-    document.documentElement.dataset.bsTheme = e.matches ? 'dark' : '';
 };
 
 /**

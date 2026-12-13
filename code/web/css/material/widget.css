@@ -15,15 +15,13 @@
 /**
  * Material widgets
  *
- * The lists, the file inputs and the look of the third party libraries (tom-select and
+ * The lists, the file inputs and the look of the third party libraries (Tom Select, jsTree and
  * jspreadsheet), only colors, shapes and fonts are changed to keep their behaviour.
  */
 
 /* Lists */
 
 .list-group.md-list {
-    --bs-list-group-action-active-color: var(--md-sys-color-on-primary-container);
-    --bs-list-group-action-active-bg: var(--md-sys-color-primary-container);
     border: 1px solid var(--md-sys-color-outline-variant);
     border-radius: var(--md-sys-shape-corner-medium);
     overflow: hidden;
@@ -124,9 +122,81 @@
     background: color-mix(in srgb, var(--md-sys-color-primary-container) 92%, var(--md-sys-color-on-primary-container));
 }
 
-/* Tom select */
+/* jsTree */
+
+.jstree .jstree-closed::after,
+.jstree .jstree-opened::after {
+    border-left-color: var(--md-sys-color-on-surface-variant);
+}
+
+[data-md-mode="dark"] .jstree-icon-i,
+[data-md-mode="dark"] .jstree-icon-t,
+[data-md-mode="dark"] .jstree-icon-v::after,
+[data-md-mode="dark"] .jstree-icon-v2::after,
+[data-md-mode="dark"] .jstree-icon-h::before {
+    filter: invert(1);
+}
+
+.jstree .jstree-node-text {
+    color: var(--md-sys-color-on-surface);
+    border-radius: var(--md-sys-shape-corner-full);
+}
+
+.jstree .jstree-node-text:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+}
+
+.jstree .jstree-selected,
+.jstree .jstree-selected:hover {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.jstree .jstree-node-icon::before,
+.jstree .jstree-node-icon::after {
+    background: var(--md-sys-color-primary);
+}
+
+.jstree .jstree-selected .jstree-node-icon::before,
+.jstree .jstree-selected .jstree-node-icon::after {
+    background: currentColor;
+}
+
+/* Tom Select */
+
+.md-field-box > .ts-wrapper.md-outline {
+    display: flex;
+    padding: 0;
+    height: auto;
+}
+
+.ts-wrapper.md-outline.single {
+    --ts-pr-caret: 2rem;
+}
 
 .ts-wrapper.md-outline .ts-control {
+    align-items: center;
+    padding: 8px 12px;
+}
+
+.ts-wrapper.md-outline.multi.has-items .ts-control {
+    padding: 6px 8px;
+    gap: var(--md-space-1);
+}
+
+.ts-wrapper.md-outline.plugin-clear_button .clear-button {
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-body-large);
+}
+
+.ts-wrapper.md-outline.multi .clear-button {
+    margin: 0;
+    padding: 0;
+    right: var(--md-space-2);
+}
+
+.ts-wrapper.md-outline .ts-control,
+.ts-wrapper.md-outline.single.input-active .ts-control {
     border: 0;
     background: transparent;
     color: var(--md-sys-color-on-surface);
@@ -134,6 +204,7 @@
 }
 
 .ts-wrapper.md-outline .ts-control input {
+    font: inherit;
     color: var(--md-sys-color-on-surface);
 }
 
@@ -142,12 +213,23 @@
 }
 
 .ts-wrapper.multi.md-outline .ts-control > .item {
+    margin: 0;
     border: 1px solid var(--md-sys-color-outline-variant);
     background: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
 }
 
-.ts-dropdown {
+.ts-wrapper.multi.md-outline .ts-control > .item.active {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+}
+
+.ts-wrapper.md-outline.plugin-remove_button .item .remove {
+    border-color: var(--md-sys-color-outline-variant) !important;
+}
+
+.ts-wrapper .ts-dropdown {
+    z-index: 1000;
     padding: var(--md-space-1);
     border: 0;
     border-radius: var(--md-sys-shape-corner-large);
@@ -156,50 +238,71 @@
     box-shadow: var(--md-sys-elevation-level2);
 }
 
-.ts-dropdown .option,
-.ts-dropdown .create,
-.ts-dropdown .no-results {
+.ts-wrapper .ts-dropdown .option,
+.ts-wrapper .ts-dropdown .create,
+.ts-wrapper .ts-dropdown .no-results {
     padding: var(--md-space-3) var(--md-space-4);
     font: var(--md-sys-typescale-body-medium);
 }
 
-.ts-dropdown .option {
+.ts-wrapper .ts-dropdown .option {
     border-radius: var(--md-sys-shape-corner-medium);
 }
 
-.ts-dropdown .active {
+.ts-wrapper .ts-dropdown .create {
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.ts-wrapper .ts-dropdown .active,
+.ts-wrapper .ts-dropdown .active.create {
     background: color-mix(in srgb, var(--md-sys-color-surface-container) 88%, var(--md-sys-color-on-surface));
     color: var(--md-sys-color-on-surface);
 }
 
 /* Jspreadsheet */
 
-.jss_worksheet {
+.jss_container,
+.jss_contextmenu,
+.jss_toolbar {
+    --header_color: var(--md-sys-color-on-surface-variant);
+    --header_color_highlighted: var(--md-sys-color-on-primary-container);
+    --header_background: var(--md-sys-color-surface-container);
+    --header_background_highlighted: var(--md-sys-color-primary-container);
+    --content_color: var(--md-sys-color-on-surface);
+    --content_color_highlighted: var(--md-sys-color-on-surface);
+    --content_background: var(--md-sys-color-surface);
+    --content_background_highlighted: var(--md-sys-color-surface-container-high);
+    --menu_background: var(--md-sys-color-surface-container);
+    --menu_background_highlighted: var(--md-sys-color-surface-container-high);
+    --menu_color: var(--md-sys-color-on-surface);
+    --menu_color_highlighted: var(--md-sys-color-on-surface);
+    --menu_box_shadow: var(--md-sys-elevation-level2);
+    --border_color: var(--md-sys-color-outline-variant);
+    --border_color_highlighted: var(--md-sys-color-primary);
+    --cursor: color-mix(in srgb, var(--md-sys-color-primary) 15%, transparent);
+    --selection: color-mix(in srgb, var(--md-sys-color-primary) 8%, var(--md-sys-color-surface));
+}
+
+.md-sheet-box .jss_worksheet {
+    background-color: var(--md-sys-color-surface);
+    border-right-color: var(--md-sys-color-outline-variant);
+    border-bottom-color: var(--md-sys-color-outline-variant);
     font: var(--md-sys-typescale-body-medium);
 }
 
 .jss_worksheet > thead > tr > td {
-    background: var(--md-sys-color-surface-container) !important;
-    color: var(--md-sys-color-on-surface-variant);
     font: var(--md-sys-typescale-title-small);
     border-color: var(--md-sys-color-outline-variant) !important;
 }
 
 .jss_worksheet > tbody > tr > td {
     border-color: var(--md-sys-color-outline-variant) !important;
-    background-color: var(--md-sys-color-surface);
-    color: var(--md-sys-color-on-surface);
 }
 
 /* The readonly cells keep the background like the other disabled fields, only the text is dimmed */
 
 .jss_worksheet > tbody > tr > td.readonly {
     color: var(--md-sys-color-on-surface-variant);
-}
-
-.jss_worksheet .highlight,
-.jss_worksheet .highlight-selected {
-    background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent) !important;
 }
 
 .jss_worksheet .highlight-top {
@@ -276,6 +379,12 @@
 }
 
 /* Charts */
+
+.md-editor > .CodeMirror,
+.md-chart-box > div,
+.md-chart-box > div > canvas {
+    border-radius: inherit;
+}
 
 .form-control.md-chart-box {
     border: 1px solid var(--md-sys-color-outline-variant);

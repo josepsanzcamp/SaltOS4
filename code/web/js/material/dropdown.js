@@ -77,7 +77,7 @@ saltos.material.__field.dropdown = field => {
             <div class="btn-group md-dropdown ${field.class}" id="${field.id}">
                 <button type="button" ${disabled}
                     class="btn md-btn ${variant} md-dropdown-toggle" aria-expanded="false"
-                    data-bs-accesskey="${field.accesskey}" data-bs-title="${field.tooltip}">
+                    data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}">
                         <span class="md-btn-label">${field.label}</span>
                         ${saltos.material.__symbol_html('arrow_drop_down')}
                 </button>
@@ -91,7 +91,7 @@ saltos.material.__field.dropdown = field => {
             <div class="btn-group md-dropdown md-dropdown-split ${field.class}" id="${field.id}">
                 <button type="button" ${disabled}
                     class="btn md-btn ${variant}"
-                    data-bs-accesskey="${field.accesskey}" data-bs-title="${field.tooltip}">
+                    data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}">
                         <span class="md-btn-label">${field.label}</span>
                 </button>
                 <button type="button" ${disabled} aria-label="Menu"
@@ -133,7 +133,7 @@ saltos.material.__field.dropdown = field => {
         } else {
             temp = saltos.core.html(`
                 <li><button id="${val.id}" class="dropdown-item md-menu-item ${disabled} ${active} ${color}"
-                    data-bs-accesskey="${val.accesskey}" data-bs-title="${val.tooltip}">
+                    data-md-accesskey="${val.accesskey}" data-md-title="${val.tooltip}">
                         <span>${val.label}</span>
                 </button></li>`);
             if (val.icon) {

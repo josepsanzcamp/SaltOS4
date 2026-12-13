@@ -64,7 +64,7 @@ saltos.material.__field.image = field => {
     let obj = saltos.core.html(`
         <div class="form-control ${rounded} p-0 ${shadow} ${border}">
             <img id="${field.id}" src="${field.value}" alt="${field.alt}" class="${rounded} ${_class}"
-                width="${field.width}" height="${field.height}" data-bs-title="${field.tooltip}" />
+                width="${field.width}" height="${field.height}" data-md-title="${field.tooltip}" />
         </div>
     `);
     const element = obj.querySelector('img');

@@ -25,7 +25,7 @@ JS_LIB_bootstrap  := lib/bootstrap/bootstrap.bundle.min.js lib/md5/md5.min.js \
 	lib/sourcemap/sourcemapped-stacktrace.min.js lib/interactjs/interact.min.js lib/topbar/topbar.min.js
 CSS_LIB_material := lib/atkinson/atkinson.min.css lib/symbols/symbols.css
 CSS_APP_material := $(patsubst %,css/material/%.css, \
-	themes tokens compat reboot structure grid base button field navbar overlay screen table widget utilities)
+	themes tokens reboot structure grid base button field navbar overlay screen table widget utilities)
 JS_LIB_material   := $(filter-out lib/bootstrap/%,$(JS_LIB_bootstrap))
 
 export NODE_PATH := $(shell npm -g root 2>/dev/null)

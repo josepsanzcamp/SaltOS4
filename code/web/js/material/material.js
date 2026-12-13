@@ -42,7 +42,7 @@ saltos.render = saltos.material;
 /**
  * Form fields constructor
  *
- * This function and their helpers, allow the creation of the interface using the bootstrap
+ * This function and their helpers, allow the creation of the interface using the Material
  * widgets, the widget argument is the name of the widget and the field argument contains the
  * specification of the widget, the widgets that can be called are the follow:
  *
@@ -84,7 +84,7 @@ saltos.material.field = (widget, field) => {
                 .form-select:disabled,
                 .disabled .ts-control {
                     background-color: inherit!important;
-                    color: var(--bs-secondary-color);
+                    color: var(--md-sys-color-on-surface-variant);
                 }
             </style>
         `));
@@ -164,18 +164,13 @@ saltos.material.__field.div = field => {
 /**
  * Div helper
  *
- * This function returns a div object using the class and style arguments, it is used by the
- * render to construct the div, container, row and col objects.
+ * Create the div used by containers, rows and columns.
  *
- * @id    => the id used by the object
- * @class => the class used in the div object
- * @style => the style used in the div object
+ * @id    => the id of the element
+ * @class => the CSS classes of the element
+ * @style => the inline styles of the element
  *
- * Notes:
- *
- * As special feature for div containes suck as cols, rows and containers, the unused arguments of fields
- * are set as data-bs-{subfield} in the object to be accesed from the obj directly, this allow to set for
- * example the data-bs-title or other parameter in a div container to be used futher
+ * Store additional field values as element properties for get_attr(), preserving their types.
  */
 saltos.material.__div_helper = field => {
     saltos.core.check_params(field, ['class', 'id', 'style']);
@@ -189,7 +184,7 @@ saltos.material.__div_helper = field => {
         if (['type', 'size', 'row_type', 'col_size', 'col_type'].includes(i)) {
             continue;
         }
-        obj[`data-bs-${i}`] = field[i];
+        obj[`data-md-${i}`] = field[i];
     }
     return obj;
 };
@@ -478,10 +473,10 @@ saltos.material.set_valid = (color, focus, valid) => {
  * @key     => the name of the attribute
  */
 saltos.material.get_attr = (element, key) => {
-    if (!(`data-bs-${key}` in element)) {
+    if (!(`data-md-${key}` in element)) {
         return null;
     }
-    return element[`data-bs-${key}`];
+    return element[`data-md-${key}`];
 };
 
 /**
@@ -694,7 +689,7 @@ saltos.material.__field.label = field => {
     const type = saltos.material.__widget_class('label', field.type);
     const obj = saltos.core.html(`
         <label for="${field.id}" class="form-label ${type}"
-            data-bs-title="${field.tooltip}">${field.label}</label>
+            data-md-title="${field.tooltip}">${field.label}</label>
     `);
     if (saltos.core.eval_bool(field.required)) {
         obj.append(saltos.core.html('<span class="md-required">*</span>'));
@@ -901,8 +896,8 @@ saltos.material.__onenter_helper = (obj, fn) => {
  * @obj => the object that you want to enable the accesskey feature
  */
 window.addEventListener('keydown', event => {
-    document.querySelectorAll('[data-bs-accesskey]:not([data-bs-accesskey=""])').forEach(obj => {
-        const temp = obj.dataset.bsAccesskey.split('+');
+    document.querySelectorAll('[data-md-accesskey]:not([data-md-accesskey=""])').forEach(obj => {
+        const temp = obj.dataset.mdAccesskey.split('+');
         let useAlt = false;
         let useCtrl = false;
         let useShift = false;

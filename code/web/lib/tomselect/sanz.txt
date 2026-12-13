@@ -5,6 +5,9 @@ echo $version > VERSION
 rm -f tom-select.complete.min.js
 wget https://cdn.jsdelivr.net/npm/tom-select@$version/dist/js/tom-select.complete.min.js
 
+rm -f tom-select.min.css
+wget https://cdn.jsdelivr.net/npm/tom-select@$version/dist/css/tom-select.min.css
+
 rm -f tom-select.bootstrap5.min.css
 wget https://cdn.jsdelivr.net/npm/tom-select@$version/dist/css/tom-select.bootstrap5.min.css
 

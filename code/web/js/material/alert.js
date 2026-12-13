@@ -79,15 +79,6 @@ saltos.material.__field.alert = field => {
                 aria-label="Close">${saltos.material.__icon_html('close')}</button>
         `));
         obj.querySelector('[data-md-dismiss]').addEventListener('click', () => obj.remove());
-        // The follow code allow to use the full width of the contents, this is a fix that solves
-        // the problem caused by the close button.
-        obj.append(saltos.core.html(`
-            <style>
-                .alert-dismissible {
-                    padding-right: var(--bs-alert-padding-x);
-                }
-            </style>
-        `));
     }
     obj = saltos.material.__label_combine(field, obj);
     return obj;

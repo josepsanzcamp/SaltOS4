@@ -82,9 +82,9 @@ saltos.material.__field.checkbox = field => {
         <div class="form-check ${field.class}">
             <input class="form-check-input ${border} ${color}" type="checkbox" id="${field.id}"
                 value="${value}" ${disabled} ${readonly} ${required} ${checked}
-                data-bs-accesskey="${field.accesskey}" data-bs-title="${field.tooltip}" />
+                data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}" />
             <label class="form-check-label" for="${field.id}"
-                data-bs-title="${field.tooltip}">${field.label}</label>
+                data-md-title="${field.tooltip}">${field.label}</label>
         </div>
     `);
     const element = obj.querySelector('input');

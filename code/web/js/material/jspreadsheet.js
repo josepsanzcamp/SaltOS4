@@ -284,7 +284,6 @@ saltos.material.__field.jspreadsheet = field => {
     saltos.core.require([
         'lib/jspreadsheet/jspreadsheet.min.css',
         'lib/jspreadsheet/jspreadsheet.themes.min.css',
-        'lib/jspreadsheet/jspreadsheet.dark.min.css',
         'lib/jspreadsheet/jspreadsheet.min.js',
         'lib/jsuites/jsuites.min.css',
         'lib/jsuites/jsuites.min.js',

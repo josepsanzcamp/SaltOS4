@@ -204,7 +204,7 @@ saltos.material.__iframe_srcdoc_helper = html => {
     return `<!doctype html><html><head><meta charset="utf-8">
     <style>body { margin: 0; padding: 9px 12px; }</style>
     <link href="${font}" rel="stylesheet" integrity="">
-    <style>:root { font-family: var(--bs-font-sans-serif); }</style>
+    <style>:root { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; }</style>
     <meta http-equiv="Content-Security-Policy" content="default-src 'self';
         style-src 'self' 'unsafe-inline' ${window.location.origin};
         font-src 'self' ${window.location.origin};

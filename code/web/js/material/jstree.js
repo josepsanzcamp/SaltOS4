@@ -63,7 +63,6 @@ saltos.material.__field.jstree = field => {
     saltos.core.require([
         'lib/jstree/jstree.min.css',
         'lib/jstree/jstree.min.js',
-        'lib/jstree/jstree.dark.min.css',
     ], () => {
         placeholder.remove();
         const instance = new jsTree({}, element);
@@ -85,22 +84,6 @@ saltos.material.__field.jstree = field => {
             }
             throw new Error('Unknown jstree onclick typeof ' + typeof field.onclick);
         });
-        /* .jstree-node-text:hover { background:var(--bs-primary-bg-subtle); } */
-        element.append(saltos.core.html(`
-            <style>
-                .jstree-node-text { color:var(--md-sys-color-on-surface); border-radius:16px; }
-                .jstree-node-text:hover {
-                    background:color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
-                }
-                .jstree-selected,
-                .jstree-selected:hover {
-                    background:var(--md-sys-color-primary-container);
-                    color:var(--md-sys-color-on-primary-container);
-                }
-                .jstree-node-icon:before,
-                .jstree-node-icon:after { background:var(--md-sys-color-primary); }
-            </style>
-        `));
         // Apply the last value received while the instance was not ready
         if ('pending_value' in element.saltos) {
             const data = element.saltos.pending_value;

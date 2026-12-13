@@ -87,7 +87,7 @@ saltos.material.__field.file = field => {
             <div class="md-field-box ${shadow}">
                 <input type="file" class="form-control md-file ${border1} ${field.class}" id="${field.id}"
                     ${disabled} ${required} ${autofocus} ${multiple}
-                    data-bs-accesskey="${field.accesskey}" data-bs-title="${field.tooltip}" />
+                    data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}" />
             </div>
             <div class="form-control md-table-box p-0 ${shadow} table-responsive mt-3 d-none">
                 <table class="table table-hover md-table mb-0">

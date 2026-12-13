@@ -277,7 +277,7 @@ document.addEventListener('scroll', event => {
 /**
  * Tooltip helper
  *
- * This function shows the data-bs-title attribute of the element as a tooltip after a small
+ * This function shows the data-md-title attribute of the element as a tooltip after a small
  * delay when the mouse is over the element, the tooltip is hidden when the mouse leaves the
  * element, or when the element is clicked or focused.
  *
@@ -296,7 +296,7 @@ saltos.material.__tooltip_helper = obj => {
         }
         clearTimeout(timer);
         timer = setTimeout(() => {
-            const title = obj.getAttribute('data-bs-title');
+            const title = obj.getAttribute('data-md-title');
             if (!title || !obj.isConnected) {
                 return;
             }

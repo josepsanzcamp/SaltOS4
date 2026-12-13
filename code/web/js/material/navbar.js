@@ -272,7 +272,7 @@ saltos.material.__nav_item = item => {
         }
     }
     obj.prepend(badge);
-    obj.setAttribute('data-bs-title', obj.querySelector('.md-nav-label').textContent.trim());
+    obj.setAttribute('data-md-title', obj.querySelector('.md-nav-label').textContent.trim());
     saltos.material.__tooltip_helper(obj);
     if (!disabled) {
         saltos.material.__onclick_helper(obj, item.onclick);

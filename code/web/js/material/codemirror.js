@@ -109,6 +109,9 @@ saltos.material.__field.codemirror = field => {
         });
         element.saltos.codemirror = cm;
         element.parentElement.classList.add('form-control', 'p-0', 'md-editor', ...border);
+        if (field.rounded) {
+            element.parentElement.classList.add(field.rounded);
+        }
         element.nextElementSibling.style.height = 'auto';
         cm.on('change', cm.save);
         if (field.height !== '') {
@@ -166,38 +169,6 @@ saltos.material.__field.codemirror = field => {
     if (saltos.core.eval_bool(field.disabled)) {
         element.saltos.set_disabled(true);
     }
-    // Fix for a rounded corners
-    let rounded = 'var(--bs-border-radius)';
-    if (saltos.core.is_number(field.rounded.replace('rounded-', ''))) {
-        const index = parseInt(field.rounded.replace('rounded-', ''), 10);
-        switch (index) {
-            case 0:
-                rounded = '0';
-                break;
-            case 1:
-                rounded = 'var(--bs-border-radius-sm)';
-                break;
-            case 2:
-                rounded = 'var(--bs-border-radius)';
-                break;
-            case 3:
-                rounded = 'var(--bs-border-radius-lg)';
-                break;
-            case 4:
-                rounded = 'var(--bs-border-radius-xl)';
-                break;
-            case 5:
-                rounded = 'var(--bs-border-radius-xxl)';
-                break;
-        }
-    }
-    obj.append(saltos.core.html(`
-        <style>
-            .CodeMirror {
-                border-radius: ${rounded};
-            }
-        </style>
-    `));
     // Fix for dark mode
     const observer = new MutationObserver(() => {
         element.saltos.codemirror.setOption('theme', detect_theme());

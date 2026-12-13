@@ -111,8 +111,8 @@ saltos.material.__button_helper = field => {
         <div class="md-btn-wrap ${width} ${height}">
             <button type="button" id="${field.id}" ${disabled} ${autofocus} ${autoclose}
                 class="btn md-btn ${variant} ${rounded} ${field.class}" ${opacity}
-                data-bs-accesskey="${field.accesskey}"
-                data-bs-title="${field.tooltip}"><span class="md-btn-label">${field.label}</span></button>
+                data-md-accesskey="${field.accesskey}"
+                data-md-title="${field.tooltip}"><span class="md-btn-label">${field.label}</span></button>
         </div>
     `);
     const button = obj.querySelector('button');

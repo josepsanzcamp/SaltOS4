@@ -116,7 +116,7 @@
 .form-select.md-outline.is-valid,
 .form-select.md-outline.is-invalid {
     padding-right: 40px;
-    background-image: var(--bs-form-select-bg-img);
+    background-image: var(--md-select-arrow);
 }
 
 /* Labels: over the border for the inputs, selects and textareas, above for the other widgets */
@@ -268,7 +268,7 @@ div:has(> .form-label + .md-field-box .is-invalid) > .form-label {
     margin: 0;
 }
 
-/* Other containers that still use the shadows of Bootstrap */
+/* Containers with no elevation */
 
 .md-flat {
     box-shadow: none;

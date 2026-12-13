@@ -130,9 +130,9 @@ saltos.material.__textarea_helper = field => {
     }
     const obj = saltos.core.html(`
         <textarea class="form-control ${rounded} ${border} ${field.class}"
-            placeholder="${field.placeholder}" data-bs-accesskey="${field.accesskey}"
+            placeholder="${field.placeholder}" data-md-accesskey="${field.accesskey}"
             ${disabled} ${readonly} ${required} ${autofocus} ${autosave}
-            id="${field.id}" data-bs-title="${field.tooltip}">${field.value}</textarea>
+            id="${field.id}" data-md-title="${field.tooltip}">${field.value}</textarea>
     `);
     obj.saltos = saltos.material.__saltos_helper(obj, field);
     // Program the get_data feature

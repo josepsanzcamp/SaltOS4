@@ -207,9 +207,9 @@ saltos.material.__field.list = field => {
                     const button = event.target.id.replace('checkbox', 'button');
                     if (event.target.checked) {
                         document.getElementById(button).style.background =
-                            'var(--bs-list-group-action-active-bg)';
+                            'var(--md-sys-color-primary-container)';
                         document.getElementById(button).style.color =
-                            'var(--bs-list-group-action-active-color)';
+                            'var(--md-sys-color-on-primary-container)';
                     } else {
                         document.getElementById(button).style.background = '';
                         document.getElementById(button).style.color = '';

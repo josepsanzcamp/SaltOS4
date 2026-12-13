@@ -84,9 +84,8 @@ saltos.material.__field.tags = field => {
     });
     // Continue
     saltos.core.require([
-        'lib/tomselect/tom-select.bootstrap5.min.css',
+        'lib/tomselect/tom-select.min.css',
         'lib/tomselect/tom-select.complete.min.js',
-        'lib/tomselect/tom-select.dark.min.css',
     ], () => {
         placeholder.remove();
         const tags = new TomSelect(element, {
@@ -228,9 +227,8 @@ saltos.material.__field.onetag = field => {
     }
     // Continue
     saltos.core.require([
-        'lib/tomselect/tom-select.bootstrap5.min.css',
+        'lib/tomselect/tom-select.min.css',
         'lib/tomselect/tom-select.complete.min.js',
-        'lib/tomselect/tom-select.dark.min.css',
     ], () => {
         placeholder.remove();
         const tags = new TomSelect(element, {
