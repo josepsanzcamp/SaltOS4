@@ -558,8 +558,12 @@ function file_put_contents_with_pid($file, $data)
  * without copying or decoding anything
  *
  * The file is written using the file_put_contents_with_pid to do an atomic
- * operation, and the opcache entry is invalidated when the API is available
- * to prevent other processes from using the old contents
+ * operation, the opcache entry is not invalidated because the invalidation only
+ * reaches the opcache of the current process (not the php-fpm workers when the
+ * file is written by the cli) and depends on opcache.restrict_api, instead of
+ * this, the name of the file must change when its contents change, as the
+ * get_cache_file function does when it receives the contents of the source
+ * file
  *
  * @file => the file that you want to write
  * @data => the data that you want to write to the file
@@ -573,10 +577,4 @@ function file_put_contents_php($file, $data)
 {
     file_put_contents_with_pid($file, "<?php\n\nreturn " . var_export($data, true) . ";\n");
     chmod_protected($file, 0666);
-    // OPcache checks the entry script path, not the file being invalidated.
-    $prefix = (string)ini_get('opcache.restrict_api');
-    $script = get_server('SCRIPT_FILENAME') ?? '';
-    if (function_exists('opcache_invalidate') && str_starts_with($script, $prefix)) {
-        opcache_invalidate($file, true);
-    }
 }

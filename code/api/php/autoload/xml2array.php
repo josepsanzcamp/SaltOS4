@@ -146,7 +146,9 @@ function xmlfiles2array($files, $usecache = true)
  *
  * The cache is stored as a php file that returns the array, this allow to
  * opcache to keep the array in the shared memory as an immutable array, and
- * the include returns it without copying or decoding anything
+ * the include returns it without copying or decoding anything, the name of
+ * the cache is computed from the contents of the file, so each version of the
+ * file uses its own cache and opcache never returns the array of an old one
  *
  * @file     => the file that you want to convert from xml to array
  * @usecache => if do you want to enable the cache feature
@@ -156,9 +158,10 @@ function xmlfile2array($file, $usecache = true)
     if (!file_exists($file)) {
         show_php_error(['xmlerror' => "File not found: $file"]);
     }
+    $xml = file_get_contents($file);
     if ($usecache) {
-        $cache = get_cache_file($file, '.php');
-        if (cache_exists($cache, $file)) {
+        $cache = get_cache_file($xml, '.php');
+        if (file_exists($cache)) {
             $array = include $cache;
             if (isset($array['root'])) {
                 return $array['root'];
@@ -169,14 +172,13 @@ function xmlfile2array($file, $usecache = true)
         show_php_error(['xmlerror' => 'Could not acquire the semaphore']);
     }
     // Check again, another process could build the cache while this was waiting
-    if ($usecache && cache_exists($cache, $file)) {
+    if ($usecache && file_exists($cache)) {
         $array = include $cache;
         if (isset($array['root'])) {
             semaphore_release($file);
             return $array['root'];
         }
     }
-    $xml = file_get_contents($file);
     $array = xml2array($xml, $file);
     if ($usecache) {
         file_put_contents_php($cache, $array);

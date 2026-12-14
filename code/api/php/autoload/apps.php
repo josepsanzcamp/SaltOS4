@@ -574,11 +574,12 @@ function detect_app_folder($app)
  */
 function make_app_file_helper($yamlfile)
 {
-    $cache = get_cache_file($yamlfile, '.php');
-    if (cache_exists($cache, $yamlfile)) {
+    $yaml = file_get_contents($yamlfile);
+    $cache = get_cache_file($yaml, '.php');
+    if (file_exists($cache)) {
         $data = include $cache;
     } else {
-        $data = yaml_parse_file($yamlfile);
+        $data = yaml_parse($yaml);
         file_put_contents_php($cache, $data);
     }
     $items = ['require', 'template'];

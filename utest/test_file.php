@@ -90,6 +90,26 @@ final class test_file extends TestCase
         unlink($file2);
         unlink($file3);
 
+        // The php cache is named by the contents of the source file, so a new version of the
+        // file uses a new cache even with the same timestamp, and equal contents share it
+        $file = get_temp_file('xml');
+        file_put_contents($file, '<root><a>1</a></root>');
+        $mtime = filemtime($file);
+        $this->assertSame(['a' => '1'], xmlfile2array($file));
+        $this->assertFileExists(get_cache_file(file_get_contents($file), '.php'));
+        file_put_contents($file, '<root><a>2</a></root>');
+        touch($file, $mtime);
+        clearstatcache();
+        $this->assertSame(['a' => '2'], xmlfile2array($file));
+        $other = get_temp_file('xml');
+        file_put_contents($other, '<root><a>2</a></root>');
+        $cache1 = get_cache_file(file_get_contents($file), '.php');
+        $cache2 = get_cache_file(file_get_contents($other), '.php');
+        $this->assertSame($cache1, $cache2);
+        $this->assertSame(['a' => '2'], xmlfile2array($other));
+        unlink($file);
+        unlink($other);
+
         $json0 = url_get_contents('127.0.0.1:8080/api/?/auth/check');
         $json = url_get_contents('http://127.0.0.1:8080/api/?/auth/check');
         $this->assertSame($json0, $json);
