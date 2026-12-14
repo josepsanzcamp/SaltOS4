@@ -934,6 +934,82 @@ describe('saltos.core.require', () => {
         expect(fetch).toHaveBeenCalledWith('/test.css?' + hash, expect.any(Object));
         expect(document.head.innerHTML).toContain('<style');
     });
+
+    /**
+     * Test outdated resource handling
+     *
+     * Verifies that a different hash reloads the page when the about of the API changed,
+     * instead of loading the resource
+     */
+    test('reloads the page when the hash and the about are different', async () => {
+        // jsdom does not implement the reload and reports it as an error
+        jest.spyOn(console, 'error').mockImplementation(() => {});
+        saltos.core.about = 'SaltOS v4.2 r1';
+        const mockCallback = jest.fn();
+        global.fetch.mockImplementation(url => Promise.resolve(url.startsWith('api/') ? {
+            ok: true,
+            headers: new Map([['x-about', 'SaltOS v4.2 r2']]),
+        } : {
+            ok: true,
+            text: jest.fn().mockResolvedValue('body { background: blue; }'),
+        }));
+        document.head.innerHTML = '';
+
+        const file = '/outdated.css?' + md5('old contents');
+        saltos.core.require([file], mockCallback);
+        for (let i = 0; i < 20; i++) {
+            await Promise.resolve();
+        }
+
+        expect(fetch).toHaveBeenCalledWith('api/?/auth/check', expect.any(Object));
+        expect(saltos.core.__require[file]).toBe('loading');
+        expect(mockCallback).not.toHaveBeenCalled();
+        expect(document.head.innerHTML).not.toContain('<style');
+        delete saltos.core.about;
+    });
+});
+
+/**
+ * Test suite for the about check
+ *
+ * Contains tests for the detection of the updates of the server using the X-About header
+ */
+describe('saltos.core.check_about', () => {
+    const response = about => ({headers: new Map(about ? [['x-about', about]] : [])});
+
+    beforeEach(() => {
+        // jsdom does not implement the reload and reports it as an error
+        jest.spyOn(console, 'error').mockImplementation(() => {});
+        delete saltos.core.about;
+    });
+
+    afterEach(() => {
+        delete saltos.core.about;
+        jest.restoreAllMocks();
+    });
+
+    /**
+     * Test the first and the same about
+     *
+     * Verifies that the first about is stored and that the same about does not reload
+     */
+    test('stores the first about and does not reload with the same one', () => {
+        expect(saltos.core.check_about(response('SaltOS v4.2 r1'))).toBe(false);
+        expect(saltos.core.about).toBe('SaltOS v4.2 r1');
+        expect(saltos.core.check_about(response('SaltOS v4.2 r1'))).toBe(false);
+        expect(saltos.core.check_about(response(''))).toBe(false);
+    });
+
+    /**
+     * Test a different about
+     *
+     * Verifies that a different about reloads the page and keeps the first one
+     */
+    test('reloads the page with a different about', () => {
+        saltos.core.check_about(response('SaltOS v4.2 r1'));
+        expect(saltos.core.check_about(response('SaltOS v4.2 r2'))).toBe(true);
+        expect(saltos.core.about).toBe('SaltOS v4.2 r1');
+    });
 });
 
 /**

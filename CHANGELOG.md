@@ -55,6 +55,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The PHP caches of the XML and YAML files are named by their contents, so opcache can no longer return an old version when it cannot be invalidated (cli, other PHP-FPM pools, `opcache.restrict_api`, `validate_timestamps=0`).
 - The disabled items of the lists of the Material render are shown with the disabled opacity and can not be clicked or focused.
 - The password field of the Material render uses the same corners in the input and in the button, and the focus and the invalid state paint both parts as one field.
+- A page loaded before an update of the server reloads itself when it loads a library on demand whose contents changed, instead of failing with a hash error. The reload is decided by the X-About header of the API, like the other updates, so a library that does not match the server still fails without reloading.
 
 ## [4.2] - 2026-11-13
 

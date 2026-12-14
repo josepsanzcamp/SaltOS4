@@ -399,15 +399,8 @@ saltos.core.ajax = args => {
             return;
         }
         // Check for the about in the response header
-        const about = response.headers.get('x-about');
-        if (about) {
-            if (!('about' in saltos.core)) {
-                saltos.core.about = about;
-            }
-            if (saltos.core.about !== about) {
-                window.location.reload();
-                return;
-            }
+        if (saltos.core.check_about(response)) {
+            return;
         }
         // Process response
         let data;
@@ -557,6 +550,31 @@ saltos.core.wait_for = async (fn, timeout) => {
 };
 
 /**
+ * Check about
+ *
+ * This function compares the X-About header of a response of the API with the first one
+ * received by the page, a different value means that the server was updated after loading the
+ * page, and the page is reloaded to get the new version, the reloaded page takes the new value
+ * as its first one, so the reload is never repeated, returns true when the page is reloaded
+ *
+ * @response => the response of the API
+ */
+saltos.core.check_about = response => {
+    const about = response.headers.get('x-about');
+    if (!about) {
+        return false;
+    }
+    if (!('about' in saltos.core)) {
+        saltos.core.about = about;
+    }
+    if (saltos.core.about !== about) {
+        window.location.reload();
+        return true;
+    }
+    return false;
+};
+
+/**
  * Require helper array
  *
  * This array allow to the require feature to control the loaded libraries
@@ -605,6 +623,19 @@ saltos.core.require = (files, callback) => {
                 if (pos !== -1) {
                     const hash = file.substr(pos + 1);
                     if (md5(data) !== hash) {
+                        // A different hash can be an outdated client, the about of the API
+                        // says if the server was updated, then the page is reloaded and the
+                        // load remains pending until the reload, otherwise the file of the
+                        // server does not match the hash and the error is thrown
+                        const check = await fetch('api/?/auth/check', {
+                            headers: {'X-Proxy-Order': 'network'},
+                            credentials: 'omit',
+                            referrerPolicy: 'no-referrer',
+                            mode: 'same-origin',
+                        });
+                        if (saltos.core.check_about(check)) {
+                            return new Promise(() => {});
+                        }
                         throw new Error(`Hash error loading ${file}`);
                     }
                 }

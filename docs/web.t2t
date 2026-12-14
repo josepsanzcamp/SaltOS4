@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r2891
+SaltOS 4.2 r2893
 December 2026
 
 
@@ -3962,6 +3962,20 @@ validated because an undefined timeout would cause an infinite wait.
 
 The timeout uses Date.now() instead of an iteration counter because the browsers
 clamp the delay of setTimeout (4 ms in nested calls and 1 s or more in background tabs)
+
+
++++Check about+++
+
+```
+saltos.core.check_about = response
+```
+
+This function compares the X-About header of a response of the API with the first one
+received by the page, a different value means that the server was updated after loading the
+page, and the page is reloaded to get the new version, the reloaded page takes the new value
+as its first one, so the reload is never repeated, returns true when the page is reloaded
+
+- @response => the response of the API
 
 
 +++Require helper array+++
