@@ -1197,7 +1197,7 @@ Note: All visual attributes are optional; if not defined, they are not applied.
 - **Visual (optional):**
   - `group`: group code it belongs to.
   - `position`: order within the group (higher appears first).
-  - `color`: name of the colors vocabulary (see Colors), the same as the group's, with an optional opacity suffix (for example `primary-75`).
+  - `color`: name of the colors vocabulary (see Colors), the same as the group's.
   - `icon`: name of the icon of the app in the icons vocabulary (see Icons), shown in the menu of the navbar.
 
 - **Data:**
@@ -1779,7 +1779,7 @@ The `color` attribute of the widgets, the `color` of the manifests and the color
 | `info` | Informative contents |
 | `none` | Without color, as the widgets without border |
 
-The void color means the default color of the widget, and the color can contain an opacity suffix between 0 and 100, for example `primary-75`, used by the buttons of the apps in the menu and in the dashboard.
+The void color means the default color of the widget.
 
 +++Icons+++
 
@@ -1929,7 +1929,7 @@ The complete list of widgets and their arguments is in the web documentation (we
 +++Common attributes+++
 
 || Attribute | Values |
-| `color` | A name of the colors vocabulary (see Colors), with an optional opacity suffix such as `danger-75` |
+| `color` | A name of the colors vocabulary (see Colors) |
 | `shadow` | (void) for the default shadow, `none` |
 | `rounded` | (void) for the default corners of each widget, `pill`, `top` |
 | `menu_align` | (void) or `start` for the default side, `end` to open the dropdown menus of the navbar from the end |

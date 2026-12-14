@@ -69,7 +69,7 @@ saltos.bootstrap.__field.dropdown = field => {
     }
     let color = 'primary';
     if (field.color !== '') {
-        color = field.color;
+        color = saltos.bootstrap.__check_color(field.color);
     }
     // Create the main object
     let shadow = 'shadow-sm';

@@ -14,6 +14,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The color mode and the theme of each user return to their defaults once. Choose them again in the profile.
 - The events of the layouts no longer contain JavaScript. An instance with its own `brand/onclick` in its `config.xml` must use the name of an action instead, as `about`.
 - The existing Mroonga fulltext indexes keep the old tokenizer. Delete the `xml/dbschema.xml/%_index/indexes` keys of `tbl_config` and run the setup to rebuild them.
+- The colors no longer accept an opacity suffix, as `primary-75`, and the render throws an error. Remove the suffix from the `color` of the manifests of your own apps.
 
 ### Added
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
@@ -35,6 +36,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.
+- The opacity suffix of the colors (`primary-75`), only used by the colors of the apps in the manifests, and its support in the buttons and in the navbar.
 
 ### Fixed
 - Reply, reply all and forward check the permissions of the original email.

@@ -460,7 +460,7 @@ saltos.bootstrap.set_valid = (color, focus, valid) => {
     color.classList.remove('is-valid');
     color.classList.remove('is-invalid');
     color.classList.remove('border');
-    color.classList.forEach(item => {
+    [...color.classList].forEach(item => {
         if (item.substr(0, 7) === 'border-') {
             color.classList.remove(item);
         }

@@ -67,7 +67,7 @@ saltos.material.__field.dropdown = field => {
     }
     let color = 'primary';
     if (field.color !== '') {
-        color = field.color;
+        color = saltos.material.__check_color(field.color);
     }
     // Create the main object
     const variant = saltos.material.__button_variant(color);

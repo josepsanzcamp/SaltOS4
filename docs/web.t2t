@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r2864
+SaltOS 4.2 r2888
 December 2026
 
 
@@ -1017,9 +1017,8 @@ and the render translates them to its own colors
 saltos.bootstrap.__check_color = color
 ```
 
-This function throws an error if the color is not a name of the colors vocabulary, the void
-color is allowed and means the default color of the widget, and the color can contain an
-opacity suffix between 0 and 100, for example primary-75
+Throws an error if the color is not in the colors vocabulary.
+Empty string is allowed and means the default color of the widget.
 
 - @color => the color to check
 
@@ -1139,6 +1138,18 @@ extra features: program that only show the tooltip when hover and hide when will
 the focus or get the click event
 
 - @obj => the object that you want to enable the tooltip feature
+
+
++++Private dropdown helper+++
+
+```
+saltos.bootstrap.__dropdown_helper = obj
+```
+
+The dropdown instances are created by bootstrap when the user clicks the toggle and are
+stored in a global map, this function disposes the instance when the toggle is destroyed
+
+- @obj => the toggle button of the dropdown
 
 
 +++Tooltip hide+++
@@ -2461,6 +2472,19 @@ the navbar is not found.
 - @title => the text of the title, already translated
 
 
++++Navbar extra+++
+
+```
+saltos.bootstrap.navbar_extra = obj
+```
+
+This function sets the extra contents of the screen in the navbar, placed as the first item
+of the right menu, the new contents replace the previous ones and the screen clear removes
+them, returns false if the navbar is not found.
+
+- @obj => the element used as extra contents, null to remove the current contents
+
+
 ++Bootstrap helper module++
 
 ```
@@ -2792,7 +2816,8 @@ than one column, otherwise the driver must use the screens with one column.
 saltos.bootstrap.screen_clear = ()
 ```
 
-This function removes the current screen, returns false if the screen does not exist.
+This function removes the current screen and the extra contents of the navbar, returns false
+if the screen does not exist.
 
 
 +++Screen update+++
@@ -3965,6 +3990,40 @@ Notes:
 This function is intended to load styles (css files) or javacript code (js files), in each
 case, they uses a different technique, for css the load is asynchronous and for javascript
 the load will be synchronous.
+
+
++++On destroy feature+++
+
+```
+saltos.core.on_destroy = (element, fn)
+```
+
+This function adds a cleanup function to the destroy array of the element, used by the widgets
+that create instances of libraries, observers or global listeners that must be released when
+the element is removed from the DOM, the cleanups are executed by the destroy feature.
+
+- @element => the element of the widget
+- @fn      => the cleanup function
+
+
+Notes:
+
+If the element was already destroyed, the cleanup is executed now, this happens when the
+instance is created after the removal of the element, for example, when the require of the
+library ends after the change of screen.
+
+
++++Destroy feature+++
+
+```
+saltos.core.destroy = obj
+```
+
+This function executes the cleanups registered by the on destroy feature in the element and
+in all their descendants, in the order of registration, and marks them as destroyed, must be
+called before removing or replacing contents of the DOM.
+
+- @obj => the element that contains the widgets to destroy
 
 
 +++Eval Bool+++
@@ -6396,7 +6455,7 @@ must define the saltos.render object with the same interface.
 saltos.material.field = (widget, field)
 ```
 
-This function and their helpers, allow the creation of the interface using the bootstrap
+This function and their helpers, allow the creation of the interface using the Material
 widgets, the widget argument is the name of the widget and the field argument contains the
 specification of the widget, the widgets that can be called are the follow:
 
@@ -6477,19 +6536,14 @@ The class and style arguments are not allowed, an error is thrown if they are fo
 saltos.material.__div_helper = field
 ```
 
-This function returns a div object using the class and style arguments, it is used by the
-render to construct the div, container, row and col objects.
+Create the div used by containers, rows and columns.
 
-- @id    => the id used by the object
-- @class => the class used in the div object
-- @style => the style used in the div object
+- @id    => the id of the element
+- @class => the CSS classes of the element
+- @style => the inline styles of the element
 
 
-Notes:
-
-As special feature for div containes suck as cols, rows and containers, the unused arguments of fields
-are set as data-bs-{subfield} in the object to be accesed from the obj directly, this allow to set for
-example the data-bs-title or other parameter in a div container to be used futher
+Store additional field values as element properties for get_attr(), preserving their types.
 
 
 +++Container constructor helper+++
@@ -6738,9 +6792,8 @@ and the render translates them to its own colors
 saltos.material.__check_color = color
 ```
 
-This function throws an error if the color is not a name of the colors vocabulary, the void
-color is allowed and means the default color of the widget, and the color can contain an
-opacity suffix between 0 and 100, for example primary-75
+Throws an error if the color is not in the colors vocabulary.
+Empty string is allowed and means the default color of the widget.
 
 - @color => the color to check
 
@@ -7127,7 +7180,7 @@ because the floating elements do not follow their anchors.
 saltos.material.__tooltip_helper = obj
 ```
 
-This function shows the data-bs-title attribute of the element as a tooltip after a small
+This function shows the data-md-title attribute of the element as a tooltip after a small
 delay when the mouse is over the element, the tooltip is hidden when the mouse leaves the
 element, or when the element is clicked or focused.
 
@@ -7313,6 +7366,19 @@ This function sets the title of the screen in the top bar, returns false if the 
 not found.
 
 - @title => the text of the title, already translated
+
+
++++Navbar extra+++
+
+```
+saltos.material.navbar_extra = obj
+```
+
+This function sets the extra contents of the screen in the top bar, placed between the title
+and the actions, the new contents replace the previous ones and the screen clear removes them,
+returns false if the navbar is not found.
+
+- @obj => the element used as extra contents, null to remove the current contents
 
 
 ++Material helper module++
@@ -7642,7 +7708,8 @@ than one column, otherwise the driver must use the screens with one column.
 saltos.material.screen_clear = ()
 ```
 
-This function removes the current screen, returns false if the screen does not exist.
+This function removes the current screen and the extra contents of the navbar, returns false
+if the screen does not exist.
 
 
 +++Screen update+++
@@ -8149,9 +8216,7 @@ This function returns an object intended to monitorize the color mode of the sys
 saltos.material.set_data_mode = e
 ```
 
-This function sets the data-md-mode attribute to enable or disable the dark mode, the
-data-bs-theme attribute is also set because the dark stylesheets of some third party libraries
-(tom-select, jstree and jspreadsheet) use it, the render only uses data-md-mode
+Set the color mode for the render and its widgets.
 
 
 +++Check color mode+++

@@ -265,11 +265,8 @@ saltos.material.__nav_item = item => {
     const badge = saltos.core.html(`<span class="md-nav-initials" aria-hidden="true">${content}</span>`);
     // The color of the app uses the same variants than the buttons of the dashboard
     if (item.color !== '') {
-        const [color, opacity] = saltos.material.__check_color(item.color).split('-');
+        const color = saltos.material.__check_color(item.color);
         badge.classList.add(saltos.material.__button_variant(color).replace('md-btn-', 'md-nav-'));
-        if (opacity) {
-            badge.style.opacity = opacity / 100;
-        }
     }
     obj.prepend(badge);
     obj.setAttribute('data-md-title', obj.querySelector('.md-nav-label').textContent.trim());

@@ -312,7 +312,7 @@ saltos.material.__field.multiselect = field => {
                 xyz.classList.remove('is-valid');
                 xyz.classList.remove('is-invalid');
                 xyz.classList.remove('border');
-                xyz.classList.forEach(item => {
+                [...xyz.classList].forEach(item => {
                     if (item.substr(0, 7) === 'border-') {
                         xyz.classList.remove(item);
                     }
@@ -324,15 +324,13 @@ saltos.material.__field.multiselect = field => {
                 }
                 const temp = element.parentElement.parentElement;
                 temp.querySelectorAll('button').forEach(item => {
-                    item.classList.forEach(item2 => {
+                    [...item.classList].forEach(item2 => {
                         if (item2.substr(0, 4) === 'btn-') {
                             item.classList.remove(item2);
                         }
                     });
                     if (value === '') {
                         item.classList.add('btn-danger');
-                    } else {
-                        item.classList.add('btn-success');
                     }
                 });
             },

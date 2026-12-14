@@ -81,15 +81,11 @@ saltos.material.__button_helper = field => {
         autoclose = 'autoclose';
     }
     let color = 'primary';
-    let opacity = '';
-    if (field.color !== '') {
-        if (field.color.includes('-')) {
-            const temp = field.color.split('-');
-            color = temp[0];
-            opacity = `style="opacity: ${temp[1] / 100}"`;
-        } else {
-            color = field.color;
-        }
+    // The link color is only used internally by the link widget
+    if (field.color === 'link') {
+        color = field.color;
+    } else if (field.color !== '') {
+        color = saltos.material.__check_color(field.color);
     }
     let width = '';
     let height = '';
@@ -110,7 +106,7 @@ saltos.material.__button_helper = field => {
     const obj = saltos.core.html(`
         <div class="md-btn-wrap ${width} ${height}">
             <button type="button" id="${field.id}" ${disabled} ${autofocus} ${autoclose}
-                class="btn md-btn ${variant} ${rounded} ${field.class}" ${opacity}
+                class="btn md-btn ${variant} ${rounded} ${field.class}"
                 data-md-accesskey="${field.accesskey}"
                 data-md-title="${field.tooltip}"><span class="md-btn-label">${field.label}</span></button>
         </div>
@@ -162,8 +158,6 @@ saltos.material.__button_variant = color => {
         danger: 'md-btn-error',
         warning: 'md-btn-warning',
         info: 'md-btn-info',
-        light: 'md-btn-soft',
-        dark: 'md-btn-filled',
         none: 'md-btn-text',
         link: 'md-btn-text',
     };

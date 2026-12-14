@@ -246,7 +246,6 @@ body.md-drawer-open .md-drawer {
     background: transparent !important;
     color: var(--md-sys-color-on-surface-variant) !important;
     box-shadow: none !important;
-    opacity: 1 !important;
 }
 
 .md-nav-item.active .md-nav-initials:has(.md-icon) {
@@ -258,11 +257,6 @@ body.md-drawer-open .md-drawer {
 }
 
 /* The items without icon show their initials with the color of the app */
-
-.md-nav-initials.md-nav-filled {
-    background: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
-}
 
 .md-nav-initials.md-nav-tonal {
     background: var(--md-sys-color-secondary-container);

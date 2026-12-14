@@ -83,14 +83,11 @@ saltos.bootstrap.__button_helper = field => {
         autoclose = 'autoclose';
     }
     let color = 'primary';
-    if (field.color !== '') {
-        if (field.color.includes('-')) {
-            const temp = field.color.split('-');
-            color = temp[0];
-            opacity = temp[1];
-        } else {
-            color = field.color;
-        }
+    // The link color is only used internally by the link widget
+    if (field.color === 'link') {
+        color = field.color;
+    } else if (field.color !== '') {
+        color = saltos.bootstrap.__check_color(field.color);
     }
     let width = '';
     let height = '';

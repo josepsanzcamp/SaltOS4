@@ -132,15 +132,13 @@ saltos.material.__field.password = field => {
         color: input,
         focus: input,
         extra: value => {
-            button.classList.forEach(item => {
+            [...button.classList].forEach(item => {
                 if (item.substr(0, 4) === 'btn-') {
                     button.classList.remove(item);
                 }
             });
             if (value === '') {
                 button.classList.add('btn-danger');
-            } else {
-                button.classList.add('btn-success');
             }
         },
     });
