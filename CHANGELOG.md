@@ -53,6 +53,8 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The states of the emails (New, Read...) are translated in all the pages of the list and in the dashboard widget.
 - The PDF viewer loads its loading icon, the CSS of pdfjs pointed to a missing path.
 - The PHP caches of the XML and YAML files are named by their contents, so opcache can no longer return an old version when it cannot be invalidated (cli, other PHP-FPM pools, `opcache.restrict_api`, `validate_timestamps=0`).
+- The disabled items of the lists of the Material render are shown with the disabled opacity and can not be clicked or focused.
+- The password field of the Material render uses the same corners in the input and in the button, and the focus and the invalid state paint both parts as one field.
 
 ## [4.2] - 2026-11-13
 

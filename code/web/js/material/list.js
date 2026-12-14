@@ -455,8 +455,14 @@ saltos.material.__list_item = (field, val) => {
     if (saltos.core.eval_bool(val.active)) {
         item.setAttribute('aria-current', 'true');
     }
+    // The disabled items of the clickable lists are buttons and use the native attribute, that
+    // prevents the clicks and the focus, the other items only mark the state for the accessibility
     if (saltos.core.eval_bool(val.disabled)) {
-        item.setAttribute('aria-disabled', 'true');
+        if (item.tagName === 'BUTTON') {
+            item.setAttribute('disabled', '');
+        } else {
+            item.setAttribute('aria-disabled', 'true');
+        }
     }
     return item;
 };

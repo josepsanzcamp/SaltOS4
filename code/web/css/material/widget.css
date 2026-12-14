@@ -44,6 +44,16 @@
     color: var(--md-sys-color-on-primary-container);
 }
 
+/* The disabled items keep the container and show the contents with the disabled opacity */
+
+.md-list .md-list-item:is(:disabled, [aria-disabled="true"]) {
+    pointer-events: none;
+}
+
+.md-list .md-list-item:is(:disabled, [aria-disabled="true"]) > * {
+    opacity: var(--md-sys-state-disabled-content);
+}
+
 .md-list > .md-list-item + .md-list-item {
     border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent) !important;
 }
@@ -283,7 +293,7 @@
     --selection: color-mix(in srgb, var(--md-sys-color-primary) 8%, var(--md-sys-color-surface));
 }
 
-.md-sheet-box .jss_worksheet {
+.md-spreadsheet-box .jss_worksheet {
     background-color: var(--md-sys-color-surface);
     border-right-color: var(--md-sys-color-outline-variant);
     border-bottom-color: var(--md-sys-color-outline-variant);

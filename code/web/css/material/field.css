@@ -176,7 +176,7 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
     width: 48px;
     border: 1px solid var(--md-sys-color-outline);
     border-left: 0;
-    border-radius: 0 var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) 0;
+    border-radius: 0;
     background: transparent;
     color: var(--md-sys-color-on-surface-variant);
 }
@@ -187,6 +187,24 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
         inset 0 -1px 0 0 var(--md-sys-color-primary);
 }
 
+/* The input and the button are painted as one field, the focus ring of the input does not paint
+   the side joined to the button, and the invalid state also colors the button when focused */
+
+.md-field-group.md-field-box > .md-field.md-outline:focus {
+    box-shadow: inset 1px 0 0 0 var(--md-sys-color-primary), inset 0 1px 0 0 var(--md-sys-color-primary),
+        inset 0 -1px 0 0 var(--md-sys-color-primary);
+}
+
+.md-field-group.md-field-box > .md-field.md-outline[aria-invalid="true"]:focus {
+    box-shadow: inset 1px 0 0 0 var(--md-sys-color-error), inset 0 1px 0 0 var(--md-sys-color-error),
+        inset 0 -1px 0 0 var(--md-sys-color-error);
+}
+
+.md-field-group.md-field-box:focus-within:has(> [aria-invalid="true"]) > .md-field-trailing {
+    border-color: var(--md-sys-color-error);
+    box-shadow: inset -1px 0 0 0 var(--md-sys-color-error), inset 0 1px 0 0 var(--md-sys-color-error),
+        inset 0 -1px 0 0 var(--md-sys-color-error);
+}
 
 .md-field-group.md-field-box:has(> .md-field:disabled, > .md-field[readonly]) > .md-field-trailing {
     border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
@@ -195,10 +213,6 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
 .md-field-group.md-field-box:has(> [aria-invalid="true"]) > .md-field-trailing {
     color: var(--md-sys-color-error);
     border-color: var(--md-sys-color-error);
-}
-
-.md-field-group.md-field-box > .md-field.rounded-start-pill ~ .md-field-trailing {
-    border-radius: 0 var(--md-sys-shape-corner-full) var(--md-sys-shape-corner-full) 0;
 }
 
 .md-field-group.md-field-box > .md-field-trailing:hover {
@@ -342,7 +356,7 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
 /* Spreadsheets, the label is placed above like the other widgets of contents, and the box has
    no border nor round corners, the grid of the cells is the frame of the sheet */
 
-.md-field.md-sheet-box {
+.md-field.md-spreadsheet-box {
     border: 0;
     border-radius: 0 !important;
     background: transparent;

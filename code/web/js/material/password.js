@@ -107,7 +107,7 @@ saltos.material.__field.password = field => {
                     ${disabled} ${readonly} ${required} ${autofocus} ${autocomplete}
                     aria-label="${field.placeholder}" aria-describedby="${field.id}_button"
                     data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}" />
-                <button class="md-field-trailing" type="button"
+                <button class="md-field-trailing ${rounded_end}" type="button"
                     id="${field.id}_button" data-md-title="${field.tooltip}">
                     ${saltos.material.__symbol_html('visibility_off')}</button>
             </div>
