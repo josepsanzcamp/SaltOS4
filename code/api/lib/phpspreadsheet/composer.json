@@ -5,6 +5,6 @@
         }
     },
     "require": {
-        "phpoffice/phpspreadsheet": "^5.12"
+        "phpoffice/phpspreadsheet": "^5.13"
     }
 }
