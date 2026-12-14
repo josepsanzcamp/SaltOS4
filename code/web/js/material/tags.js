@@ -35,7 +35,7 @@
  * @value       => comma separated values
  * @datalist    => array with options for the datalist, used as autocomplete for the text input
  * @label       => this parameter is used as text for the label
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @disabled    => this parameter raise the disabled flag
  * @readonly    => this parameter raise the readonly flag
@@ -170,7 +170,7 @@ saltos.material.__field.tags = field => {
  * @value       => the value of this field
  * @datalist    => array with options for the datalist, used as autocomplete for the text input
  * @label       => this parameter is used as text for the label
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @disabled    => this parameter raise the disabled flag
  * @readonly    => this parameter raise the readonly flag

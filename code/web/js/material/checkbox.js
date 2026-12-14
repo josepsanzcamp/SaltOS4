@@ -31,7 +31,7 @@
  * This function returns a checkbox object, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => internal use of the render, allow to add more classes to the default form-check
+ * @class     => internal use of the render, allow to add more classes to the default md-check
  * @disabled  => this parameter raise the disabled flag
  * @readonly  => this parameter raise the readonly flag
  * @required  => this parameter raise the required flag
@@ -79,11 +79,11 @@ saltos.material.__field.checkbox = field => {
         border = 'border-0';
     }
     const obj = saltos.core.html(`
-        <div class="form-check ${field.class}">
-            <input class="form-check-input ${border} ${color}" type="checkbox" id="${field.id}"
+        <div class="md-check ${field.class}">
+            <input class="md-check-input ${border} ${color}" type="checkbox" id="${field.id}"
                 value="${value}" ${disabled} ${readonly} ${required} ${checked}
                 data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}" />
-            <label class="form-check-label" for="${field.id}"
+            <label class="md-check-label" for="${field.id}"
                 data-md-title="${field.tooltip}">${field.label}</label>
         </div>
     `);
@@ -130,28 +130,28 @@ saltos.material.__field.checkbox = field => {
     // This add the colorized feature to the checkbox and switch
     obj.append(saltos.core.html(`
         <style>
-            .form-check-input:checked.primary {
+            .md-check-input:checked.primary {
                 background-color: var(--md-sys-color-primary);
             }
-            .form-check-input:checked.secondary {
+            .md-check-input:checked.secondary {
                 background-color: var(--md-sys-color-secondary);
             }
-            .form-check-input:checked.success {
+            .md-check-input:checked.success {
                 background-color: var(--md-sys-color-success);
             }
-            .form-check-input:checked.danger {
+            .md-check-input:checked.danger {
                 background-color: var(--md-sys-color-error);
             }
-            .form-check-input:checked.warning {
+            .md-check-input:checked.warning {
                 background-color: var(--md-sys-color-warning);
             }
-            .form-check-input:checked.info {
+            .md-check-input:checked.info {
                 background-color: var(--md-sys-color-info);
             }
-            .form-check-input:disabled,
-            .form-check-input[disabled],
-            .form-check-input:disabled ~ .form-check-label,
-            .form-check-input[disabled] ~ .form-check-label {
+            .md-check-input:disabled,
+            .md-check-input[disabled],
+            .md-check-input:disabled ~ .md-check-label,
+            .md-check-input[disabled] ~ .md-check-label {
                 opacity: 1;
             }
         </style>
@@ -166,7 +166,7 @@ saltos.material.__field.checkbox = field => {
  *
  * @id        => the id used by the object
  * @class     => internal use of the render, allow to add more classes to the default
- *               form-check and form-switch
+ *               md-check and md-switch
  * @disabled  => this parameter raise the disabled flag
  * @readonly  => this parameter raise the readonly flag
  * @label     => this parameter is used as label for the switch
@@ -183,7 +183,7 @@ saltos.material.__field.checkbox = field => {
  */
 saltos.material.__field.switch = field => {
     const obj = saltos.material.__field.checkbox(field);
-    obj.classList.add('form-switch');
+    obj.classList.add('md-switch');
     obj.querySelector('input').setAttribute('role', 'switch');
     return obj;
 };

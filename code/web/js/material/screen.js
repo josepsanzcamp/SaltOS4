@@ -523,7 +523,7 @@ saltos.material.__screen_placeholder = arg => {
         rounded = saltos.material.__widget_class('rounded', arg.rounded);
     }
     const obj = saltos.core.html(`
-        <div class="form-control ${rounded} ${shadow} border-0
+        <div class="md-field ${rounded} ${shadow} border-0
             bg-${arg.color}-subtle opacity-50 h-100 driver-placeholder"></div>
     `);
     obj.append(saltos.core.html(`

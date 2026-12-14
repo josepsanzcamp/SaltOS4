@@ -28,7 +28,7 @@
  * This function returns a dropdown object, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => internal use of the render, allow to add more classes to the default btn-group
+ * @class     => internal use of the render, allow to add more classes to the default md-btn-group
  * @disabled  => this parameter raise the disabled flag
  * @label     => label to be used as text in the contents of the buttons
  * @onclick   => callback function that is executed when the button is pressed
@@ -74,9 +74,9 @@ saltos.material.__field.dropdown = field => {
     let obj;
     if (!saltos.core.eval_bool(field.split)) {
         obj = saltos.core.html(`
-            <div class="btn-group md-dropdown ${field.class}" id="${field.id}">
+            <div class="md-btn-group md-dropdown ${field.class}" id="${field.id}">
                 <button type="button" ${disabled}
-                    class="btn md-btn ${variant} md-dropdown-toggle" aria-expanded="false"
+                    class="md-btn ${variant} md-dropdown-toggle" aria-expanded="false"
                     data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}">
                         <span class="md-btn-label">${field.label}</span>
                         ${saltos.material.__symbol_html('arrow_drop_down')}
@@ -88,14 +88,14 @@ saltos.material.__field.dropdown = field => {
         // stored and the menu is not closed when the user selects an item or clicks outside
     } else {
         obj = saltos.core.html(`
-            <div class="btn-group md-dropdown md-dropdown-split ${field.class}" id="${field.id}">
+            <div class="md-btn-group md-dropdown md-dropdown-split ${field.class}" id="${field.id}">
                 <button type="button" ${disabled}
-                    class="btn md-btn ${variant}"
+                    class="md-btn ${variant}"
                     data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}">
                         <span class="md-btn-label">${field.label}</span>
                 </button>
                 <button type="button" ${disabled} aria-label="Menu"
-                    class="btn md-btn ${variant} md-btn-icon md-dropdown-toggle" aria-expanded="false">
+                    class="md-btn ${variant} md-btn-icon md-dropdown-toggle" aria-expanded="false">
                         ${saltos.material.__symbol_html('arrow_drop_down')}
                 </button>
             </div>
@@ -109,7 +109,7 @@ saltos.material.__field.dropdown = field => {
     if (field.icon !== '') {
         obj.querySelector('button').prepend(saltos.material.icon(field.icon));
     }
-    obj.append(saltos.core.html(`<ul class="dropdown-menu md-menu"></ul>`));
+    obj.append(saltos.core.html(`<ul class="md-menu"></ul>`));
     // Add the dropdown items
     for (const key in field.menu) {
         const val = field.menu[key];
@@ -121,7 +121,7 @@ saltos.material.__field.dropdown = field => {
         }
         let active = '';
         if (saltos.core.eval_bool(val.active)) {
-            active = 'active';
+            active = 'aria-current="true"';
         }
         let color = '';
         if (val.color  !== '') {
@@ -129,10 +129,10 @@ saltos.material.__field.dropdown = field => {
         }
         let temp;
         if (saltos.core.eval_bool(val.divider)) {
-            temp = saltos.core.html(`<li><hr class="dropdown-divider"></li>`);
+            temp = saltos.core.html(`<li><hr class="md-menu-divider"></li>`);
         } else {
             temp = saltos.core.html(`
-                <li><button id="${val.id}" class="dropdown-item md-menu-item ${disabled} ${active} ${color}"
+                <li><button id="${val.id}" class="md-menu-item ${color}" ${disabled} ${active}
                     data-md-accesskey="${val.accesskey}" data-md-title="${val.tooltip}">
                         <span>${val.label}</span>
                 </button></li>`);

@@ -30,7 +30,7 @@
  * This function returns a textarea object with the autogrow plugin enabled
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -75,7 +75,7 @@ saltos.material.__field.textarea = field => {
  * This function returns a textarea object, you can pass the follow arguments:
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -129,7 +129,7 @@ saltos.material.__textarea_helper = field => {
         rounded = field.rounded;
     }
     const obj = saltos.core.html(`
-        <textarea class="form-control ${rounded} ${border} ${field.class}"
+        <textarea class="md-field ${rounded} ${border} ${field.class}"
             placeholder="${field.placeholder}" data-md-accesskey="${field.accesskey}"
             ${disabled} ${readonly} ${required} ${autofocus} ${autosave}
             id="${field.id}" data-md-title="${field.tooltip}">${field.value}</textarea>

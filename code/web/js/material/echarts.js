@@ -140,7 +140,7 @@ saltos.material.__field.echarts = field => {
         'lib/echarts/echarts.min.js',
     ], () => {
         placeholder.remove();
-        element.setAttribute('class', `form-control md-chart-box ${rounded} ${shadow} p-0`);
+        element.setAttribute('class', `md-field md-chart-box ${rounded} ${shadow} p-0`);
         const chart = echarts.init(element);
         chart.setOption(field.data);
         const resize = () => chart.resize();

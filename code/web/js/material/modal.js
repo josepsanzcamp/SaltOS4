@@ -69,7 +69,7 @@ saltos.material.__modal = {};
  * void content is detected, then the footer is removed.
  *
  * As an extra bonus, this widget has some tricks to improve the style of the footer, as
- * you can see in the modal-footer part by removing the border and the top padding.
+ * you can see in the md-dialog-footer part by removing the border and the top padding.
  *
  * The class and style arguments are not allowed, an error is thrown if they are found.
  */
@@ -96,7 +96,7 @@ saltos.material.modal = (args, callback) => {
         if (typeof saltos.material.__modal.obj !== 'object') {
             return null;
         }
-        return saltos.material.__modal.obj.querySelector(`.modal-${args}`);
+        return saltos.material.__modal.obj.querySelector(`.md-dialog-${args}`);
     }
     // Additional check
     if (typeof saltos.material.__modal.instance === 'object') {
@@ -112,17 +112,17 @@ saltos.material.modal = (args, callback) => {
     }
     saltos.material.__check_color(args.color);
     const obj = saltos.core.html(`
-        <dialog class="md-modal" id="${args.id}" aria-labelledby="${args.id}_label">
-            <div class="modal-dialog md-dialog ${size}">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title" id="${args.id}_label">${args.title}</h1>
-                        <button type="button" class="btn md-icon-btn" data-md-dismiss="modal"
+        <dialog class="md-dialog" id="${args.id}" aria-labelledby="${args.id}_label">
+            <div class="md-dialog-box ${size}">
+                <div class="md-dialog-content">
+                    <div class="md-dialog-header">
+                        <h1 class="md-dialog-title" id="${args.id}_label">${args.title}</h1>
+                        <button type="button" class="md-icon-btn" data-md-dismiss="modal"
                             aria-label="${args.close}">${saltos.material.__icon_html('close')}</button>
                     </div>
-                    <div class="modal-body">
+                    <div class="md-dialog-body">
                     </div>
-                    <div class="modal-footer">
+                    <div class="md-dialog-footer">
                     </div>
                 </div>
             </div>
@@ -131,21 +131,21 @@ saltos.material.modal = (args, callback) => {
     document.body.append(obj);
     if (typeof args.body === 'string') {
         if (args.body !== '') {
-            obj.querySelector('.modal-body').append(saltos.core.html(args.body));
+            obj.querySelector('.md-dialog-body').append(saltos.core.html(args.body));
         }
     } else if (saltos.core.is_iterable(args.body)) {
-        obj.querySelector('.modal-body').append(...args.body);
+        obj.querySelector('.md-dialog-body').append(...args.body);
     } else {
-        obj.querySelector('.modal-body').append(args.body);
+        obj.querySelector('.md-dialog-body').append(args.body);
     }
     if (typeof args.footer === 'string') {
         if (args.footer !== '') {
-            obj.querySelector('.modal-footer').append(saltos.core.html(args.footer));
+            obj.querySelector('.md-dialog-footer').append(saltos.core.html(args.footer));
         } else {
-            obj.querySelector('.modal-footer').remove();
+            obj.querySelector('.md-dialog-footer').remove();
         }
     } else {
-        obj.querySelector('.modal-footer').append(args.footer);
+        obj.querySelector('.md-dialog-footer').append(args.footer);
     }
     const instance = saltos.material.__overlay(obj, saltos.core.eval_bool(args.static));
     saltos.material.__modal.obj = obj;

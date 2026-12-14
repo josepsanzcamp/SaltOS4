@@ -22,7 +22,7 @@
 
 /* Icon buttons used to close the overlays */
 
-.btn.md-icon-btn {
+.md-icon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -36,12 +36,12 @@
     color: var(--md-sys-color-on-surface-variant);
 }
 
-.btn.md-icon-btn:hover {
+.md-icon-btn:hover {
     background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);
     color: var(--md-sys-color-on-surface);
 }
 
-.btn.md-icon-btn:focus-visible {
+.md-icon-btn:focus-visible {
     outline: 3px solid var(--md-sys-color-secondary);
     outline-offset: 2px;
 }
@@ -50,7 +50,7 @@ dialog:focus {
     outline: 0;
 }
 
-.btn.md-icon-btn .md-icon {
+.md-icon-btn .md-icon {
     font-size: 22px;
 }
 
@@ -60,7 +60,7 @@ html.md-overlay-open {
     overflow: hidden;
 }
 
-dialog.md-modal,
+dialog.md-dialog,
 dialog.md-sheet-dialog {
     padding: 0;
     border: 0;
@@ -69,7 +69,7 @@ dialog.md-sheet-dialog {
     overflow: visible;
 }
 
-dialog.md-modal::backdrop,
+dialog.md-dialog::backdrop,
 dialog.md-sheet-dialog::backdrop {
     background: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
     opacity: 0;
@@ -80,7 +80,7 @@ dialog.md-open::backdrop {
     opacity: 1;
 }
 
-dialog.md-modal {
+dialog.md-dialog {
     width: calc(100% - 32px);
     max-width: 560px;
     max-height: calc(100% - 32px);
@@ -91,22 +91,22 @@ dialog.md-modal {
         transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate);
 }
 
-dialog.md-modal:has(.modal-xl) {
+dialog.md-dialog:has(.md-dialog-xl) {
     max-width: 1140px;
 }
 
-dialog.md-modal.md-open {
+dialog.md-dialog.md-open {
     opacity: 1;
     transform: none;
 }
 
-dialog.md-modal .modal-dialog.md-dialog {
+dialog.md-dialog .md-dialog-box {
     max-width: none;
     margin: 0;
     pointer-events: auto;
 }
 
-dialog.md-modal .modal-content {
+dialog.md-dialog .md-dialog-content {
     --md-field-label-bg: var(--md-sys-color-surface-container-high);
     max-height: calc(100vh - 32px);
     border: 0;
@@ -116,31 +116,31 @@ dialog.md-modal .modal-content {
     box-shadow: var(--md-sys-elevation-level3);
 }
 
-dialog.md-modal .modal-header {
+dialog.md-dialog .md-dialog-header {
     padding: var(--md-space-6) var(--md-space-6) var(--md-space-4);
     border: 0;
 }
 
-dialog.md-modal .modal-title {
+dialog.md-dialog .md-dialog-title {
     margin: 0;
     font: var(--md-sys-typescale-headline-small);
     color: var(--md-sys-color-on-surface);
 }
 
-dialog.md-modal .modal-body {
+dialog.md-dialog .md-dialog-body {
     overflow-y: auto;
     padding: 0 var(--md-space-6) var(--md-space-4);
     color: var(--md-sys-color-on-surface-variant);
     font: var(--md-sys-typescale-body-large);
 }
 
-dialog.md-modal .modal-footer {
+dialog.md-dialog .md-dialog-footer {
     gap: var(--md-space-2);
     padding: 0 var(--md-space-6) var(--md-space-6);
     border: 0;
 }
 
-dialog.md-modal .modal-footer > * {
+dialog.md-dialog .md-dialog-footer > * {
     margin: 0;
 }
 
@@ -199,18 +199,18 @@ dialog.md-sheet-dialog.md-open {
     transform: none;
 }
 
-dialog.md-sheet-dialog .offcanvas-header {
+dialog.md-sheet-dialog .md-sheet-header {
     display: flex;
     align-items: center;
     padding: var(--md-space-6) var(--md-space-6) var(--md-space-4);
 }
 
-dialog.md-sheet-dialog .offcanvas-title {
+dialog.md-sheet-dialog .md-sheet-title {
     margin: 0;
     font: var(--md-sys-typescale-title-large);
 }
 
-dialog.md-sheet-dialog .offcanvas-body {
+dialog.md-sheet-dialog .md-sheet-body {
     flex: 1 1 auto;
     overflow-y: auto;
     padding: 0 var(--md-space-6) var(--md-space-6);
@@ -228,7 +228,7 @@ dialog.md-sheet-dialog .offcanvas-body {
     margin: 0;
 }
 
-.dropdown-menu.md-menu.md-popover:popover-open {
+.md-menu.md-popover:popover-open {
     display: block;
     max-height: calc(100vh - 16px);
     overflow-y: auto;
@@ -249,7 +249,7 @@ dialog.md-sheet-dialog .offcanvas-body {
    apps, the color of the toast is shown as a leading icon and the title is only for the screen
    readers */
 
-.toast-container.md-snackbars:popover-open {
+.md-snackbars:popover-open {
     position: fixed;
     inset: auto auto var(--md-space-6) var(--md-space-6);
     display: flex;
@@ -262,11 +262,11 @@ dialog.md-sheet-dialog .offcanvas-body {
     overflow: visible;
 }
 
-.toast.md-snackbar.show {
+.md-snackbar {
     display: flex;
 }
 
-.toast.md-snackbar {
+.md-snackbar {
     align-items: center;
     gap: var(--md-space-3);
     width: auto;
@@ -282,61 +282,61 @@ dialog.md-sheet-dialog .offcanvas-body {
     font: var(--md-sys-typescale-body-medium);
 }
 
-.toast.md-snackbar .md-snackbar-icon {
+.md-snackbar .md-snackbar-icon {
     display: flex;
     color: var(--md-sys-color-inverse-primary);
 }
 
-.toast.md-snackbar-danger .md-snackbar-icon {
+.md-snackbar.md-snackbar-danger .md-snackbar-icon {
     color: #ffb4ab;
 }
 
-.toast.md-snackbar-success .md-snackbar-icon {
+.md-snackbar.md-snackbar-success .md-snackbar-icon {
     color: #8bd39b;
 }
 
-.toast.md-snackbar-warning .md-snackbar-icon {
+.md-snackbar.md-snackbar-warning .md-snackbar-icon {
     color: #ffd479;
 }
 
-[data-md-mode="dark"] .toast.md-snackbar-danger .md-snackbar-icon {
+[data-md-mode="dark"] .md-snackbar.md-snackbar-danger .md-snackbar-icon {
     color: #b3261e;
 }
 
-[data-md-mode="dark"] .toast.md-snackbar-success .md-snackbar-icon {
+[data-md-mode="dark"] .md-snackbar.md-snackbar-success .md-snackbar-icon {
     color: #146c2e;
 }
 
-[data-md-mode="dark"] .toast.md-snackbar-warning .md-snackbar-icon {
+[data-md-mode="dark"] .md-snackbar.md-snackbar-warning .md-snackbar-icon {
     color: #8a5100;
 }
 
-.toast.md-snackbar .md-snackbar-text {
+.md-snackbar .md-snackbar-text {
     flex: 1;
     min-width: 0;
     padding: var(--md-space-2) 0;
 }
 
-.toast.md-snackbar .toast-body {
+.md-snackbar .md-snackbar-body {
     padding: 0;
 }
 
-.toast.md-snackbar .md-snackbar-text small {
+.md-snackbar .md-snackbar-text small {
     opacity: .7;
 }
 
-.toast.md-snackbar .md-snackbar-text small:empty {
+.md-snackbar .md-snackbar-text small:empty {
     display: none;
 }
 
-.toast.md-snackbar .btn.md-icon-btn {
+.md-snackbar .md-icon-btn {
     flex: none;
     color: var(--md-sys-color-inverse-on-surface);
 }
 
 /* Alerts */
 
-.alert.md-alert {
+.md-alert {
     display: flex;
     flex-direction: column;
     gap: var(--md-space-1);
@@ -346,20 +346,20 @@ dialog.md-sheet-dialog .offcanvas-body {
     font: var(--md-sys-typescale-body-medium);
 }
 
-.alert.md-alert h4 {
+.md-alert h4 {
     margin: 0;
     font: var(--md-sys-typescale-title-medium);
 }
 
-.alert.md-alert p {
+.md-alert p {
     margin: 0;
 }
 
-.alert.md-alert.alert-dismissible {
+.md-alert.md-alert-dismissible {
     padding-right: var(--md-space-4);
 }
 
-.alert.md-alert.alert-dismissible .btn.md-icon-btn {
+.md-alert.md-alert-dismissible .md-icon-btn {
     position: absolute;
     top: var(--md-space-2);
     right: var(--md-space-2);
@@ -367,36 +367,34 @@ dialog.md-sheet-dialog .offcanvas-body {
     color: inherit;
 }
 
-.alert.md-alert {
+.md-alert {
     --md-alert-bg: var(--md-sys-color-primary-container);
     --md-alert-fg: var(--md-sys-color-on-primary-container);
     background: var(--md-alert-bg);
     color: var(--md-alert-fg);
 }
 
-.alert.md-alert-secondary,
-.alert.md-alert-light,
-.alert.md-alert-dark {
+.md-alert.md-alert-secondary {
     --md-alert-bg: var(--md-sys-color-surface-container-highest);
     --md-alert-fg: var(--md-sys-color-on-surface);
 }
 
-.alert.md-alert-success {
+.md-alert.md-alert-success {
     --md-alert-bg: var(--md-sys-color-success-container);
     --md-alert-fg: var(--md-sys-color-on-success-container);
 }
 
-.alert.md-alert-danger {
+.md-alert.md-alert-danger {
     --md-alert-bg: var(--md-sys-color-error-container);
     --md-alert-fg: var(--md-sys-color-on-error-container);
 }
 
-.alert.md-alert-warning {
+.md-alert.md-alert-warning {
     --md-alert-bg: var(--md-sys-color-warning-container);
     --md-alert-fg: var(--md-sys-color-on-warning-container);
 }
 
-.alert.md-alert-info {
+.md-alert.md-alert-info {
     --md-alert-bg: var(--md-sys-color-info-container);
     --md-alert-fg: var(--md-sys-color-on-info-container);
 }

@@ -15,6 +15,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The events of the layouts no longer contain JavaScript. An instance with its own `brand/onclick` in its `config.xml` must use the name of an action instead, as `about`.
 - The existing Mroonga fulltext indexes keep the old tokenizer. Delete the `xml/dbschema.xml/%_index/indexes` keys of `tbl_config` and run the setup to rebuild them.
 - The colors no longer accept an opacity suffix, as `primary-75`, and the render throws an error. Remove the suffix from the `color` of the manifests of your own apps.
+- The Material render no longer uses the class names of Bootstrap for its components and states. The custom CSS or JavaScript of an instance that styles or selects them (as `.btn`, `.form-control`, `.modal-body` or `.active`) must use the new classes and attributes described in the Material class names section of the developer docs.
 
 ### Added
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
@@ -33,6 +34,8 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The `onclick` flag of the list widget is renamed to `clickable`.
 - The SQLite semaphore timeout is raised from 10 to 50 seconds, like the lock wait of MariaDB.
 - The Mroonga fulltext indexes use the `TokenBigramSplitSymbolAlphaDigit` tokenizer, so the search also finds parts of words, like the LIKE search.
+- The components of the Material render use their own classes, with the `md-` prefix and the names of Material Design 3 (`md-btn`, `md-field`, `md-dialog`, `md-snackbar`, `md-menu`, `md-list`, `md-table`...), and its states use native attributes (`disabled`, `aria-current`, `aria-selected`, `aria-pressed`, `aria-expanded`, `aria-invalid`) instead of classes. The grid and the utilities keep their names.
+- The alerts validate their color like the buttons and the dropdowns.
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.

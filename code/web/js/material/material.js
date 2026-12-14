@@ -80,8 +80,8 @@ saltos.material.field = (widget, field) => {
     if (!saltos.material.__cssinit) {
         document.body.append(saltos.core.html(`
             <style>
-                .form-control:disabled,
-                .form-select:disabled,
+                .md-field:disabled,
+                .md-select:disabled,
                 .disabled .ts-control {
                     background-color: inherit!important;
                     color: var(--md-sys-color-on-surface-variant);
@@ -454,11 +454,14 @@ saltos.material.checkbox_ids = obj => {
  * @valid => true for a valid field and false for an invalid field
  */
 saltos.material.set_valid = (color, focus, valid) => {
-    color.classList.remove('is-valid', 'is-invalid', 'md-valid', 'md-invalid');
-    if (!valid) {
-        color.classList.add(color === focus ? 'is-invalid' : 'md-invalid');
-    } else {
-        color.classList.add(color === focus ? 'is-valid' : 'md-valid');
+    // The state is the aria-invalid attribute of the input, the other elements (as the boxes
+    // of the editors) only show it with a colored border
+    color.removeAttribute('aria-invalid');
+    color.classList.remove('md-invalid');
+    if (color === focus) {
+        color.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    } else if (!valid) {
+        color.classList.add('md-invalid');
     }
 };
 
@@ -611,12 +614,12 @@ saltos.material.__widget_class = (widget, type) => {
         },
         table: {
             '': '',
-            small: 'table-sm',
+            small: 'md-table-small',
         },
         menu: {
             '': '',
-            left: 'navbar-nav me-auto',
-            right: 'navbar-nav ms-auto',
+            left: 'me-auto',
+            right: 'ms-auto',
         },
         div: {
             '': '',
@@ -645,7 +648,7 @@ saltos.material.__widget_class = (widget, type) => {
         },
         modal: {
             '': '',
-            xl: 'modal-xl',
+            xl: 'md-dialog-xl',
         },
         rounded: {
             '': '',
@@ -659,7 +662,7 @@ saltos.material.__widget_class = (widget, type) => {
         menu_align: {
             '': '',
             start: '',
-            end: 'dropdown-menu-end',
+            end: 'md-menu-end',
         },
     };
     if (!(widget in types)) {
@@ -686,7 +689,7 @@ saltos.material.__field.label = field => {
     saltos.core.check_params(field, ['id', 'type', 'label', 'tooltip', 'required']);
     const type = saltos.material.__widget_class('label', field.type);
     const obj = saltos.core.html(`
-        <label for="${field.id}" class="form-label ${type}"
+        <label for="${field.id}" class="md-label ${type}"
             data-md-title="${field.tooltip}">${field.label}</label>
     `);
     if (saltos.core.eval_bool(field.required)) {

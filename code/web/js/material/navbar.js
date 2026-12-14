@@ -250,7 +250,7 @@ saltos.material.__nav_item = item => {
         active = 'active';
     }
     const obj = saltos.core.html(`
-        <button type="button" id="${item.id}" class="md-nav-item ${active}" ${disabled}>
+        <button type="button" id="${item.id}" class="md-nav-item" ${disabled}>
             <span class="md-nav-label">${item.label}</span>
         </button>
     `);
@@ -349,8 +349,8 @@ saltos.material.__topbar_menu = menu => {
         }
         const menu_end = saltos.material.__widget_class('menu_align', val.menu_align);
         const temp = saltos.core.html(`
-            <div class="dropdown">
-                <ul class="dropdown-menu md-menu ${menu_end}"></ul>
+            <div class="md-menu-anchor">
+                <ul class="md-menu ${menu_end}"></ul>
             </div>
         `);
         const button = saltos.material.__button_helper({
@@ -368,7 +368,7 @@ saltos.material.__topbar_menu = menu => {
             saltos.core.check_params(val2, ['label', 'icon',
                 'disabled', 'active', 'onclick', 'divider', 'id']);
             if (saltos.core.eval_bool(val2.divider)) {
-                temp.querySelector('ul').append(saltos.core.html(`<li><hr class="dropdown-divider"/></li>`));
+                temp.querySelector('ul').append(saltos.core.html(`<li><hr class="md-menu-divider"/></li>`));
                 continue;
             }
             let disabled2 = '';
@@ -377,11 +377,11 @@ saltos.material.__topbar_menu = menu => {
             }
             let active2 = '';
             if (saltos.core.eval_bool(val2.active)) {
-                active2 = 'active';
+                active2 = 'aria-current="true"';
             }
             const temp2 = saltos.core.html(`
                 <li><button type="button" id="${val2.id}"
-                    class="dropdown-item md-menu-item ${disabled2} ${active2}">
+                    class="md-menu-item" ${disabled2} ${active2}>
                     <span>${val2.label}</span>
                 </button></li>`);
             if (val2.icon) {

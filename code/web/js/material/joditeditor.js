@@ -30,7 +30,7 @@
  * This function returns a textarea object with the joditeditor plugin enabled
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag

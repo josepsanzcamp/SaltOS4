@@ -31,7 +31,7 @@
  * This function returns a select object, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => internal use of the render, allow to add more classes to the default form-select
+ * @class     => internal use of the render, allow to add more classes to the default md-select
  * @disabled  => this parameter raise the disabled flag
  * @required  => this parameter raise the required flag
  * @autofocus => this parameter raise the autofocus flag
@@ -93,7 +93,7 @@ saltos.material.__field.select = field => {
     }
     let obj = saltos.core.html(`
         <div class="md-field-box ${shadow} ${width}">
-            <select class="form-select ${rounded} ${border} ${height} ${field.class}" id="${field.id}"
+            <select class="md-select ${rounded} ${border} ${height} ${field.class}" id="${field.id}"
                 ${disabled} ${required} ${autofocus} ${multiple} ${size}
                 data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}"></select>
         </div>
@@ -162,7 +162,7 @@ saltos.material.__field.select = field => {
  * This function returns a multiselect object, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => internal use of the render, allow to add more classes to the default form-select
+ * @class     => internal use of the render, allow to add more classes to the default md-select
  * @disabled  => this parameter raise the disabled flag
  * @required  => this parameter raise the required flag
  * @size      => this parameter allow to see the options list opened with n (size) entries
@@ -309,30 +309,14 @@ saltos.material.__field.multiselect = field => {
             focus: abc,
             extra: value => {
                 const xyz = document.getElementById(field.id + '_xyz');
-                xyz.classList.remove('is-valid');
-                xyz.classList.remove('is-invalid');
+                xyz.removeAttribute('aria-invalid');
                 xyz.classList.remove('border');
                 [...xyz.classList].forEach(item => {
                     if (item.substr(0, 7) === 'border-') {
                         xyz.classList.remove(item);
                     }
                 });
-                if (value === '') {
-                    xyz.classList.add('is-invalid');
-                } else {
-                    xyz.classList.add('is-valid');
-                }
-                const temp = element.parentElement.parentElement;
-                temp.querySelectorAll('button').forEach(item => {
-                    [...item.classList].forEach(item2 => {
-                        if (item2.substr(0, 4) === 'btn-') {
-                            item.classList.remove(item2);
-                        }
-                    });
-                    if (value === '') {
-                        item.classList.add('btn-danger');
-                    }
-                });
+                xyz.setAttribute('aria-invalid', value === '' ? 'true' : 'false');
             },
         };
     };

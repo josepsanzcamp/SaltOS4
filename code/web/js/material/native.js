@@ -168,7 +168,6 @@ saltos.material.__menu_popover = (button, menu, end) => {
     button.setAttribute('aria-haspopup', 'menu');
     menu.addEventListener('beforetoggle', event => {
         button.setAttribute('aria-expanded', event.newState === 'open' ? 'true' : 'false');
-        button.classList.toggle('show', event.newState === 'open');
     });
     // Keyboard support, the menus opened with the keyboard move the focus to the first item
     // (or to the last item with the up arrow), the arrows move the focus between the items

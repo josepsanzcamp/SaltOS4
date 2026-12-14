@@ -41,14 +41,14 @@
     flex: none;
 }
 
-.md-topbar .btn.md-btn.md-topbar-toggle {
+.md-topbar .md-btn.md-topbar-toggle {
     --md-btn-content: var(--md-sys-color-on-surface-variant);
     width: 48px;
     height: 48px;
     min-width: 48px;
 }
 
-.md-topbar .btn.md-btn.md-topbar-toggle .md-icon {
+.md-topbar .md-btn.md-topbar-toggle .md-icon {
     font-size: 24px;
 }
 
@@ -109,21 +109,21 @@
     gap: var(--md-space-1);
 }
 
-.md-topbar-menu .btn.md-btn {
+.md-topbar-menu .md-btn {
     --md-btn-content: var(--md-sys-color-on-surface-variant);
 }
 
-.md-topbar-menu .btn.md-btn .md-icon:last-child {
+.md-topbar-menu .md-btn .md-icon:last-child {
     margin-right: calc(-1 * var(--md-space-2));
 }
 
-.md-topbar-menu .btn.md-btn::after {
+.md-topbar-menu .md-btn::after {
     display: none;
 }
 
 /* Menus of the top bar */
 
-.dropdown-menu.md-menu {
+.md-menu {
     min-width: 200px;
     padding: var(--md-space-1);
     border: 0;
@@ -133,7 +133,7 @@
     box-shadow: var(--md-sys-elevation-level2);
 }
 
-.dropdown-menu.md-menu .md-menu-item {
+.md-menu .md-menu-item {
     display: flex;
     align-items: center;
     gap: var(--md-space-3);
@@ -144,21 +144,21 @@
     font: var(--md-sys-typescale-label-large);
 }
 
-.dropdown-menu.md-menu .md-menu-item .md-icon {
+.md-menu .md-menu-item .md-icon {
     color: var(--md-sys-color-on-surface-variant);
 }
 
-.dropdown-menu.md-menu .md-menu-item:hover,
-.dropdown-menu.md-menu .md-menu-item:focus {
+.md-menu .md-menu-item:hover,
+.md-menu .md-menu-item:focus {
     background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);
 }
 
-.dropdown-menu.md-menu .md-menu-item.active {
+.md-menu .md-menu-item[aria-current="true"] {
     background: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
 }
 
-.dropdown-menu.md-menu .dropdown-divider {
+.md-menu .md-menu-divider {
     margin: var(--md-space-1) var(--md-space-3);
     border-color: var(--md-sys-color-outline-variant);
     opacity: 1;
@@ -217,7 +217,7 @@ body.md-drawer-open .md-drawer {
     outline-offset: -3px;
 }
 
-.md-nav-item.active {
+.md-nav-item[aria-current="page"] {
     background: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
     font-weight: 700;
@@ -248,11 +248,11 @@ body.md-drawer-open .md-drawer {
     box-shadow: none !important;
 }
 
-.md-nav-item.active .md-nav-initials:has(.md-icon) {
+.md-nav-item[aria-current="page"] .md-nav-initials:has(.md-icon) {
     color: var(--md-sys-color-on-primary-container) !important;
 }
 
-.md-nav-item.active .md-nav-initials .md-icon {
+.md-nav-item[aria-current="page"] .md-nav-initials .md-icon {
     font-variation-settings: 'FILL' 1;
 }
 
@@ -353,7 +353,7 @@ body.md-drawer-open .md-drawer {
     }
 
     body.md-drawer-open .md-drawer .md-nav-item:hover,
-    body.md-drawer-open .md-drawer .md-nav-item.active {
+    body.md-drawer-open .md-drawer .md-nav-item[aria-current="page"] {
         background: transparent;
     }
 
@@ -370,7 +370,7 @@ body.md-drawer-open .md-drawer {
         background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);
     }
 
-    body.md-drawer-open .md-drawer .md-nav-item.active .md-nav-label {
+    body.md-drawer-open .md-drawer .md-nav-item[aria-current="page"] .md-nav-label {
         background: var(--md-sys-color-primary-container);
         color: var(--md-sys-color-on-primary-container);
     }
@@ -392,7 +392,7 @@ body.md-drawer-open .md-drawer {
         background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent) !important;
     }
 
-    body.md-drawer-open .md-drawer .md-nav-item.active .md-nav-initials:has(.md-icon) {
+    body.md-drawer-open .md-drawer .md-nav-item[aria-current="page"] .md-nav-initials:has(.md-icon) {
         background: var(--md-sys-color-primary-container) !important;
     }
 
@@ -498,11 +498,11 @@ body.md-drawer-open .md-drawer {
         font: var(--md-sys-typescale-title-medium);
     }
 
-    .md-topbar-menu .btn.md-btn .md-btn-label {
+    .md-topbar-menu .md-btn .md-btn-label {
         display: none;
     }
 
-    .md-topbar-menu .btn.md-btn {
+    .md-topbar-menu .md-btn {
         padding: 0 var(--md-space-3);
     }
 }

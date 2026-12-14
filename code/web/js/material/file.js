@@ -30,7 +30,7 @@
  * This function returns an input object of type password, you can pass some arguments as:
  *
  * @id        => the id used by the object
- * @class     => internal use of the render, allow to add more classes to the default form-control
+ * @class     => internal use of the render, allow to add more classes to the default md-field
  * @disabled  => this parameter raise the disabled flag
  * @required  => this parameter raise the required flag
  * @autofocus => this parameter raise the autofocus flag
@@ -85,12 +85,12 @@ saltos.material.__field.file = field => {
     const obj = saltos.core.html(`
         <div>
             <div class="md-field-box ${shadow}">
-                <input type="file" class="form-control md-file ${border1} ${field.class}" id="${field.id}"
+                <input type="file" class="md-field md-file ${border1} ${field.class}" id="${field.id}"
                     ${disabled} ${required} ${autofocus} ${multiple}
                     data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}" />
             </div>
-            <div class="form-control md-table-box p-0 ${shadow} table-responsive mt-3 d-none">
-                <table class="table table-hover md-table mb-0">
+            <div class="md-field md-table-box p-0 ${shadow} mt-3 d-none">
+                <table class="md-table md-table-hover mb-0">
                     <tbody>
                     </tbody>
                 </table>
@@ -164,7 +164,7 @@ saltos.material.__field.file = field => {
                     </div>
                 </td>
                 <td class="p-0" style="width: 1%"><button
-                    class="btn border-0" type="button">
+                    class="md-file-btn border-0" type="button">
                     ${saltos.material.__symbol_html('delete')}</button></td>
             </tr>
         `);

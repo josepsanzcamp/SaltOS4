@@ -30,7 +30,7 @@
  * This function returns an input object of type password, you can pass some arguments as:
  *
  * @id           => the id used by the object
- * @class        => internal use of the render, allow to add more classes to the default form-control
+ * @class        => internal use of the render, allow to add more classes to the default md-field
  * @placeholder  => the text used as placeholder parameter
  * @value        => the value used as value parameter
  * @disabled     => this parameter raise the disabled flag
@@ -101,13 +101,13 @@ saltos.material.__field.password = field => {
     }
     const obj = saltos.core.html(`
         <div>
-            <div class="input-group md-field-box ${shadow}">
-                <input type="password" class="form-control ${rounded_start} ${border} ${field.class}"
+            <div class="md-field-group md-field-box ${shadow}">
+                <input type="password" class="md-field ${rounded_start} ${border} ${field.class}"
                     id="${field.id}" placeholder="${field.placeholder}" value="${field.value}"
                     ${disabled} ${readonly} ${required} ${autofocus} ${autocomplete}
                     aria-label="${field.placeholder}" aria-describedby="${field.id}_button"
                     data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}" />
-                <button class="btn md-field-trailing" type="button"
+                <button class="md-field-trailing" type="button"
                     id="${field.id}_button" data-md-title="${field.tooltip}">
                     ${saltos.material.__symbol_html('visibility_off')}</button>
             </div>
@@ -131,16 +131,6 @@ saltos.material.__field.password = field => {
         value: input.value,
         color: input,
         focus: input,
-        extra: value => {
-            [...button.classList].forEach(item => {
-                if (item.substr(0, 4) === 'btn-') {
-                    button.classList.remove(item);
-                }
-            });
-            if (value === '') {
-                button.classList.add('btn-danger');
-            }
-        },
     });
     // Program the button feature
     button.addEventListener('click', event => {

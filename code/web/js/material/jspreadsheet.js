@@ -289,7 +289,7 @@ saltos.material.__field.jspreadsheet = field => {
         'lib/jsuites/jsuites.min.js',
     ], () => {
         placeholder.remove();
-        element.parentElement.classList.add('form-control', 'p-0', 'md-sheet-box');
+        element.parentElement.classList.add('md-field', 'p-0', 'md-sheet-box');
         element.parentElement.classList.add(shadow, rounded, ...border);
         element.parentElement.style.height = height;
         if (field.scroll === '' || saltos.core.eval_bool(field.scroll)) {

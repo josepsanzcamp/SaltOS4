@@ -69,7 +69,7 @@
     border-radius: var(--md-sys-shape-corner-large);
 }
 
-.md-dashboard-cell .btn.md-btn {
+.md-dashboard-cell .md-btn {
     gap: 6px;
     padding: 2px var(--md-space-2);
     border-radius: var(--md-sys-shape-corner-large);
@@ -78,7 +78,7 @@
     white-space: normal;
 }
 
-.md-dashboard-cell .btn.md-btn .md-btn-label {
+.md-dashboard-cell .md-btn .md-btn-label {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -88,13 +88,13 @@
     line-height: 1.15;
 }
 
-.md-dashboard-cell .btn.md-btn .md-icon {
+.md-dashboard-cell .md-btn .md-icon {
     flex: none;
     margin: 0;
     font-size: 18px;
 }
 
-.md-dashboard-cell .alert.md-alert {
+.md-dashboard-cell .md-alert {
     border-radius: var(--md-sys-shape-corner-large);
 }
 
@@ -105,25 +105,25 @@
     background: var(--md-zone-bg);
 }
 
-.md-dashboard-widget > .list-group.md-list,
-.md-dashboard-widget > .form-control.md-outline.p-0,
-.md-dashboard-widget > .form-control.md-table-box,
-.md-dashboard-widget .form-control.md-chart-box {
+.md-dashboard-widget > .md-list,
+.md-dashboard-widget > .md-field.md-outline.p-0,
+.md-dashboard-widget > .md-field.md-table-box,
+.md-dashboard-widget .md-field.md-chart-box {
     border: 0 !important;
     border-radius: 0 !important;
 }
 
 /* The group cards of the dashboard use a softer tint of their color */
 
-.md-dashboard-cell .alert.md-alert {
+.md-dashboard-cell .md-alert {
     background: color-mix(in srgb, var(--md-alert-bg) 45%, var(--md-zone-bg));
 }
 
-.md-dashboard-cell .alert.md-alert h4 {
+.md-dashboard-cell .md-alert h4 {
     color: var(--md-alert-fg);
 }
 
-.md-dashboard-cell .alert.md-alert p {
+.md-dashboard-cell .md-alert p {
     color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -169,26 +169,26 @@
     margin-left: calc(-1 * var(--md-space-4));
 }
 
-#screen[data-surface] :is(#one, #two, #three) > .row.md-flush .list-group.md-list {
+#screen[data-surface] :is(#one, #two, #three) > .row.md-flush .md-list {
     border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0;
 }
 
 /* Inside the zones the lists and tables do not use its own border */
 
-#screen[data-surface] :is(#one, #two, #three) .form-control.md-table-box,
-#screen[data-surface] :is(#one, #two, #three) .list-group.md-list {
+#screen[data-surface] :is(#one, #two, #three) .md-field.md-table-box,
+#screen[data-surface] :is(#one, #two, #three) .md-list {
     border-color: transparent;
     background: transparent;
 }
 
 /* The texts of the group cards of the dashboard are a step bigger than the type scale */
 
-.md-dashboard-cell .alert.md-alert h4 {
+.md-dashboard-cell .md-alert h4 {
     font-size: 20px;
     line-height: 28px;
 }
 
-.md-dashboard-cell .alert.md-alert p {
+.md-dashboard-cell .md-alert p {
     font-size: 15px;
     line-height: 22px;
 }

@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r2888
+SaltOS 4.2 r2891
 December 2026
 
 
@@ -5436,7 +5436,7 @@ This function returns a button object, it is used by the render to construct the
 of the widgets using the class argument, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => internal use of the render, allow to add more classes to the default btn class
+- @class     => internal use of the render, allow to add more classes to the default md-btn class
 - @disabled  => this parameter raise the disabled flag
 - @autofocus => this parameter raise the autofocus flag
 - @label     => label to be used as text in the contents of the buttons
@@ -5478,7 +5478,7 @@ This function creates a field similar of text but with the appearance of a link 
 the object can receive the follow arguments:
 
 - @id        => the id used by the object
-- @class     => internal use of the render, allow to add more classes to the default form-select
+- @class     => internal use of the render, allow to add more classes to the default md-select
 - @disabled  => this parameter raise the disabled flag
 - @autofocus => this parameter raise the autofocus flag
 - @label     => label to be used as text in the contents of the buttons
@@ -5518,7 +5518,7 @@ saltos.material.__field.checkbox = field
 This function returns a checkbox object, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => internal use of the render, allow to add more classes to the default form-check
+- @class     => internal use of the render, allow to add more classes to the default md-check
 - @disabled  => this parameter raise the disabled flag
 - @readonly  => this parameter raise the readonly flag
 - @required  => this parameter raise the required flag
@@ -5546,7 +5546,7 @@ This function returns a switch object, you can pass the follow arguments:
 
 - @id        => the id used by the object
 - @class     => internal use of the render, allow to add more classes to the default
-              form-check and form-switch
+              md-check and md-switch
 - @disabled  => this parameter raise the disabled flag
 - @readonly  => this parameter raise the readonly flag
 - @label     => this parameter is used as label for the switch
@@ -5585,7 +5585,7 @@ This function returns a textarea object with the codemirror plugin enabled
 
 - @mode        => used to define the mode parameter of the codemirror
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -5648,7 +5648,7 @@ saltos.material.__field.dropdown = field
 This function returns a dropdown object, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => internal use of the render, allow to add more classes to the default btn-group
+- @class     => internal use of the render, allow to add more classes to the default md-btn-group
 - @disabled  => this parameter raise the disabled flag
 - @label     => label to be used as text in the contents of the buttons
 - @onclick   => callback function that is executed when the button is pressed
@@ -5734,7 +5734,7 @@ saltos.material.__field.file = field
 This function returns an input object of type password, you can pass some arguments as:
 
 - @id        => the id used by the object
-- @class     => internal use of the render, allow to add more classes to the default form-control
+- @class     => internal use of the render, allow to add more classes to the default md-field
 - @disabled  => this parameter raise the disabled flag
 - @required  => this parameter raise the required flag
 - @autofocus => this parameter raise the autofocus flag
@@ -5849,7 +5849,7 @@ This function returns an iframe object, you can pass the follow arguments:
 - @id     => the id used by the object
 - @src    => the value used as src parameter
 - @srcdoc => the value used as srcdoc parameter
-- @class  => internal use of the render, allow to add more classes to the default form-control
+- @class  => internal use of the render, allow to add more classes to the default md-field
 - @height => the height used as style.minHeight parameter
 - @label  => this parameter is used as text for the label
 - @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
@@ -5942,7 +5942,7 @@ This function returns an input object of type text, you can pass the same argume
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -5968,7 +5968,7 @@ This function returns an input object of type hidden, you can pass the same argu
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -6002,7 +6002,7 @@ This function returns an input object of type integer, you can pass the same arg
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -6035,7 +6035,7 @@ This function returns an input object of type float, you can pass the same argum
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -6068,7 +6068,7 @@ This function returns an input object of type color, you can pass the same
 arguments that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -6099,7 +6099,7 @@ This function returns an input object of type date, you can pass the same argume
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -6124,7 +6124,7 @@ This function returns an input object of type time, you can pass the same argume
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -6149,7 +6149,7 @@ This function returns an input object of type datetime, you can pass the same ar
 that for the input object of type text
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -6173,7 +6173,7 @@ saltos.material.__text_helper = field
 This function returns an input object of type text, you can pass some arguments as:
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -6213,7 +6213,7 @@ saltos.material.__field.joditeditor = field
 This function returns a textarea object with the joditeditor plugin enabled
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -7093,7 +7093,7 @@ the footer too detects that the string contains something different to void, and
 void content is detected, then the footer is removed.
 
 As an extra bonus, this widget has some tricks to improve the style of the footer, as
-you can see in the modal-footer part by removing the border and the top padding.
+you can see in the md-dialog-footer part by removing the border and the top padding.
 
 The class and style arguments are not allowed, an error is thrown if they are found.
 
@@ -7467,7 +7467,7 @@ saltos.material.__field.password = field
 This function returns an input object of type password, you can pass some arguments as:
 
 - @id           => the id used by the object
-- @class        => internal use of the render, allow to add more classes to the default form-control
+- @class        => internal use of the render, allow to add more classes to the default md-field
 - @placeholder  => the text used as placeholder parameter
 - @value        => the value used as value parameter
 - @disabled     => this parameter raise the disabled flag
@@ -7874,7 +7874,7 @@ saltos.material.__field.select = field
 This function returns a select object, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => internal use of the render, allow to add more classes to the default form-select
+- @class     => internal use of the render, allow to add more classes to the default md-select
 - @disabled  => this parameter raise the disabled flag
 - @required  => this parameter raise the required flag
 - @autofocus => this parameter raise the autofocus flag
@@ -7899,7 +7899,7 @@ saltos.material.__field.multiselect = field
 This function returns a multiselect object, you can pass the follow arguments:
 
 - @id        => the id used by the object
-- @class     => internal use of the render, allow to add more classes to the default form-select
+- @class     => internal use of the render, allow to add more classes to the default md-select
 - @disabled  => this parameter raise the disabled flag
 - @required  => this parameter raise the required flag
 - @size      => this parameter allow to see the options list opened with n (size) entries
@@ -8020,7 +8020,7 @@ and each tag can be deleted, the result is stored in a text using a comma separa
 - @value       => comma separated values
 - @datalist    => array with options for the datalist, used as autocomplete for the text input
 - @label       => this parameter is used as text for the label
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @disabled    => this parameter raise the disabled flag
 - @readonly    => this parameter raise the readonly flag
@@ -8057,7 +8057,7 @@ to create new items writing directly inside of the widget.
 - @value       => the value of this field
 - @datalist    => array with options for the datalist, used as autocomplete for the text input
 - @label       => this parameter is used as text for the label
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @disabled    => this parameter raise the disabled flag
 - @readonly    => this parameter raise the readonly flag
@@ -8140,7 +8140,7 @@ saltos.material.__field.textarea = field
 This function returns a textarea object with the autogrow plugin enabled
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -8172,7 +8172,7 @@ saltos.material.__textarea_helper = field
 This function returns a textarea object, you can pass the follow arguments:
 
 - @id          => the id used by the object
-- @class       => internal use of the render, allow to add more classes to the default form-control
+- @class       => internal use of the render, allow to add more classes to the default md-field
 - @placeholder => the text used as placeholder parameter
 - @value       => the value used as value parameter
 - @disabled    => this parameter raise the disabled flag
@@ -8333,7 +8333,7 @@ Notes:
 
 The toast will be destroyed (instance and element) when it closes.
 
-All toasts are added to a toast-container placed in the body of the document, this container
+All toasts are added to a md-snackbars container placed in the body of the document, this container
 is created automatically if it not exists when the first toast need it.
 
 Each toast includes a hash to prevent the creation of repeated toasts.

@@ -50,11 +50,11 @@ saltos.material.__field.alert = field => {
                                      'close', 'color', 'shadow', 'rounded']);
     let color = 'primary';
     if (field.color !== '') {
-        color = field.color;
+        color = saltos.material.__check_color(field.color);
     }
     const type = saltos.material.__widget_class('alert', field.type);
     let obj = saltos.core.html(`
-        <div class="alert md-alert md-alert-${color} ${type} mb-0"
+        <div class="md-alert md-alert-${color} ${type} mb-0"
             role="alert" id="${field.id}"></div>
     `);
     if (field.title !== '') {
@@ -73,9 +73,9 @@ saltos.material.__field.alert = field => {
         obj.append(saltos.core.html(field.body));
     }
     if (saltos.core.eval_bool(field.close)) {
-        obj.classList.add('alert-dismissible', 'fade', 'show');
+        obj.classList.add('md-alert-dismissible');
         obj.append(saltos.core.html(`
-            <button type="button" class="btn md-icon-btn" data-md-dismiss="alert"
+            <button type="button" class="md-icon-btn" data-md-dismiss="alert"
                 aria-label="Close">${saltos.material.__icon_html('close')}</button>
         `));
         obj.querySelector('[data-md-dismiss]').addEventListener('click', () => obj.remove());

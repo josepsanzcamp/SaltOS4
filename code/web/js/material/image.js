@@ -62,7 +62,7 @@ saltos.material.__field.image = field => {
         border = 'border-0';
     }
     let obj = saltos.core.html(`
-        <div class="form-control ${rounded} p-0 ${shadow} ${border}">
+        <div class="md-field ${rounded} p-0 ${shadow} ${border}">
             <img id="${field.id}" src="${field.value}" alt="${field.alt}" class="${rounded} ${_class}"
                 width="${field.width}" height="${field.height}" data-md-title="${field.tooltip}" />
         </div>

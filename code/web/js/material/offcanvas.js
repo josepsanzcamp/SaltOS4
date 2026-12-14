@@ -85,7 +85,7 @@ saltos.material.offcanvas = (args, callback) => {
         if (typeof saltos.material.__offcanvas.obj !== 'object') {
             return null;
         }
-        return saltos.material.__offcanvas.obj.querySelector(`.offcanvas-${args}`);
+        return saltos.material.__offcanvas.obj.querySelector(`.md-sheet-${args}`);
     }
     if (['onhide', 'onhidden'].includes(args)) {
         if (typeof saltos.material.__offcanvas.obj === 'object') {
@@ -121,21 +121,21 @@ saltos.material.offcanvas = (args, callback) => {
     const obj = saltos.core.html(`
         <dialog class="md-sheet-dialog md-sheet-${args.pos}" id="${args.id}"
             aria-labelledby="${args.id}_label">
-            <div class="offcanvas-header">
-                <h5 class="offcanvas-title" id="${args.id}_label">${args.title}</h5>
-                <button type="button" class="btn md-icon-btn" data-md-dismiss="offcanvas"
+            <div class="md-sheet-header">
+                <h5 class="md-sheet-title" id="${args.id}_label">${args.title}</h5>
+                <button type="button" class="md-icon-btn" data-md-dismiss="offcanvas"
                     aria-label="${args.close}">${saltos.material.__icon_html('close')}</button>
             </div>
-            <div class="offcanvas-body"></div>
+            <div class="md-sheet-body"></div>
         </dialog>
     `);
     document.body.append(obj);
     if (typeof args.body === 'string') {
         if (args.body !== '') {
-            obj.querySelector('.offcanvas-body').append(saltos.core.html(args.body));
+            obj.querySelector('.md-sheet-body').append(saltos.core.html(args.body));
         }
     } else {
-        obj.querySelector('.offcanvas-body').append(args.body);
+        obj.querySelector('.md-sheet-body').append(args.body);
     }
     const instance = saltos.material.__overlay(obj, locked);
     saltos.material.__offcanvas.obj = obj;

@@ -31,7 +31,7 @@
  *
  * @mode        => used to define the mode parameter of the codemirror
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -108,7 +108,7 @@ saltos.material.__field.codemirror = field => {
             theme: detect_theme(),
         });
         element.saltos.codemirror = cm;
-        element.parentElement.classList.add('form-control', 'p-0', 'md-editor', ...border);
+        element.parentElement.classList.add('md-field', 'p-0', 'md-editor', ...border);
         if (field.rounded) {
             element.parentElement.classList.add(field.rounded);
         }

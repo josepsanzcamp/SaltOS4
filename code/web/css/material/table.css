@@ -21,44 +21,44 @@
  * (selected or checked) use the primary container.
  */
 
-.form-control.md-table-box {
+.md-field.md-table-box {
     border: 1px solid var(--md-sys-color-outline-variant);
     border-radius: var(--md-sys-shape-corner-medium);
     background: var(--md-sys-color-surface);
 }
 
-.table.md-table {
+.md-table {
     margin-bottom: 0;
     color: var(--md-sys-color-on-surface);
     font: var(--md-sys-typescale-body-medium);
     font-size: 15px;
 }
 
-.table.md-table > tbody > tr > td {
+.md-table > tbody > tr > td {
     background-color: var(--md-row-bg);
 }
 
-.table-hover.md-table > tbody > tr:hover {
+.md-table-hover.md-table > tbody > tr:hover {
     position: relative;
     z-index: 1;
     box-shadow: var(--md-sys-elevation-level1);
 }
 
-.table-hover.md-table > tbody > tr:hover > td {
+.md-table-hover.md-table > tbody > tr:hover > td {
     background-color: var(--md-row-hover-bg);
 }
 
-.table.md-table > tbody > tr > td.table-active {
+.md-table > tbody > tr:is([aria-current="true"], [aria-selected="true"]) > td {
     background-color: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
 }
 
-.table.md-table > :not(caption) > * > * {
+.md-table > :not(caption) > * > * {
     padding: var(--md-space-2) var(--md-space-3);
     border-bottom-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
 }
 
-.table.md-table > thead > tr > th.md-th {
+.md-table > thead > tr > th.md-th {
     position: sticky;
     top: 0;
     z-index: 2;
@@ -71,35 +71,35 @@
     vertical-align: middle;
 }
 
-.table.md-table > tfoot > tr > td.md-th {
+.md-table > tfoot > tr > td.md-th {
     background: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-on-surface-variant);
     font: var(--md-sys-typescale-label-large);
     border-top: 1px solid var(--md-sys-color-outline-variant) !important;
 }
 
-.table.md-table > tbody > tr:last-child > td {
+.md-table > tbody > tr:last-child > td {
     border-bottom: 0;
 }
 
-.table.md-table > :not(caption) > * > :first-child {
+.md-table > :not(caption) > * > :first-child {
     padding-left: var(--md-space-4);
 }
 
-.table.md-table > :not(caption) > * > :last-child {
+.md-table > :not(caption) > * > :last-child {
     padding-right: var(--md-space-3);
 }
 
 /* Sort buttons of the header */
 
-.table.md-table th .btn {
+.md-table th .md-sort-btn {
     color: var(--md-sys-color-on-surface-variant);
     line-height: 1;
 }
 
 /* Checkboxes */
 
-.table.md-table input[type=checkbox] {
+.md-table input[type=checkbox] {
     width: 18px;
     height: 18px;
     accent-color: var(--md-sys-color-primary);
@@ -124,7 +124,7 @@
 
 /* Actions of the rows */
 
-.table.md-table .btn.md-row-menu {
+.md-table .md-row-menu {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -136,28 +136,24 @@
     color: var(--md-sys-color-on-surface-variant);
 }
 
-.table.md-table .btn.md-row-menu:hover,
-.table.md-table .btn.md-row-menu.show {
+.md-table .md-row-menu:hover,
+.md-table .md-row-menu[aria-expanded="true"] {
     background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);
 }
 
-.table.md-table td > .btn.md-btn {
+.md-table td > .md-btn {
     min-height: 36px;
     min-width: 36px;
     padding: 0 var(--md-space-2);
 }
 
-.dropdown-menu.md-menu .md-menu-item.text-danger,
-.table.md-table .btn.md-btn.text-danger {
+.md-menu .md-menu-item.text-danger,
+.md-table .md-btn.text-danger {
     --md-btn-content: var(--md-sys-color-error);
     color: var(--md-sys-color-error) !important;
 }
 
-.dropdown-menu.md-menu .md-menu-item.md-btn .md-icon {
-    margin-left: 0;
-}
-
-.dropdown-menu.md-menu .md-menu-item:disabled {
+.md-menu .md-menu-item:disabled {
     opacity: .38;
 }
 
@@ -170,7 +166,7 @@
     vertical-align: middle;
 }
 
-.table.md-table th .btn.md-sort-btn {
+.md-table th .md-sort-btn {
     display: flex;
     height: 11px;
     padding: 0;
@@ -180,16 +176,16 @@
     overflow: hidden;
 }
 
-.table.md-table th .btn.md-sort-btn .md-icon {
+.md-table th .md-sort-btn .md-icon {
     font-size: 22px;
     line-height: 11px;
 }
 
-.table.md-table th .btn.md-sort-btn:hover {
+.md-table th .md-sort-btn:hover {
     opacity: 1;
 }
 
-.table.md-table th .btn.md-sort-btn.active {
+.md-table th .md-sort-btn[aria-pressed="true"] {
     color: var(--md-sys-color-primary);
     opacity: 1;
 }

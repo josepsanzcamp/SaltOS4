@@ -38,7 +38,7 @@
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -78,7 +78,7 @@ saltos.material.__field.text = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -116,7 +116,7 @@ saltos.material.__field.hidden = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -174,7 +174,7 @@ saltos.material.__field.integer = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -234,7 +234,7 @@ saltos.material.__field.float = field => {
  * arguments that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -259,7 +259,7 @@ saltos.material.__field.color = field => {
         field.value = '#000000';
     }
     field.type = 'color';
-    field.class = 'form-control-color';
+    field.class = 'md-field-color';
     // The color field uses the same outlined box than the other fields
     let obj = saltos.material.__text_helper(field);
     obj = saltos.material.__label_combine(field, obj);
@@ -273,7 +273,7 @@ saltos.material.__field.color = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -301,7 +301,7 @@ saltos.material.__field.date = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -330,7 +330,7 @@ saltos.material.__field.time = field => {
  * that for the input object of type text
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -359,7 +359,7 @@ saltos.material.__field.datetime = field => {
  * This function returns an input object of type text, you can pass some arguments as:
  *
  * @id          => the id used by the object
- * @class       => internal use of the render, allow to add more classes to the default form-control
+ * @class       => internal use of the render, allow to add more classes to the default md-field
  * @placeholder => the text used as placeholder parameter
  * @value       => the value used as value parameter
  * @disabled    => this parameter raise the disabled flag
@@ -414,7 +414,7 @@ saltos.material.__text_helper = field => {
         rounded = field.rounded;
     }
     const obj = saltos.core.html(`
-        <input type="${field.type}" class="form-control ${rounded} ${border} ${field.class}"
+        <input type="${field.type}" class="md-field ${rounded} ${border} ${field.class}"
             placeholder="${field.placeholder}" data-md-accesskey="${field.accesskey}"
             ${disabled} ${readonly} ${required} ${autofocus} ${autosave}
             id="${field.id}" data-md-title="${field.tooltip}" value="${field.value}" />

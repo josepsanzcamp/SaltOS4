@@ -137,7 +137,7 @@ saltos.material.__field.pdfjs = field => {
                 //~ console.log('pagerendered');
                 const div = arg.source.div;
                 const canvas = arg.source.canvas;
-                div.classList.add('form-control', rounded, 'p-0', shadow, ...border);
+                div.classList.add('md-field', rounded, 'p-0', shadow, ...border);
                 canvas.classList.add(rounded);
                 if (arg.pageNumber < pdf.numPages) {
                     div.classList.add('mb-3');

@@ -50,7 +50,7 @@ saltos.bootstrap.__field.alert = field => {
                                      'close', 'color', 'shadow', 'rounded']);
     let color = 'primary';
     if (field.color !== '') {
-        color = field.color;
+        color = saltos.bootstrap.__check_color(field.color);
     }
     let shadow = 'shadow-sm';
     if (field.shadow !== '') {

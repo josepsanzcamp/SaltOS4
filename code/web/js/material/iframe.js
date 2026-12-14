@@ -32,7 +32,7 @@
  * @id     => the id used by the object
  * @src    => the value used as src parameter
  * @srcdoc => the value used as srcdoc parameter
- * @class  => internal use of the render, allow to add more classes to the default form-control
+ * @class  => internal use of the render, allow to add more classes to the default md-field
  * @height => the height used as style.minHeight parameter
  * @label  => this parameter is used as text for the label
  * @color  => the color of the widget (primary, secondary, success, danger, warning, info, none)
@@ -68,7 +68,7 @@ saltos.material.__field.iframe = field => {
         border = 'border-0';
     }
     let obj = saltos.core.html(`
-        <div class="form-control p-0 ${shadow} ${rounded} ${border}" style="line-height: 0">
+        <div class="md-field p-0 ${shadow} ${rounded} ${border}" style="line-height: 0">
             <iframe id="${field.id}" frameborder="0" class="${rounded} ${field.class} w-100"></iframe>
         </div>
     `);

@@ -89,7 +89,7 @@ saltos.material.__field.table = field => {
         color = field.color;
     }
     const type = saltos.material.__widget_class('table', field.type);
-    // This creates a responsive table (a table inside a div with table-responsive class)
+    // This creates a responsive table (a table inside a div with md-table-box class)
     // We are using the same div to put inside the overlodaded styles of the table
     let shadow = 'md-flat';
     if (field.shadow !== '') {
@@ -100,8 +100,8 @@ saltos.material.__field.table = field => {
         rounded = field.rounded;
     }
     let obj = saltos.core.html(`
-        <div id="${field.id}" class="form-control md-table-box ${rounded} p-0 ${shadow} table-responsive">
-            <table class="table table-hover md-table ${type} mb-0">
+        <div id="${field.id}" class="md-field md-table-box ${rounded} p-0 ${shadow}">
+            <table class="md-table md-table-hover ${type} mb-0">
             </table>
         </div>
     `);
@@ -145,13 +145,13 @@ saltos.material.__field.table = field => {
                 }
                 if ('order' in val && saltos.core.eval_bool(val.order)) {
                     th.classList.add('text-nowrap');
-                    const active_asc = field.order === `${key} ASC` ? 'active' : '';
-                    const active_desc = field.order === `${key} DESC` ? 'active' : '';
+                    const active_asc = field.order === `${key} ASC` ? 'aria-pressed="true"' : '';
+                    const active_desc = field.order === `${key} DESC` ? 'aria-pressed="true"' : '';
                     th.append(saltos.core.html(`
                         <span class="md-sort">
-                            <button class="btn md-sort-btn ${active_asc}" aria-label="Ascending">
+                            <button class="md-sort-btn" ${active_asc} aria-label="Ascending">
                                 ${saltos.material.__symbol_html('arrow_drop_up')}</button>
-                            <button class="btn md-sort-btn ${active_desc}" aria-label="Descending">
+                            <button class="md-sort-btn" ${active_desc} aria-label="Descending">
                                 ${saltos.material.__symbol_html('arrow_drop_down')}</button>
                         </span>`));
                     const buttons = th.querySelectorAll('button');
@@ -203,13 +203,11 @@ saltos.material.__field.table = field => {
             if (field.checkbox) {
                 row.append(saltos.core.html('tr', `<td><input type="checkbox" value="${val.id}" /></td>`));
                 row.querySelector('input[type=checkbox]').addEventListener('change', event => {
-                    event.target.parentElement.parentElement.querySelectorAll('td').forEach(item => {
-                        if (event.target.checked) {
-                            item.classList.add('table-active');
-                        } else {
-                            item.classList.remove('table-active');
-                        }
-                    });
+                    if (event.target.checked) {
+                        row.setAttribute('aria-selected', 'true');
+                    } else {
+                        row.removeAttribute('aria-selected');
+                    }
                     dropdown_close();
                 });
                 row.querySelector('input[type=checkbox]').addEventListener('click', event => {
@@ -355,11 +353,11 @@ saltos.material.__field.table = field => {
                 if (dropdown) {
                     td.append(saltos.core.html(`
                         <div>
-                            <button class="btn md-row-menu" type="button" aria-label="Actions"
+                            <button class="md-row-menu" type="button" aria-label="Actions"
                                 aria-expanded="false">
                                 ${saltos.material.__symbol_html('more_vert')}
                             </button>
-                            <ul class="dropdown-menu md-menu">
+                            <ul class="md-menu">
                             </ul>
                         </div>
                     `));
@@ -404,7 +402,12 @@ saltos.material.__field.table = field => {
                     val2.rounded = 'rounded-0';
                     const button = saltos.material.__button_helper(val2).querySelector('button');
                     if (dropdown) {
-                        button.classList.replace('btn', 'dropdown-item');
+                        // The button becomes an item of the menu, without the classes of the buttons
+                        [...button.classList].forEach(item => {
+                            if (item === 'md-btn' || item.startsWith('md-btn-')) {
+                                button.classList.remove(item);
+                            }
+                        });
                         button.classList.add('md-menu-item');
                         // This close all dropdowns when click an option inside a dropdown
                         button.addEventListener('click', dropdown_close);
@@ -489,7 +492,7 @@ saltos.material.__field.table = field => {
     // The follow code allow to fix a button size issue with small tables
     obj.append(saltos.core.html(`
         <style>
-            .table-sm button {
+            .md-table-small button {
                 padding-top: 0;
                 padding-bottom: 0;
             }
@@ -498,14 +501,13 @@ saltos.material.__field.table = field => {
     // Program the set_value and the add_value in the table
     // Mark the row with the id as active, a void id unmark all the rows
     obj.saltos.set_active = id => {
-        obj.querySelectorAll('td').forEach(item => {
-            item.classList.remove('table-active');
+        obj.querySelectorAll('tbody tr').forEach(item => {
+            item.removeAttribute('aria-current');
+            item.removeAttribute('aria-selected');
         });
         const row = document.getElementById(`${field.id}_${id}`.replaceAll('/', '_'));
         if (id !== '' && row) {
-            row.querySelectorAll('td').forEach(item => {
-                item.classList.add('table-active');
-            });
+            row.setAttribute('aria-current', 'true');
         }
     };
     // Returns true if the table does not contain any text in the body

@@ -109,11 +109,11 @@ saltos.material.__field.list = field => {
     let obj;
     if (saltos.core.eval_bool(field.clickable)) {
         obj = saltos.core.html(`
-            <div id="${field.id}" class="list-group md-list ${rounded} ${shadow} ${field.class}"></div>
+            <div id="${field.id}" class="md-list ${rounded} ${shadow} ${field.class}"></div>
         `);
     } else {
         obj = saltos.core.html(`
-            <ul id="${field.id}" class="list-group md-list ${rounded} ${shadow} ${field.class}"></ul>
+            <ul id="${field.id}" class="md-list ${rounded} ${shadow} ${field.class}"></ul>
         `);
     }
     obj.saltos = {};
@@ -140,8 +140,7 @@ saltos.material.__field.list = field => {
     }
     // Mark the item with the id as active, a void id unmark all the items
     obj.saltos.set_active = id => {
-        obj.querySelectorAll('.list-group-item').forEach(item => {
-            item.classList.remove('active');
+        obj.querySelectorAll('.md-list-item').forEach(item => {
             item.removeAttribute('aria-current');
         });
         if (!(id in items)) {
@@ -149,7 +148,6 @@ saltos.material.__field.list = field => {
         }
         const item = obj.querySelector(`#button_${id}`);
         if (item) {
-            item.classList.add('active');
             item.setAttribute('aria-current', 'true');
         }
     };
@@ -175,8 +173,7 @@ saltos.material.__field.list = field => {
         if (old.hasAttribute('style')) {
             item.setAttribute('style', old.getAttribute('style'));
         }
-        if (old.classList.contains('active')) {
-            item.classList.add('active');
+        if (old.getAttribute('aria-current') === 'true') {
             item.setAttribute('aria-current', 'true');
         }
         if (old.classList.contains(rounded_bottom)) {
@@ -191,7 +188,7 @@ saltos.material.__field.list = field => {
                 const val = field.data[key];
                 obj.append(saltos.core.html(`
                     <div class="position-absolute p-2">
-                        <input class="form-check-input md-outline" type="checkbox"
+                        <input class="md-check-input md-outline" type="checkbox"
                             value="${val.id}" id="checkbox_${val.id}">
                     </div>
                 `));
@@ -303,7 +300,7 @@ saltos.material.__list_item = (field, val) => {
     let item;
     if (saltos.core.eval_bool(field.clickable)) {
         item = saltos.core.html(`<button
-            class="list-group-item list-group-item-action border-0 ${highlight}"></button>`);
+            class="md-list-item md-list-item-action border-0 ${highlight}"></button>`);
         if (Object.keys(field.actions).length) {
             if (!('actions' in val)) {
                 val.actions = {};
@@ -327,7 +324,7 @@ saltos.material.__list_item = (field, val) => {
             item.setAttribute('id', `button_${val.id}`);
         }
     } else {
-        item = saltos.core.html(`<li class="list-group-item border-0 ${highlight}"></li>`);
+        item = saltos.core.html(`<li class="md-list-item border-0 ${highlight}"></li>`);
     }
     if (val.header !== '') {
         const temp = saltos.core.html(`
@@ -346,7 +343,7 @@ saltos.material.__list_item = (field, val) => {
         if (val.header_text !== '' && val.header_icon !== '') {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
-                    <span class="badge rounded-pill ${color}">
+                    <span class="rounded-pill ${color}">
                         ${val.header_text}
                         ${saltos.material.__icon_html(val.header_icon)}
                     </span>
@@ -355,7 +352,7 @@ saltos.material.__list_item = (field, val) => {
         } else if (val.header_text !== '') {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
-                    <span class="badge rounded-pill ${color}">
+                    <span class="rounded-pill ${color}">
                         ${val.header_text}
                     </span>
                 </div>
@@ -363,7 +360,7 @@ saltos.material.__list_item = (field, val) => {
         } else if (val.header_icon !== '') {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
-                    <span class="badge rounded-pill ${color}">
+                    <span class="rounded-pill ${color}">
                         ${saltos.material.__icon_html(val.header_icon)}
                     </span>
                 </div>
@@ -388,7 +385,7 @@ saltos.material.__list_item = (field, val) => {
         if (val.body_text !== '' && val.body_icon !== '') {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
-                    <span class="badge rounded-pill ${color}">
+                    <span class="rounded-pill ${color}">
                         ${val.body_text}
                         ${saltos.material.__icon_html(val.body_icon)}
                     </span>
@@ -397,7 +394,7 @@ saltos.material.__list_item = (field, val) => {
         } else if (val.body_text !== '') {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
-                    <span class="badge rounded-pill ${color}">
+                    <span class="rounded-pill ${color}">
                         ${val.body_text}
                     </span>
                 </div>
@@ -405,7 +402,7 @@ saltos.material.__list_item = (field, val) => {
         } else if (val.body_icon !== '') {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
-                    <span class="badge rounded-pill ${color}">
+                    <span class="rounded-pill ${color}">
                         ${saltos.material.__icon_html(val.body_icon)}
                     </span>
                 </div>
@@ -430,7 +427,7 @@ saltos.material.__list_item = (field, val) => {
         if (val.footer_text !== '' && val.footer_icon !== '') {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
-                    <span class="badge rounded-pill ${color}">
+                    <span class="rounded-pill ${color}">
                         ${val.footer_text}
                         ${saltos.material.__icon_html(val.footer_icon)}
                     </span>
@@ -439,7 +436,7 @@ saltos.material.__list_item = (field, val) => {
         } else if (val.footer_text !== '') {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
-                    <span class="badge rounded-pill ${color}">
+                    <span class="rounded-pill ${color}">
                         ${val.footer_text}
                     </span>
                 </div>
@@ -447,7 +444,7 @@ saltos.material.__list_item = (field, val) => {
         } else if (val.footer_icon !== '') {
             temp.append(saltos.core.html(`
                 <div class="text-nowrap ms-1">
-                    <span class="badge rounded-pill ${color}">
+                    <span class="rounded-pill ${color}">
                         ${saltos.material.__icon_html(val.footer_icon)}
                     </span>
                 </div>
@@ -456,11 +453,9 @@ saltos.material.__list_item = (field, val) => {
         item.append(temp);
     }
     if (saltos.core.eval_bool(val.active)) {
-        item.classList.add('active');
         item.setAttribute('aria-current', 'true');
     }
     if (saltos.core.eval_bool(val.disabled)) {
-        item.classList.add('disabled');
         item.setAttribute('aria-disabled', 'true');
     }
     return item;

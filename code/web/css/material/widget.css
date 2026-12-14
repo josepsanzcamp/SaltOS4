@@ -21,59 +21,59 @@
 
 /* Lists */
 
-.list-group.md-list {
+.md-list {
     border: 1px solid var(--md-sys-color-outline-variant);
     border-radius: var(--md-sys-shape-corner-medium);
     overflow: hidden;
 }
 
-.list-group.md-list .list-group-item {
+.md-list .md-list-item {
     background-color: var(--md-row-bg);
     color: var(--md-sys-color-on-surface);
 }
 
-.list-group.md-list .list-group-item-action:hover {
+.md-list .md-list-item-action:hover {
     position: relative;
     z-index: 1;
     background-color: var(--md-row-hover-bg);
     box-shadow: var(--md-sys-elevation-level1);
 }
 
-.list-group.md-list .list-group-item.active {
+.md-list .md-list-item[aria-current="true"] {
     background-color: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
 }
 
-.list-group.md-list > .list-group-item + .list-group-item {
+.md-list > .md-list-item + .md-list-item {
     border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent) !important;
 }
 
-.list-group.md-list .list-group-item {
+.md-list .md-list-item {
     padding: var(--md-space-3) var(--md-space-4);
     font: var(--md-sys-typescale-body-medium);
 }
 
-.list-group.md-list .list-group-item h5 {
+.md-list .md-list-item h5 {
     font: var(--md-sys-typescale-title-medium);
     color: inherit;
 }
 
-.list-group.md-list .list-group-item h5.fw-bold {
+.md-list .md-list-item h5.fw-bold {
     font-weight: 700;
 }
 
-.list-group.md-list .list-group-item p,
-.list-group.md-list .list-group-item small {
+.md-list .md-list-item p,
+.md-list .md-list-item small {
     color: var(--md-sys-color-on-surface-variant);
 }
 
-.list-group.md-list .list-group-item.active p,
-.list-group.md-list .list-group-item.active small,
-.list-group.md-list .list-group-item.active [class^="text-"] {
+.md-list .md-list-item[aria-current="true"] p,
+.md-list .md-list-item[aria-current="true"] small,
+.md-list .md-list-item[aria-current="true"] [class^="text-"] {
     color: inherit !important;
 }
 
-.list-group.md-list .badge {
+.md-list .md-badge {
     padding: 4px 8px;
     border-radius: var(--md-sys-shape-corner-small);
     font: var(--md-sys-typescale-label-small);
@@ -82,32 +82,32 @@
 /* The texts of the lists are a step bigger than the type scale, between the sizes of the type
    scale and the sizes of the Bootstrap render, to keep them readable in the dense lists */
 
-.list-group.md-list .list-group-item h5 {
+.md-list .md-list-item h5 {
     font-size: 18px;
     line-height: 24px;
 }
 
-.list-group.md-list .list-group-item p {
+.md-list .md-list-item p {
     font-size: 15px;
     line-height: 22px;
 }
 
-.list-group.md-list .list-group-item small {
+.md-list .md-list-item small {
     font-size: 13px;
     line-height: 20px;
 }
 
-.list-group.md-list .badge {
+.md-list .md-badge {
     font-size: 12px;
 }
 
 /* File inputs */
 
-.form-control.md-file {
+.md-field.md-file {
     padding: 6px !important;
 }
 
-.form-control.md-file::file-selector-button {
+.md-field.md-file::file-selector-button {
     height: 34px;
     margin: 0 var(--md-space-3) 0 0;
     padding: 0 var(--md-space-4);
@@ -118,7 +118,7 @@
     font: var(--md-sys-typescale-label-large);
 }
 
-.form-control.md-file:hover:not(:disabled)::file-selector-button {
+.md-field.md-file:hover:not(:disabled)::file-selector-button {
     background: color-mix(in srgb, var(--md-sys-color-primary-container) 92%, var(--md-sys-color-on-primary-container));
 }
 
@@ -328,53 +328,51 @@
 
 /* Badges of the lists */
 
-.badge.md-badge {
+.md-badge {
     border-radius: var(--md-sys-shape-corner-small);
     font: var(--md-sys-typescale-label-small);
 }
 
 /* The icons of the badges use the size of the text to keep the height of the badges */
 
-.badge.md-badge .md-icon {
+.md-badge .md-icon {
     font-size: 14px;
     line-height: 1;
     vertical-align: -3px;
 }
 
-.badge.md-badge-neutral,
-.badge.md-badge-secondary,
-.badge.md-badge-light,
-.badge.md-badge-dark {
+.md-badge.md-badge-neutral,
+.md-badge.md-badge-secondary {
     background: var(--md-sys-color-surface-container-highest);
     color: var(--md-sys-color-on-surface-variant);
 }
 
-.badge.md-badge-primary {
+.md-badge.md-badge-primary {
     background: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
 }
 
-.badge.md-badge-success {
+.md-badge.md-badge-success {
     background: var(--md-sys-color-success-container);
     color: var(--md-sys-color-on-success-container);
 }
 
-.badge.md-badge-danger {
+.md-badge.md-badge-danger {
     background: var(--md-sys-color-error-container);
     color: var(--md-sys-color-on-error-container);
 }
 
-.badge.md-badge-warning {
+.md-badge.md-badge-warning {
     background: var(--md-sys-color-warning-container);
     color: var(--md-sys-color-on-warning-container);
 }
 
-.badge.md-badge-info {
+.md-badge.md-badge-info {
     background: var(--md-sys-color-info-container);
     color: var(--md-sys-color-on-info-container);
 }
 
-.list-group-item.active .badge.md-badge {
+.md-list-item[aria-current="true"] .md-badge {
     outline: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
 
@@ -386,7 +384,7 @@
     border-radius: inherit;
 }
 
-.form-control.md-chart-box {
+.md-field.md-chart-box {
     border: 1px solid var(--md-sys-color-outline-variant);
     border-radius: var(--md-sys-shape-corner-large);
     background: var(--md-sys-color-surface);
@@ -406,7 +404,7 @@
     opacity: 1;
 }
 
-.ts-wrapper.md-outline.disabled.form-select {
+.ts-wrapper.md-outline.disabled.md-select {
     background-image: none;
 }
 
@@ -430,7 +428,7 @@
 
 /* Pdf viewer, the pages are sheets without border */
 
-.pdfViewer .page.form-control {
+.pdfViewer .page.md-field {
     border: 0;
     border-radius: var(--md-sys-shape-corner-small);
     box-shadow: var(--md-sys-elevation-level1);
@@ -439,12 +437,12 @@
 
 /* Code editor, the same box than the rich text editor and the spreadsheet */
 
-.form-control.md-outline.p-0.md-editor {
+.md-field.md-outline.p-0.md-editor {
     border-color: var(--md-sys-color-outline-variant);
     border-radius: var(--md-sys-shape-corner-medium);
 }
 
-.form-control.md-outline.p-0.md-editor:focus-within {
+.md-field.md-outline.p-0.md-editor:focus-within {
     border-color: var(--md-sys-color-primary);
     box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
 }
@@ -467,7 +465,7 @@
     pointer-events: none;
 }
 
-.md-dropzone > .form-control.md-file {
+.md-dropzone > .md-field.md-file {
     min-height: 88px;
     padding: 24px 16px 24px 64px !important;
     border: 1.5px dashed var(--md-sys-color-outline);
@@ -476,15 +474,15 @@
     cursor: pointer;
 }
 
-.md-dropzone > .form-control.md-file:hover:not(:disabled),
-.md-dropzone.md-dragover > .form-control.md-file:not(:disabled) {
+.md-dropzone > .md-field.md-file:hover:not(:disabled),
+.md-dropzone.md-dragover > .md-field.md-file:not(:disabled) {
     border-color: var(--md-sys-color-primary);
     background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
 }
 
 /* The disabled dropzone uses the same soft outline than the other disabled fields */
 
-.md-dropzone > .form-control.md-file:disabled {
+.md-dropzone > .md-field.md-file:disabled {
     border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
     cursor: default;
 }

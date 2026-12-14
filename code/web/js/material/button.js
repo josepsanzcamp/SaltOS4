@@ -48,7 +48,7 @@ saltos.material.__field.button = field => {
  * of the widgets using the class argument, you can pass the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => internal use of the render, allow to add more classes to the default btn class
+ * @class     => internal use of the render, allow to add more classes to the default md-btn class
  * @disabled  => this parameter raise the disabled flag
  * @autofocus => this parameter raise the autofocus flag
  * @label     => label to be used as text in the contents of the buttons
@@ -90,10 +90,10 @@ saltos.material.__button_helper = field => {
     let width = '';
     let height = '';
     if (field.class.includes('w-100')) {
-        width = 'md-w-100';
+        width = 'w-100';
     }
     if (field.class.includes('h-100')) {
-        height = 'md-h-100';
+        height = 'h-100';
     }
     let rounded = '';
     if (field.rounded !== '') {
@@ -106,7 +106,7 @@ saltos.material.__button_helper = field => {
     const obj = saltos.core.html(`
         <div class="md-btn-wrap ${width} ${height}">
             <button type="button" id="${field.id}" ${disabled} ${autofocus} ${autoclose}
-                class="btn md-btn ${variant} ${rounded} ${field.class}"
+                class="md-btn ${variant} ${rounded} ${field.class}"
                 data-md-accesskey="${field.accesskey}"
                 data-md-title="${field.tooltip}"><span class="md-btn-label">${field.label}</span></button>
         </div>
@@ -133,7 +133,7 @@ saltos.material.__button_helper = field => {
         }
     };
     if (saltos.core.eval_bool(field.addbr)) {
-        const temp = saltos.core.html(`<div><label class="form-label">&nbsp;</label><br/></div>`);
+        const temp = saltos.core.html(`<div><label class="md-label">&nbsp;</label><br/></div>`);
         temp.append(obj);
         return temp;
     }
@@ -174,7 +174,7 @@ saltos.material.__button_variant = color => {
  * the object can receive the follow arguments:
  *
  * @id        => the id used by the object
- * @class     => internal use of the render, allow to add more classes to the default form-select
+ * @class     => internal use of the render, allow to add more classes to the default md-select
  * @disabled  => this parameter raise the disabled flag
  * @autofocus => this parameter raise the autofocus flag
  * @label     => label to be used as text in the contents of the buttons
