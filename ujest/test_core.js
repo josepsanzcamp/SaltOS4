@@ -677,6 +677,35 @@ describe('saltos.core.ajax', () => {
 
         expect(mockSuccess).toHaveBeenCalledWith('Plain text response', mockResponse);
     });
+
+    /**
+     * Test the new version of the server
+     *
+     * Verifies that a new X-About reloads the page without processing the response, and that
+     * the reload false argument processes the response and lets the caller check the about
+     */
+    test('reloads the page with a new version unless reload is false', async () => {
+        // jsdom does not implement the reload and reports it as an error
+        jest.spyOn(console, 'error').mockImplementation(() => {});
+        saltos.core.about = 'SaltOS v4.2 r1';
+        const mockSuccess = jest.fn();
+        const mockResponse = {
+            ok: true,
+            json: jest.fn().mockResolvedValue({token: 'new'}),
+            headers: new Map([['content-type', 'application/json'], ['x-about', 'SaltOS v4.2 r2']]),
+        };
+        global.fetch.mockResolvedValue(mockResponse);
+
+        await saltos.core.ajax({url: '/login', success: mockSuccess});
+        expect(mockSuccess).not.toHaveBeenCalled();
+
+        await saltos.core.ajax({url: '/login', success: mockSuccess, reload: false});
+        expect(mockSuccess).toHaveBeenCalledWith({token: 'new'}, mockResponse);
+        expect(saltos.core.about).toBe('SaltOS v4.2 r1');
+        expect(saltos.core.check_about(mockResponse)).toBe(true);
+        delete saltos.core.about;
+        jest.restoreAllMocks();
+    });
 });
 
 /**

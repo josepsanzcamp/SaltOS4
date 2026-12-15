@@ -400,12 +400,16 @@ saltos.app.form_disabled = bool => {
  * add the token, the lang.
  *
  * @url     => url of the ajax call
- * @success => callback function for the success action (optional)
+ * @success => callback function for the success action (optional), it receives the data and
+ *             the response, the response allows to call check_about when reload is false
  * @error   => callback function for the error action (optional)
  * @abort   => callback function for the abort action (optional)
  * @data    => data used in the body of the request
  * @proxy   => add the Proxy header with the value passed, intended to be used by the SaltOS PROXY
  * @loading => enable or disable the loading feature, true by default
+ * @reload  => false to not reload the page when a new version of the server is detected, used
+ *             by the requests that return a new token, the caller must call check_about after
+ *             processing the response
  */
 saltos.app.ajax = args => {
     if (!('url' in args)) {
@@ -437,7 +441,7 @@ saltos.app.ajax = args => {
                 return;
             }
             if (typeof args.success === 'function') {
-                args.success(data);
+                args.success(data, response);
             }
         },
         error: error => {
@@ -478,6 +482,9 @@ saltos.app.ajax = args => {
     }
     if ('proxy' in args) {
         temp.proxy = args.proxy;
+    }
+    if ('reload' in args) {
+        temp.reload = args.reload;
     }
     if (args.loading) {
         saltos.form.screen('loading');

@@ -334,6 +334,8 @@ saltos.core.__ajax = new Set();
  * @user_id      => add the X-Proxy-User header with the value passed, intended to be used by the SaltOS PROXY
  * @lang         => add the Lang header with the value passed, intended to be used by the SaltOS API
  * @headers      => an object with the headers that you want to send
+ * @reload       => false to not reload the page when the X-About shows a new version of the
+ *                  server, the caller must process the response and call check_about itself
  *
  * The main idea of this function is to abstract the usage of the XMLHttpRequest in a simple
  * way as jQuery do but without using jQuery.
@@ -346,7 +348,7 @@ saltos.core.__ajax = new Set();
  */
 saltos.core.ajax = args => {
     saltos.core.check_params(args, ['url', 'data', 'method', 'success', 'error',
-        'abort', 'abortable', 'content_type', 'proxy', 'token', 'user_id', 'lang', 'headers']);
+        'abort', 'abortable', 'content_type', 'proxy', 'token', 'user_id', 'lang', 'headers', 'reload']);
     if (args.data === '') {
         args.data = null;
     }
@@ -399,7 +401,7 @@ saltos.core.ajax = args => {
             return;
         }
         // Check for the about in the response header
-        if (saltos.core.check_about(response)) {
+        if (args.reload !== false && saltos.core.check_about(response)) {
             return;
         }
         // Process response

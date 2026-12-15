@@ -48,14 +48,19 @@ saltos.authenticate.authtoken = async (user, pass) => {
     await saltos.app.ajax({
         url: 'auth/login',
         proxy: 'no',
+        reload: false,
         data: {
             user: user,
             pass: pass,
         },
-        success: response => {
+        success: (response, http) => {
             result = response;
             if (response.status === 'ok') {
                 saltos.token.set(response);
+                // The token is stored before reloading the page with a new version
+                if (saltos.core.check_about(http)) {
+                    return;
+                }
                 saltos.core.sync();
                 return;
             }
@@ -132,15 +137,18 @@ saltos.authenticate.authupdate = async (oldpass, newpass, renewpass) => {
     await saltos.app.ajax({
         url: 'auth/update',
         proxy: 'no',
+        reload: false,
         data: {
             oldpass: oldpass,
             newpass: newpass,
             renewpass: renewpass,
         },
-        success: response => {
+        success: (response, http) => {
             result = response;
             if (response.status === 'ok') {
                 saltos.token.set(response);
+                // The token is stored before reloading the page with a new version
+                saltos.core.check_about(http);
                 return;
             }
             saltos.app.show_error(response);
@@ -168,16 +176,21 @@ saltos.authenticate.authrenew = async (user, oldpass, newpass, renewpass) => {
     await saltos.app.ajax({
         url: 'auth/renew',
         proxy: 'no',
+        reload: false,
         data: {
             user: user,
             oldpass: oldpass,
             newpass: newpass,
             renewpass: renewpass,
         },
-        success: response => {
+        success: (response, http) => {
             result = response;
             if (response.status === 'ok') {
                 saltos.token.set(response);
+                // The token is stored before reloading the page with a new version
+                if (saltos.core.check_about(http)) {
+                    return;
+                }
                 saltos.core.sync();
                 return;
             }
