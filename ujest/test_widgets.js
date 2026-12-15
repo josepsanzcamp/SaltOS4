@@ -18,9 +18,10 @@
 'use strict';
 
 /**
- * Bootstrap unit tests
+ * Widgets unit tests
  *
- * This file contains the bootstrap unit tests
+ * This file contains the unit tests of the widgets of the render, each widget of the tester is
+ * painted alone in light and dark mode and compared with its snapshot
  */
 
 /**
@@ -79,17 +80,17 @@ beforeAll(async () => {
  */
 afterAll(async () => {
     const jsCoverage = await page.coverage.stopJSCoverage();
-    pti.write(jsCoverage, {storagePath: '/tmp/nyc_output/bootstrap'});
+    pti.write(jsCoverage, {storagePath: '/tmp/nyc_output/widgets'});
     await browser.close();
 });
 
 /**
- * Bootstrap
+ * Widgets
  *
  * This test contains the code needed to create all widgets and validate the
  * correctness of them
  */
-describe('Bootstrap', () => {
+describe('Widgets', () => {
     /**
      * Prepare the test.each iterator
      */
@@ -112,9 +113,9 @@ describe('Bootstrap', () => {
      */
     test.each(cases)('$label', async ({mode, widget, field, label}) => {
         await page.evaluate(({mode, widget, field}) => {
-            saltos.bootstrap.set_mode(mode);
+            saltos.render.set_mode(mode);
             saltos.actions.resolve(field);
-            const obj = saltos.bootstrap.field(widget, field);
+            const obj = saltos.render.field(widget, field);
             const div = saltos.core.html('<div id="widget" style="width:600px; padding:1rem;" />');
             div.append(obj);
             document.body.innerHTML = '';

@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 // This part of code creates a lines dictionary, intended to filter the coverage provided
 // by puppeteer that reports all lines instead of there are comments and void lines
-$files = array_merge(glob('code/web/js/*.js'), glob('code/web/js/bootstrap/*.js'));
+$files = array_merge(glob('code/web/js/*.js'), glob('code/web/js/material/*.js'));
 $lines = [];
 foreach ($files as $file) {
     passthru("acorn --locations --compact --ecma2020 $file > /tmp/acorn.json");
@@ -28,7 +28,7 @@ foreach ($files as $file) {
 }
 
 // This part of code creates a new json file that only contains the files of the code/web/js/*.js
-// and code/web/js/bootstrap/*.js directories, this is because we are mixing some files provided by
+// and code/web/js/material/*.js directories, this is because we are mixing some files provided by
 // differents coverage engines and we need to uniform the path item, too because from here we are
 // filtering and fixing some spurious issues caused by the coverage provided by puppeteer that
 // contains all commends and void lines too
@@ -44,7 +44,7 @@ foreach ($files as $file) {
         // This part is for validate that we want this file in our report
         // and only one file can be found by glob
         $base = basename($key);
-        $temp = array_merge(glob("code/web/js/$base"), glob("code/web/js/bootstrap/$base"));
+        $temp = array_merge(glob("code/web/js/$base"), glob("code/web/js/material/$base"));
         if (count($temp) > 1) {
             echo "Internal error 2!!!\n";
             die();

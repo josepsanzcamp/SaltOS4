@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r2893
+SaltOS 4.2 r2898
 December 2026
 
 
@@ -312,12 +312,16 @@ defined features and code, intended to process the responses, the errors, to
 add the token, the lang.
 
 - @url     => url of the ajax call
-- @success => callback function for the success action (optional)
+- @success => callback function for the success action (optional), it receives the data and
+            the response, the response allows to call check_about when reload is false
 - @error   => callback function for the error action (optional)
 - @abort   => callback function for the abort action (optional)
 - @data    => data used in the body of the request
 - @proxy   => add the Proxy header with the value passed, intended to be used by the SaltOS PROXY
 - @loading => enable or disable the loading feature, true by default
+- @reload  => false to not reload the page when a new version of the server is detected, used
+            by the requests that return a new token, the caller must call check_about after
+            processing the response
 
 
 +++Online message+++
@@ -617,8 +621,6 @@ other plugins suck as plots or rich editors
 ```
 saltos.bootstrap.__field.alert = field
 ```
-
-[../code/data/cache/ef1c4666740269f5c93976bc6da9e096.png]
 
 This component allow to set boxes type alert in the contents, only requires:
 
@@ -1063,8 +1065,6 @@ of the widget, the types are:
 saltos.bootstrap.__field.label = field
 ```
 
-[../code/data/cache/aa3f7639cacf9060a82a3655b67cce03.png]
-
 This function returns a label object, you can pass some arguments as:
 
 - @id       => the id used to set the reference for to the object
@@ -1312,8 +1312,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.button = field
 ```
 
-[../code/data/cache/9c019e76085e613bd7d6835f94fee2a4.png]
-
 This function returns a button object, the extra classes of the button are computed by the
 render using the type argument, the other arguments are the same of the button helper.
 
@@ -1357,8 +1355,6 @@ hidden focus when you try to focus a button inside a modal, for example.
 saltos.bootstrap.__field.link = field
 ```
 
-[../code/data/cache/5f6d8d5c2c8f2986efd22f890597a216.png]
-
 This function creates a field similar of text but with the appearance of a link using a button,
 the object can receive the follow arguments:
 
@@ -1400,8 +1396,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.checkbox = field
 ```
 
-[../code/data/cache/e8901cbc404c25106abd609bad7cafd5.png]
-
 This function returns a checkbox object, you can pass the follow arguments:
 
 - @id        => the id used by the object
@@ -1428,8 +1422,6 @@ This widget returns their value by setting a zero or one (0/1) value on the valu
 ```
 saltos.bootstrap.__field.switch = field
 ```
-
-[../code/data/cache/821f5755375c52e2159dd80f572e442e.png]
 
 This function returns a switch object, you can pass the follow arguments:
 
@@ -1469,8 +1461,6 @@ other plugins suck as plots or rich editors
 ```
 saltos.bootstrap.__field.codemirror = field
 ```
-
-[../code/data/cache/eb891cc94aa65bf6078fb19f06897ae0.png]
 
 This function returns a textarea object with the codemirror plugin enabled
 
@@ -1536,8 +1526,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.dropdown = field
 ```
 
-[../code/data/cache/40c5a29100e2f515fb7f69c08854b850.png]
-
 This function returns a dropdown object, you can pass the follow arguments:
 
 - @id        => the id used by the object
@@ -1590,8 +1578,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.echarts = field
 ```
 
-[../code/data/cache/eaf92059621477cd21e570cfa5dc04fb.png]
-
 This function creates a chart using the chart.js library, to do this requires de follow arguments:
 
 - @id    => element id
@@ -1625,8 +1611,6 @@ other plugins suck as plots or rich editors
 ```
 saltos.bootstrap.__field.file = field
 ```
-
-[../code/data/cache/cf51acef0f7a00eee75cf331e78344f6.png]
 
 This function returns an input object of type password, you can pass some arguments as:
 
@@ -1719,8 +1703,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.iframe = field
 ```
 
-[../code/data/cache/29abcfbb7a178fec81ea59220e1b36ec.png]
-
 This function returns an iframe object, you can pass the follow arguments:
 
 - @id     => the id used by the object
@@ -1775,8 +1757,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.image = field
 ```
 
-[../code/data/cache/646aac01755f4fa3e7f8b45280a7938b.png]
-
 This function returns an image object, you can pass some arguments as:
 
 - @id      => the id used to set the reference for to the object
@@ -1816,8 +1796,6 @@ other plugins suck as plots or rich editors
 ```
 saltos.bootstrap.__field.text = field
 ```
-
-[../code/data/cache/9faf81355ef15e915f7d9a2a6dabb61a.png]
 
 This function returns an input object of type text, you can pass the same arguments
 that for the input object of type text
@@ -1879,8 +1857,6 @@ class to identify a group of hidden input
 saltos.bootstrap.__field.integer = field
 ```
 
-[../code/data/cache/36d399435826fb0f5f06b0d8ebd25515.png]
-
 This function returns an input object of type integer, you can pass the same arguments
 that for the input object of type text
 
@@ -1913,8 +1889,6 @@ feature:
 ```
 saltos.bootstrap.__field.float = field
 ```
-
-[../code/data/cache/45f36b01c2a797718fe9e97c06c3ddb1.png]
 
 This function returns an input object of type float, you can pass the same arguments
 that for the input object of type text
@@ -1949,8 +1923,6 @@ feature:
 saltos.bootstrap.__field.color = field
 ```
 
-[../code/data/cache/9525bc6e4c95c7dd3c35e68bfb7e45db.png]
-
 This function returns an input object of type color, you can pass the same
 arguments that for the input object of type text
 
@@ -1982,8 +1954,6 @@ for this reason it is set to #000000 if value is void
 saltos.bootstrap.__field.date = field
 ```
 
-[../code/data/cache/148f588e4963343241289a89f219413c.png]
-
 This function returns an input object of type date, you can pass the same arguments
 that for the input object of type text
 
@@ -2009,8 +1979,6 @@ that for the input object of type text
 saltos.bootstrap.__field.time = field
 ```
 
-[../code/data/cache/5609bc943bb4ca998f42dee1e270f9d8.png]
-
 This function returns an input object of type time, you can pass the same arguments
 that for the input object of type text
 
@@ -2035,8 +2003,6 @@ that for the input object of type text
 ```
 saltos.bootstrap.__field.datetime = field
 ```
-
-[../code/data/cache/88224e001f170fa6bde598a6581d226e.png]
 
 This function returns an input object of type datetime, you can pass the same arguments
 that for the input object of type text
@@ -2103,8 +2069,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.joditeditor = field
 ```
 
-[../code/data/cache/e2a30a797fefffe07c6c0e1ac6eae50d.png]
-
 This function returns a textarea object with the joditeditor plugin enabled
 
 - @id          => the id used by the object
@@ -2156,8 +2120,6 @@ other plugins suck as plots or rich editors
 ```
 saltos.bootstrap.__field.jspreadsheet = field
 ```
-
-[../code/data/cache/8405a5cfed05054c87fa669035134459.png]
 
 This function returns a spreadsheet object using the jspreadsheet library, the value of the
 widget is stored in a hidden input that uses the original id, you can pass the follow
@@ -2215,8 +2177,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.jstree = field
 ```
 
-[../code/data/cache/e83ce92aec232a4a45bf614f3cc08eb5.png]
-
 This function returns a jstree object using the follow parameters:
 
 - @id      => the id used to set the reference for to the object
@@ -2253,8 +2213,6 @@ other plugins suck as plots or rich editors
 ```
 saltos.bootstrap.__field.list = field
 ```
-
-[../code/data/cache/86f0a5bd5470fae4b22ecc3a695e4f5b.png]
 
 Returns a list widget using the follow params:
 
@@ -2568,8 +2526,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.password = field
 ```
 
-[../code/data/cache/394c64cb13c85b6cb734510f7b64969f.png]
-
 This function returns an input object of type password, you can pass some arguments as:
 
 - @id           => the id used by the object
@@ -2616,8 +2572,6 @@ other plugins suck as plots or rich editors
 ```
 saltos.bootstrap.__field.pdfjs = field
 ```
-
-[../code/data/cache/47b3b8ec3170bac304497747bae7dc23.png]
 
 This function creates and returns a pdfviewer object, to do this they use the pdf.js library.
 
@@ -2977,8 +2931,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.select = field
 ```
 
-[../code/data/cache/55077591df0192ffd2b9171775ba224c.png]
-
 This function returns a select object, you can pass the follow arguments:
 
 - @id        => the id used by the object
@@ -3003,8 +2955,6 @@ This function returns a select object, you can pass the follow arguments:
 ```
 saltos.bootstrap.__field.multiselect = field
 ```
-
-[../code/data/cache/58c3d5ebc4e4880c01f45ce90e2a3837.png]
 
 This function returns a multiselect object, you can pass the follow arguments:
 
@@ -3051,8 +3001,6 @@ other plugins suck as plots or rich editors
 ```
 saltos.bootstrap.__field.table = field
 ```
-
-[../code/data/cache/44db408dfb8d1f142211c16fb6b1257e.png]
 
 Returns a table using the follow params:
 
@@ -3125,8 +3073,6 @@ other plugins suck as plots or rich editors
 saltos.bootstrap.__field.tags = field
 ```
 
-[../code/data/cache/a7161a9094da41489de425d3aada3af9.png]
-
 This function creates a text input that allow to manage tags, each tag is paint as a badge
 and each tag can be deleted, the result is stored in a text using a comma separated values
 
@@ -3163,8 +3109,6 @@ This widget uses the tom-select plugin, more info in their project website:
 ```
 saltos.bootstrap.__field.onetag = field
 ```
-
-[../code/data/cache/c7900eee44d481a5551bb0d63bf16c73.png]
 
 This function creates a select that allow to be used as a text input like a select widget and allow
 to create new items writing directly inside of the widget.
@@ -3252,8 +3196,6 @@ other plugins suck as plots or rich editors
 ```
 saltos.bootstrap.__field.textarea = field
 ```
-
-[../code/data/cache/1ad75f3a69db4e63a8309edd75ba935b.png]
 
 This function returns a textarea object with the autogrow plugin enabled
 
@@ -3878,6 +3820,8 @@ This function allow to use ajax using the same form that with jQuery without jQu
 - @user_id      => add the X-Proxy-User header with the value passed, intended to be used by the SaltOS PROXY
 - @lang         => add the Lang header with the value passed, intended to be used by the SaltOS API
 - @headers      => an object with the headers that you want to send
+- @reload       => false to not reload the page when the X-About shows a new version of the
+                 server, the caller must process the response and call check_about itself
 
 
 The main idea of this function is to abstract the usage of the XMLHttpRequest in a simple
@@ -5392,6 +5336,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.alert = field
 ```
 
+[../code/data/cache/c19d5ddec13b46afee9991f0d5156f60.png]
+
 This component allow to set boxes type alert in the contents, only requires:
 
 - @id    => the id used to set the reference for to the object
@@ -5430,6 +5376,8 @@ other plugins such as plots or rich editors
 ```
 saltos.material.__field.button = field
 ```
+
+[../code/data/cache/c0bea907379abc477f1d6a324d226bf5.png]
 
 This function returns a button object, the extra classes of the button are computed by the
 render using the type argument, the other arguments are the same of the button helper.
@@ -5488,6 +5436,8 @@ the filled button is kept for the main action of a screen (as the login button)
 saltos.material.__field.link = field
 ```
 
+[../code/data/cache/e16b4845f061d1d0b0f880f1b4d2ce74.png]
+
 This function creates a field similar of text but with the appearance of a link using a button,
 the object can receive the follow arguments:
 
@@ -5529,6 +5479,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.checkbox = field
 ```
 
+[../code/data/cache/6996aa13e7d3095eb1a3c04b46574ae3.png]
+
 This function returns a checkbox object, you can pass the follow arguments:
 
 - @id        => the id used by the object
@@ -5555,6 +5507,8 @@ This widget returns their value by setting a zero or one (0/1) value on the valu
 ```
 saltos.material.__field.switch = field
 ```
+
+[../code/data/cache/8ba6b63389db04ea689c05c9c000af76.png]
 
 This function returns a switch object, you can pass the follow arguments:
 
@@ -5594,6 +5548,8 @@ other plugins such as plots or rich editors
 ```
 saltos.material.__field.codemirror = field
 ```
+
+[../code/data/cache/ee09e44be2ff4dcafa145a654b97f5e3.png]
 
 This function returns a textarea object with the codemirror plugin enabled
 
@@ -5659,6 +5615,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.dropdown = field
 ```
 
+[../code/data/cache/1a0079c13ebe2e3af9b61e54ad66ad43.png]
+
 This function returns a dropdown object, you can pass the follow arguments:
 
 - @id        => the id used by the object
@@ -5711,6 +5669,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.echarts = field
 ```
 
+[../code/data/cache/f6cb47b2ac37ab0ce68b95b3b8022dbd.png]
+
 This function creates a chart using the chart.js library, to do this requires de follow arguments:
 
 - @id    => element id
@@ -5744,6 +5704,8 @@ other plugins such as plots or rich editors
 ```
 saltos.material.__field.file = field
 ```
+
+[../code/data/cache/e9118cffbdccda935e413f7c8a61420e.png]
 
 This function returns an input object of type password, you can pass some arguments as:
 
@@ -5858,6 +5820,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.iframe = field
 ```
 
+[../code/data/cache/d811acf062a3c9ff61a5cd06930aa36f.png]
+
 This function returns an iframe object, you can pass the follow arguments:
 
 - @id     => the id used by the object
@@ -5912,6 +5876,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.image = field
 ```
 
+[../code/data/cache/23b31b68305ee72c22673b33bb3f086a.png]
+
 This function returns an image object, you can pass some arguments as:
 
 - @id      => the id used to set the reference for to the object
@@ -5951,6 +5917,8 @@ other plugins such as plots or rich editors
 ```
 saltos.material.__field.text = field
 ```
+
+[../code/data/cache/bad7b56e1aaa8ec3b128fe588645144f.png]
 
 This function returns an input object of type text, you can pass the same arguments
 that for the input object of type text
@@ -6012,6 +5980,8 @@ class to identify a group of hidden input
 saltos.material.__field.integer = field
 ```
 
+[../code/data/cache/6774cc328d8163b1023722cfa4e8d710.png]
+
 This function returns an input object of type integer, you can pass the same arguments
 that for the input object of type text
 
@@ -6044,6 +6014,8 @@ feature:
 ```
 saltos.material.__field.float = field
 ```
+
+[../code/data/cache/84ac7e94d383b78c43c8063d78044676.png]
 
 This function returns an input object of type float, you can pass the same arguments
 that for the input object of type text
@@ -6078,6 +6050,8 @@ feature:
 saltos.material.__field.color = field
 ```
 
+[../code/data/cache/4b79b59906d77a26f6e4d8718e9aec99.png]
+
 This function returns an input object of type color, you can pass the same
 arguments that for the input object of type text
 
@@ -6109,6 +6083,8 @@ for this reason it is set to #000000 if value is void
 saltos.material.__field.date = field
 ```
 
+[../code/data/cache/1ae38038da1e5974520ae5c432f6e902.png]
+
 This function returns an input object of type date, you can pass the same arguments
 that for the input object of type text
 
@@ -6134,6 +6110,8 @@ that for the input object of type text
 saltos.material.__field.time = field
 ```
 
+[../code/data/cache/63abccb345b2fec47d44d451539d8caf.png]
+
 This function returns an input object of type time, you can pass the same arguments
 that for the input object of type text
 
@@ -6158,6 +6136,8 @@ that for the input object of type text
 ```
 saltos.material.__field.datetime = field
 ```
+
+[../code/data/cache/e5e84c0ae35671d5c8e9849e064c5be1.png]
 
 This function returns an input object of type datetime, you can pass the same arguments
 that for the input object of type text
@@ -6224,6 +6204,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.joditeditor = field
 ```
 
+[../code/data/cache/350f3ab4fedee3eca44e143e57c12df5.png]
+
 This function returns a textarea object with the joditeditor plugin enabled
 
 - @id          => the id used by the object
@@ -6275,6 +6257,8 @@ other plugins such as plots or rich editors
 ```
 saltos.material.__field.jspreadsheet = field
 ```
+
+[../code/data/cache/89dfd72e870009d3b30945c0739aa8d2.png]
 
 This function returns a spreadsheet object using the jspreadsheet library, the value of the
 widget is stored in a hidden input that uses the original id, you can pass the follow
@@ -6332,6 +6316,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.jstree = field
 ```
 
+[../code/data/cache/ab98bd586312f5a3668399dfbffd0913.png]
+
 This function returns a jstree object using the follow parameters:
 
 - @id      => the id used to set the reference for to the object
@@ -6368,6 +6354,8 @@ other plugins such as plots or rich editors
 ```
 saltos.material.__field.list = field
 ```
+
+[../code/data/cache/dc7dcf378c03dccf26e70e5e72327f82.png]
 
 Returns a list widget using the follow params:
 
@@ -6851,6 +6839,8 @@ of the widget, the types are:
 ```
 saltos.material.__field.label = field
 ```
+
+[../code/data/cache/5500d308ccce92f6bffcc55bcccc2f76.png]
 
 This function returns a label object, you can pass some arguments as:
 
@@ -7478,6 +7468,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.password = field
 ```
 
+[../code/data/cache/be573a251edfd2015551191f471b8644.png]
+
 This function returns an input object of type password, you can pass some arguments as:
 
 - @id           => the id used by the object
@@ -7524,6 +7516,8 @@ other plugins such as plots or rich editors
 ```
 saltos.material.__field.pdfjs = field
 ```
+
+[../code/data/cache/c30315f445ccacad8a0e15fecd73f35a.png]
 
 This function creates and returns a pdfviewer object, to do this they use the pdf.js library.
 
@@ -7885,6 +7879,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.select = field
 ```
 
+[../code/data/cache/697e47da70eba0120742d94b652a47ce.png]
+
 This function returns a select object, you can pass the follow arguments:
 
 - @id        => the id used by the object
@@ -7909,6 +7905,8 @@ This function returns a select object, you can pass the follow arguments:
 ```
 saltos.material.__field.multiselect = field
 ```
+
+[../code/data/cache/7f317cd2b6fbab1bbc0737e8293f3577.png]
 
 This function returns a multiselect object, you can pass the follow arguments:
 
@@ -7955,6 +7953,8 @@ other plugins such as plots or rich editors
 ```
 saltos.material.__field.table = field
 ```
+
+[../code/data/cache/5effe02fdd1fb39034b7c317ee6f8ae2.png]
 
 Returns a table using the follow params:
 
@@ -8027,6 +8027,8 @@ other plugins such as plots or rich editors
 saltos.material.__field.tags = field
 ```
 
+[../code/data/cache/987740b1b1e11fb7abb4c6011fd42688.png]
+
 This function creates a text input that allow to manage tags, each tag is paint as a badge
 and each tag can be deleted, the result is stored in a text using a comma separated values
 
@@ -8063,6 +8065,8 @@ This widget uses the tom-select plugin, more info in their project website:
 ```
 saltos.material.__field.onetag = field
 ```
+
+[../code/data/cache/4cd3bc99fd05ef8ad6747bb8c8cc4540.png]
 
 This function creates a select that allow to be used as a text input like a select widget and allow
 to create new items writing directly inside of the widget.
@@ -8150,6 +8154,8 @@ other plugins such as plots or rich editors
 ```
 saltos.material.__field.textarea = field
 ```
+
+[../code/data/cache/b9fba3a281d8a62279bedf586b4c9911.png]
 
 This function returns a textarea object with the autogrow plugin enabled
 

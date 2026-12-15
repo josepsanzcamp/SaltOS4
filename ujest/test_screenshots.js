@@ -151,7 +151,7 @@ describe('Screenshots', () => {
     test.each(allApps)('$group $app $action $lang $mode', async (info) => {
         if (['list', ''].includes(info.action)) {
             await page.evaluate(lang => { saltos.gettext.set(lang); }, info.lang);
-            await page.evaluate(mode => { saltos.bootstrap.set_mode(mode); }, info.mode);
+            await page.evaluate(mode => { saltos.render.set_mode(mode); }, info.mode);
             await page.goto('about:blank');
         }
         if (['create', 'edit/100', 'edit/10', 'edit/1'].includes(info.action)) {

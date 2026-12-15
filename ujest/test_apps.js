@@ -121,7 +121,7 @@ describe('App Login', () => {
         await page.$$eval('button', buttons => buttons[1].click());
 
         await mypause(page, 100);
-        await page.waitForSelector('.is-invalid', timeout);
+        await page.waitForSelector('[aria-invalid="true"]', timeout);
 
         const screenshot = await sharp(await page.screenshot()).png({
             compressionLevel: 9,
@@ -146,8 +146,8 @@ describe('App Login', () => {
         await page.$$eval('button', buttons => buttons[1].click());
 
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
-        await page.waitForSelector('.is-valid', timeout);
-        await page.waitForSelector('.modal', timeout);
+        await page.waitForSelector('[aria-invalid="false"]', timeout);
+        await page.waitForSelector('.md-dialog', timeout);
         // Special case because the previous modal detection not works as expected
         await mypause(page, 1000);
 
@@ -161,8 +161,8 @@ describe('App Login', () => {
             customSnapshotsDir: `${__dirname}/snaps`,
         });
 
-        await page.$eval('.modal-footer button', button => button.click());
-        await page.waitForFunction(() => !document.querySelector('.modal'), timeout);
+        await page.$eval('.md-dialog-footer button', button => button.click());
+        await page.waitForFunction(() => !document.querySelector('.md-dialog'), timeout);
     });
 
     /**
@@ -181,7 +181,7 @@ describe('App Login', () => {
         await page.waitForSelector('#one', timeout);
         // Special case to allow the echarts render
         await mypause(page, 1000);
-        await page.waitForFunction(() => !document.querySelector('.toast'), timeout);
+        await page.waitForFunction(() => !document.querySelector('.md-snackbar'), timeout);
 
         const screenshot = await sharp(await page.screenshot()).png({
             compressionLevel: 9,

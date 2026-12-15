@@ -399,7 +399,7 @@ describe('App Customers', () => {
         const id = await page.$eval('#list tbody tr', el => el.id.split('_')[1]);
         await page.evaluate(id => { saltos.driver.delete(`app/customers/delete/${id}`); }, id);
 
-        await page.waitForSelector('.modal', timeout);
+        await page.waitForSelector('.md-dialog', timeout);
 
         const screenshot = await sharp(await page.screenshot()).png({
             compressionLevel: 9,
@@ -418,10 +418,10 @@ describe('App Customers', () => {
      * This part of the test tries to validate the correctness of the delete feature
      */
     test('Action Delete (second part)', async () => {
-        await page.$eval('.modal-footer button', button => button.click()); // yes button
+        await page.$eval('.md-dialog-footer button', button => button.click()); // yes button
 
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
-        await page.waitForFunction(() => !document.querySelector('.modal'), timeout);
+        await page.waitForFunction(() => !document.querySelector('.md-dialog'), timeout);
 
         const screenshot = await sharp(await page.screenshot()).png({
             compressionLevel: 9,

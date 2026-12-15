@@ -294,7 +294,7 @@ describe('App Emails', () => {
             await page.waitForSelector('#top button', timeout);
             await page.$$eval('#top button', buttons => buttons[0].click()); // this trigger the filter action
 
-            await page.waitForSelector('.offcanvas', timeout);
+            await page.waitForSelector('.md-sheet-dialog', timeout);
             await mypause(page, 500);
 
             const screenshot = await sharp(await page.screenshot()).png({
@@ -308,7 +308,7 @@ describe('App Emails', () => {
             });
         } finally {
             await page.evaluate(() => { saltos.common.filter(); });
-            await page.waitForFunction(() => !document.querySelector('.offcanvas'), timeout);
+            await page.waitForFunction(() => !document.querySelector('.md-sheet-dialog'), timeout);
         }
     });
 
@@ -322,7 +322,7 @@ describe('App Emails', () => {
             await page.waitForSelector('#top button', timeout);
             await page.$$eval('#top button', buttons => buttons[1].click()); // this trigger the folders
 
-            await page.waitForSelector('.offcanvas #folders', timeout);
+            await page.waitForSelector('.md-sheet-dialog #folders', timeout);
             await mypause(page, 500);
 
             const screenshot = await sharp(await page.screenshot()).png({
@@ -336,7 +336,7 @@ describe('App Emails', () => {
             });
         } finally {
             await page.evaluate(() => { saltos.emails.folders_panel(); });
-            await page.waitForFunction(() => !document.querySelector('.offcanvas'), timeout);
+            await page.waitForFunction(() => !document.querySelector('.md-sheet-dialog'), timeout);
         }
     });
 

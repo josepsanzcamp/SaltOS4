@@ -24,13 +24,14 @@
 /**
  * Load all needed files of the project
  */
-const files = `bootstrap/bootstrap,core,gettext,storage`.split(',');
+const files = `material/material,core,gettext,storage`.split(',');
 for (const file of files) {
     require(`../code/web/js/${file}.js`);
 }
-const files2 = `icons,input,table,button,select,alert,modal,toast,navbar,offcanvas,dropdown`.split(',');
+const files2 = `native,icons,input,table,button,select,alert,modal,toast,navbar,offcanvas,
+    dropdown`.split(',');
 for (const file of files2) {
-    require(`../code/web/js/bootstrap/${file}.js`);
+    require(`../code/web/js/material/${file.trim()}.js`);
 }
 
 /**
@@ -345,7 +346,9 @@ test('saltos.gettext.render.menu', () => {
     expect(html).toContain('translated3');
     expect(html).toContain('translated4');
 
-    expect(saltos.gettext.render.menu({}).innerHTML).toContain('<style>');
+    const empty = saltos.gettext.render.menu({});
+    expect(empty).toBeInstanceOf(HTMLElement);
+    expect(empty.querySelectorAll('button')).toHaveLength(0);
 });
 
 /**

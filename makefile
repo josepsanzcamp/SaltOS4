@@ -182,9 +182,7 @@ ifneq (,$(findstring web,$(file)))
 #~ 	php scripts/makehtml.php docs/web.t2t
 endif
 ifneq (,$(findstring apps,$(file)))
-	php scripts/jest_tester.php
 	php scripts/maket2t.php docs/apps.t2t code/apps/*/{php,js}
-	php scripts/imagest2t.php docs/apps.t2t /tmp/tester.json
 	php scripts/makepdf.php docs/apps.t2t
 #~ 	php scripts/makehtml.php docs/apps.t2t
 endif
@@ -278,7 +276,7 @@ else # file=xxx,yyy,zzz
 	phpunit -c scripts/phpunit.xml $(shell echo ${file} | tr ',' '\n' | gawk '{print "../../utest/test_"$$0".php"}' | paste -s -d' ')
 endif
 
-# The tests and the snapshots use the bootstrap render, the index.html link is pointed to it while
+# The tests and the snapshots use the material render, the index.html link is pointed to it while
 # the tests are running and restored at the end
 
 INDEX_LINK := $(or $(shell readlink code/web/index.html),material.html)
@@ -296,7 +294,7 @@ ujest:
 	rm -f /tmp/nyc_output/*/*.json
 	rm -f ujest/snaps/__diff_output__/*
 	rmdir ujest/snaps/__diff_output__ || true
-	ln -sfn bootstrap.html code/web/index.html
+	ln -sfn material.html code/web/index.html
 	cd scripts && jest $(JEST_OPTIONS) $(if $(name),-t '$(name)') --config=jest.config.js $(JEST_FILES); \
 	s=$$?; ln -sfn $(INDEX_LINK) ../code/web/index.html; exit $$s
 	php scripts/jest_coverage.php
@@ -305,7 +303,7 @@ ujest_by_parts:
 ifeq ($(part),1)
 	$(MAKE) ujest file=core,filter,gettext,hash,proxy,push,storage,token,window
 else ifeq ($(part),2)
-	$(MAKE) ujest file=apps,bootstrap,customers,emails,invoices,tester
+	$(MAKE) ujest file=apps,widgets,customers,emails,invoices,tester
 else ifeq ($(part),3)
 	$(MAKE) ujest file=screenshots
 endif

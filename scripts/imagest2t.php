@@ -83,13 +83,16 @@ foreach ($json as $item) {
         continue;
     }
     $label = encode_bad_chars($item['label'], '-');
-    $file1 = "ujest/snaps/test-bootstrap-js-bootstrap-$label-light-1-snap.png";
-    $file2 = "ujest/snaps/test-bootstrap-js-bootstrap-$label-dark-1-snap.png";
-    $file3 = 'code/data/cache/' . md5($label) . '.png';
+    $file1 = "ujest/snaps/test-widgets-js-widgets-$label-light-1-snap.png";
+    $file2 = "ujest/snaps/test-widgets-js-widgets-$label-dark-1-snap.png";
+    if (!file_exists($file1) || !file_exists($file2)) {
+        continue;
+    }
+    // The name of the joined image depends on the contents of both snapshots, so a new
+    // snapshot never reuses an old image of the cache
+    $file3 = 'code/data/cache/' . md5(md5_file($file1) . md5_file($file2)) . '.png';
     if (!file_exists($file3)) {
-        if (file_exists($file1) && file_exists($file2)) {
-            passthru("convert $file1 $file2 +append $file3");
-        }
+        passthru("convert $file1 $file2 +append $file3");
     }
     if (file_exists($file3)) {
         $images[$type] = $file3;
@@ -102,10 +105,12 @@ foreach ($json as $item) {
 $buffer = file_get_contents($outfile);
 $hash1 = md5($buffer);
 $buffer = explode("\n", $buffer);
+// The images of the widgets are added to the sections of the material render
+$prefix = 'saltos.material.__field.';
 foreach ($buffer as $key => $val) {
-    if (strncmp('saltos.bootstrap.__field.', $val, 25) === 0) {
+    if (strncmp($prefix, $val, strlen($prefix)) === 0) {
         if ($buffer[$key - 1] === '```' && $buffer[$key + 1] === '```') {
-            $type = strtok(substr($val, 25), ' ');
+            $type = strtok(substr($val, strlen($prefix)), ' ');
             if (isset($images[$type])) {
                 $buffer[$key + 2] = "\n[../{$images[$type]}]\n";
             }

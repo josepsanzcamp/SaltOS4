@@ -34,6 +34,32 @@ global.md5 = require('../../code/web/lib/md5/md5.min.js');
 /**
  * Needed by bootstrap module
  */
+// jsdom does not implement the modal dialogs and the popovers used by the Material render, these
+// minimal versions only change the state of the elements
+if (!global.HTMLDialogElement.prototype.showModal) {
+    global.HTMLDialogElement.prototype.showModal = function() {
+        this.setAttribute('open', '');
+    };
+    global.HTMLDialogElement.prototype.close = function() {
+        this.removeAttribute('open');
+    };
+}
+if (!global.HTMLElement.prototype.showPopover) {
+    global.HTMLElement.prototype.showPopover = function() {
+        this.dataset.popoverOpen = 'true';
+    };
+    global.HTMLElement.prototype.hidePopover = function() {
+        delete this.dataset.popoverOpen;
+    };
+    global.HTMLElement.prototype.togglePopover = function() {
+        if (this.dataset.popoverOpen) {
+            this.hidePopover();
+        } else {
+            this.showPopover();
+        }
+    };
+}
+
 global.window.matchMedia = function() {
     return {
         matches: false,

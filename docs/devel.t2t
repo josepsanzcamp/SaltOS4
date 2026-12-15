@@ -1,5 +1,5 @@
 Devel Documentation
-SaltOS 4.2 r2891
+SaltOS 4.2 r2898
 December 2026
 
 
@@ -1083,7 +1083,7 @@ Both modes use the HTML loader templates found in `web/html/`, one for each rend
 ln -sfn bootstrap.html index.html
 ```
 
-The ujest tests and their snapshots use the Bootstrap render, so `make ujest` points the link to `bootstrap.html` while the tests are running and restores it at the end.
+The ujest tests and their snapshots use the Material render, so `make ujest` points the link to `material.html` while the tests are running and restores it at the end, the Bootstrap render is only covered by the unit tests (`test_colors.js`).
 
 The service worker resolves the requests from the network before using the cache, so the new render is used in the next load, and the offline mode keeps the last render loaded.
 

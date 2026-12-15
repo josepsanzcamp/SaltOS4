@@ -25,7 +25,7 @@
 /**
  * Load all needed files of the project
  */
-const files = `app,backup,bootstrap/bootstrap,core,driver,filter,form,gettext,hash,storage,token,
+const files = `app,backup,material/material,core,driver,filter,form,gettext,hash,storage,token,
     window`.split(',');
 for (const i in files) {
     const file = files[i].trim();

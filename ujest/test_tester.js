@@ -186,8 +186,8 @@ describe('App Tester', () => {
      */
     test.each(cases)('$label', async ({mode, theme, label}) => {
         await page.evaluate(({mode, theme}) => {
-            saltos.bootstrap.set_mode(mode);
-            saltos.bootstrap.set_theme(theme);
+            saltos.render.set_mode(mode);
+            saltos.render.set_theme(theme);
         }, {mode, theme});
 
         await mypause(page, 500);
