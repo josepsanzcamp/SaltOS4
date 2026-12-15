@@ -148,6 +148,13 @@
     color: var(--md-sys-color-on-surface-variant);
 }
 
+/* The items with color paint the icon with the color of the text */
+
+.md-menu .md-menu-item:is(.text-primary, .text-secondary, .text-success, .text-danger,
+    .text-warning, .text-info) .md-icon {
+    color: inherit;
+}
+
 .md-menu .md-menu-item:hover,
 .md-menu .md-menu-item:focus {
     background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);

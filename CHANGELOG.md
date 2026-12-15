@@ -62,6 +62,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The checkboxes and switches of the Material render are painted with their color (fill, border, focus and handle), the color none shows the whole widget without border, and the tick keeps its contrast in dark mode.
 - The disabled cells of the spreadsheets of the Material render can be read in dark mode.
 - The disabled actions of the rows of the tables of the Material render keep their color with the disabled opacity, as the light red of the danger actions.
+- The items with color of the menus of the Material render paint the icon with the color of the text, as the red icon of the delete actions.
 
 ## [4.2] - 2026-11-13
 
