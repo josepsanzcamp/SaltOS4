@@ -1,10 +1,81 @@
 Jest Test Documentation
-SaltOS 4.2 r2831
+SaltOS 4.2 r2899
 December 2026
 
 
 
 +Jest Libraries+
+
+++Diagrams helper++
+
+```
+lib/diagram.js
+```
+
+This file contains the functions used by the diagrams test: the measure of a screen inside
+the browser, the structure of the screen without coordinates and the minimalist svg used by
+the documentation, the measure only uses generic html (labels, fields, buttons, tables and
+lists) and the data-icon attribute of the icons, to keep the diagrams independent of the
+render used to measure the screen
+
+The diagram contains two layers: the visible screen drawn faded in the back, and the zone
+explained by the documentation (or the open dialog) drawn in the front at its position and
+with all its contents, including the contents hidden by the scroll
+
+
++++Measure code+++
+
+```
+const measure = `(category
+```
+
+This string contains the code executed inside the browser, it is a string instead of a
+function because istanbul injects code in the functions and the injected code fails in the
+browser, the code receives the category of the contents (list or detail) and returns the
+boxes of the visible screen and the boxes of the zone used by the category, or of the open
+dialog if it exists, all the coordinates are relative to the window
+
+
++++Cut helper+++
+
+```
+const cut = data
+```
+
+This function removes the space of the rows removed from the tables and the lists of the
+focus and of the hidden parts of the editors, the boxes placed after a cut are moved up and the
+boxes that contain a cut are reduced
+
+- @data => the object returned by the measure code
+
+
++++Structure+++
+
+```
+const structure = data
+```
+
+This function returns the structure of the focus without coordinates and without data, it
+contains the type and the texts of each element in the order of the document, this is the
+part that must change only when the screen changes, and not when the styles change
+
+- @data => the object returned by the measure code
+
+
++++Svg+++
+
+```
+const svg = data
+```
+
+This function converts the boxes to a minimalist svg, the screen is drawn faded in the back
+and the focus is drawn in the front, each element is drawn as a box with its texts and the
+rows of the tables and the lists use grey stripes instead of the real data, the texts use
+attributes instead of classes and absolute coordinates, to allow the documentation to read
+them and write the texts using the fonts of the pdf documents
+
+- @data => the object returned by the measure code
+
 
 ++Setup file for the unit tests++
 
@@ -48,7 +119,7 @@ global.md5 = require('../../code/web/lib/md5/md5.min.js');
 +++Needed by bootstrap module+++
 
 ```
-global.window.matchMedia = function() {
+// jsdom does not implement the modal dialogs and the popovers used by the Material render, these
 ```
 
 
@@ -138,6 +209,25 @@ puppeteer is loaded here via dynamic import because since v25 it ships as
 an ESM-only package and require() can no longer load it, this file is the
 only place using that syntax because jscs still relies on an old parser
 that can not tokenize the dynamic import() expression
+
+
+++Screens++
+
+```
+lib/screens.js
+```
+
+This object contains the screens of each app used by the screenshots and the diagrams tests,
+grouped by the group and the name of the app, each screen is the action of the hash route
+
+
++++Languages+++
+
+```
+const langs = ['en_US', 'ca_ES', 'es_ES'];
+```
+
+This array contains the languages used by the screenshots and the diagrams tests
 
 
 +Jest Code+
@@ -261,79 +351,49 @@ to it the test tries to locate the logout button placed in the dropdown
 menu of the nabvar and click to the third element
 
 
-++Bootstrap unit tests++
+++Colors unit tests++
 
 ```
-test_bootstrap.js
+test_colors.js
 ```
 
-This file contains the bootstrap unit tests
+This file contains the unit tests of the colors vocabulary of both renders
 
 
-+++Puppeteer setup+++
-
-```
-const pti = require('puppeteer-to-istanbul');
-```
-
-This lines contain the needed setup for run puppeteer and take screenshots
-
-
-+++Global variables+++
++++Load all needed files of the project+++
 
 ```
-let puppeteer;
-```
-
-This variables contains the browser and page links
-
-
-+++Before All+++
-
-```
-beforeAll(async ()
-```
-
-This function contains all code executed before all tests, in this case the
-features provided by this function includes the launch of the browser, set
-the screen size and start the javascript coverage
-
-
-+++After All+++
-
-```
-afterAll(async ()
-```
-
-This function contains all code executed after all tests
-
-
-+++Bootstrap+++
-
-```
-describe('Bootstrap', ()
-```
-
-This test contains the code needed to create all widgets and validate the
-correctness of them
-
-
-+++Prepare the test.each iterator+++
-
-```
-const fs = require('fs');
+const files = [
 ```
 
 
-+++Real test+++
++++Check color+++
 
 ```
-test.each(cases)('$label', async ({mode, widget, field, label})
+describe.each(['bootstrap', 'material'])('saltos.%s.__check_color', render
 ```
 
-This function executes the real test for each json item, its able to
-create a widget and validate the correctness of the widget comparing
-the new widget screenshot to the backup widget screenshot
+The void color and the names of the vocabulary are allowed, the rest of values,
+including the old opacity suffixes, must throw an error
+
+
++++Button colors+++
+
+```
+describe.each(['bootstrap', 'material'])('saltos.%s buttons', render
+```
+
+The buttons validate the color like the rest of widgets, except the link color that is
+used internally by the link widget
+
+
++++Dropdown colors+++
+
+```
+describe.each(['bootstrap', 'material'])('saltos.%s dropdowns', render
+```
+
+The main button of the dropdowns validates the color like the buttons
 
 
 ++Core unit tests++
@@ -708,6 +768,16 @@ test('handles plain text response correctly', async ()
 Verifies proper handling of plain text responses
 
 
++++Test the new version of the server+++
+
+```
+test('reloads the page with a new version unless reload is false', async ()
+```
+
+Verifies that a new X-About reloads the page without processing the response, and that
+the reload false argument processes the response and lets the caller check the about
+
+
 +++Test key normalization+++
 
 ```
@@ -868,6 +938,80 @@ test('loads a CSS file with hash successfully', async ()
 ```
 
 Verifies proper handling of resources with cache-busting hashes
+
+
++++Test outdated resource handling+++
+
+```
+test('reloads the page when the hash and the about are different', async ()
+```
+
+Verifies that a different hash reloads the page when the about of the API changed,
+instead of loading the resource
+
+
++++Test suite for the about check+++
+
+```
+describe('saltos.core.check_about', ()
+```
+
+Contains tests for the detection of the updates of the server using the X-About header
+
+
++++Test the first and the same about+++
+
+```
+test('stores the first about and does not reload with the same one', ()
+```
+
+Verifies that the first about is stored and that the same about does not reload
+
+
++++Test a different about+++
+
+```
+test('reloads the page with a different about', ()
+```
+
+Verifies that a different about reloads the page and keeps the first one
+
+
++++Test suite for the destroy feature+++
+
+```
+describe('saltos.core.on_destroy/destroy', ()
+```
+
+Contains tests for the registration and the execution of the cleanups of the widgets
+
+
++++Test the execution of the cleanups+++
+
+```
+test('executes the cleanups of the element and their descendants once', ()
+```
+
+Verifies that all the cleanups of the element and their descendants are executed once
+and in the order of registration
+
+
++++Test the registration after the destroy+++
+
+```
+test('executes the cleanup now if the element was already destroyed', ()
+```
+
+Verifies that the cleanup is executed now when the element was already destroyed
+
+
++++Test the elements without cleanups+++
+
+```
+test('ignores the elements without cleanups', ()
+```
+
+Verifies that the destroy ignores the elements without the saltos property
 
 
 +++Test boolean evaluation+++
@@ -1218,6 +1362,66 @@ test('Action Delete (second part)', async ()
 This part of the test tries to validate the correctness of the delete feature
 
 
+++Diagrams unit tests++
+
+```
+test_diagrams.js
+```
+
+This file contains the diagrams unit tests, each screen of the apps is measured using the
+Material render and stored in the ujest/diagrams directory as a json with the structure of
+the screen and as a minimalist svg used by the documentation, the json only changes when the
+screen changes (widgets, texts or order) and the svg also changes when the styles change,
+to update the diagrams of one app use make ujest file=diagrams name=invoices
+
+
++++Puppeteer setup+++
+
+```
+const fs = require('fs');
+```
+
+This lines contain the needed setup for run puppeteer and measure the screens
+
+
++++Before all+++
+
+```
+beforeAll(async ()
+```
+
+This function launches the browser used by all the tests of this file and does the login
+
+
++++After all+++
+
+```
+afterAll(async ()
+```
+
+This function closes the browser used by all the tests of this file
+
+
++++Diagrams+++
+
+```
+describe('Diagrams', ()
+```
+
+This part of the test measures all the screens of all the apps in all the languages
+
+
++++Screens+++
+
+```
+test.each(screens)('$group $app $action $lang', async info
+```
+
+This part of the test measures each screen, writes the svg and compares the structure
+with the stored json, the json is written when it does not exist or when the snapshots
+are updated
+
+
 ++Emails unit tests++
 
 ```
@@ -1382,7 +1586,7 @@ including initialization, loading, saving, and UI interactions
 +++Load all needed files of the project+++
 
 ```
-const files = `app,backup,bootstrap/bootstrap,core,driver,filter,form,gettext,hash,storage,token,
+const files = `app,backup,material/material,core,driver,filter,form,gettext,hash,storage,token,
 ```
 
 
@@ -1692,7 +1896,7 @@ This file contains the core unit tests
 +++Load all needed files of the project+++
 
 ```
-const files = `bootstrap/bootstrap,core,gettext,storage`.split(',');
+const files = `material/material,core,gettext,storage`.split(',');
 ```
 
 
@@ -2652,7 +2856,7 @@ and favicon status updates in the SaltOS framework.
 +++Load all needed files of the project+++
 
 ```
-const files = `app,bootstrap/bootstrap,bootstrap/toast,core,gettext,push,storage,token`.split(',');
+const files = `app,material/material,material/native,material/icons,material/toast,core,gettext,push,storage,
 ```
 
 
@@ -2829,7 +3033,8 @@ beforeAll(async ()
 
 This function contains all code executed before all tests, in this case the
 features provided by this function includes the launch of the browser, set
-the screen size and start the javascript coverage
+the screen size, start the javascript coverage and do the login, the login is done
+here and not in a test to allow to filter the tests by name
 
 
 +++After All+++
@@ -2854,13 +3059,14 @@ by execute the list, more, reset, create, cancel, view, close, edit, back,
 insert, update and delete features and validate with the expected screenshot
 
 
-+++Action List+++
++++Login screen+++
 
 ```
 test('users login', async ()
 ```
 
-This part of the test tries to load the list screen
+This part of the test takes the screenshot of the login screen, using a new browser
+context without the session of the other tests
 
 
 ++Storage unit tests++
@@ -3050,6 +3256,82 @@ test('saltos.token', ()
 ```
 
 This function performs the test of the token functions
+
+
+++Widgets unit tests++
+
+```
+test_widgets.js
+```
+
+This file contains the unit tests of the widgets of the render, each widget of the tester is
+painted alone in light and dark mode and compared with its snapshot
+
+
++++Puppeteer setup+++
+
+```
+const pti = require('puppeteer-to-istanbul');
+```
+
+This lines contain the needed setup for run puppeteer and take screenshots
+
+
++++Global variables+++
+
+```
+let puppeteer;
+```
+
+This variables contains the browser and page links
+
+
++++Before All+++
+
+```
+beforeAll(async ()
+```
+
+This function contains all code executed before all tests, in this case the
+features provided by this function includes the launch of the browser, set
+the screen size and start the javascript coverage
+
+
++++After All+++
+
+```
+afterAll(async ()
+```
+
+This function contains all code executed after all tests
+
+
++++Widgets+++
+
+```
+describe('Widgets', ()
+```
+
+This test contains the code needed to create all widgets and validate the
+correctness of them
+
+
++++Prepare the test.each iterator+++
+
+```
+const fs = require('fs');
+```
+
+
++++Real test+++
+
+```
+test.each(cases)('$label', async ({mode, widget, field, label})
+```
+
+This function executes the real test for each json item, its able to
+create a widget and validate the correctness of the widget comparing
+the new widget screenshot to the backup widget screenshot
 
 
 ++Window unit tests++
