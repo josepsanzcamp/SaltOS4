@@ -155,7 +155,10 @@
 }
 
 .md-btn.md-btn-tonal:hover,
-.md-btn.md-btn-soft:hover {
+.md-btn.md-btn-soft:hover,
+.md-btn.md-btn-error:hover,
+.md-btn.md-btn-warning:hover,
+.md-btn.md-btn-info:hover {
     box-shadow: var(--md-sys-elevation-level1);
 }
 

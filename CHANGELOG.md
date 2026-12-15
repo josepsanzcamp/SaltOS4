@@ -56,6 +56,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The disabled items of the lists of the Material render are shown with the disabled opacity and can not be clicked or focused.
 - The password field of the Material render uses the same corners in the input and in the button, and the focus and the invalid state paint both parts as one field.
 - A page loaded before an update of the server reloads itself when it loads a library on demand whose contents changed, instead of failing with a hash error. The reload is decided by the X-About header of the API, like the other updates, so a library that does not match the server still fails without reloading.
+- The error, warning and info buttons of the Material render are elevated on hover, like the other tonal buttons.
 
 ## [4.2] - 2026-11-13
 
