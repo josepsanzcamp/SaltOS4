@@ -141,3 +141,5 @@ version: Versió
 license: Llicència
 homepage: Pàgina d'inici
 legal: Avís legal
+nothing_selected_yet: Encara no hi ha res seleccionat
+choose_an_item_from_the_list_to_see_it_here_double_click_opens_it_directly: Tria un element del llistat per veure'l aquí. Amb doble clic s'obre directament.

@@ -340,7 +340,6 @@ saltos.material.zone_close = category => {
     }
     saltos.material.__screen_placeholder({
         id: obj.id,
-        color: 'secondary',
     });
 };
 
@@ -501,41 +500,34 @@ saltos.material.__screen_styles = () => {
  * Screen placeholder helper
  *
  * This function sets a placeholder object in the element identified by the arg, it is shown as
- * the empty state of Material, a small logo in the middle of the zone painted with the outline
- * variant color of the theme
+ * the empty state of Material, a small scene where the logo jumps over some cards of a list, with
+ * a neutral message that is valid for all the apps, the styles are in the screen.css file
  *
- * @id      => the id of the element where do you want to put the placeholder
- * @color   => the color of the widget (primary, secondary, success, danger, warning, info, none)
- * @shadow  => the shadow of the widget, a neutral value
- * @rounded => the rounded of the widget, a neutral value
+ * @id => the id of the element where do you want to put the placeholder
  */
 saltos.material.__screen_placeholder = arg => {
-    saltos.core.check_params(arg, ['id', 'color', 'shadow', 'rounded']);
-    if (!arg.color) {
-        arg.color = 'primary';
-    }
-    let shadow = 'shadow-sm';
-    if (arg.shadow) {
-        shadow = saltos.material.__widget_class('shadow', arg.shadow);
-    }
-    let rounded = 'rounded';
-    if (arg.rounded) {
-        rounded = saltos.material.__widget_class('rounded', arg.rounded);
-    }
+    saltos.core.check_params(arg, ['id']);
+    const card = '<div class="md-empty-card"><span></span><span></span><span></span><span></span></div>';
     const obj = saltos.core.html(`
-        <div class="md-field ${rounded} ${shadow} border-0
-            bg-${arg.color}-subtle opacity-50 h-100 driver-placeholder"></div>
+        <div class="md-empty h-100 driver-placeholder">
+            <div class="md-empty-scene" aria-hidden="true">
+                <div class="md-empty-halo"></div>
+                ${card}${card}${card}
+                <div class="md-empty-logo"></div>
+                <svg class="md-empty-trail" viewBox="0 0 80 40">
+                    <path d="M8 34 C 30 30, 50 18, 70 6"></path>
+                    <path d="M2 22 C 20 18, 36 10, 50 2" stroke-dasharray="2 8"></path>
+                </svg>
+                <span class="md-empty-dot"></span>
+                <span class="md-empty-dot"></span>
+                <span class="md-empty-dot"></span>
+            </div>
+            <div class="md-empty-title">${T('Nothing selected yet')}</div>
+            <div class="md-empty-text">
+                ${T('Choose an item from the list to see it here. Double click opens it directly.')}
+            </div>
+        </div>
     `);
-    obj.append(saltos.core.html(`
-        <style>
-            .driver-placeholder {
-                background: var(--md-sys-color-outline-variant) !important;
-                -webkit-mask: url(img/logo_black.svg) no-repeat center / min(120px, 40%) auto;
-                mask: url(img/logo_black.svg) no-repeat center / min(120px, 40%) auto;
-                opacity: 1 !important;
-            }
-        </style>
-    `));
     saltos.core.destroy(document.getElementById(arg.id));
     document.getElementById(arg.id).replaceChildren(obj);
 };

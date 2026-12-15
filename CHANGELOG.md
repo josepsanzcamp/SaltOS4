@@ -36,6 +36,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Mroonga fulltext indexes use the `TokenBigramSplitSymbolAlphaDigit` tokenizer, so the search also finds parts of words, like the LIKE search.
 - The components of the Material render use their own classes, with the `md-` prefix and the names of Material Design 3 (`md-btn`, `md-field`, `md-dialog`, `md-snackbar`, `md-menu`, `md-list`, `md-table`...), and its states use native attributes (`disabled`, `aria-current`, `aria-selected`, `aria-pressed`, `aria-expanded`, `aria-invalid`) instead of classes. The grid and the utilities keep their names.
 - The alerts validate their color like the buttons and the dropdowns.
+- The empty zones of the Material render show a scene where the logo jumps over some cards of a list, with a neutral message that is translated and valid for all the apps, instead of the plain logo.
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.

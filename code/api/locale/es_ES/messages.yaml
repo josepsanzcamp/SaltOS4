@@ -141,3 +141,5 @@ version: Versión
 license: Licencia
 homepage: Página de inicio
 legal: Texto legal
+nothing_selected_yet: Nada seleccionado todavía
+choose_an_item_from_the_list_to_see_it_here_double_click_opens_it_directly: Elige un elemento del listado para verlo aquí. Con doble clic se abre directamente.

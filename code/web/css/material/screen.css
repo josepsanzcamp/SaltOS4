@@ -192,3 +192,190 @@
     font-size: 15px;
     line-height: 22px;
 }
+
+/* Empty state of the zones, a scene where the logo jumps over some cards of a list with a neutral
+   message, the scene is scaled in the narrow zones and hidden in the low zones */
+
+.md-empty {
+    container-type: size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--md-space-4);
+    text-align: center;
+}
+
+.md-empty-scene {
+    position: relative;
+    flex: none;
+    width: 400px;
+    height: 230px;
+    margin-bottom: 20px;
+}
+
+.md-empty-scene > * {
+    position: absolute;
+}
+
+.md-empty-halo {
+    left: 70px;
+    top: 40px;
+    width: 270px;
+    height: 190px;
+    border-radius: 50%;
+    background: var(--md-sys-color-surface-container-high);
+}
+
+.md-empty-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 200px;
+    height: 112px;
+    padding: 16px;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-zone-bg);
+    box-shadow: var(--md-sys-elevation-level1);
+}
+
+.md-empty-card > span {
+    border-radius: 5px;
+    background: var(--md-sys-color-surface-container-high);
+}
+
+.md-empty-card > span:nth-child(1) {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.md-empty-card > span:nth-child(2) {
+    width: 96px;
+    height: 10px;
+    background: var(--md-sys-color-surface-container-highest);
+}
+
+.md-empty-card > span:nth-child(3) {
+    width: 150px;
+    height: 8px;
+}
+
+.md-empty-card > span:nth-child(4) {
+    width: 120px;
+    height: 8px;
+}
+
+.md-empty-card:nth-of-type(2) {
+    left: 40px;
+    top: 92px;
+    transform: rotate(-8deg);
+}
+
+.md-empty-card:nth-of-type(3) {
+    left: 92px;
+    top: 74px;
+    transform: rotate(-1deg);
+}
+
+.md-empty-card:nth-of-type(4) {
+    left: 144px;
+    top: 64px;
+    transform: rotate(6deg);
+}
+
+.md-empty-card:nth-of-type(2) > span:first-child {
+    background: var(--md-sys-color-secondary-container);
+}
+
+.md-empty-card:nth-of-type(3) > span:first-child {
+    background: var(--md-sys-color-success-container);
+}
+
+.md-empty-card:nth-of-type(4) > span:first-child {
+    background: var(--md-sys-color-primary-container);
+}
+
+.md-empty-logo {
+    left: 268px;
+    top: -6px;
+    width: 92px;
+    height: 102px;
+    background: var(--md-sys-color-primary);
+    mask: url(img/logo_black.svg) no-repeat center / contain;
+    transform: rotate(-8deg);
+}
+
+.md-empty-trail {
+    left: 196px;
+    top: 30px;
+    width: 80px;
+    height: 40px;
+    fill: none;
+    stroke: var(--md-sys-color-outline-variant);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.md-empty-dot {
+    border-radius: 50%;
+}
+
+.md-empty-dot:nth-of-type(1) {
+    left: 372px;
+    top: 26px;
+    width: 12px;
+    height: 12px;
+    background: var(--md-sys-color-warning-container);
+}
+
+.md-empty-dot:nth-of-type(2) {
+    left: 360px;
+    top: 118px;
+    width: 8px;
+    height: 8px;
+    background: var(--md-sys-color-error-container);
+}
+
+.md-empty-dot:nth-of-type(3) {
+    left: 248px;
+    top: 2px;
+    width: 6px;
+    height: 6px;
+    background: var(--md-sys-color-primary);
+    opacity: .5;
+}
+
+.md-empty-title {
+    margin-bottom: var(--md-space-2);
+    font: var(--md-sys-typescale-headline-small);
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface);
+}
+
+.md-empty-text {
+    max-width: 380px;
+    font: var(--md-sys-typescale-body-medium);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+@container (max-width: 460px) {
+    .md-empty-scene {
+        zoom: .75;
+    }
+}
+
+@container (max-width: 340px) {
+    .md-empty-scene {
+        zoom: .55;
+    }
+}
+
+@container (max-height: 380px) {
+    .md-empty-scene {
+        display: none;
+    }
+}
