@@ -51,4 +51,4 @@ phpstan|https://github.com/phpstan/phpstan/tags.atom|<title>|PHRpdGxlPjIuNC4wPC9
 phpunit|https://github.com/sebastianbergmann/phpunit/tags.atom|<title>|PHRpdGxlPlBIUFVuaXQgMTMuNS4yPC90aXRsZT4=
 uglifyjs|https://github.com/mishoo/UglifyJS/tags.atom|<title>|PHRpdGxlPnYzLjE5LjM8L3RpdGxlPg==
 wpcs|https://github.com/WordPress/WordPress-Coding-Standards/tags.atom|<title>|PHRpdGxlPjMuNC4xIC0gMjAyNi0wNy0yNzwvdGl0bGU+
-semver|https://github.com/composer/semver/tags.atom|<title>|PHRpdGxlPjMuNi4xPC90aXRsZT4=
+semver|https://github.com/composer/semver/tags.atom|<title>|PHRpdGxlPjMuNi4yPC90aXRsZT4=
