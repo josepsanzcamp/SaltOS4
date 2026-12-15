@@ -58,6 +58,9 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - A page loaded before an update of the server reloads itself when it loads a library on demand whose contents changed, instead of failing with a hash error. The reload is decided by the X-About header of the API, like the other updates, so a library that does not match the server still fails without reloading.
 - The error, warning and info buttons of the Material render are elevated on hover, like the other tonal buttons.
 - The login, the password change and the renew of an expired password keep the new session when the server was updated after loading the login screen, instead of reloading the page without the token.
+- The checkboxes and switches of the Material render are painted with their color (fill, border, focus and handle), the color none shows the whole widget without border, and the tick keeps its contrast in dark mode.
+- The disabled cells of the spreadsheets of the Material render can be read in dark mode.
+- The disabled actions of the rows of the tables of the Material render keep their color with the disabled opacity, as the light red of the danger actions.
 
 ## [4.2] - 2026-11-13
 

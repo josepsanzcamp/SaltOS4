@@ -309,9 +309,10 @@
     border-color: var(--md-sys-color-outline-variant) !important;
 }
 
-/* The readonly cells keep the background like the other disabled fields, only the text is dimmed */
+/* The readonly cells keep the background like the other disabled fields, only the text is dimmed,
+   the box is used to win the rule of the library, loaded after this file */
 
-.jss_worksheet > tbody > tr > td.readonly {
+.md-spreadsheet-box .jss_worksheet > tbody > tr > td.readonly {
     color: var(--md-sys-color-on-surface-variant);
 }
 

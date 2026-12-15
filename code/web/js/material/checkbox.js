@@ -76,7 +76,7 @@ saltos.material.__field.checkbox = field => {
     }
     let border = 'md-outline';
     if (field.color === 'none') {
-        border = 'border-0';
+        border = 'md-outline border-0';
     }
     const obj = saltos.core.html(`
         <div class="md-check ${field.class}">
@@ -127,35 +127,6 @@ saltos.material.__field.checkbox = field => {
         color: element,
         focus: element,
     });
-    // This add the colorized feature to the checkbox and switch
-    obj.append(saltos.core.html(`
-        <style>
-            .md-check-input:checked.primary {
-                background-color: var(--md-sys-color-primary);
-            }
-            .md-check-input:checked.secondary {
-                background-color: var(--md-sys-color-secondary);
-            }
-            .md-check-input:checked.success {
-                background-color: var(--md-sys-color-success);
-            }
-            .md-check-input:checked.danger {
-                background-color: var(--md-sys-color-error);
-            }
-            .md-check-input:checked.warning {
-                background-color: var(--md-sys-color-warning);
-            }
-            .md-check-input:checked.info {
-                background-color: var(--md-sys-color-info);
-            }
-            .md-check-input:disabled,
-            .md-check-input[disabled],
-            .md-check-input:disabled ~ .md-check-label,
-            .md-check-input[disabled] ~ .md-check-label {
-                opacity: 1;
-            }
-        </style>
-    `));
     return obj;
 };
 

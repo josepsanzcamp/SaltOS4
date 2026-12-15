@@ -127,9 +127,10 @@
     outline: 0;
 }
 
+/* The disabled checkboxes keep the opacity, only the switches are dimmed */
+
 .md-check-input:disabled {
     pointer-events: none;
-    opacity: .5;
 }
 
 /* Input groups */

@@ -555,9 +555,9 @@
                     <header eval="true">["Name","Surname",["label"=>"Phone","type"=>"html"]]</header>
                     <data eval="true"><![CDATA[
                         [
-                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>"],
-                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>"],
-                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>"],
+                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>", "actions" => ["view" => ["arg" => "view 1"], "edit" => ["arg" => "edit 1"], "delete" => ["arg" => "delete 1"]]],
+                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>", "actions" => ["view" => ["arg" => "view 2"]]],
+                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>", "actions" => ["view" => ["arg" => "view 3"], "delete" => ["arg" => "delete 3"]]],
                             ["Maria", "Garcia", "<a href='tel:654123792'>654 123 792</a>"],
                             ["Laura", "Martinez", "<a href='tel:654123793'>654 123 793</a>"],
                             ["Carlos", "Lopez", "<a href='tel:654123794'>654 123 794</a>"],
@@ -568,9 +568,9 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="open"/>
-                        <edit icon="pencil" tooltip="Edit" onclick="open"/>
-                        <delete icon="trash" color="danger" tooltip="Delete" onclick="delete"/>
+                        <view label="View" icon="search" tooltip="View" onclick="tester.alert"/>
+                        <edit label="Edit" icon="pencil" tooltip="Edit" onclick="tester.alert"/>
+                        <delete label="Delete" icon="trash" color="danger" tooltip="Delete" onclick="tester.alert"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>
@@ -578,9 +578,9 @@
                     <header eval="true">["Name","Surname",["label"=>"Phone","type"=>"html"]]</header>
                     <data eval="true"><![CDATA[
                         [
-                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>"],
-                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>"],
-                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>"],
+                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>", "actions" => ["view" => ["arg" => "view 1"], "edit" => ["arg" => "edit 1"], "delete" => ["arg" => "delete 1"]]],
+                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>", "actions" => ["view" => ["arg" => "view 2"]]],
+                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>", "actions" => ["view" => ["arg" => "view 3"], "delete" => ["arg" => "delete 3"]]],
                             ["Maria", "Garcia", "<a href='tel:654123792'>654 123 792</a>"],
                             ["Laura", "Martinez", "<a href='tel:654123793'>654 123 793</a>"],
                             ["Carlos", "Lopez", "<a href='tel:654123794'>654 123 794</a>"],
@@ -591,9 +591,9 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="open"/>
-                        <edit icon="pencil" tooltip="Edit" onclick="open"/>
-                        <delete icon="trash" color="danger" tooltip="Delete" onclick="delete"/>
+                        <view icon="search" tooltip="View" onclick="tester.alert"/>
+                        <edit icon="pencil" tooltip="Edit" onclick="tester.alert"/>
+                        <delete icon="trash" color="danger" tooltip="Delete" onclick="tester.alert"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>
@@ -601,9 +601,9 @@
                     <header eval="true">["Name","Surname",["label"=>"Phone","type"=>"html"]]</header>
                     <data eval="true"><![CDATA[
                         [
-                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>"],
-                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>"],
-                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>"],
+                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>", "actions" => ["view" => ["arg" => "view 1"], "edit" => ["arg" => "edit 1"], "delete" => ["arg" => "delete 1"]]],
+                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>", "actions" => ["view" => ["arg" => "view 2"]]],
+                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>", "actions" => ["view" => ["arg" => "view 3"], "delete" => ["arg" => "delete 3"]]],
                             ["Maria", "Garcia", "<a href='tel:654123792'>654 123 792</a>"],
                             ["Laura", "Martinez", "<a href='tel:654123793'>654 123 793</a>"],
                             ["Carlos", "Lopez", "<a href='tel:654123794'>654 123 794</a>"],
@@ -614,7 +614,7 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="open"/>
+                        <view icon="search" tooltip="View" onclick="tester.alert"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>
@@ -643,9 +643,9 @@
                     <header eval="true">["Name","Surname",["label"=>"Phone","type"=>"html"]]</header>
                     <data eval="true"><![CDATA[
                         [
-                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>"],
-                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>"],
-                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>"],
+                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>", "actions" => ["view" => ["arg" => "view 1"], "edit" => ["arg" => "edit 1"], "delete" => ["arg" => "delete 1"]]],
+                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>", "actions" => ["view" => ["arg" => "view 2"]]],
+                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>", "actions" => ["view" => ["arg" => "view 3"], "delete" => ["arg" => "delete 3"]]],
                             ["Maria", "Garcia", "<a href='tel:654123792'>654 123 792</a>"],
                             ["Laura", "Martinez", "<a href='tel:654123793'>654 123 793</a>"],
                             ["Carlos", "Lopez", "<a href='tel:654123794'>654 123 794</a>"],
@@ -656,9 +656,9 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="open"/>
-                        <edit icon="pencil" tooltip="Edit" onclick="open"/>
-                        <delete icon="trash" color="danger" tooltip="Delete" onclick="delete"/>
+                        <view label="View" icon="search" tooltip="View" onclick="tester.alert"/>
+                        <edit label="Edit" icon="pencil" tooltip="Edit" onclick="tester.alert"/>
+                        <delete label="Delete" icon="trash" color="danger" tooltip="Delete" onclick="tester.alert"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>
@@ -666,9 +666,9 @@
                     <header eval="true">["Name","Surname",["label"=>"Phone","type"=>"html"]]</header>
                     <data eval="true"><![CDATA[
                         [
-                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>"],
-                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>"],
-                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>"],
+                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>", "actions" => ["view" => ["arg" => "view 1"], "edit" => ["arg" => "edit 1"], "delete" => ["arg" => "delete 1"]]],
+                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>", "actions" => ["view" => ["arg" => "view 2"]]],
+                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>", "actions" => ["view" => ["arg" => "view 3"], "delete" => ["arg" => "delete 3"]]],
                             ["Maria", "Garcia", "<a href='tel:654123792'>654 123 792</a>"],
                             ["Laura", "Martinez", "<a href='tel:654123793'>654 123 793</a>"],
                             ["Carlos", "Lopez", "<a href='tel:654123794'>654 123 794</a>"],
@@ -679,9 +679,9 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="open"/>
-                        <edit icon="pencil" tooltip="Edit" onclick="open"/>
-                        <delete icon="trash" color="danger" tooltip="Delete" onclick="delete"/>
+                        <view icon="search" tooltip="View" onclick="tester.alert"/>
+                        <edit icon="pencil" tooltip="Edit" onclick="tester.alert"/>
+                        <delete icon="trash" color="danger" tooltip="Delete" onclick="tester.alert"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>
@@ -689,9 +689,9 @@
                     <header eval="true">["Name","Surname",["label"=>"Phone","type"=>"html"]]</header>
                     <data eval="true"><![CDATA[
                         [
-                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>"],
-                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>"],
-                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>"],
+                            ["Josep", "Sanz", "<a href='tel:654123789'>654 123 789</a>", "actions" => ["view" => ["arg" => "view 1"], "edit" => ["arg" => "edit 1"], "delete" => ["arg" => "delete 1"]]],
+                            ["Jordi", "Company", "<a href='tel:654123790'>654 123 790</a>", "actions" => ["view" => ["arg" => "view 2"]]],
+                            ["Andres", "Diaz", "<a href='tel:654123791'>654 123 791</a>", "actions" => ["view" => ["arg" => "view 3"], "delete" => ["arg" => "delete 3"]]],
                             ["Maria", "Garcia", "<a href='tel:654123792'>654 123 792</a>"],
                             ["Laura", "Martinez", "<a href='tel:654123793'>654 123 793</a>"],
                             ["Carlos", "Lopez", "<a href='tel:654123794'>654 123 794</a>"],
@@ -702,7 +702,7 @@
                         ]
                     ]]></data>
                     <actions>
-                        <view icon="search" tooltip="View" onclick="open"/>
+                        <view icon="search" tooltip="View" onclick="tester.alert"/>
                     </actions>
                     <footer eval="true">"Total: 10"</footer>
                 </table>

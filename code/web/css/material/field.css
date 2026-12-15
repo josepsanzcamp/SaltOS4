@@ -232,12 +232,55 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
 }
 
 .md-check-input.md-outline:checked {
-    border-color: var(--md-sys-color-primary);
-    background-color: var(--md-sys-color-primary);
+    border-color: var(--md-check-color);
+    background-color: var(--md-check-color);
+}
+
+/* In dark mode the colors are light tones and their on colors are dark tones, the tick is an
+   image that can not use the variables, so it uses the dark surface to keep the contrast */
+
+[data-md-mode="dark"] .md-check-input:checked[type="checkbox"]:not([role="switch"]) {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'\
+        viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23131314'\
+        stroke-linecap='round' stroke-linejoin='round'\
+        stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
 }
 
 .md-check-input.md-outline:focus {
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-focus), transparent);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-check-color) var(--md-sys-state-focus), transparent);
+}
+
+/* The color of the checkboxes and switches, primary by default and also for the color none,
+   that only removes the border */
+
+.md-check-input {
+    --md-check-color: var(--md-sys-color-primary);
+    --md-check-on-color: var(--md-sys-color-on-primary);
+}
+
+.md-check-input.secondary {
+    --md-check-color: var(--md-sys-color-secondary);
+    --md-check-on-color: var(--md-sys-color-on-secondary);
+}
+
+.md-check-input.success {
+    --md-check-color: var(--md-sys-color-success);
+    --md-check-on-color: var(--md-sys-color-on-success);
+}
+
+.md-check-input.danger {
+    --md-check-color: var(--md-sys-color-error);
+    --md-check-on-color: var(--md-sys-color-on-error);
+}
+
+.md-check-input.warning {
+    --md-check-color: var(--md-sys-color-warning);
+    --md-check-on-color: var(--md-sys-color-on-warning);
+}
+
+.md-check-input.info {
+    --md-check-color: var(--md-sys-color-info);
+    --md-check-on-color: var(--md-sys-color-on-info);
 }
 
 .md-check-label {
@@ -270,9 +313,9 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
 }
 
 .md-switch .md-check-input.md-outline:checked {
-    border-color: var(--md-sys-color-primary);
-    background-color: var(--md-sys-color-primary);
-    background-image: radial-gradient(circle at 25px 50%, var(--md-sys-color-on-primary) 8.5px, transparent 9px);
+    border-color: var(--md-check-color);
+    background-color: var(--md-check-color);
+    background-image: radial-gradient(circle at 25px 50%, var(--md-check-on-color) 8.5px, transparent 9px);
 }
 
 .md-switch .md-check-input.md-outline:disabled {
@@ -350,7 +393,7 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
 }
 
 .md-switch.md-switch-small .md-check-input.md-outline:checked {
-    background-image: radial-gradient(circle at 25px 50%, var(--md-sys-color-on-primary) 6.5px, transparent 7px);
+    background-image: radial-gradient(circle at 25px 50%, var(--md-check-on-color) 6.5px, transparent 7px);
 }
 
 /* Spreadsheets, the label is placed above like the other widgets of contents, and the box has

@@ -153,6 +153,13 @@
     color: var(--md-sys-color-error) !important;
 }
 
+/* The disabled buttons of the rows keep its color with the disabled opacity, like the items of
+   the menus, the danger color is defined above and the others use the color of the content */
+
+.md-table .md-btn:disabled {
+    color: color-mix(in srgb, var(--md-btn-content) var(--md-sys-state-disabled-content), transparent) !important;
+}
+
 .md-menu .md-menu-item:disabled {
     opacity: .38;
 }
