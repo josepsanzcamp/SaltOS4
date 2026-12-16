@@ -1,5 +1,5 @@
 Jest Test Documentation
-SaltOS 4.2 r2899
+SaltOS 4.2 r2917
 December 2026
 
 
@@ -102,21 +102,14 @@ lib/jsdom.setup.js
 This file contains the code that initialize the unit tests
 
 
-+++Needed by all user interface features+++
-
-```
-global.bootstrap = require('../../code/web/lib/bootstrap/bootstrap.bundle.min.js');
-```
-
-
-+++Needed by bootstrap, core and proxy modules+++
++++Needed by core and proxy modules+++
 
 ```
 global.md5 = require('../../code/web/lib/md5/md5.min.js');
 ```
 
 
-+++Needed by bootstrap module+++
++++Needed by material module+++
 
 ```
 // jsdom does not implement the modal dialogs and the popovers used by the Material render, these
@@ -133,7 +126,7 @@ global.saltos = {};
 +++Load all files of the project+++
 
 ```
-/*const files = `core,bootstrap,storage,hash,token,auth,window,
+/*const files = `core,material/material,storage,hash,token,auth,window,
 ```
 
 
@@ -199,6 +192,17 @@ in a comment before the next page.evaluate, but I prefer to use a string
 in the page.evaluate because it is more simple for me
 
 
++++My Settle+++
+
+```
+global.mysettle = page
+```
+
+This function waits two animation frames inside the browser, enough to paint the changes
+of the styles when the transitions are disabled by the reduced motion of the tests, it
+uses a string for the same reason that the mypause function
+
+
 ++Puppeteer loader++
 
 ```
@@ -208,7 +212,10 @@ lib/puppeteer.setup.js
 puppeteer is loaded here via dynamic import because since v25 it ships as
 an ESM-only package and require() can no longer load it, this file is the
 only place using that syntax because jscs still relies on an old parser
-that can not tokenize the dynamic import() expression
+that can not tokenize the dynamic import() expression, the other ESM-only
+packages, like pixelmatch, are loaded with the same function
+
+- @name => the name of the package, puppeteer by default
 
 
 ++Screens++
@@ -228,6 +235,106 @@ const langs = ['en_US', 'ca_ES', 'es_ES'];
 ```
 
 This array contains the languages used by the screenshots and the diagrams tests
+
+
+++Screenshot snapshot matcher++
+
+```
+lib/snapshot.js
+```
+
+This file contains the toMatchScreenshot matcher, it receives the png returned by the
+page.screenshot of puppeteer and compares it with the snapshot stored as lossless webp,
+the pixels are compared in raw and pixelmatch is only used when they differ, pixelmatch is
+an ESM-only package loaded the first time that it is needed
+
+
++++Describe names+++
+
+```
+const describes = [];
+```
+
+The names of the describe blocks are recorded to remove them of the names of the snapshots,
+each test file uses one describe block and its name only repeats the name of the file
+
+
++++Kebab helper+++
+
+```
+const kebab = text => text
+```
+
+This function converts the text to lowercase words joined by dashes, the letters and the
+numbers are separated as different words
+
+- @text => the text to convert
+
+
++++Name helper+++
+
+```
+const snapshot_name = (test_path, test_name, counter)
+```
+
+This function returns the name of the snapshot using the name of the test file without the
+test_ prefix and the name of the test without the describe block, the counter is added
+only when the test takes more than one screenshot
+
+- @test_path => the path of the test file
+- @test_name => the full name of the test, including the describe block
+- @counter   => the number of the screenshot inside the test
+
+
++++Encode helper+++
+
+```
+const encode = (input, file) => sharp(input).webp({lossless: true, effort: 2}).toFile(file);
+```
+
+This function encodes the image as lossless webp, the effort 2 is the fastest level that
+gets the small files
+
+- @input => the buffer of the image
+- @file  => the path of the webp file
+
+
++++Raw helper+++
+
+```
+const raw = async input
+```
+
+This function decodes an image to raw rgba pixels
+
+- @input => the buffer or the path of the image
+
+
++++Diff helper+++
+
+```
+const write_diff = async (file, images)
+```
+
+This function writes the image with the snapshot, the diff and the received side by side
+
+- @file     => the path of the diff image
+- @images   => the array of raw images to put side by side
+
+
++++To Match Screenshot+++
+
+```
+const toMatchScreenshot = async function(received, options = {}) {
+```
+
+This matcher compares the screenshot with the stored snapshot, the snapshot is created when
+it not exists, and in the update mode of jest (-u) the snapshot is updated when it differs,
+in all cases that differs, the diff image is written to the __diff_output__ directory
+
+- @received => the png buffer returned by page.screenshot
+- @options  => optional object with the snapshots dir (snaps of the tests by default) and the
+             failure threshold as ratio of different pixels (0.005 by default)
 
 
 +Jest Code+
@@ -357,7 +464,7 @@ menu of the nabvar and click to the third element
 test_colors.js
 ```
 
-This file contains the unit tests of the colors vocabulary of both renders
+This file contains the unit tests of the colors vocabulary of the render
 
 
 +++Load all needed files of the project+++
@@ -370,7 +477,7 @@ const files = [
 +++Check color+++
 
 ```
-describe.each(['bootstrap', 'material'])('saltos.%s.__check_color', render
+describe.each(['material'])('saltos.%s.__check_color', render
 ```
 
 The void color and the names of the vocabulary are allowed, the rest of values,
@@ -380,7 +487,7 @@ including the old opacity suffixes, must throw an error
 +++Button colors+++
 
 ```
-describe.each(['bootstrap', 'material'])('saltos.%s buttons', render
+describe.each(['material'])('saltos.%s buttons', render
 ```
 
 The buttons validate the color like the rest of widgets, except the link color that is
@@ -390,7 +497,7 @@ used internally by the link widget
 +++Dropdown colors+++
 
 ```
-describe.each(['bootstrap', 'material'])('saltos.%s dropdowns', render
+describe.each(['material'])('saltos.%s dropdowns', render
 ```
 
 The main button of the dropdowns validates the color like the buttons
@@ -3069,6 +3176,18 @@ This part of the test takes the screenshot of the login screen, using a new brow
 context without the session of the other tests
 
 
++++Load screen+++
+
+```
+const load_screen = async info
+```
+
+This function loads the screen of the app and the action using the language of the info,
+the list and the dashboard screens reload the page to start each app from a clean state
+
+- @info => the object with the app, the action and the language of the screen
+
+
 ++Storage unit tests++
 
 ```
@@ -3196,6 +3315,24 @@ test('Action Enabled', async ()
 This part of the test tries to enable all widgets
 
 
++++Action Readonly+++
+
+```
+test('Action Readonly', async ()
+```
+
+This part of the test tries to set all widgets as readonly
+
+
++++Action Editable+++
+
+```
+test('Action Editable', async ()
+```
+
+This part of the test tries to set all widgets as editable
+
+
 +++Prepare the test.each iterator+++
 
 ```
@@ -3210,7 +3347,7 @@ test.each(cases)('$label', async ({mode, theme, label})
 ```
 
 This test iterates all css themes combined with both light and dark
-bootstrap modes. For each permutation the bootstrap theme and the
+color modes. For each permutation the color mode and the
 css theme are applied and the resulting screen is validated against
 the expected visual snapshot.
 

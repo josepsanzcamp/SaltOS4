@@ -1,6 +1,6 @@
 Api Documentation
-SaltOS 4.2 r2820
-November 2026
+SaltOS 4.2 r2917
+December 2026
 
 
 
@@ -2194,8 +2194,12 @@ kept in the shared memory as immutable arrays, and the include returns them
 without copying or decoding anything
 
 The file is written using the file_put_contents_with_pid to do an atomic
-operation, and the opcache entry of the file is invalidated to prevent that
-other processes use the old contents
+operation, the opcache entry is not invalidated because the invalidation only
+reaches the opcache of the current process (not the php-fpm workers when the
+file is written by the cli) and depends on opcache.restrict_api, instead of
+this, the name of the file must change when its contents change, as the
+get_cache_file function does when it receives the contents of the source
+file
 
 - @file => the file that you want to write
 - @data => the data that you want to write to the file
@@ -4130,7 +4134,9 @@ using the file_put_contents_with_pid, that does an atomic operation
 
 The cache is stored as a php file that returns the array, this allow to
 opcache to keep the array in the shared memory as an immutable array, and
-the include returns it without copying or decoding anything
+the include returns it without copying or decoding anything, the name of
+the cache is computed from the contents of the file, so each version of the
+file uses its own cache and opcache never returns the array of an old one
 
 - @file     => the file that you want to convert from xml to array
 - @usecache => if do you want to enable the cache feature
