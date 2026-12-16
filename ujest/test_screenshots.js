@@ -128,25 +128,24 @@ describe('Screenshots', () => {
         await context.close();
     });
 
-    const {apps, langs} = require('./lib/screens.js');
+    const {apps} = require('./lib/screens.js');
 
     // The modes are the inner loop, each screen is loaded once and the modes only change the
-    // color mode of the loaded screen, the names of the tests and the snapshots are the same
+    // color mode of the loaded screen, the names of the tests and the snapshots are the same,
+    // only one language is used because the translations are checked by the diagrams test
     const allApps = [];
     const modes = ['light', 'dark'];
-    for (const lang in langs) {
-        for (const group in apps) {
-            for (const app in apps[group]) {
-                for (const action in apps[group][app]) {
-                    for (const mode in modes) {
-                        allApps.push({
-                            group: group,
-                            app: app,
-                            action: apps[group][app][action],
-                            lang: langs[lang],
-                            mode: modes[mode],
-                        });
-                    }
+    for (const group in apps) {
+        for (const app in apps[group]) {
+            for (const action in apps[group][app]) {
+                for (const mode in modes) {
+                    allApps.push({
+                        group: group,
+                        app: app,
+                        action: apps[group][app][action],
+                        lang: 'en_US',
+                        mode: modes[mode],
+                    });
                 }
             }
         }
