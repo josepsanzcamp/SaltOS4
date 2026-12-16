@@ -9,9 +9,9 @@
 [![PHP](https://img.shields.io/badge/PHP-8.2%20to%208.6-777BB4.svg)](https://www.php.net/)
 [![Release](https://img.shields.io/github/v/release/josepsanzcamp/SaltOS4)](https://github.com/josepsanzcamp/SaltOS4/releases/latest)
 [![Demo](https://img.shields.io/badge/Demo-Live-success)](https://demos.saltos.org/)
-[![Docs](https://img.shields.io/badge/Docs-9%20PDFs-orange)](https://github.com/josepsanzcamp/SaltOS4/tree/master/docs)
+[![Docs](https://img.shields.io/badge/Docs-9%20PDFs-orange)](#-documentation)
 
-[**🚀 Try Demo**](https://demos.saltos.org/) • [**📖 Documentation**](https://github.com/josepsanzcamp/SaltOS4/tree/master/docs) • [**💬 Discussions**](https://github.com/josepsanzcamp/SaltOS4/discussions) • [**📝 Changelog**](CHANGELOG.md)
+[**🚀 Try Demo**](https://demos.saltos.org/) • [**📖 Documentation**](#-documentation) • [**💬 Discussions**](https://github.com/josepsanzcamp/SaltOS4/discussions) • [**📝 Changelog**](CHANGELOG.md)
 
 </div>
 
@@ -167,7 +167,7 @@ Applications can also include PHP and JavaScript for custom business logic and c
 | **File Management** | Manifest | Attachment management |
 | **Permissions** | Manifest | User and group access control |
 
-[📖 Learn more in the Developer Guide](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/devel.pdf)
+[📖 Learn more in the Developer Guide](https://www.saltos.org/docs/devel.pdf)
 
 ---
 
@@ -213,26 +213,26 @@ The theme generation process uses Google's `material-color-utilities` library at
 
 ## 📸 Screenshots
 
-The following screenshots are generated automatically by the Jest tests.
+The following screenshots are the ones of the [SaltOS website](https://www.saltos.org/).
 
 <table>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-screenshots-js-screenshots-users-login-1-snap.png" alt="Login"/></td>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-screenshots-js-screenshots-dashboard-dashboard-en-us-light-1-snap.png" alt="Dashboard"/></td>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-screenshots-js-screenshots-sales-invoices-view-100-en-us-light-1-snap.png" alt="Invoices"/></td>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-screenshots-js-screenshots-sales-invoices-create-en-us-light-1-snap.png" alt="Invoice form"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/login-light.webp" alt="Login"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/dashboard-light.webp" alt="Dashboard"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/invoices-light.webp" alt="Invoices"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/invoices-create-light.webp" alt="Invoice form"/></td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-screenshots-js-screenshots-emails-emails-view-100-en-us-light-1-snap.png" alt="Emails"/></td>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-screenshots-js-screenshots-emails-emails-create-en-us-light-1-snap.png" alt="Email form"/></td>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-emails-js-app-emails-action-help-1-snap.png" alt="Help"/></td>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-emails-js-app-emails-action-about-1-snap.png" alt="About"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/emails-light.webp" alt="Emails"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/emails-create-light.webp" alt="Email form"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/emails-folders-light.webp" alt="Email folders"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/products-light.webp" alt="Products"/></td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-screenshots-js-screenshots-emails-emails-view-100-en-us-dark-1-snap.png" alt="Emails"/></td>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-screenshots-js-screenshots-emails-emails-view-viewpdf-100-en-us-dark-1-snap.png" alt="PDF"/></td>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-screenshots-js-screenshots-crm-customers-edit-100-en-us-dark-1-snap.png" alt="Customers"/></td>
-    <td><img src="https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/ujest/snaps/test-screenshots-js-screenshots-crm-meetings-view-viewpdf-100-en-us-dark-1-snap.png" alt="PDF"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/emails-dark.webp" alt="Emails"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/invoices-pdf-dark.webp" alt="Invoice PDF"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/customers-dark.webp" alt="Customers"/></td>
+    <td><img src="https://www.saltos.org/web/img/shots/quotes-pdf-dark.webp" alt="Quote PDF"/></td>
   </tr>
 </table>
 
@@ -445,12 +445,12 @@ The `data` field is stored serialized and base64-encoded. It is shown decoded he
 
 The project includes nine PDF documents. The user manual is available in English, Spanish and Catalan.
 
-- 📘 **User Manual**: [English](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/user_en_us.pdf) · [Spanish](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/user_es_es.pdf) · [Catalan](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/user_ca_es.pdf)
-- 🔧 [**Developer Guide**](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/devel.pdf): architecture and customization.
-- 🌐 [**API Reference**](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/api.pdf): REST endpoints.
-- 💻 [**Web Client**](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/web.pdf): frontend architecture and renders.
-- 📦 [**Apps Guide**](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/apps.pdf): building custom applications.
-- 🧪 **Testing**: [PHPUnit](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/utest.pdf) and [Jest](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/ujest.pdf) guides.
+- 📘 **User Manual**: [English](https://www.saltos.org/docs/user_en_us.pdf) · [Spanish](https://www.saltos.org/docs/user_es_es.pdf) · [Catalan](https://www.saltos.org/docs/user_ca_es.pdf)
+- 🔧 [**Developer Guide**](https://www.saltos.org/docs/devel.pdf): architecture and customization.
+- 🌐 [**API Reference**](https://www.saltos.org/docs/api.pdf): REST endpoints.
+- 💻 [**Web Client**](https://www.saltos.org/docs/web.pdf): frontend architecture and renders.
+- 📦 [**Apps Guide**](https://www.saltos.org/docs/apps.pdf): building custom applications.
+- 🧪 **Testing**: [PHPUnit](https://www.saltos.org/docs/utest.pdf) and [Jest](https://www.saltos.org/docs/ujest.pdf) guides.
 
 ---
 

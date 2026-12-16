@@ -353,7 +353,7 @@ SaltOS4/
 │       ├── upload/             # Upload staging
 │       ├── trash/              # Deleted files
 │       └── cron/               # Cron job data
-├── docs/                       # Documentation (9 PDFs)
+├── docs/                       # Documentation sources (PDFs built by make docs)
 ├── scripts/                    # Build and utility scripts
 │   ├── make_instance.sh        # Create new instance
 │   ├── migrate_instance.sh     # Migrate an old instance
@@ -372,7 +372,7 @@ SaltOS4/
 │   └── lib/                    # Test utilities
 ├── ujest/                      # Jest frontend tests
 │   ├── test_*.js               # Test files
-│   ├── snaps/                  # Jest snapshots
+│   ├── snaps/                  # Jest snapshots (local, not versioned)
 │   └── lib/                    # Test utilities
 ├── makefile                    # Build automation
 └── README.md
@@ -487,7 +487,7 @@ apps:
       perms: "*"
 ```
 
-[📖 Read the full Apps Guide](https://raw.githubusercontent.com/josepsanzcamp/SaltOS4/master/docs/apps.pdf)
+[📖 Read the full Apps Guide](https://www.saltos.org/docs/apps.pdf)
 
 ---
 
