@@ -173,6 +173,7 @@ saltos.actions.register('gettext.set', (arg, id) => {
 });
 saltos.actions.register('filter.load', (arg, id, node) => saltos.filter.load(node));
 saltos.actions.register('app.form_disabled', arg => saltos.app.form_disabled(saltos.core.eval_bool(arg)));
+saltos.actions.register('app.form_readonly', arg => saltos.app.form_readonly(saltos.core.eval_bool(arg)));
 
 /**
  * Field actions

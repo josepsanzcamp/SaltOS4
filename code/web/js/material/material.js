@@ -968,7 +968,7 @@ window.addEventListener('keydown', event => {
  * Notes:
  *
  * The data input fields are used by functions such as saltos.driver.reset, saltos.app.get_data,
- * saltos.app.check_required and saltos.app.form_disabled.
+ * saltos.app.check_required, saltos.app.form_disabled and saltos.app.form_readonly.
  *
  * The widgets that are not data input fields must not use this function, they only need to
  * create the saltos object using element.saltos = {}.
@@ -982,7 +982,11 @@ window.addEventListener('keydown', event => {
  * @is_input       => true, used to identify the data input fields
  * @old_value      => the original value, updated by saltos.form.data when sync is enabled
  * @set_value      => function that receives the value and sets it in the element
- * @set_disabled   => function that receives a boolean and enables or disables the element
+ * @set_disabled   => function that receives a boolean and enables or disables the element, a
+ *                    disabled element can not be used and is painted dimmed
+ * @set_readonly   => function that receives a boolean and sets or removes the readonly mode of the
+ *                    element, a readonly element can not be modified but can be focused, selected
+ *                    and copied, and is painted like a normal element to be read easily
  * @get_data       => function that returns the current and the original values as [val, old],
  *                    normalized to allow to saltos.app.get_data to compare both values in a
  *                    reliable way
@@ -992,6 +996,24 @@ window.addEventListener('keydown', event => {
  *                    used to colorize other elements)
  */
 saltos.material.__saltos_helper = (element, field) => {
+    // The selects, checkboxes, radios, files and colors have no native readonly mode, the readonly
+    // attribute is set anyway and the actions that change the value are canceled while it exists,
+    // the element can get the focus with the keyboard and can be read like a normal element
+    const types = ['checkbox', 'radio', 'file', 'color'];
+    if (element.tagName === 'SELECT' || types.includes(element.type)) {
+        const cancel = event => {
+            if (!element.hasAttribute('readonly')) {
+                return;
+            }
+            if (event.type === 'keydown' && ['Tab', 'Shift', 'Escape'].includes(event.key)) {
+                return;
+            }
+            event.preventDefault();
+        };
+        ['mousedown', 'click', 'keydown', 'dragover', 'drop'].forEach(type => {
+            element.addEventListener(type, cancel);
+        });
+    }
     return {
         is_input: true,
         old_value: 'value' in field ? field.value : '',
@@ -1003,6 +1025,13 @@ saltos.material.__saltos_helper = (element, field) => {
                 element.setAttribute('disabled', '');
             } else {
                 element.removeAttribute('disabled');
+            }
+        },
+        set_readonly: bool => {
+            if (bool) {
+                element.setAttribute('readonly', '');
+            } else {
+                element.removeAttribute('readonly');
             }
         },
         get_data: () => [element.value, element.saltos.old_value.toString()],

@@ -327,6 +327,16 @@ saltos.material.__field.multiselect = field => {
             item.saltos.set_disabled(bool);
         });
     };
+    // Program the readonly feature, the lists are readonly and the move buttons are disabled
+    element.saltos.set_readonly = bool => {
+        const temp = obj.querySelector('#' + field.id).closest('.row');
+        temp.querySelectorAll('select').forEach(item => {
+            item.saltos.set_readonly(bool);
+        });
+        temp.querySelectorAll('button').forEach(item => {
+            item.saltos.set_disabled(bool);
+        });
+    };
     obj = saltos.material.__label_combine(field, obj);
     return obj;
 };

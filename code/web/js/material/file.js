@@ -123,6 +123,10 @@ saltos.material.__field.file = field => {
         const row = event.target.parentElement.parentElement;
         const table = row.parentElement.parentElement;
         const input = table.parentElement.previousElementSibling.querySelector('input');
+        // The files of the disabled and readonly fields can not be deleted
+        if (input.disabled || input.hasAttribute('readonly')) {
+            return;
+        }
         saltos.core.ajax({
             url: 'api/?/upload/delfile',
             data: JSON.stringify(row.data),

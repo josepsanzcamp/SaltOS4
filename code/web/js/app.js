@@ -370,8 +370,10 @@ saltos.app.check_required = () => {
 /**
  * Form disabled
  *
- * This function disables all elements of the form, it is intended to be used when you need
- * to do screen for view mode.
+ * This function disables or enables all the data input fields of the form, the disabled fields
+ * can not be used at all and are painted dimmed, the view screens use form_readonly instead
+ *
+ * @bool => true to disable the fields, false to enable them
  */
 saltos.app.form_disabled = bool => {
     for (const i in saltos.form.__form.fields) {
@@ -382,12 +384,38 @@ saltos.app.form_disabled = bool => {
         }
         if (bool) {
             obj.setAttribute('disabled', '');
-            //~ obj.setAttribute('readonly', '');
         } else {
             obj.removeAttribute('disabled');
-            //~ obj.removeAttribute('readonly');
         }
         obj.saltos.set_disabled(bool);
+    }
+};
+
+/**
+ * Form readonly
+ *
+ * This function sets or removes the readonly mode of all the data input fields of the form, the
+ * readonly fields can not be modified but can be focused, selected and copied, and are painted
+ * like the normal fields to be read easily, used by the view screens instead of form_disabled,
+ * that is reserved to the fields that can not be used at all, when the readonly mode is set, the
+ * fields disabled by the layout are enabled to show them as readonly like the other fields
+ *
+ * @bool => true to set the readonly mode, false to remove it
+ */
+saltos.app.form_readonly = bool => {
+    for (const i in saltos.form.__form.fields) {
+        const field = saltos.form.__form.fields[i];
+        const obj = document.getElementById(field.id);
+        if (!obj || !('saltos' in obj) || !obj.saltos.is_input) {
+            continue;
+        }
+        if (bool && obj.hasAttribute('disabled')) {
+            obj.removeAttribute('disabled');
+            obj.saltos.set_disabled(false);
+        }
+        if (typeof obj.saltos.set_readonly === 'function') {
+            obj.saltos.set_readonly(bool);
+        }
     }
 };
 

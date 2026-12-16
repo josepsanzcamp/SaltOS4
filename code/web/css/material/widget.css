@@ -295,8 +295,7 @@
 
 .md-spreadsheet-box .jss_worksheet {
     background-color: var(--md-sys-color-surface);
-    border-right-color: var(--md-sys-color-outline-variant);
-    border-bottom-color: var(--md-sys-color-outline-variant);
+    border-color: var(--md-sys-color-outline);
     font: var(--md-sys-typescale-body-medium);
 }
 
@@ -314,6 +313,10 @@
 
 .md-spreadsheet-box .jss_worksheet > tbody > tr > td.readonly {
     color: var(--md-sys-color-on-surface-variant);
+}
+
+.md-spreadsheet-box.md-readonly .jss_worksheet > tbody > tr > td.readonly {
+    color: var(--md-sys-color-on-surface);
 }
 
 .jss_worksheet .highlight-top {
@@ -401,7 +404,8 @@
     background: var(--md-sys-color-surface);
 }
 
-/* Tom select disabled, the same look than the other disabled fields */
+/* Tom select disabled and readonly, the same look than the other disabled and readonly fields,
+   the readonly values hide their remove buttons */
 
 .ts-wrapper.md-outline.disabled {
     border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
@@ -411,8 +415,34 @@
 .ts-wrapper.md-outline.disabled .ts-control,
 .ts-wrapper.md-outline.disabled .ts-control input,
 .ts-wrapper.md-outline.disabled .ts-control .item {
-    color: color-mix(in srgb, var(--md-sys-color-on-surface) 60%, transparent);
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-content), transparent);
     opacity: 1;
+}
+
+.ts-wrapper.md-outline.readonly {
+    border-color: var(--md-sys-color-outline-variant);
+}
+
+.ts-wrapper.md-outline.readonly .ts-control,
+.ts-wrapper.md-outline.readonly .ts-control .item {
+    color: var(--md-sys-color-on-surface);
+    cursor: default;
+}
+
+.ts-wrapper.md-outline.readonly .item .remove,
+.ts-wrapper.md-outline.readonly .clear-button {
+    display: none;
+}
+
+/* Without the remove buttons the items recover the right padding removed by the plugin, and the
+   placeholder of the input is hidden because nothing can be written */
+
+.ts-wrapper.md-outline.readonly.plugin-remove_button .ts-control > .item {
+    padding-right: 6px !important;
+}
+
+.ts-wrapper.md-outline.readonly .ts-control > input::placeholder {
+    color: transparent;
 }
 
 .ts-wrapper.md-outline.disabled.md-select {
@@ -422,7 +452,7 @@
 /* Jodit editor, the container uses the box of the widgets with the label above */
 
 .jodit-container:not(.jodit_inline) {
-    border: 1px solid var(--md-sys-color-outline-variant) !important;
+    border: 1px solid var(--md-sys-color-outline) !important;
     border-radius: var(--md-sys-shape-corner-medium) !important;
     overflow: hidden;
 }
@@ -449,13 +479,35 @@
 /* Code editor, the same box than the rich text editor and the spreadsheet */
 
 .md-field.md-outline.p-0.md-editor {
-    border-color: var(--md-sys-color-outline-variant);
+    border-color: var(--md-sys-color-outline);
     border-radius: var(--md-sys-shape-corner-medium);
 }
 
 .md-field.md-outline.p-0.md-editor:focus-within {
     border-color: var(--md-sys-color-primary);
     box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+}
+
+/* The disabled editors and spreadsheets are dimmed and the readonly ones use the softer border of
+   the readonly fields, the classes are set by the widgets */
+
+.md-field.md-outline.p-0.md-editor:has(> .CodeMirror.md-disabled),
+.jodit-container.md-disabled:not(.jodit_inline),
+.md-spreadsheet-box.md-disabled .jss_worksheet {
+    border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent) !important;
+}
+
+.CodeMirror.md-disabled,
+.jodit-container.md-disabled .jodit-workplace,
+.jodit-container.md-disabled .jodit-toolbar__box,
+.md-spreadsheet-box.md-disabled .jss_worksheet {
+    opacity: var(--md-sys-state-disabled-content);
+}
+
+.md-field.md-outline.p-0.md-editor:has(> .CodeMirror.md-readonly),
+.jodit-container.md-readonly:not(.jodit_inline),
+.md-spreadsheet-box.md-readonly .jss_worksheet {
+    border-color: var(--md-sys-color-outline-variant) !important;
 }
 
 /* File inputs as drop zones, the native button and text of the browser are kept because
@@ -495,6 +547,11 @@
 
 .md-dropzone > .md-field.md-file:disabled {
     border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
+    cursor: default;
+}
+
+.md-dropzone > .md-field.md-file[readonly] {
+    border-color: var(--md-sys-color-outline-variant);
     cursor: default;
 }
 

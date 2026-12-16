@@ -136,6 +136,30 @@ describe('App Tester', () => {
     });
 
     /**
+     * Action Readonly
+     *
+     * This part of the test tries to set all widgets as readonly
+     */
+    test('Action Readonly', async () => {
+        await page.evaluate(() => { saltos.app.form_readonly(true); });
+        await mypause(page, 100);
+
+        await expect(await page.screenshot()).toMatchScreenshot();
+    });
+
+    /**
+     * Action Editable
+     *
+     * This part of the test tries to set all widgets as editable
+     */
+    test('Action Editable', async () => {
+        await page.evaluate(() => { saltos.app.form_readonly(false); });
+        await mypause(page, 100);
+
+        await expect(await page.screenshot()).toMatchScreenshot();
+    });
+
+    /**
      * Prepare the test.each iterator
      */
     const themes = ['default',

@@ -92,3 +92,18 @@
         --md-sys-motion-duration-long: 0ms;
     }
 }
+
+/* When the system asks for more contrast, the soft borders and the secondary texts use the
+   strong colors of the theme and the disabled elements are less dimmed, the selectors match
+   the ones of the themes to win them, this file is loaded after themes.css */
+
+@media (prefers-contrast: more) {
+    :root,
+    [data-md-theme],
+    [data-md-mode="dark"][data-md-theme] {
+        --md-sys-color-outline-variant: var(--md-sys-color-outline);
+        --md-sys-color-on-surface-variant: var(--md-sys-color-on-surface);
+        --md-sys-state-disabled-container: 24%;
+        --md-sys-state-disabled-content: 60%;
+    }
+}

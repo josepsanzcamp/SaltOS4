@@ -578,9 +578,9 @@ saltos.driver.__init = arg => {
         saltos.gettext.render.zone_show(saltos.driver.__category(route), {close: 'Close'});
     }
     if (arg === 'view') {
-        // This disable the fields to use as readonly
+        // This sets the fields as readonly, they can be read and copied but not modified
         saltos.backup.restore('detail');
-        saltos.app.form_disabled(true);
+        saltos.app.form_readonly(true);
     }
     if (['view', 'edit'].includes(arg) && inline) {
         const obj = document.getElementById('list');

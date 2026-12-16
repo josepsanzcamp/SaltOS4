@@ -126,6 +126,11 @@ saltos.material.__field.tags = field => {
             delete element.saltos.pending_disabled;
             element.saltos.set_disabled(bool);
         }
+        if ('pending_readonly' in element.saltos) {
+            const bool = element.saltos.pending_readonly;
+            delete element.saltos.pending_readonly;
+            element.saltos.set_readonly(bool);
+        }
     });
     // Program the set_value in the input first
     element.saltos.set_value = value => {
@@ -156,6 +161,15 @@ saltos.material.__field.tags = field => {
         } else {
             element.saltos.tomselect.enable();
         }
+    };
+    // Program the readonly feature, the values can be read and copied but not modified
+    element.saltos.set_readonly = bool => {
+        // Only the last value is stored until the instance is ready
+        if (!('tomselect' in element.saltos)) {
+            element.saltos.pending_readonly = bool;
+            return;
+        }
+        element.saltos.tomselect.setReadOnly(bool);
     };
     return obj;
 };
@@ -266,6 +280,11 @@ saltos.material.__field.onetag = field => {
             delete element.saltos.pending_disabled;
             element.saltos.set_disabled(bool);
         }
+        if ('pending_readonly' in element.saltos) {
+            const bool = element.saltos.pending_readonly;
+            delete element.saltos.pending_readonly;
+            element.saltos.set_readonly(bool);
+        }
     });
     // Program the set_value in the input first
     element.saltos.set_value = value => {
@@ -298,6 +317,15 @@ saltos.material.__field.onetag = field => {
         } else {
             element.saltos.tomselect.enable();
         }
+    };
+    // Program the readonly feature, the values can be read and copied but not modified
+    element.saltos.set_readonly = bool => {
+        // Only the last value is stored until the instance is ready
+        if (!('tomselect' in element.saltos)) {
+            element.saltos.pending_readonly = bool;
+            return;
+        }
+        element.saltos.tomselect.setReadOnly(bool);
     };
     return obj;
 };

@@ -37,6 +37,7 @@
  * @label          => this parameter is used as text for the label
  * @required       => this parameter raise the required flag
  * @disabled       => this parameter raise the disabled flag
+ * @readonly       => this parameter raise the readonly flag
  * @height         => the height of the widget, 100% as default
  * @scroll         => the widget uses its own scroll, true as default, use false to allow that
  *                    the dropdowns of the cells are shown outside of the widget
@@ -66,8 +67,8 @@
  * the hidden columns are not used by the fitWidth feature to compute the widths of the columns.
  */
 saltos.material.__field.jspreadsheet = field => {
-    saltos.core.check_params(field, ['id', 'class', 'data', 'required', 'disabled', 'columns', 'rows',
-                                     'color', 'height', 'shadow', 'rounded', 'numcols', 'numrows',
+    saltos.core.check_params(field, ['id', 'class', 'data', 'required', 'disabled', 'readonly', 'columns',
+                                     'rows', 'color', 'height', 'shadow', 'rounded', 'numcols', 'numrows',
                                      'autoWidth', 'fitWidth', 'rowHeaders', 'rowHeaderWidth', 'cells',
                                      'minSpareRows', 'minSpareCols', 'onload', 'onchange', 'onselection',
                                      'scroll']);
@@ -409,6 +410,11 @@ saltos.material.__field.jspreadsheet = field => {
             delete input.saltos.pending_disabled;
             input.saltos.set_disabled(bool);
         }
+        if ('pending_readonly' in input.saltos) {
+            const bool = input.saltos.pending_readonly;
+            delete input.saltos.pending_readonly;
+            input.saltos.set_readonly(bool);
+        }
         if ('pending_cols' in input.saltos) {
             const cols = input.saltos.pending_cols;
             delete input.saltos.pending_cols;
@@ -424,24 +430,45 @@ saltos.material.__field.jspreadsheet = field => {
         color: input.parentElement,
         focus: input,
     });
-    // Program the disabled feature
+    // Program the disabled and readonly features, in both cases the cells are readonly and the
+    // disabled spreadsheet is also dimmed
+    let disabled = false;
+    let readonly = false;
+    const apply_state = () => {
+        const rows = input.saltos.data.length;
+        const cols = input.saltos.data[0] ? input.saltos.data[0].length : 0;
+        for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+                const coord = input.saltos.jspreadsheet[0].getCellFromCoords(x, y);
+                input.saltos.jspreadsheet[0].setReadOnly(coord, disabled || readonly);
+            }
+        }
+        input.parentElement.classList.toggle('md-disabled', disabled);
+        input.parentElement.classList.toggle('md-readonly', readonly && !disabled);
+    };
     input.saltos.set_disabled = bool => {
         // Only the last value is stored until the instance is ready
         if (!('jspreadsheet' in input.saltos)) {
             input.saltos.pending_disabled = bool;
             return;
         }
-        const rows = input.saltos.data.length;
-        const cols = input.saltos.data[0] ? input.saltos.data[0].length : 0;
-        for (let y = 0; y < rows; y++) {
-            for (let x = 0; x < cols; x++) {
-                const coord = input.saltos.jspreadsheet[0].getCellFromCoords(x, y);
-                input.saltos.jspreadsheet[0].setReadOnly(coord, bool);
-            }
+        disabled = bool;
+        apply_state();
+    };
+    input.saltos.set_readonly = bool => {
+        // Only the last value is stored until the instance is ready
+        if (!('jspreadsheet' in input.saltos)) {
+            input.saltos.pending_readonly = bool;
+            return;
         }
+        readonly = bool;
+        apply_state();
     };
     if (saltos.core.eval_bool(field.disabled)) {
         input.saltos.set_disabled(true);
+    }
+    if (saltos.core.eval_bool(field.readonly)) {
+        input.saltos.set_readonly(true);
     }
 
     // Program the old_value and get_data features

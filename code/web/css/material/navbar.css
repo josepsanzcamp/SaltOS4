@@ -160,6 +160,11 @@
     background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent);
 }
 
+.md-menu .md-menu-item:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: -3px;
+}
+
 .md-menu .md-menu-item[aria-current="true"] {
     background: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
@@ -222,6 +227,13 @@ body.md-drawer-open .md-drawer {
 .md-nav-item:focus-visible {
     outline: 3px solid var(--md-sys-color-secondary);
     outline-offset: -3px;
+}
+
+/* The ring inside the current item uses the color of its text, the secondary color has no
+   contrast over the primary container */
+
+.md-nav-item[aria-current="page"]:focus-visible {
+    outline-color: var(--md-sys-color-on-primary-container);
 }
 
 .md-nav-item[aria-current="page"] {

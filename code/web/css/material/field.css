@@ -76,12 +76,27 @@
     color: var(--md-sys-color-on-surface);
 }
 
+/* The disabled fields can not be used and are dimmed, the readonly fields can not be modified but
+   are read like the normal fields, only the softer border shows that they can not be modified */
+
 .md-field.md-outline:disabled,
-.md-select.md-outline:disabled,
-.md-field.md-outline[readonly] {
+.md-select.md-outline:disabled {
     border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
-    color: color-mix(in srgb, var(--md-sys-color-on-surface) 60%, transparent);
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-content), transparent);
     background-color: transparent;
+}
+
+.md-field.md-outline[readonly],
+.md-select.md-outline[readonly] {
+    border-color: var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface);
+    background-color: transparent;
+}
+
+.md-select.md-outline[readonly],
+.md-check-input[readonly],
+.md-check-input[readonly] + .md-check-label {
+    cursor: default;
 }
 
 /* The containers of widgets (tables, spreadsheets, editors) use a softer border */
@@ -206,8 +221,12 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
         inset 0 -1px 0 0 var(--md-sys-color-error);
 }
 
-.md-field-group.md-field-box:has(> .md-field:disabled, > .md-field[readonly]) > .md-field-trailing {
+.md-field-group.md-field-box:has(> .md-field:disabled) > .md-field-trailing {
     border-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-disabled-container), transparent);
+}
+
+.md-field-group.md-field-box:has(> .md-field[readonly]) > .md-field-trailing {
+    border-color: var(--md-sys-color-outline-variant);
 }
 
 .md-field-group.md-field-box:has(> [aria-invalid="true"]) > .md-field-trailing {
@@ -248,6 +267,13 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
 
 .md-check-input.md-outline:focus {
     box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-check-color) var(--md-sys-state-focus), transparent);
+}
+
+/* The keyboard focus uses the same ring than the buttons, the soft halo alone is hard to see */
+
+.md-check-input.md-outline:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
 }
 
 /* The color of the checkboxes and switches, primary by default and also for the color none,
@@ -319,7 +345,7 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
 }
 
 .md-switch .md-check-input.md-outline:disabled {
-    opacity: .38;
+    opacity: var(--md-sys-state-disabled-content);
 }
 
 .md-switch .md-check-label {
@@ -388,7 +414,6 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
 .md-switch.md-switch-small .md-check-input.md-outline {
     width: 36px;
     height: 20px;
-    border-width: 1.5px;
     background-image: radial-gradient(circle at 9px 50%, var(--md-sys-color-outline) 4.5px, transparent 5px);
 }
 

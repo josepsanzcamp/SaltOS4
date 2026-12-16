@@ -57,7 +57,7 @@
  * the value of the joditeditor, intended to load new data.
  */
 saltos.material.__field.joditeditor = field => {
-    saltos.core.check_params(field, ['height', 'color', 'disabled', 'rounded']);
+    saltos.core.check_params(field, ['height', 'color', 'disabled', 'readonly', 'rounded']);
     let color = 'primary';
     if (field.color !== '') {
         color = field.color;
@@ -132,6 +132,11 @@ saltos.material.__field.joditeditor = field => {
             delete element.saltos.pending_disabled;
             element.saltos.set_disabled(bool);
         }
+        if ('pending_readonly' in element.saltos) {
+            const bool = element.saltos.pending_readonly;
+            delete element.saltos.pending_readonly;
+            element.saltos.set_readonly(bool);
+        }
     });
     // Program the set_value feature
     element.saltos.set_value = value => {
@@ -148,17 +153,39 @@ saltos.material.__field.joditeditor = field => {
         color: element.previousElementSibling,
         focus: element.saltos.joditeditor,
     });
-    // Program the disabled feature
+    // Program the disabled and readonly features, the disabled editor is dimmed and the readonly
+    // editor allows to select and copy the text, the setDisabled of jodit is not used because it
+    // does not restore the edition when the editor is enabled again
+    let disabled = false;
+    let readonly = false;
+    const apply_state = () => {
+        element.saltos.joditeditor.setReadOnly(disabled || readonly);
+        element.saltos.joditeditor.container.classList.toggle('md-disabled', disabled);
+        element.saltos.joditeditor.container.classList.toggle('md-readonly', readonly && !disabled);
+    };
     element.saltos.set_disabled = bool => {
         // Only the last value is stored until the instance is ready
         if (!('joditeditor' in element.saltos)) {
             element.saltos.pending_disabled = bool;
             return;
         }
-        element.saltos.joditeditor.setReadOnly(bool);
+        disabled = bool;
+        apply_state();
+    };
+    element.saltos.set_readonly = bool => {
+        // Only the last value is stored until the instance is ready
+        if (!('joditeditor' in element.saltos)) {
+            element.saltos.pending_readonly = bool;
+            return;
+        }
+        readonly = bool;
+        apply_state();
     };
     if (saltos.core.eval_bool(field.disabled)) {
         element.saltos.set_disabled(true);
+    }
+    if (saltos.core.eval_bool(field.readonly)) {
+        element.saltos.set_readonly(true);
     }
     // Fix for a rounded corners
     let rounded = 'var(--md-sys-shape-corner-extra-small)';

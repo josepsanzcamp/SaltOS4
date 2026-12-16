@@ -24,7 +24,7 @@
         <title append="extra">Access log</title>
         <layout append="extra">
             <row auto="true" type="form" col_size="xs:12">
-                <jspreadsheet id="log" col_size="xs:12" disabled="true" height="calc(100vh - 200px)"
+                <jspreadsheet id="log" col_size="xs:12" readonly="true" height="calc(100vh - 200px)"
                     require="apps/common/php/matrix.php" eval="true">make_matrix_log(get_data('route/app'), get_data('route/id'))
                 </jspreadsheet>
             </row>

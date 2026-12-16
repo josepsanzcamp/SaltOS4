@@ -743,7 +743,8 @@ node, and since then, the new widgets can be used in the layouts as any other wi
 
 The framework does not know anything about the types of the widgets, the functions that work
 with the fields of the form (`saltos.app.get_data`, `saltos.app.check_required`,
-`saltos.app.form_disabled`, `saltos.form.data` and `saltos.driver.reset`) only use the features
+`saltos.app.form_disabled`, `saltos.app.form_readonly`, `saltos.form.data` and
+`saltos.driver.reset`) only use the features
 that each widget stores in the `element.saltos` object.
 
 +++The element.saltos object+++
@@ -768,7 +769,14 @@ can be replaced by each widget after the call to the helper:
 - `set_value(value)`: sets the value in the widget, by default `element.value = value`, used by
   `saltos.form.data` and `saltos.driver.reset`.
 - `set_disabled(bool)`: enables or disables the widget, by default sets or removes the disabled
-  attribute, used by `saltos.app.form_disabled`.
+  attribute, used by `saltos.app.form_disabled`. A disabled widget can not be used and is
+  painted dimmed.
+- `set_readonly(bool)`: sets or removes the readonly mode of the widget, by default sets or
+  removes the readonly attribute, and the changes of the selects, checkboxes, radios, files and
+  colors are canceled while it exists, used by `saltos.app.form_readonly`. A readonly widget can
+  not be modified, but can be focused, selected and copied, and is painted like a normal widget
+  to be read easily. The view screens use the readonly mode, and the disabled mode is reserved
+  to the fields that can not be used at all.
 - `get_data()`: returns the current and the original values as `[val, old]`, normalized to
   allow to `saltos.app.get_data` to compare both values in a reliable way, by default
   `[element.value, old_value]`.
@@ -804,7 +812,7 @@ a widget like this one must be written again for each render that has to support
 
 ```
 saltos.material.__field.rating = field => {
-    saltos.core.check_params(field, ['id', 'value', 'disabled', 'required',
+    saltos.core.check_params(field, ['id', 'value', 'disabled', 'readonly', 'required',
                                      'tooltip', 'label', 'color']);
     let color = 'primary';
     if (field.color !== '') {
@@ -829,6 +837,9 @@ saltos.material.__field.rating = field => {
                 aria-label="${i}">${saltos.material.__symbol_html('star')}</button>
         `);
         star.addEventListener('click', () => {
+            if (input.hasAttribute('readonly')) {
+                return;
+            }
             input.saltos.set_value(i);
         });
         stars.append(star);
@@ -850,6 +861,8 @@ saltos.material.__field.rating = field => {
             star.disabled = bool;
         });
     };
+    // The default set_readonly feature sets the readonly attribute of the hidden input, and the
+    // click of the stars is ignored while it exists, the stars keep their normal look
     // Program the get_data feature, the void value and 0 are the same value
     input.saltos.get_data = () => {
         let val = parseInt(input.value, 10);
@@ -875,6 +888,9 @@ saltos.material.__field.rating = field => {
     input.saltos.set_value(field.value);
     if (saltos.core.eval_bool(field.disabled)) {
         input.saltos.set_disabled(true);
+    }
+    if (saltos.core.eval_bool(field.readonly)) {
+        input.saltos.set_readonly(true);
     }
     obj.prepend(saltos.material.__label_helper(field));
     return obj;
@@ -908,6 +924,8 @@ And the functions of the framework use the rating widget without any change:
 - `saltos.form.data` and `saltos.driver.reset` call the `set_value` feature to paint the stars.
 - `saltos.app.form_disabled` calls the `set_disabled` feature to disable the buttons of the
   stars.
+- `saltos.app.form_readonly`, used by the view screens, calls the default `set_readonly`
+  feature, and the stars are painted as usual but can not be changed.
 
 
 The widgets constructed using other widgets can be seen in the core widgets, for example, the
@@ -2033,6 +2051,7 @@ Each widget stores in its main element an object called `saltos` with the functi
 | `set_value(value)` | Sets the value of the widget |
 | `get_data()` | Returns an array with the current and the initial values |
 | `set_disabled(bool)` | Enables or disables the widget |
+| `set_readonly(bool)` | Sets or removes the readonly mode of the widget |
 | `check_required()` | Returns the value and the elements used by `set_valid` |
 | `add_value(value)` | Adds data to a table or a list |
 | `set_active(id)` | Marks the active row of a table or item of a list |

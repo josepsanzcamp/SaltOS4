@@ -24,6 +24,8 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Demo data for the push, cron, upload, trash and DB stats logs (`setup/common`).
 - The emails help describes the search form and the Move and Send/Receive buttons, with screenshots of the search form and the folders.
 - `scripts/benchmark.sh` measures the API with the cli, fcgi and curl clients for each PHP version, using its own private php-fpm and nginx, and reports the app time measured by php-fpm. `scripts/saltos_client.c` can send an Accept-Encoding with `SALTOS_ENCODING`.
+- The widgets support a readonly mode (`readonly`, `set_readonly` and `saltos.app.form_readonly`): the fields can be read, selected and copied but not modified.
+- A visible keyboard focus ring in checkboxes, switches, links and menu items, and stronger borders and texts when the system asks for more contrast.
 
 ### Changed
 - The incoming and SMTP servers of the email accounts validate the certificate, unless the Insecure option of the account is enabled.
@@ -39,6 +41,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The alerts validate their color like the buttons and the dropdowns.
 - The empty zones of the Material render show a scene where the logo jumps over some cards of a list, with a neutral message that is translated and valid for all the apps, instead of the plain logo.
 - The web client uses a Material Design 3 render, with its own CSS and JavaScript, Material Symbols and generated themes, instead of Bootstrap.
+- The view screens show the fields as readonly instead of disabled, and the disabled fields are dimmed like in Material Design 3.
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.
@@ -66,6 +69,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The disabled cells of the spreadsheets of the Material render can be read in dark mode.
 - The disabled actions of the rows of the tables of the Material render keep their color with the disabled opacity, as the light red of the danger actions.
 - The items with color of the menus of the Material render paint the icon with the color of the text, as the red icon of the delete actions.
+- The files of a view screen can not be deleted.
 
 ## [4.2] - 2026-11-13
 

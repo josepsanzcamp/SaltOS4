@@ -32,6 +32,8 @@
                     </item>
                     <item label="Enable" onclick="app.form_disabled" arg="false"/>
                     <item label="Disable" onclick="app.form_disabled" arg="true"/>
+                    <item label="Editable" onclick="app.form_readonly" arg="false"/>
+                    <item label="Readonly" onclick="app.form_readonly" arg="true"/>
                     <item label="Auto" onclick="render.set_mode" arg="auto"/>
                     <item label="Light" onclick="render.set_mode" arg="light"/>
                     <item label="Dark" onclick="render.set_mode" arg="dark"/>

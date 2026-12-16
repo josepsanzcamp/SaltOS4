@@ -59,7 +59,7 @@
  * the value of the codemirror, intended to load new data.
  */
 saltos.material.__field.codemirror = field => {
-    saltos.core.check_params(field, ['mode', 'height', 'color', 'disabled', 'indent', 'rounded']);
+    saltos.core.check_params(field, ['mode', 'height', 'color', 'disabled', 'readonly', 'indent', 'rounded']);
     let color = 'primary';
     if (field.color !== '') {
         color = field.color;
@@ -132,6 +132,11 @@ saltos.material.__field.codemirror = field => {
             delete element.saltos.pending_disabled;
             element.saltos.set_disabled(bool);
         }
+        if ('pending_readonly' in element.saltos) {
+            const bool = element.saltos.pending_readonly;
+            delete element.saltos.pending_readonly;
+            element.saltos.set_readonly(bool);
+        }
     });
     // Program the set_value feature
     element.saltos.set_value = value => {
@@ -151,23 +156,38 @@ saltos.material.__field.codemirror = field => {
         color: element.nextElementSibling,
         focus: element.saltos.codemirror,
     });
-    // Program the disabled feature
+    // Program the disabled and readonly features, the disabled editor can not get the focus and
+    // the readonly editor can get the focus to select and copy the text
+    let disabled = false;
+    let readonly = false;
+    const apply_state = () => {
+        element.saltos.codemirror.setOption('readOnly', disabled ? 'nocursor' : readonly);
+        element.nextElementSibling.classList.toggle('md-disabled', disabled);
+        element.nextElementSibling.classList.toggle('md-readonly', readonly && !disabled);
+    };
     element.saltos.set_disabled = bool => {
         // Only the last value is stored until the instance is ready
         if (!('codemirror' in element.saltos)) {
             element.saltos.pending_disabled = bool;
             return;
         }
-        if (bool) {
-            element.saltos.codemirror.setOption('readOnly', true);
-            //~ element.nextElementSibling.classList.add('bg-body-secondary');
-        } else {
-            element.saltos.codemirror.setOption('readOnly', false);
-            //~ element.nextElementSibling.classList.remove('bg-body-secondary');
+        disabled = bool;
+        apply_state();
+    };
+    element.saltos.set_readonly = bool => {
+        // Only the last value is stored until the instance is ready
+        if (!('codemirror' in element.saltos)) {
+            element.saltos.pending_readonly = bool;
+            return;
         }
+        readonly = bool;
+        apply_state();
     };
     if (saltos.core.eval_bool(field.disabled)) {
         element.saltos.set_disabled(true);
+    }
+    if (saltos.core.eval_bool(field.readonly)) {
+        element.saltos.set_readonly(true);
     }
     // Fix for dark mode
     const observer = new MutationObserver(() => {
