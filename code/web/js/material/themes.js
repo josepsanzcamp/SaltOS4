@@ -95,8 +95,8 @@ saltos.material.get_mode = () => {
  * users, the default theme is blue
  */
 saltos.material.themes = [
-    'black', 'blue', 'cyan', 'gray', 'green', 'indigo',
-    'orange', 'pink', 'purple', 'red', 'teal', 'yellow',
+    'black', 'blue', 'gray', 'lavender',
+    'mahogany', 'mustard', 'rose', 'seafoam',
 ];
 
 /**

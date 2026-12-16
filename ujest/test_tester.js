@@ -163,8 +163,8 @@ describe('App Tester', () => {
      * Prepare the test.each iterator
      */
     const themes = ['default',
-        'black', 'blue', 'cyan', 'gray', 'green', 'indigo',
-        'orange', 'pink', 'purple', 'red', 'teal', 'yellow',
+        'black', 'blue', 'gray', 'lavender',
+        'mahogany', 'mustard', 'rose', 'seafoam',
     ];
     const modes = ['light', 'dark'];
     const cases = modes.flatMap(mode => themes.map(theme => ({

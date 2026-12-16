@@ -16,11 +16,13 @@
  * Material themes generator
  *
  * This script generates the color roles of the Material render for each theme, in light and
- * dark mode, using the Bootstrap palette as seeds and the vibrant variant, the colors
- * keep the saturation of the seed (the default tonal spot variant desaturates them), and the blue
- * theme uses a fixed palette, the output is the contents of the code/web/css/material/themes.css file, the colors follow the
- * color system of the Material Design 3 guidelines of Google and are computed with the
- * material-color-utilities library (Apache-2.0), only used here and not distributed:
+ * dark mode, using the tonal spot variant (the default of Material 3) with soft seeds whose
+ * hues are at least 30 degrees away from each other (lavender, rose, mahogany, mustard and
+ * seafoam), black and gray use the monochrome and neutral variants, and the blue theme uses
+ * a fixed palette, the output is the contents of the code/web/css/material/themes.css file,
+ * the colors follow the color system of the Material Design 3 guidelines of Google and are
+ * computed with the material-color-utilities library (Apache-2.0), only used here and not
+ * distributed:
  *
  * npm install @material/material-color-utilities@0.3.0
  * node scripts/material_themes.mjs > code/web/css/material/themes.css
@@ -30,7 +32,7 @@ import {
     argbFromHex,
     hexFromArgb,
     Hct,
-    SchemeVibrant,
+    SchemeTonalSpot,
     SchemeMonochrome,
     SchemeNeutral,
     MaterialDynamicColors,
@@ -40,16 +42,12 @@ import {
 const seeds = {
     blue: '#0d6efd',
     black: '#212529',
-    cyan: '#0dcaf0',
     gray: '#6c757d',
-    green: '#198754',
-    indigo: '#6610f2',
-    orange: '#fd7e14',
-    pink: '#d63384',
-    purple: '#6f42c1',
-    red: '#dc3545',
-    teal: '#20c997',
-    yellow: '#ffc107',
+    lavender: '#c0addf',
+    mahogany: '#583529',
+    mustard: '#ead171',
+    rose: '#e9b7c6',
+    seafoam: '#8ad1d4',
 };
 
 const schemes = {
@@ -154,7 +152,7 @@ const kebab = str => str.replace(/[A-Z]/g, char => '-' + char.toLowerCase());
 
 const block = (selector, name, dark) => {
     const seed = argbFromHex(seeds[name]);
-    const Scheme = schemes[name] || SchemeVibrant;
+    const Scheme = schemes[name] || SchemeTonalSpot;
     const scheme = new Scheme(Hct.fromInt(seed), dark, 0);
     let css = `${selector} {\n`;
     const palette = name in fixed ? fixed[name][dark ? 'dark' : 'light'] : {};
