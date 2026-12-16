@@ -1,16 +1,10 @@
 
-# https://brailleinstitute.org/freefont
-# Atkinson-Hyperlegible-Font-Print-and-Web-2020-0514.zip
+# https://www.brailleinstitute.org/freefont/#download
+# The download links appear after filling the email and accepting the checkboxes,
+# the fonts are Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono
+# copy to fonts/ the files of For Professional Use Only/Web Fonts/WOFF2 of both zips
 
-# More info at:
-# https://www.cdnfonts.com/atkinson-hyperlegible.font
-# https://github.com/googlefonts/atkinson-hyperlegible
-
-# Main CSS created from:
-# https://fonts.cdnfonts.com/css/atkinson-hyperlegible
-
-# You can get a copy of a license here:
-# https://brailleinstitute.org/wp-content/uploads/2020/11/Atkinson-Hyperlegible-Font-License-2020-1104.pdf
+echo 2.001 > VERSION
 
 mv fonts fonts.old
 minify atkinson.css > atkinson.min.css

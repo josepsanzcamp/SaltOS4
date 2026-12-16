@@ -2,8 +2,8 @@
   name: Atkinson Hyperlegible
   package: null
   homepage: https://brailleinstitute.org/freefont
-  license: SIL Open Font License 1.1
-  license_id: OFL-1.1
+  license: Atkinson Hyperlegible Font License
+  license_id: LicenseRef-Atkinson-Hyperlegible
 
 - id: autoheight
   name: autoheight
@@ -18,6 +18,7 @@
   homepage: https://getbootstrap.com/
   license: MIT License
   license_id: MIT
+  version: '5.3.9'
 
 - id: codemirror
   name: CodeMirror

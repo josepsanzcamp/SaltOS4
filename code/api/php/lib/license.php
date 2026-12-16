@@ -94,7 +94,10 @@ function get_libraries()
             $items = array_combine($keys, $items);
             foreach ($items as $key2 => $val2) {
                 $dir = dirname($file) . '/' . $val2['id'];
-                if (file_exists($dir . '/VERSION')) {
+                if (isset($val2['version'])) {
+                    // The version of the yaml is used by the libraries without directory
+                    $items[$key2]['version'] = $val2['version'];
+                } elseif (file_exists($dir . '/VERSION')) {
                     $items[$key2]['version'] = trim(file_get_contents($dir . '/VERSION'));
                 } else {
                     $items[$key2]['version'] = null;

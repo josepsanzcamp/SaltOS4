@@ -2,8 +2,8 @@
   name: Atkinson Hyperlegible
   package: null
   homepage: https://brailleinstitute.org/freefont
-  license: SIL Open Font License 1.1
-  license_id: OFL-1.1
+  license: Atkinson Hyperlegible Font License
+  license_id: LicenseRef-Atkinson-Hyperlegible
 
 - id: edifact
   name: edifact
