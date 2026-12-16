@@ -30,10 +30,8 @@
  * This lines contain the needed setup for run puppeteer and take screenshots
  */
 const pti = require('puppeteer-to-istanbul');
-const toMatchImageSnapshot = require('jest-image-snapshot').toMatchImageSnapshot;
-expect.extend({toMatchImageSnapshot});
+require('./lib/snapshot.js');
 const timeout = {timeout: 3000};
-const sharp = require('sharp');
 const load_puppeteer = require('./lib/puppeteer.setup.js');
 
 /**
@@ -59,6 +57,9 @@ beforeAll(async () => {
         args: ['--ignore-certificate-errors'],
     });
     page = await browser.newPage();
+    // The reduced motion disables the transitions, the screenshots get the final state of the
+    // overlays without waiting for them
+    await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'reduce'}]);
     await page.coverage.startJSCoverage({
         resetOnNavigation: false,
         reportAnonymousScripts: false,
@@ -148,14 +149,6 @@ describe('Widgets', () => {
         }
 
         const element = await page.$('#widget');
-        const screenshot = await sharp(await element.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await element.screenshot()).toMatchScreenshot();
     });
 });

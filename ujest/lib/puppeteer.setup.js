@@ -20,8 +20,11 @@
  * puppeteer is loaded here via dynamic import because since v25 it ships as
  * an ESM-only package and require() can no longer load it, this file is the
  * only place using that syntax because jscs still relies on an old parser
- * that can not tokenize the dynamic import() expression
+ * that can not tokenize the dynamic import() expression, the other ESM-only
+ * packages, like pixelmatch, are loaded with the same function
+ *
+ * @name => the name of the package, puppeteer by default
  */
-module.exports = async () => {
-    return (await import('puppeteer')).default;
+module.exports = async (name = 'puppeteer') => {
+    return (await import(name)).default;
 };

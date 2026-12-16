@@ -29,10 +29,8 @@
  * This lines contain the needed setup for run puppeteer and take screenshots
  */
 const pti = require('puppeteer-to-istanbul');
-const toMatchImageSnapshot = require('jest-image-snapshot').toMatchImageSnapshot;
-expect.extend({toMatchImageSnapshot});
+require('./lib/snapshot.js');
 const timeout = {timeout: 3000};
-const sharp = require('sharp');
 const load_puppeteer = require('./lib/puppeteer.setup.js');
 
 /**
@@ -59,6 +57,9 @@ beforeAll(async () => {
     });
     page = await browser.newPage();
     await page.setViewport({width: 1920, height: 1080});
+    // The reduced motion disables the transitions, the screenshots get the final state of the
+    // overlays without waiting for them
+    await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'reduce'}]);
     await page.coverage.startJSCoverage({
         resetOnNavigation: false,
         reportAnonymousScripts: false,
@@ -105,15 +106,7 @@ describe('App Invoices', () => {
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
         await page.waitForSelector('#list table', timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -135,15 +128,7 @@ describe('App Invoices', () => {
             count = await page.$$eval('#list input[type=checkbox]:checked', inputs => inputs.length);
             expect(count).toBe(26);
 
-            const screenshot = await sharp(await page.screenshot()).png({
-                compressionLevel: 9,
-                palette: true,
-            }).toBuffer();
-            expect(screenshot).toMatchImageSnapshot({
-                failureThreshold: 0.005,
-                failureThresholdType: 'percent',
-                customSnapshotsDir: `${__dirname}/snaps`,
-            });
+            await expect(await page.screenshot()).toMatchScreenshot();
         } finally {
             // This disable all checkboxes
             await page.$$eval('#list input[type=checkbox]', inputs => inputs[0].click());
@@ -176,15 +161,7 @@ describe('App Invoices', () => {
             count = await page.$$eval('#list input[type=checkbox]:checked', inputs => inputs.length);
             expect(count).toBe(5);
 
-            const screenshot = await sharp(await page.screenshot()).png({
-                compressionLevel: 9,
-                palette: true,
-            }).toBuffer();
-            expect(screenshot).toMatchImageSnapshot({
-                failureThreshold: 0.005,
-                failureThresholdType: 'percent',
-                customSnapshotsDir: `${__dirname}/snaps`,
-            });
+            await expect(await page.screenshot()).toMatchScreenshot();
         } finally {
             // This reset all checkboxes to disabled all selections
             await page.$$eval('#list input[type=checkbox]', inputs => inputs[0].click());
@@ -206,15 +183,7 @@ describe('App Invoices', () => {
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
         await page.waitForSelector('#customer_name', timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -230,15 +199,7 @@ describe('App Invoices', () => {
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
         await page.waitForSelector('#customer_name', timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -254,14 +215,6 @@ describe('App Invoices', () => {
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
         await page.waitForSelector('#customer_name', timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 });

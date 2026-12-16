@@ -29,10 +29,8 @@
  * This lines contain the needed setup for run puppeteer and take screenshots
  */
 const pti = require('puppeteer-to-istanbul');
-const toMatchImageSnapshot = require('jest-image-snapshot').toMatchImageSnapshot;
-expect.extend({toMatchImageSnapshot});
+require('./lib/snapshot.js');
 const timeout = {timeout: 3000};
-const sharp = require('sharp');
 const load_puppeteer = require('./lib/puppeteer.setup.js');
 
 /**
@@ -59,6 +57,9 @@ beforeAll(async () => {
     });
     page = await browser.newPage();
     await page.setViewport({width: 1920, height: 1080});
+    // The reduced motion disables the transitions, the screenshots get the final state of the
+    // overlays without waiting for them
+    await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'reduce'}]);
     await page.coverage.startJSCoverage({
         resetOnNavigation: false,
         reportAnonymousScripts: false,
@@ -100,15 +101,7 @@ describe('App Login', () => {
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
         await page.waitForSelector('#user', timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -123,15 +116,7 @@ describe('App Login', () => {
         await mypause(page, 100);
         await page.waitForSelector('[aria-invalid="true"]', timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -151,15 +136,7 @@ describe('App Login', () => {
         // Special case because the previous modal detection not works as expected
         await mypause(page, 1000);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
 
         await page.$eval('.md-dialog-footer button', button => button.click());
         await page.waitForFunction(() => !document.querySelector('.md-dialog'), timeout);
@@ -183,15 +160,7 @@ describe('App Login', () => {
         await mypause(page, 1000);
         await page.waitForFunction(() => !document.querySelector('.md-snackbar'), timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -208,15 +177,7 @@ describe('App Login', () => {
         // Special case to allow the echarts render
         await mypause(page, 1000);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -234,14 +195,6 @@ describe('App Login', () => {
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
         await page.waitForSelector('#user', timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 });

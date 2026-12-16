@@ -2606,7 +2606,6 @@ This section describes the purpose of each file in the `scripts/` directory, gro
 - `phpunit.xml`: Configuration file for PHPUnit, defining test directories, bootstrap files, and execution settings.
 - `checklangs.py`: Scans XML/YAML/JS files for translation keys and detects missing or duplicated strings across apps and language groups.
 - `movelangs.py`: Moves selected translation keys from a group-specific `messages.yaml` file to the global one without altering file structure.
-- `jest-image-snapshot-diff-on-update.patch`: Local patch for the `jest-image-snapshot` npm package (applied via `make ujest_patch`) so that `-u` also writes a diff image instead of silently overwriting the baseline.
 
 
 +++Database and Migration+++

@@ -29,10 +29,8 @@
  * This lines contain the needed setup for run puppeteer and take screenshots
  */
 const pti = require('puppeteer-to-istanbul');
-const toMatchImageSnapshot = require('jest-image-snapshot').toMatchImageSnapshot;
-expect.extend({toMatchImageSnapshot});
+require('./lib/snapshot.js');
 const timeout = {timeout: 3000};
-const sharp = require('sharp');
 const load_puppeteer = require('./lib/puppeteer.setup.js');
 
 /**
@@ -59,6 +57,9 @@ beforeAll(async () => {
     });
     page = await browser.newPage();
     await page.setViewport({width: 1920, height: 1080});
+    // The reduced motion disables the transitions, the changes of the color mode and the theme
+    // are painted without waiting for them
+    await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'reduce'}]);
     await page.coverage.startJSCoverage({
         resetOnNavigation: false,
         reportAnonymousScripts: false,
@@ -107,15 +108,7 @@ describe('App Tester', () => {
         await page.waitForSelector('#campo26d', timeout);
         await mypause(page, 1000);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     }, 20000);
 
     /**
@@ -127,15 +120,7 @@ describe('App Tester', () => {
         await page.evaluate(() => { saltos.app.form_disabled(true); });
         await mypause(page, 100);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -147,15 +132,7 @@ describe('App Tester', () => {
         await page.evaluate(() => { saltos.app.form_disabled(false); });
         await mypause(page, 100);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -190,17 +167,8 @@ describe('App Tester', () => {
             saltos.render.set_theme(theme);
         }, {mode, theme});
 
-        await mypause(page, 500);
+        await mysettle(page);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
-
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 });

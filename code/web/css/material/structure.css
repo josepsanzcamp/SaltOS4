@@ -369,6 +369,12 @@
     animation: md-placeholder-glow 2s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .placeholder-glow .placeholder {
+        animation: none;
+    }
+}
+
 @keyframes md-placeholder-glow {
     50% {
         opacity: .2;

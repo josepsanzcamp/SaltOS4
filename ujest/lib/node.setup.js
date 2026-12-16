@@ -61,3 +61,18 @@ global.mypause = (page, delay) => {
         });
     `, delay);
 };
+
+/**
+ * My Settle
+ *
+ * This function waits two animation frames inside the browser, enough to paint the changes
+ * of the styles when the transitions are disabled by the reduced motion of the tests, it
+ * uses a string for the same reason that the mypause function
+ */
+global.mysettle = page => {
+    return page.evaluate(`
+        new Promise(resolve => {
+            requestAnimationFrame(() => requestAnimationFrame(resolve));
+        });
+    `);
+};

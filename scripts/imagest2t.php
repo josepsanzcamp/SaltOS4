@@ -83,8 +83,8 @@ foreach ($json as $item) {
         continue;
     }
     $label = encode_bad_chars($item['label'], '-');
-    $file1 = "ujest/snaps/test-widgets-js-widgets-$label-light-1-snap.png";
-    $file2 = "ujest/snaps/test-widgets-js-widgets-$label-dark-1-snap.png";
+    $file1 = "ujest/snaps/widgets-$label-light.webp";
+    $file2 = "ujest/snaps/widgets-$label-dark.webp";
     if (!file_exists($file1) || !file_exists($file2)) {
         continue;
     }

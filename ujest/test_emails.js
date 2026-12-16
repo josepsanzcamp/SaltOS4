@@ -29,10 +29,8 @@
  * This lines contain the needed setup for run puppeteer and take screenshots
  */
 const pti = require('puppeteer-to-istanbul');
-const toMatchImageSnapshot = require('jest-image-snapshot').toMatchImageSnapshot;
-expect.extend({toMatchImageSnapshot});
+require('./lib/snapshot.js');
 const timeout = {timeout: 3000};
-const sharp = require('sharp');
 const load_puppeteer = require('./lib/puppeteer.setup.js');
 
 /**
@@ -59,6 +57,9 @@ beforeAll(async () => {
     });
     page = await browser.newPage();
     await page.setViewport({width: 1920, height: 1080});
+    // The reduced motion disables the transitions, the screenshots get the final state of the
+    // overlays without waiting for them
+    await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'reduce'}]);
     await page.coverage.startJSCoverage({
         resetOnNavigation: false,
         reportAnonymousScripts: false,
@@ -134,15 +135,7 @@ describe('App Emails', () => {
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
         await page.waitForSelector('#list button', timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -155,15 +148,7 @@ describe('App Emails', () => {
         await page.$$eval('#top input', inputs => inputs[1].blur()); // this blur the focus
         await mypause(page, 500);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -180,15 +165,7 @@ describe('App Emails', () => {
 
         await mypause(page, 500);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -205,15 +182,7 @@ describe('App Emails', () => {
             await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
             await page.waitForSelector('#oldpass', timeout);
 
-            const screenshot = await sharp(await page.screenshot()).png({
-                compressionLevel: 9,
-                palette: true,
-            }).toBuffer();
-            expect(screenshot).toMatchImageSnapshot({
-                failureThreshold: 0.005,
-                failureThresholdType: 'percent',
-                customSnapshotsDir: `${__dirname}/snaps`,
-            });
+            await expect(await page.screenshot()).toMatchScreenshot();
         } finally {
             await page.evaluate(() => { saltos.common.profile(); });
             await page.waitForFunction(() => !document.querySelector('#oldpass'), timeout);
@@ -237,15 +206,7 @@ describe('App Emails', () => {
             // Special case to allow the pdf load
             await mypause(page, 500);
 
-            const screenshot = await sharp(await page.screenshot()).png({
-                compressionLevel: 9,
-                palette: true,
-            }).toBuffer();
-            expect(screenshot).toMatchImageSnapshot({
-                failureThreshold: 0.005,
-                failureThresholdType: 'percent',
-                customSnapshotsDir: `${__dirname}/snaps`,
-            });
+            await expect(await page.screenshot()).toMatchScreenshot();
         } finally {
             await page.evaluate(() => { saltos.common.help(); });
             await page.waitForFunction(() => !document.querySelector('#pdfjs'), timeout);
@@ -269,15 +230,7 @@ describe('App Emails', () => {
             // Special case to allow the pdf load
             await mypause(page, 100);
 
-            const screenshot = await sharp(await page.screenshot()).png({
-                compressionLevel: 9,
-                palette: true,
-            }).toBuffer();
-            expect(screenshot).toMatchImageSnapshot({
-                failureThreshold: 0.005,
-                failureThresholdType: 'percent',
-                customSnapshotsDir: `${__dirname}/snaps`,
-            });
+            await expect(await page.screenshot()).toMatchScreenshot();
         } finally {
             await page.evaluate(() => { saltos.common.help(); });
             await page.waitForFunction(() => !document.querySelector('#pdfjs'), timeout);
@@ -297,15 +250,7 @@ describe('App Emails', () => {
             await page.waitForSelector('.md-sheet-dialog', timeout);
             await mypause(page, 500);
 
-            const screenshot = await sharp(await page.screenshot()).png({
-                compressionLevel: 9,
-                palette: true,
-            }).toBuffer();
-            expect(screenshot).toMatchImageSnapshot({
-                failureThreshold: 0.005,
-                failureThresholdType: 'percent',
-                customSnapshotsDir: `${__dirname}/snaps`,
-            });
+            await expect(await page.screenshot()).toMatchScreenshot();
         } finally {
             await page.evaluate(() => { saltos.common.filter(); });
             await page.waitForFunction(() => !document.querySelector('.md-sheet-dialog'), timeout);
@@ -325,15 +270,7 @@ describe('App Emails', () => {
             await page.waitForSelector('.md-sheet-dialog #folders', timeout);
             await mypause(page, 500);
 
-            const screenshot = await sharp(await page.screenshot()).png({
-                compressionLevel: 9,
-                palette: true,
-            }).toBuffer();
-            expect(screenshot).toMatchImageSnapshot({
-                failureThreshold: 0.005,
-                failureThresholdType: 'percent',
-                customSnapshotsDir: `${__dirname}/snaps`,
-            });
+            await expect(await page.screenshot()).toMatchScreenshot();
         } finally {
             await page.evaluate(() => { saltos.emails.folders_panel(); });
             await page.waitForFunction(() => !document.querySelector('.md-sheet-dialog'), timeout);
@@ -355,15 +292,7 @@ describe('App Emails', () => {
         // Special case to allow the joditeditor render
         await page.waitForFunction(() => document.getElementById('body').saltos.joditeditor, timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 
     /**
@@ -378,14 +307,6 @@ describe('App Emails', () => {
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
         await page.waitForSelector('#from', timeout);
 
-        const screenshot = await sharp(await page.screenshot()).png({
-            compressionLevel: 9,
-            palette: true,
-        }).toBuffer();
-        expect(screenshot).toMatchImageSnapshot({
-            failureThreshold: 0.005,
-            failureThresholdType: 'percent',
-            customSnapshotsDir: `${__dirname}/snaps`,
-        });
+        await expect(await page.screenshot()).toMatchScreenshot();
     });
 });

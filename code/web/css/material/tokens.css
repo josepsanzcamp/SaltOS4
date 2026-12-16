@@ -83,3 +83,12 @@
     --md-space-6: 24px;
     --md-gutter: 16px;
 }
+
+/* The users that ask for reduced motion get the final state of the transitions without delay */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --md-sys-motion-duration-short: 0ms;
+        --md-sys-motion-duration-medium: 0ms;
+        --md-sys-motion-duration-long: 0ms;
+    }
+}
