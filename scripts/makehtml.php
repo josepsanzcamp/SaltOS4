@@ -26,7 +26,8 @@ function inline_svg($file, $count)
     $svg = trim(file_get_contents($file));
     $svg = preg_replace('~^<svg([^>]*?) width="[^"]*" height="[^"]*"~', '<svg$1', $svg);
     // The viewbox ends with the screen, the zones that go out of the screen are painted out of the window
-    if (preg_match('~<rect x="[^"]*" y="([^"]*)" width="([^"]*)" height="([^"]*)" class="screen"/>~', $svg, $matches)) {
+    $pattern = '~<rect x="[^"]*" y="([^"]*)" width="([^"]*)" height="([^"]*)" class="screen"/>~';
+    if (preg_match($pattern, $svg, $matches)) {
         $width = round(floatval($matches[2]) + 2 * floatval($matches[1]));
         $height = round(floatval($matches[3]) + 2 * floatval($matches[1]));
         $svg = preg_replace('~viewBox="0 0 [0-9.]+ [0-9.]+"~', "viewBox=\"0 0 $width $height\"", $svg, 1);
@@ -61,7 +62,7 @@ function help_header($apps, $web, $file, $locale)
             $groups[$group['code']] = $group;
         }
         foreach ($yaml['apps'] ?? [] as $item) {
-            if ($item['code'] == $file) {
+            if ($item['code'] === $file) {
                 $app = $item;
             }
         }
@@ -115,16 +116,20 @@ $title = preg_match('~<h1>(.*?)</h1>~', $body, $matches) ? strip_tags($matches[1
 
 // The title is replaced by the header with the icon and the label
 [$icon, $label] = help_header($apps, $web, $file, $locale);
-$body = preg_replace('~<h1>(.*?)</h1>~', "<header>$icon<div><div class=\"label\">$label</div><h1>$1</h1></div></header>", $body, 1);
+$header = "<header>$icon<div><div class=\"label\">$label</div><h1>$1</h1></div></header>";
+$body = preg_replace('~<h1>(.*?)</h1>~', $header, $body, 1);
 
 // The images of the svg diagrams are replaced by the svg code
 $count = 0;
-$body = preg_replace_callback('~<img class="center" src="([^"]+\.svg)" alt="">~', function ($matches) use (&$count) {
+$pattern = '~<img class="center" src="([^"]+\.svg)" alt="">~';
+$body = preg_replace_callback($pattern, function ($matches) use (&$count) {
     $count++;
-    return '<div class="diagram"><div class="bar"><i></i><i></i><i></i></div>' . inline_svg($matches[1], $count) . '</div>';
+    $bar = '<div class="bar"><i></i><i></i><i></i></div>';
+    return '<div class="diagram">' . $bar . inline_svg($matches[1], $count) . '</div>';
 }, $body);
 
-// Finish
+// Finish, the html output is not code and its lines can be longer
+// phpcs:disable Generic.Files.LineLength
 $buffer = <<<EOF
 <!DOCTYPE html>
 <html lang="$lang">
@@ -179,4 +184,5 @@ $body
 </html>
 
 EOF;
+// phpcs:enable Generic.Files.LineLength
 file_put_contents("$file.html", $buffer);
