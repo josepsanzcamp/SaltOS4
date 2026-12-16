@@ -17,7 +17,7 @@
 /**
  * Material native module
  *
- * This file contains the native replacements of the Bootstrap plugins used by the render: the
+ * This file contains the native implementation of the plugins used by the render: the
  * overlays (modal and offcanvas) use the dialog element, the menus and the tooltips use the
  * Popover API, all the overlays dispatch the md.show, md.shown, md.hide and md.hidden events.
  */

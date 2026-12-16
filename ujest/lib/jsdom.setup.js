@@ -22,17 +22,12 @@
  */
 
 /**
- * Needed by all user interface features
- */
-global.bootstrap = require('../../code/web/lib/bootstrap/bootstrap.bundle.min.js');
-
-/**
- * Needed by bootstrap, core and proxy modules
+ * Needed by core and proxy modules
  */
 global.md5 = require('../../code/web/lib/md5/md5.min.js');
 
 /**
- * Needed by bootstrap module
+ * Needed by material module
  */
 // jsdom does not implement the modal dialogs and the popovers used by the Material render, these
 // minimal versions only change the state of the elements
@@ -76,7 +71,7 @@ global.saltos = {};
 /**
  * Load all files of the project
  */
-/*const files = `core,bootstrap,storage,hash,token,auth,window,
+/*const files = `core,material/material,storage,hash,token,auth,window,
     gettext,driver,filter,backup,form,push,common,app`.split(',');
 for (const i in files) {
     const file = files[i].trim();

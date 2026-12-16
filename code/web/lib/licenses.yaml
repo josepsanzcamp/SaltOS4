@@ -33,13 +33,6 @@
   license: Apache License 2.0
   license_id: Apache-2.0
 
-- id: icons
-  name: Bootstrap Icons
-  package: twbs/icons
-  homepage: https://icons.getbootstrap.com/
-  license: MIT License
-  license_id: MIT
-
 - id: imaskjs
   name: IMask
   package: uNmAnNeR/imaskjs
@@ -109,13 +102,6 @@
   homepage: https://fonts.google.com/icons
   license: Apache License 2.0
   license_id: Apache-2.0
-
-- id: themes
-  name: Bootstrap Themes
-  package: twbs/bootstrap
-  homepage: https://getbootstrap.com/
-  license: MIT License
-  license_id: MIT
 
 - id: tomselect
   name: Tom Select

@@ -176,7 +176,7 @@ describe('App Tester', () => {
      * Visual Theme Combinations
      *
      * This test iterates all css themes combined with both light and dark
-     * bootstrap modes. For each permutation the bootstrap theme and the
+     * color modes. For each permutation the color mode and the
      * css theme are applied and the resulting screen is validated against
      * the expected visual snapshot.
      *

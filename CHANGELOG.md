@@ -16,6 +16,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The existing Mroonga fulltext indexes keep the old tokenizer. Delete the `xml/dbschema.xml/%_index/indexes` keys of `tbl_config` and run the setup to rebuild them.
 - The colors no longer accept an opacity suffix, as `primary-75`, and the render throws an error. Remove the suffix from the `color` of the manifests of your own apps.
 - The Material render no longer uses the class names of Bootstrap for its components and states. The custom CSS or JavaScript of an instance that styles or selects them (as `.btn`, `.form-control`, `.modal-body` or `.active`) must use the new classes and attributes described in the Material class names section of the developer docs.
+- The instances created with `scripts/make_instance.sh` link the files of `code/web` one by one. Link the new `code/web/index.css` file.
 
 ### Added
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
@@ -37,10 +38,12 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The components of the Material render use their own classes, with the `md-` prefix and the names of Material Design 3 (`md-btn`, `md-field`, `md-dialog`, `md-snackbar`, `md-menu`, `md-list`, `md-table`...), and its states use native attributes (`disabled`, `aria-current`, `aria-selected`, `aria-pressed`, `aria-expanded`, `aria-invalid`) instead of classes. The grid and the utilities keep their names.
 - The alerts validate their color like the buttons and the dropdowns.
 - The empty zones of the Material render show a scene where the logo jumps over some cards of a list, with a neutral message that is translated and valid for all the apps, instead of the plain logo.
+- The web client uses a Material Design 3 render, with its own CSS and JavaScript, Material Symbols and generated themes, instead of Bootstrap.
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.
 - The opacity suffix of the colors (`primary-75`), only used by the colors of the apps in the manifests, and its support in the buttons and in the navbar.
+- The Bootstrap render and the bootstrap, bootstrap icons and themes libraries.
 
 ### Fixed
 - Reply, reply all and forward check the permissions of the original email.

@@ -193,8 +193,3 @@
     font-weight: 800;
     font-style: italic;
 }
-
-:root {
-    --bs-font-sans-serif: 'Atkinson Hyperlegible Next', sans-serif;
-    --bs-font-monospace: 'Atkinson Hyperlegible Mono', monospace;
-}

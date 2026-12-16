@@ -125,16 +125,16 @@ saltos.gettext.T = text => {
 window.T = saltos.gettext.T;
 
 /**
- * Bootstrap gettext object
+ * Render gettext object
  *
- * This object stores some bootstrap overloads that allow to other modules to
- * access to the bootstrap modules using the gettext feature and translating
+ * This object stores some render overloads that allow to other modules to
+ * access to the render modules using the gettext feature and translating
  * texts.
  */
 saltos.gettext.render = {};
 
 /**
- * Bootstrap field overload
+ * Render field overload
  *
  * This function overload the saltos.render.field funtion to add gettext
  * features to the arguments depending the widget.
@@ -152,7 +152,7 @@ saltos.gettext.render.field = (widget, field) => {
             delete field[key];
         }
     }
-    // For all general bootstrap widgers
+    // For all general render widgets
     const props = ['label', 'tooltip', 'placeholder'];
     for (const i in props) {
         if (props[i] in field) {
@@ -278,12 +278,12 @@ saltos.gettext.render.field = (widget, field) => {
 };
 
 /**
- * Bootstrap modal overload
+ * Render modal overload
  *
  * This function overload the saltos.render.modal funtion to add gettext
  * features to the arguments
  *
- * @arg => the argument passed to the original bootstrap function
+ * @arg => the argument passed to the original render function
  */
 saltos.gettext.render.modal = args => {
     const props = ['title', 'close', 'body', 'footer'];
@@ -298,7 +298,7 @@ saltos.gettext.render.modal = args => {
 };
 
 /**
- * Bootstrap zone show overload
+ * Render zone show overload
  *
  * This function overload the saltos.render.zone_show funtion to add gettext
  * features to the arguments
@@ -314,12 +314,12 @@ saltos.gettext.render.zone_show = (category, args = {}) => {
 };
 
 /**
- * Bootstrap toast overload
+ * Render toast overload
  *
  * This function overload the saltos.render.toast funtion to add gettext
  * features to the arguments
  *
- * @arg => the argument passed to the original bootstrap function
+ * @arg => the argument passed to the original render function
  */
 saltos.gettext.render.toast = args => {
     const props = ['title', 'subtitle', 'close', 'body'];
@@ -334,12 +334,12 @@ saltos.gettext.render.toast = args => {
 };
 
 /**
- * Bootstrap menu overload
+ * Render menu overload
  *
  * This function overload the saltos.render.menu funtion to add gettext
  * features to the arguments
  *
- * @arg => the argument passed to the original bootstrap function
+ * @arg => the argument passed to the original render function
  */
 saltos.gettext.render.menu = args => {
     if ('menu' in args) {
@@ -362,12 +362,12 @@ saltos.gettext.render.menu = args => {
 };
 
 /**
- * Bootstrap offcanvas overload
+ * Render offcanvas overload
  *
  * This function overload the saltos.render.offcanvas funtion to add gettext
  * features to the arguments
  *
- * @arg => the argument passed to the original bootstrap function
+ * @arg => the argument passed to the original render function
  */
 saltos.gettext.render.offcanvas = args => {
     const props = ['title', 'close', 'body'];

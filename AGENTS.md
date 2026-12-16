@@ -7,7 +7,7 @@ SaltOS 4 is a declarative framework for building enterprise business application
 The system auto-generates:
 
 - REST API (HTTP + CLI compatible)
-- Responsive Web SPA (vanilla JS; Material Design 3 default render + Bootstrap 5 alternative render)
+- Responsive Web SPA (vanilla JS, Material Design 3 render)
 - Automatic schema synchronization
 - Version tracking with hash-chain integrity
 - Audit logging
@@ -43,7 +43,7 @@ code/
     api/        PHP backend (REST + CLI engine)
     apps/       Declarative app modules (YAML/XML + JS + PHP)
     data/       Runtime storage (files, logs, cache, uploads)
-    web/        Frontend SPA (vanilla JS, Material Design 3 + Bootstrap 5)
+    web/        Frontend SPA (vanilla JS, Material Design 3)
 
 docs/           .t2t documentation sources
 scripts/        Automation tools (doc generation, helpers)
@@ -109,7 +109,7 @@ Do NOT:
 
 ## Frontend (web/)
 
-Vanilla JavaScript SPA with two independent renders: Material Design 3 (`material.html`, default) and Bootstrap 5 (`bootstrap.html`, alternative).
+Vanilla JavaScript SPA with a Material Design 3 render (`web/js/material/` and `web/css/material/`).
 
 Core files:
 
@@ -164,10 +164,9 @@ generic advice):
   `/*MYSQL*/ ... /*SQLITE*/ ... /*PGSQL*/ ... /*MSSQL*/ ...` comment blocks
   depending on the active driver - put engine-specific SQL there, not in
   plain string concatenation.
-- **`code/web/index.html` is a link** to the static shell of the render used
-  by the instance (`material.html` by default or `bootstrap.html`, built from
-  the templates of `code/web/html/`), all view logic lives in `code/web/js/`.
-  Don't add logic to the shells, and change the render by changing the link.
+- **`code/web/index.html` is generated** by `make web` and `make devel` from
+  the template `code/web/html/index.html`, all view logic lives in
+  `code/web/js/`. Don't add logic to the shell.
 - **Declarative actions and routing.** Layout events invoke action names
   registered in `saltos.actions` (`onclick="search"`, optional `arg`) and
   `<javascript>` uses `<action>` instead of `<inline>` - never put raw JS

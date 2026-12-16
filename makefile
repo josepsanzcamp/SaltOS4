@@ -16,17 +16,14 @@ JS_OBJ   := code/web/js/object.js
 JS_APP   := code/web/js/app.js
 JS_PROXY := code/web/js/proxy.js
 JS_ROOT  := $(filter-out $(JS_PROXY) $(JS_OBJ) $(JS_APP),$(wildcard code/web/js/*.js))
-RENDERS  := bootstrap material
-JS_CORE   = code/web/js/$(render)/$(render).js
-JS_BOOT   = $(JS_CORE) $(filter-out $(JS_CORE),$(wildcard code/web/js/$(render)/*.js))
+JS_CORE  := code/web/js/material/material.js
+JS_REND  := $(JS_CORE) $(filter-out $(JS_CORE),$(wildcard code/web/js/material/*.js))
 
-CSS_LIB_bootstrap := lib/icons/bootstrap-icons.min.css lib/atkinson/atkinson.min.css
-JS_LIB_bootstrap  := lib/bootstrap/bootstrap.bundle.min.js lib/md5/md5.min.js \
-	lib/sourcemap/sourcemapped-stacktrace.min.js lib/interactjs/interact.min.js lib/topbar/topbar.min.js
-CSS_LIB_material := lib/atkinson/atkinson.min.css lib/symbols/symbols.css
-CSS_APP_material := $(patsubst %,css/material/%.css, \
+CSS_LIB := lib/atkinson/atkinson.min.css lib/symbols/symbols.css
+CSS_APP := $(patsubst %,css/material/%.css, \
 	themes tokens reboot structure grid base button field navbar overlay screen table widget utilities)
-JS_LIB_material   := $(filter-out lib/bootstrap/%,$(JS_LIB_bootstrap))
+JS_LIB  := lib/md5/md5.min.js \
+	lib/sourcemap/sourcemapped-stacktrace.min.js lib/interactjs/interact.min.js lib/topbar/topbar.min.js
 
 export NODE_PATH := $(shell npm -g root 2>/dev/null)
 export NODE_OPTIONS := --no-deprecation --experimental-vm-modules
@@ -39,12 +36,35 @@ all:
 # WEB PART
 ################################################################################
 
-# Both renders are built, index.html is a link to the default render (material) that is only
-# created when it does not exist, to keep the render selected in the instance
-
 web: clean
-	@for i in $(RENDERS); do $(MAKE) --no-print-directory web_render render=$$i || exit 1; done
-	[ -L code/web/index.html ] || ln -s material.html code/web/index.html
+	cat $(addprefix code/web/,$(CSS_LIB)) | \
+	php scripts/fixpath.php fonts/AtkinsonHyperlegible atkinson/fonts/AtkinsonHyperlegible | \
+	php scripts/fixpath.php fonts/symbols symbols/fonts/symbols > code/web/lib/index.css
+
+	cat $(addprefix code/web/,$(CSS_APP)) | minify --css > code/web/index.css
+
+	cat $(addprefix code/web/,$(JS_LIB)) > code/web/lib/index.js
+
+	mkdir -p code/web/js/.js
+	@for i in $(JS_OBJ) $(JS_APP) $(JS_ROOT); do \
+		f=$${i##*/}; \
+		cat $$i | php scripts/md5sum.php > code/web/js/.js/$$f; \
+	done
+	@for i in $(JS_REND); do \
+		f=$${i##*/}; \
+		cat $$i | php scripts/md5sum.php > code/web/js/.js/material.$$f; \
+	done
+	uglifyjs \
+		$(patsubst code/web/js/%.js,code/web/js/.js/%.js,$(JS_OBJ)) \
+		$(patsubst code/web/js/%.js,code/web/js/.js/%.js,$(JS_ROOT)) \
+		$(patsubst code/web/js/material/%.js,code/web/js/.js/material.%.js,$(JS_REND)) \
+		$(patsubst code/web/js/%.js,code/web/js/.js/%.js,$(JS_APP)) \
+		-c reduce_vars=false -m \
+		-o code/web/index.js \
+		--source-map filename=code/web/index.js.map,url=index.js.map
+	rm -f code/web/js/.js/*.js
+	rmdir code/web/js/.js
+	cat code/web/html/index.html | php scripts/sha384.php | minify --html > code/web/index.html
 
 	@for i in code/apps/*/js/*.js; do \
 	j=$${i%.*};  # file with path without extension    \
@@ -57,67 +77,25 @@ web: clean
 
 	php scripts/makeapps.php code/apps code/web/apps > /dev/null
 
-web_render:
-	cat $(addprefix code/web/,$(CSS_LIB_$(render))) | \
-	php scripts/fixpath.php fonts/AtkinsonHyperlegible atkinson/fonts/AtkinsonHyperlegible | \
-	php scripts/fixpath.php fonts/symbols symbols/fonts/symbols | \
-	php scripts/fixpath.php fonts/bootstrap-icons icons/fonts/bootstrap-icons > code/web/lib/$(render).css
-
-ifneq ($(strip $(CSS_APP_$(render))),)
-	cat $(addprefix code/web/,$(CSS_APP_$(render))) | minify --css > code/web/$(render).css
-endif
-
-	cat $(addprefix code/web/,$(JS_LIB_$(render))) > code/web/lib/$(render).js
-
-	mkdir -p code/web/js/.js
-	@for i in $(JS_OBJ) $(JS_APP) $(JS_ROOT); do \
-		f=$${i##*/}; \
-		cat $$i | php scripts/md5sum.php > code/web/js/.js/$$f; \
-	done
-	@for i in $(JS_BOOT); do \
-		f=$${i##*/}; \
-		cat $$i | php scripts/md5sum.php > code/web/js/.js/$(render).$$f; \
-	done
-	uglifyjs \
-		$(patsubst code/web/js/%.js,code/web/js/.js/%.js,$(JS_OBJ)) \
-		$(patsubst code/web/js/%.js,code/web/js/.js/%.js,$(JS_ROOT)) \
-		$(patsubst code/web/js/$(render)/%.js,code/web/js/.js/$(render).%.js,$(JS_BOOT)) \
-		$(patsubst code/web/js/%.js,code/web/js/.js/%.js,$(JS_APP)) \
-		-c reduce_vars=false -m \
-		-o code/web/$(render).js \
-		--source-map filename=code/web/$(render).js.map,url=$(render).js.map
-	rm -f code/web/js/.js/*.js
-	rmdir code/web/js/.js
-	cat code/web/html/$(render).html | php scripts/sha384.php | minify --html > code/web/$(render).html
-
 devel: clean
-	@for i in $(RENDERS); do $(MAKE) --no-print-directory devel_render render=$$i || exit 1; done
-	[ -L code/web/index.html ] || ln -s material.html code/web/index.html
+	cat code/web/html/index.html | \
+	php scripts/debug.php lib/index.css $(CSS_LIB) | \
+	php scripts/debug.php index.css $(CSS_APP) | \
+	php scripts/debug.php lib/index.js $(JS_LIB) | \
+	php scripts/debug.php index.js \
+		$(patsubst code/web/js/%.js,js/%.js,$(JS_OBJ)) \
+		$(patsubst code/web/js/%.js,js/%.js,$(JS_ROOT)) \
+		$(patsubst code/web/js/%.js,js/%.js,$(JS_REND)) \
+		$(patsubst code/web/js/%.js,js/%.js,$(JS_APP)) \
+	> code/web/index.html
 
 	echo "importScripts('lib/md5/md5.min.js','js/proxy.js');" > code/web/proxy.js
 
 	ln -s ../apps code/web/apps
 
-devel_render:
-	cat code/web/html/$(render).html | \
-	php scripts/debug.php \
-		lib/$(render).css $(CSS_LIB_$(render)) | \
-	$(if $(strip $(CSS_APP_$(render))),php scripts/debug.php $(render).css $(CSS_APP_$(render)),cat) | \
-	php scripts/debug.php \
-		lib/$(render).js $(JS_LIB_$(render)) | \
-	php scripts/debug.php $(render).js \
-		$(patsubst code/web/js/%.js,js/%.js,$(JS_OBJ)) \
-		$(patsubst code/web/js/%.js,js/%.js,$(JS_ROOT)) \
-		$(patsubst code/web/js/%.js,js/%.js,$(JS_BOOT)) \
-		$(patsubst code/web/js/%.js,js/%.js,$(JS_APP)) \
-	> code/web/$(render).html
-
 clean:
-	[ -L code/web/index.html ] || rm -f code/web/index.html
-	rm -f code/web/index.{js,js.map}
+	rm -f code/web/index.{html,css,js,js.map}
 	rm -f code/web/lib/index.{js,css}
-	rm -f code/web/{bootstrap,material}.{html,css,js,js.map}
-	rm -f code/web/lib/{bootstrap,material}.{js,css}
 	rm -f code/apps/*/js/*.min.{js,js.map}
 	rm -f code/web/proxy.{js,js.map}
 	rm -rf code/web/apps
@@ -276,11 +254,6 @@ else # file=xxx,yyy,zzz
 	phpunit -c scripts/phpunit.xml $(shell echo ${file} | tr ',' '\n' | gawk '{print "../../utest/test_"$$0".php"}' | paste -s -d' ')
 endif
 
-# The tests and the snapshots use the material render, the index.html link is pointed to it while
-# the tests are running and restored at the end
-
-INDEX_LINK := $(or $(shell readlink code/web/index.html),material.html)
-
 ifeq ($(file), ) # default behaviour
 JEST_FILES = $(shell git ls-files -m -o --exclude-standard -- 'ujest/test_*.js' | gawk '{print "../"$$0}' | sort | paste -s -d' ')
 else ifeq ($(file), all) # file=all
@@ -294,9 +267,7 @@ ujest:
 	rm -f /tmp/nyc_output/*/*.json
 	rm -f ujest/snaps/__diff_output__/*
 	rmdir ujest/snaps/__diff_output__ || true
-	ln -sfn material.html code/web/index.html
-	cd scripts && jest $(JEST_OPTIONS) $(if $(name),-t '$(name)') --config=jest.config.js $(JEST_FILES); \
-	s=$$?; ln -sfn $(INDEX_LINK) ../code/web/index.html; exit $$s
+	cd scripts && jest $(JEST_OPTIONS) $(if $(name),-t '$(name)') --config=jest.config.js $(JEST_FILES)
 	php scripts/jest_coverage.php
 
 ujest_by_parts:

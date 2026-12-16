@@ -653,9 +653,9 @@ These security measures collectively ensure that only valid users can perform ac
 
 Frontend is a JavaScript SPA in the `web/` folder.
 
-- `index.html`: link to the loader of the render used by the instance (`bootstrap.html` or `material.html`)
+- `index.html`: loader of the web client, generated from `web/html/index.html`
 - `web/js/`: client-side modules
-- `web/js/bootstrap/` and `web/js/material/`: the renders, see the Render Interface section
+- `web/js/material/`: the render, see the Render Interface section
 - `web/lib/`: JS libraries
 
 
@@ -734,8 +734,8 @@ These two modules form the base platform for all SaltOS4 frontend applications.
 
 ++Custom Widgets++
 
-Each widget of the web client is a constructor registered in `saltos.bootstrap.__field` using
-the name of the widget, and `saltos.bootstrap.field(widget, field)` only dispatches each field
+Each widget of the web client is a constructor registered in `saltos.material.__field` using
+the name of the widget, and `saltos.material.field(widget, field)` only dispatches each field
 of the layout to the constructor of its widget, that is the name of the node. For this reason,
 any application can provide its own widgets library: it only needs to register the new
 constructors in a javascript file loaded using the `<javascript>` node before the `<layout>`
@@ -753,10 +753,10 @@ internals added by SaltOS are stored in `element.saltos`, for example, the insta
 libraries used by some widgets (`codemirror`, `joditeditor`, `tomselect`, `jspreadsheet`, ...)
 or the queue used to wait for them.
 
-The data input fields must store the object returned by `saltos.bootstrap.__saltos_helper`:
+The data input fields must store the object returned by `saltos.material.__saltos_helper`:
 
 ```
-element.saltos = saltos.bootstrap.__saltos_helper(element, field);
+element.saltos = saltos.material.__saltos_helper(element, field);
 ```
 
 This object contains the contract of the data input fields, with the default features that
@@ -798,35 +798,35 @@ An application can provide its own widgets library, for example, a file `apps/my
 that provides the rating widget, a data input field that shows five stars and stores the
 selected value in a hidden input, it replaces all features of the contract.
 
-This example is not included in SaltOS. It is written for the Bootstrap render: it uses the
-helpers and the classes of `saltos.bootstrap`, which are not part of the render interface, so
+This example is not included in SaltOS. It is written for the Material render: it uses the
+helpers and the classes of `saltos.material`, which are not part of the render interface, so
 a widget like this one must be written again for each render that has to support it:
 
 ```
-saltos.bootstrap.__field.rating = field => {
-    saltos.core.check_params(field, ['id', 'class', 'value', 'disabled', 'required',
+saltos.material.__field.rating = field => {
+    saltos.core.check_params(field, ['id', 'value', 'disabled', 'required',
                                      'tooltip', 'label', 'color']);
     let color = 'primary';
     if (field.color !== '') {
-        color = field.color;
+        color = saltos.material.__check_color(field.color);
     }
     const obj = saltos.core.html(`
         <div>
             <input type="hidden" id="${field.id}" value="${field.value}" />
             <div>
-                <div class="rating d-inline-flex gap-2 px-2 rounded ${field.class}"
-                    data-bs-title="${field.tooltip}"></div>
+                <div class="rating d-inline-flex px-2 rounded"
+                    data-md-title="${field.tooltip}"></div>
             </div>
         </div>
     `);
     const input = obj.querySelector('input');
     const stars = obj.querySelector('.rating');
     // The hidden input is the data input field, and it receives the default features
-    input.saltos = saltos.bootstrap.__saltos_helper(input, field);
+    input.saltos = saltos.material.__saltos_helper(input, field);
     for (let i = 1; i <= 5; i++) {
         const star = saltos.core.html(`
-            <button type="button" class="btn btn-link p-0 fs-4 text-${color} bi-star"
-                aria-label="${i}"></button>
+            <button type="button" class="md-btn md-btn-text p-0 text-${color}"
+                aria-label="${i}">${saltos.material.__symbol_html('star')}</button>
         `);
         star.addEventListener('click', () => {
             input.saltos.set_value(i);
@@ -840,9 +840,8 @@ saltos.bootstrap.__field.rating = field => {
             value = 0;
         }
         input.value = value ? value : '';
-        stars.querySelectorAll('button').forEach((star, index) => {
-            star.classList.toggle('bi-star-fill', index < value);
-            star.classList.toggle('bi-star', index >= value);
+        stars.querySelectorAll('.md-icon').forEach((star, index) => {
+            star.classList.toggle('md-icon-fill', index < value);
         });
     };
     // Program the set_disabled feature, that disables the buttons of the stars
@@ -870,14 +869,14 @@ saltos.bootstrap.__field.rating = field => {
         focus: stars.querySelector('button'),
     });
     if (field.tooltip !== '') {
-        saltos.bootstrap.__tooltip_helper(stars);
+        saltos.material.__tooltip_helper(stars);
     }
     // Initialize the widget using the previous features
     input.saltos.set_value(field.value);
     if (saltos.core.eval_bool(field.disabled)) {
         input.saltos.set_disabled(true);
     }
-    obj.prepend(saltos.bootstrap.__label_helper(field));
+    obj.prepend(saltos.material.__label_helper(field));
     return obj;
 };
 ```
@@ -1049,16 +1048,16 @@ The build process must be executed from the project root using the Makefile. In 
 +++Overview of Modes+++
 
 - **Production Mode (`make web`)**:
-  - Builds both renders, combining and minifying all JavaScript of each one into `bootstrap.js` and `material.js`.
+  - Combines and minifies all JavaScript into `index.js` and the CSS of the render into `index.css`.
   - Combines the service worker proxy and MD5 loader into `proxy.js`.
-  - Generates a minified `bootstrap.html` and `material.html` with `integrity` hashes and MD5-based cache busting.
+  - Generates a minified `index.html` with `integrity` hashes and MD5-based cache busting.
   - Generates `web/apps/` with links to the public files of the apps only.
   - Loads minimal assets, optimized for performance and security.
 
 - **Development Mode (`make devel`)**:
   - Loads all source files individually from the `js/` folder.
   - Skips minification, hashing, and integrity checks.
-  - Generates a `bootstrap.html` and `material.html` with expanded script references for direct debugging.
+  - Generates an `index.html` with expanded script references for direct debugging.
   - `proxy.js` becomes a lightweight loader with `importScripts(...)`.
   - `web/apps` becomes a link to the full `apps/` directory, not intended to be published.
 
@@ -1067,37 +1066,27 @@ The build process must be executed from the project root using the Makefile. In 
 
 - `make web`:
   - Uses scripts such as `fixpath.php`, `md5sum.php`, `uglifyjs`, `sha384.php`.
-  - Populates `bootstrap.html` and `material.html` based on the templates of `web/html/`, inserting hashes and integrity attributes, each render is built by the `web_render` target.
+  - Populates `index.html` based on the template `web/html/index.html`, inserting hashes and integrity attributes.
   - Uses `makeapps.php` to create `web/apps/` with one link for each js, mjs, js.map, css and pdf file of the apps (a js file is skipped when its min.js exists, and the composer `vendor` directories are skipped too) and one link for each file of the `files` directory of the tester app.
 
 - `make devel`:
-  - Uses `debug.php` to create a loader for each render that references unminified files directly, using the `devel_render` target.
+  - Uses `debug.php` to create a loader that references unminified files directly.
   - Generates a simplified `proxy.js` pointing to the original sources.
 
 
-Both modes use the HTML loader templates found in `web/html/`, one for each render (`bootstrap.html` and `material.html`), which are dynamically populated depending on the mode. The Material render uses the CSS files of `web/css/material/` and does not load the Bootstrap CSS and JavaScript.
-
-`index.html` is a symbolic link to the loader of the render used by the instance, both targets create it pointing to `material.html` (the default render) only when it does not exist, and `make clean` keeps it. To change the render of an instance, change the link inside its `web/` folder, the URLs are the same for both renders:
-
-```
-ln -sfn bootstrap.html index.html
-```
-
-The ujest tests and their snapshots use the Material render, so `make ujest` points the link to `material.html` while the tests are running and restores it at the end, the Bootstrap render is only covered by the unit tests (`test_colors.js`).
-
-The service worker resolves the requests from the network before using the cache, so the new render is used in the next load, and the offline mode keeps the last render loaded.
+Both modes use the HTML loader template `web/html/index.html`, which is dynamically populated depending on the mode. The render uses the CSS files of `web/css/material/`.
 
 +++Web Directory Overview+++
 
 - `api/`: directory with the `index.php` that jumps to the backend API (`code/api`)
 - `apps/`: links to the public files of the apps (production) or symlink to `code/apps` (development)
-- `css/`: own CSS of the renders that use it (`css/material/`)
-- `html/`: loader templates (`bootstrap.html`, `material.html` and `ping.html`)
+- `css/`: own CSS of the render (`css/material/`)
+- `html/`: loader templates (`index.html` and `ping.html`)
 - `img/`: interface images and logos
-- `index.html`: main entry point, link to `bootstrap.html` or `material.html`
-- `bootstrap.html`, `material.html`: loader of each render, minified in production, expanded in development
-- `bootstrap.js`, `material.js`: combined JavaScript of each render (production only)
-- `bootstrap.js.map`, `material.js.map`: sourcemaps (production only)
+- `index.html`: main entry point and loader, minified in production, expanded in development
+- `index.css`: combined CSS of the render (production only)
+- `index.js`: combined JavaScript (production only)
+- `index.js.map`: sourcemap (production only)
 - `proxy.js`: combined service worker or loader depending on mode
 - `proxy.js.map`: sourcemap (production only)
 - `js/`: source JavaScript code
@@ -1107,9 +1096,9 @@ The service worker resolves the requests from the network before using the cache
 +++Comparison Table+++
 
 || Feature | Production Mode (`make web`) | Development Mode (`make devel`) |
-| Main JS | Combined in `bootstrap.js` and `material.js` | Loaded as individual source files |
+| Main JS | Combined in `index.js` | Loaded as individual source files |
 | Proxy | Minified `proxy.js` | Lightweight `importScripts(...)` loader |
-| HTML Loader | Minified `bootstrap.html` and `material.html` with `integrity` | Expanded `bootstrap.html` and `material.html` with raw script tags |
+| HTML Loader | Minified `index.html` with `integrity` | Expanded `index.html` with raw script tags |
 | Integrity Check | Enabled (SRI hashes) | Disabled (empty `integrity` attributes) |
 | Cache Busting | Enabled (MD5 hashes) | Disabled |
 | Sourcemaps | Included for debugging | Uses original sources directly |
@@ -1905,11 +1894,9 @@ The `<javascript>` node loads files using `<file>` and executes actions using `<
 
 ++Render Interface++
 
-The specification of the screens (XML, YAML and PHP of the apps) and the frontend code (form.js, app.js, driver.js, common.js and the JavaScript of the apps) never use the classes or the DOM structure of Bootstrap. Everything goes through the render using the `saltos.render` object, and the translations of the arguments go through the `saltos.gettext.render` overloads. This section is the dictionary of everything that the rest of the system asks to the render, and it is the contract that another render must implement to replace the current one.
+The specification of the screens (XML, YAML and PHP of the apps) and the frontend code (form.js, app.js, driver.js, common.js and the JavaScript of the apps) never use the classes or the DOM structure of the render. Everything goes through the render using the `saltos.render` object, and the translations of the arguments go through the `saltos.gettext.render` overloads. This section is the dictionary of everything that the rest of the system asks to the render, and it is the contract that another render must implement to replace the current one.
 
-The Bootstrap render is the `saltos.bootstrap` object, the alternative render used by the instances whose `index.html` links to `bootstrap.html`, all its code is in the web/js/bootstrap/ folder (bootstrap.js contains the core and it is loaded before the other files), and it defines `saltos.render` as an alias of `saltos.bootstrap`. To replace the render, another folder must provide another object with the same interface and define `saltos.render` as an alias of it.
-
-The Material render is the `saltos.material` object in the web/js/material/ folder (material.js is the core), the default render, used by the instances whose `index.html` links to `material.html`. It is based on the Material Design 3 guidelines of Google, and has its own CSS in web/css/material/: `themes.css` contains the color roles of each theme in light and dark mode, generated by `scripts/material_themes.mjs` with the material-color-utilities library (Apache-2.0, only used by the script) from the same seeds than the Bootstrap themes, `tokens.css` contains the typography, shape, elevation, state and motion tokens, and each component has its own file. The icons use a subset of Material Symbols (web/lib/symbols) and `icons.js` maps the names of the icons vocabulary to them. The overlays use the native dialog element and the menus, tooltips and snackbars the Popover API (`native.js`). The Material render does not load Bootstrap: `reboot.css`, `structure.css`, `grid.css` and `utilities.css` contain its own base, grid and utilities, derived from Bootstrap (MIT), the grid and the utilities keep the class names of Bootstrap because they are the vocabulary of the layout translators, and the components use their own classes (see Material class names).
+The Material render is the `saltos.material` object in the web/js/material/ folder (material.js contains the core and it is loaded before the other files), and it defines `saltos.render` as an alias of `saltos.material`. To replace the render, another folder must provide another object with the same interface and define `saltos.render` as an alias of it. It is based on the Material Design 3 guidelines of Google, and has its own CSS in web/css/material/: `themes.css` contains the color roles of each theme in light and dark mode, generated by `scripts/material_themes.mjs` with the material-color-utilities library (Apache-2.0, only used by the script) from the Bootstrap palette, `tokens.css` contains the typography, shape, elevation, state and motion tokens, and each component has its own file. The icons use a subset of Material Symbols (web/lib/symbols) and `icons.js` maps the names of the icons vocabulary to them. The overlays use the native dialog element and the menus, tooltips and snackbars the Popover API (`native.js`). The render does not load Bootstrap: `reboot.css`, `structure.css`, `grid.css` and `utilities.css` contain its own base, grid and utilities, derived from Bootstrap (MIT), the grid and the utilities keep the class names of Bootstrap because they are the vocabulary of the layout translators, and the components use their own classes (see Material class names).
 Material uses `data-md-mode` for the color mode, `data-md-title` for tooltips and
 `data-md-accesskey` for keyboard shortcuts. Tom Select, jsTree and Jspreadsheet load their
 base stylesheets. The rules in `widget.css` apply the Material color and shape tokens to
@@ -2303,16 +2290,16 @@ This `Makefile` automates building, testing, documentation, and setup tasks in S
 SaltOS4 includes several `make` targets to manage the build process for both production and development environments. These targets automate the generation of optimized assets, cleanup of temporary files, and preparation of debug-friendly output.
 
 - `make web`: Builds and minifies production assets:
-  - Combines and compresses CSS/JS of both renders (`web_render` target) and creates the `index.html` link when it does not exist
+  - Combines and compresses the CSS and JS in `index.css`, `index.js` and `index.html`
   - Uses `fixpath.php`, `md5sum.php`, `uglifyjs`, `minify`, `sha384.php`
   - Handles app-specific JS from `apps/*/js/*.js`
   - Generates the `proxy.js` script with source maps
   - Generates `web/apps/` with `makeapps.php`
 
-- `make devel`: Prepares a development environment with unminified assets of both renders using `debug.php` (`devel_render` target), and links `web/apps` to the full `apps/` directory.
+- `make devel`: Prepares a development environment with unminified assets using `debug.php`, and links `web/apps` to the full `apps/` directory.
 
 - `make clean`: Deletes generated files:
-  - Minified JS, CSS, maps, HTML, `proxy.js`, per-app compiled assets and `web/apps`, keeping the `index.html` link
+  - Minified JS, CSS, maps, HTML, `proxy.js`, per-app compiled assets and `web/apps`
 
 
 ++Documentation++

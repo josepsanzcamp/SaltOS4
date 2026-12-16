@@ -72,7 +72,7 @@ saltos.tester.__body_helper = () => {
 /**
  * Campo 9: Modal functionality
  *
- * This function displays a Bootstrap modal with a title, body, and footer. The modal includes:
+ * This function displays a modal with a title, body, and footer. The modal includes:
  * - Text placeholders for content.
  * - A dropdown menu for additional options.
  * - Footer buttons to accept or cancel actions, with corresponding console logs.
@@ -108,7 +108,7 @@ saltos.tester.campo9 = () => {
 /**
  * Campo 10: Offcanvas functionality
  *
- * This function displays a Bootstrap offcanvas element with a title and body content.
+ * This function displays an offcanvas element with a title and body content.
  * The body includes:
  * - Text placeholders for content.
  * - A dropdown menu for additional options.
@@ -126,7 +126,7 @@ saltos.tester.campo10 = () => {
 /**
  * Campo 11: Toast functionality
  *
- * This function displays a Bootstrap toast notification with customizable attributes, including:
+ * This function displays a toast notification with customizable attributes, including:
  * - A title and subtitle for context.
  * - Body content with dynamic timestamp information.
  */

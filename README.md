@@ -178,7 +178,7 @@ Applications can also include PHP and JavaScript for custom business logic and c
 - **🏗️ Automatic Schema Updates**: database structures are maintained from XML definitions.
 - **🔐 Tamper-Evident Versioning**: changes are recorded in a cryptographic hash chain.
 - **📱 PWA Support**: offline support with service worker caching and request queueing.
-- **🎨 Independent UI Renders**: Material Design 3 and Bootstrap implementations share the same application logic.
+- **🎨 Independent UI Render**: a Material Design 3 render, separated from the application logic.
 - **🧪 Automated Testing**: PHPUnit and Jest.
 - **🌍 Multi-Database**: MySQL/MariaDB and SQLite are the supported deployment targets. PostgreSQL and MSSQL drivers are also included for targeted integration work rather than general deployment.
 
@@ -194,13 +194,9 @@ Applications can also include PHP and JavaScript for custom business logic and c
 
 ## 🎨 User Interface
 
-SaltOS 4 includes two independent frontend renders. Both use the same application definitions and business logic, while providing different visual implementations.
+SaltOS 4 uses a Material Design 3 render, separated from the application definitions and business logic.
 
-### Material Design 3 - Default Render
-
-Material Design 3 is the primary visual design system of SaltOS 4.
-
-The Material render is implemented natively within SaltOS, using dedicated CSS and JavaScript modules. It is not a Bootstrap theme or a compatibility layer on top of Bootstrap.
+The render is implemented natively within SaltOS, using dedicated CSS and JavaScript modules. It is not a Bootstrap theme or a compatibility layer on top of Bootstrap.
 
 Its main characteristics include:
 - Material Design 3 color roles and design tokens.
@@ -213,31 +209,11 @@ Its main characteristics include:
 
 The theme generation process uses Google's `material-color-utilities` library at build time. The generated theme definitions are included in SaltOS; the utility library is not required by the runtime.
 
-### Bootstrap - Alternative Render
-
-SaltOS also retains a separate Bootstrap 5 render.
-
-It provides an alternative implementation of the same application interface and allows existing installations to continue using the Bootstrap visual system.
-
-The two renders are built independently:
-
-| Feature | Material | Bootstrap |
-|---------|----------|-----------|
-| Design system | Material Design 3 | Bootstrap 5 |
-| CSS implementation | Native SaltOS CSS | Bootstrap CSS |
-| JavaScript components | Native SaltOS modules | Bootstrap-based modules |
-| Application definitions | Shared | Shared |
-| Business logic | Shared | Shared |
-
-The selected render is controlled by `code/web/index.html`, which points to the corresponding HTML entry point (`material.html` or `bootstrap.html`).
-
-Material is the default selection for new builds. Existing instances can retain their selected render.
-
 ---
 
 ## 📸 Screenshots
 
-The following automated screenshots currently document the alternative Bootstrap render. They are retained as a reference for that implementation; the default Material 3 interface should be represented by dedicated Material screenshots.
+The following screenshots are generated automatically by the Jest tests.
 
 <table>
   <tr>
@@ -365,8 +341,7 @@ Container management, test and demo profiles, and the complete command reference
 ┌────────────────────────────────────────────────────────┐
 │                    Web Browser (PWA)                   │
 │                                                        │
-│       Material Design 3 Render (default)               │
-│       Bootstrap Render (alternative)                   │
+│       Material Design 3 Render                         │
 │                                                        │
 │       Vanilla JavaScript · Service Worker              │
 └────────────────────────┬───────────────────────────────┘
@@ -401,7 +376,7 @@ MySQL/MariaDB and SQLite are the supported deployment targets. PostgreSQL and MS
 ### Core Technologies
 
 - **Backend**: PHP 8.2-8.6, strict types.
-- **Frontend**: Vanilla JavaScript, Material Design 3 render and Bootstrap 5 alternative render.
+- **Frontend**: Vanilla JavaScript and Material Design 3 render.
 - **Material Design**: Native SaltOS CSS/JavaScript implementation, Material Symbols and generated color themes.
 - **Storage**: PDO database abstraction.
 - **Testing**: PHPUnit and Jest.
@@ -533,7 +508,7 @@ SaltOS 4 is built on top of excellent open source projects.
 - [html2text](https://github.com/soundasleep/html2text): HTML to text conversion.
 
 **Frontend:**
-- [Bootstrap](https://getbootstrap.com/): optional Bootstrap render.
+- [Bootstrap](https://getbootstrap.com/): base of the reboot, grid and utilities CSS.
 - [Material Design Icons](https://github.com/google/material-design-icons): Material Symbols iconography.
 - [Atkinson Hyperlegible](https://brailleinstitute.org/freefont): interface typography.
 - [Jodit Editor](https://xdsoft.net/jodit/): rich text editor.

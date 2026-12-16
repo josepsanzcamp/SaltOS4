@@ -119,7 +119,7 @@ saltos.form.data = (data, sync = true) => {
  * Form layout helper
  *
  * This function process the layout command, its able to process nodes as container, row, col and div
- * and all form_field defined in the bootstrap file.
+ * and all form_field defined in the render.
  *
  * Each objects as container, rows and cols, have two modes of works:
  *
@@ -605,7 +605,7 @@ saltos.form.screen = action => {
  * Form navbar helper
  *
  * This function create a navbar with their menus on the top of the page, more
- * info about this feature in the bootstrap documentation
+ * info about this feature in the render documentation
  *
  * @navbar
  */

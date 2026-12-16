@@ -89,8 +89,8 @@
     font: var(--md-sys-typescale-label-small);
 }
 
-/* The texts of the lists are a step bigger than the type scale, between the sizes of the type
-   scale and the sizes of the Bootstrap render, to keep them readable in the dense lists */
+/* The texts of the lists are a step bigger than the type scale, to keep them readable in the
+   dense lists */
 
 .md-list .md-list-item h5 {
     font-size: 18px;

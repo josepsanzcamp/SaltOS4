@@ -36,7 +36,7 @@ const timeout = {timeout: 3000};
 const load_puppeteer = require('./lib/puppeteer.setup.js');
 const diagram = require('./lib/diagram.js');
 const {apps, langs} = require('./lib/screens.js');
-const base = 'http://127.0.0.1:8080/material.html';
+const base = 'http://127.0.0.1:8080/';
 const dir = `${__dirname}/diagrams`;
 let puppeteer;
 let browser;

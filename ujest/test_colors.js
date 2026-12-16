@@ -17,15 +17,15 @@
 /**
  * Colors unit tests
  *
- * This file contains the unit tests of the colors vocabulary of both renders
+ * This file contains the unit tests of the colors vocabulary of the render
  */
 
 /**
  * Load all needed files of the project
  */
 const files = [
-    'core', 'bootstrap/bootstrap', 'bootstrap/button', 'bootstrap/dropdown',
-    'material/material', 'material/icons', 'material/native', 'material/button', 'material/dropdown',
+    'core', 'material/material', 'material/icons', 'material/native', 'material/button',
+    'material/dropdown',
 ];
 for (const file of files) {
     require(`../code/web/js/${file}.js`);
@@ -37,7 +37,7 @@ for (const file of files) {
  * The void color and the names of the vocabulary are allowed, the rest of values,
  * including the old opacity suffixes, must throw an error
  */
-describe.each(['bootstrap', 'material'])('saltos.%s.__check_color', render => {
+describe.each(['material'])('saltos.%s.__check_color', render => {
     const check = color => saltos[render].__check_color(color);
 
     test('allows the void color', () => {
@@ -60,7 +60,7 @@ describe.each(['bootstrap', 'material'])('saltos.%s.__check_color', render => {
  * The buttons validate the color like the rest of widgets, except the link color that is
  * used internally by the link widget
  */
-describe.each(['bootstrap', 'material'])('saltos.%s buttons', render => {
+describe.each(['material'])('saltos.%s buttons', render => {
     const button = color => saltos[render].__button_helper({color: color, label: 'Test'});
 
     test.each(['', 'primary', 'danger', 'none'])('allows %s', color => {
@@ -81,7 +81,7 @@ describe.each(['bootstrap', 'material'])('saltos.%s buttons', render => {
  *
  * The main button of the dropdowns validates the color like the buttons
  */
-describe.each(['bootstrap', 'material'])('saltos.%s dropdowns', render => {
+describe.each(['material'])('saltos.%s dropdowns', render => {
     const dropdown = color => saltos[render].__field.dropdown({color: color, label: 'Test', menu: []});
 
     test.each(['', 'primary', 'danger', 'none'])('allows %s', color => {

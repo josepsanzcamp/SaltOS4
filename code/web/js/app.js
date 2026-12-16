@@ -319,7 +319,7 @@ saltos.app.__get_data_parser_helper = data => {
  * Checkbox ids
  *
  * Retrieve the selected checkboxes contained in an obj, useful for the checkboxes
- * that appear in the bootstrap table widget.
+ * that appear in the table widget.
  *
  * @obj => the object that contains the checkboxes, generally the table widget
  */

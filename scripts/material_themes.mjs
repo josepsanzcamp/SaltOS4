@@ -16,7 +16,7 @@
  * Material themes generator
  *
  * This script generates the color roles of the Material render for each theme, in light and
- * dark mode, using the same seeds than the Bootstrap themes and the vibrant variant, the colors
+ * dark mode, using the Bootstrap palette as seeds and the vibrant variant, the colors
  * keep the saturation of the seed (the default tonal spot variant desaturates them), and the blue
  * theme uses a fixed palette, the output is the contents of the code/web/css/material/themes.css file, the colors follow the
  * color system of the Material Design 3 guidelines of Google and are computed with the

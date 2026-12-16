@@ -8,9 +8,6 @@ wget https://cdn.jsdelivr.net/npm/tom-select@$version/dist/js/tom-select.complet
 rm -f tom-select.min.css
 wget https://cdn.jsdelivr.net/npm/tom-select@$version/dist/css/tom-select.min.css
 
-rm -f tom-select.bootstrap5.min.css
-wget https://cdn.jsdelivr.net/npm/tom-select@$version/dist/css/tom-select.bootstrap5.min.css
-
 for i in tom-select.*; do
     cat $i | grep -v sourceMappingURL > $i.new
     mv $i.new $i
@@ -18,5 +15,3 @@ done
 
 #wget https://raw.githubusercontent.com/orchidjs/tom-select/refs/heads/master/LICENSE
 #wget https://raw.githubusercontent.com/orchidjs/tom-select/refs/heads/master/README.md
-
-#minify tom-select.dark.css > tom-select.dark.min.css

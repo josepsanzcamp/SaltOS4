@@ -25,8 +25,7 @@
 /**
  * Icons
  *
- * This object maps the names of the icons vocabulary to the names of the Material Symbols, the
- * Bootstrap render contains the same names in its own map
+ * This object maps the names of the icons vocabulary to the names of the Material Symbols
  */
 saltos.material.__icons = {
     'badge':           'badge',

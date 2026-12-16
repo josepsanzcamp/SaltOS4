@@ -407,7 +407,7 @@ saltos.driver.delete = async arg => {
         saltos.driver.__disable_all_autoclose();
         // Continue
         saltos.render.modal('close');
-        // Bootstrap ignores the close while the modal is in transition, so it is repeated
+        // The render ignores the close while the modal is in transition, so it is repeated
         await saltos.core.wait_for(() => !saltos.render.modal('close'), 10000);
     }
     saltos.app.modal('Delete???', 'Do you want to delete this register???', {

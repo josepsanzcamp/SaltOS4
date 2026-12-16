@@ -15,9 +15,9 @@
 /**
  * Material structure
  *
- * The structure of the elements that the widgets of the render share with the Bootstrap
- * render (form controls, input groups, buttons, tables, lists, badges, alerts, menus and
- * placeholders), the look of each one is in its own file.
+ * The structure of the elements shared by the widgets of the render (form controls, input
+ * groups, buttons, tables, lists, badges, alerts, menus and placeholders), the look of each one
+ * is in its own file.
  *
  * Derived from the reboot and the components of Bootstrap v5.3 (https://getbootstrap.com/),
  * Copyright (c) 2011-2025 The Bootstrap Authors, licensed under the MIT License

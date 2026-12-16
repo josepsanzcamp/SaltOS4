@@ -91,8 +91,8 @@ saltos.material.get_mode = () => {
 /**
  * Themes
  *
- * This array contains the themes of the render, the same names than the Bootstrap render to
- * keep the theme stored in the profile of the users, the default theme is blue
+ * This array contains the themes of the render, the names are stored in the profile of the
+ * users, the default theme is blue
  */
 saltos.material.themes = [
     'black', 'blue', 'cyan', 'gray', 'green', 'indigo',

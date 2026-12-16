@@ -42,7 +42,7 @@ define('__HTML_BOX_OPEN__', '<div style="background:#fff;">');
 define('__HTML_BOX_CLOSE__', '</div>');
 define('__HTML_TEXT_OPEN__', '<div style="color:#333;">');
 define('__HTML_TEXT_CLOSE__', '</div>');
-define('__PLAIN_TEXT_OPEN__', '<div style="color:#333;font-family:var(--bs-font-monospace);font-size:0.875rem">');
+define('__PLAIN_TEXT_OPEN__', '<div style="color:#333;font-family:\'Atkinson Hyperlegible Mono\',monospace;font-size:0.875rem">');
 define('__PLAIN_TEXT_CLOSE__', '</div>');
 define('__HTML_SEPARATOR__', '<hr style="background:#ccc;border:0;height:1px;"/>');
 define('__HTML_NEWLINE__', '<p><br></p>');
@@ -1860,7 +1860,7 @@ function __iframe_srcdoc_helper($html)
     $html = '<!doctype html><html><head><meta charset="utf-8">
     <style>body { margin: 0; padding: 0; }</style>
     <link href="' . $font . '" rel="stylesheet">
-    <style>:root { font-family: var(--bs-font-sans-serif); }</style>
+    <style>:root { font-family: \'Atkinson Hyperlegible Next\', sans-serif; }</style>
     <meta http-equiv="Content-Security-Policy" content="default-src \'self\';
         style-src \'self\' \'unsafe-inline\';
         font-src \'self\';

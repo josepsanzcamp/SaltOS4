@@ -54,7 +54,7 @@ dialog:focus {
     font-size: 22px;
 }
 
-/* Dialogs, the native dialog element contains the Bootstrap markup of the modal */
+/* Dialogs, the native dialog element contains the markup of the modal */
 
 html.md-overlay-open {
     overflow: hidden;
