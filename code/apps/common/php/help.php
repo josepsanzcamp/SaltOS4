@@ -25,11 +25,11 @@ declare(strict_types=1);
 /**
  * Detect Help File
  *
- * This function is intended to return the name of the pdf file used as help
+ * This function is intended to return the name of the html file used as help
  * for the app and lang, they use 4 checks to search the correct file that must
  * to returns, the first in to search in the app folder for the specified lang,
  * otherwise search for some othe lang, and if no app file is found, then the
- * same process is used for the notfound.pdf file.
+ * same process is used for the notfound.html file.
  *
  * @app  => the application to search
  * @lang => the prefered lang to search
@@ -37,17 +37,17 @@ declare(strict_types=1);
 function detect_help_file($app, $lang)
 {
     $dir = detect_app_folder($app);
-    $files = glob("apps/$dir/locale/$lang/$app.pdf");
+    $files = glob("apps/$dir/locale/$lang/$app.html");
     if (!count($files)) {
-        $files = glob("apps/$dir/locale/*/$app.pdf");
+        $files = glob("apps/$dir/locale/*/$app.html");
     }
     if (!count($files)) {
         $dir = 'common';
         $app = 'notfound';
-        $files = glob("apps/$dir/locale/$lang/$app.pdf");
+        $files = glob("apps/$dir/locale/$lang/$app.html");
     }
     if (!count($files)) {
-        $files = glob("apps/$dir/locale/*/$app.pdf");
+        $files = glob("apps/$dir/locale/*/$app.html");
     }
     if (!count($files)) {
         show_php_error(['phperror' => 'Help not found']);

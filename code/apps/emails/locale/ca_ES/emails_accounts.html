@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comptes de correu electrònic</title>
+<link rel="stylesheet" href="../../../../lib/atkinson/atkinson.min.css">
+<link rel="stylesheet" href="../../../../lib/symbols/symbols.css">
+<link rel="stylesheet" href="../../../../index.css">
+<style>
+body { padding: 16px 24px; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
+    font: 15px/1.6 "Atkinson Hyperlegible Next", sans-serif; }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+header .icon { width: 56px; height: 56px; flex: none; border-radius: 16px; display: flex; align-items: center;
+    justify-content: center; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+    font: 28px/1 "Material Symbols"; }
+header .label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--md-sys-color-primary); }
+h1 { font-size: 32px; line-height: 1.2; font-weight: 400; margin: 2px 0 0; }
+h2 { font-size: 20px; font-weight: 500; color: var(--md-sys-color-primary); margin: 32px 0 12px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+h3 { font-size: 16px; font-weight: 500; margin: 24px 0 8px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--md-sys-color-primary); }
+a { color: var(--md-sys-color-primary); }
+code, pre { font-family: "Atkinson Hyperlegible Mono", monospace; }
+pre { background: var(--md-sys-color-surface-container); padding: 8px 12px; border-radius: 8px; overflow-x: auto; }
+.diagram { margin: 16px 0 calc(24px + 4%); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
+    border: 1px solid var(--md-sys-color-outline-variant); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 40%); }
+.diagram .bar { display: flex; gap: 8px; align-items: center; height: 36px; padding: 0 14px; }
+.diagram .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--md-sys-color-outline-variant); }
+.diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.diagram text { fill: var(--md-sys-color-on-surface); }
+.diagram text[stroke] { stroke: var(--md-sys-color-surface-container-low); }
+.diagram .screen { fill: var(--md-sys-color-surface); stroke: none; }
+.diagram .bar, .diagram .sheethead { fill: var(--md-sys-color-surface-container); }
+.diagram .zone { fill: var(--md-sys-color-surface-container-low); stroke: var(--md-sys-color-outline-variant); }
+.diagram .focus { fill: var(--md-sys-color-surface-container-low); stroke: var(--md-sys-color-primary); }
+.diagram .backdrop { fill: var(--md-sys-color-scrim); }
+.diagram .chevron { stroke: var(--md-sys-color-on-surface-variant); }
+.diagram .field, .diagram .table { fill: var(--md-sys-color-surface); stroke: var(--md-sys-color-outline); }
+.diagram .button { fill: var(--md-sys-color-secondary-container); stroke: var(--md-sys-color-outline-variant); }
+.diagram .grid, .diagram .grid2 { stroke: var(--md-sys-color-outline-variant); }
+.diagram .stripe { fill: var(--md-sys-color-surface-container-highest); }
+.diagram .stripe2, .diagram .dot { fill: var(--md-sys-color-outline-variant); }
+</style>
+</head>
+<body>
+<div class="body">
+
+<section>
+<header><div class="icon"><span aria-hidden="true">&#xe8fd;</span></div><div><div class="label">Ajut</div><h1>Comptes de correu electrònic</h1></div></header>
+
+<section>
+<h2>Descripció</h2>
+
+<p>
+L'aplicació de comptes de correu electrònic s'utilitza per configurar i gestionar els comptes de correu vinculats a SaltOS4.
+Cada compte es pot utilitzar per enviar i rebre correus mitjançant protocols SMTP, IMAP o POP3.
+Aquest mòdul permet integrar proveïdors externs i admet autenticació, carpetes i opcions de sincronització.
+</p>
+
+</section>
+<section>
+<h2>Vista de llista</h2>
+
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-1"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-1)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="1110" y="64" width="806" height="1016" rx="12" class="zone"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Llistat de comptes de correu</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panell</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clients</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunitats</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reunions</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Pressupostos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipus clients</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estat oportunitat</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estat pressupost</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Factures</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productes</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Ordres treball</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estat factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Mètodes pagament</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categories productes</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipus productes</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impostos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveïdors</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estat compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipus proveïdors</text>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="focus"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="370" y="86" width="209" height="40" rx="20" class="button"/>
+<rect x="654" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="861" y="86" width="109" height="40" rx="20" class="button"/>
+<rect x="974" y="86" width="114" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="158" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="385" y="205" width="40" height="8" rx="4" class="stripe"/>
+<rect x="549" y="205" width="77" height="8" rx="4" class="stripe"/>
+<rect x="684" y="205" width="64" height="8" rx="4" class="stripe"/>
+<rect x="898" y="205" width="51" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="227" x2="1087" y2="227" class="grid"/>
+<rect x="385" y="242" width="63" height="8" rx="4" class="stripe"/>
+<rect x="549" y="242" width="50" height="8" rx="4" class="stripe"/>
+<rect x="684" y="242" width="87" height="8" rx="4" class="stripe"/>
+<rect x="898" y="242" width="69" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="264" x2="1087" y2="264" class="grid"/>
+<rect x="902" y="318" width="186" height="40" rx="20" class="button"/>
+<text x="346" y="110" font-size="11" fill="#666666" text-anchor="middle">filter</text>
+<text x="475" y="111" font-size="14" fill="#333333" text-anchor="middle">Nou compte de correu</text>
+<text x="670" y="111" font-size="14" fill="#aaaaaa">Cercar</text>
+<text x="916" y="111" font-size="14" fill="#333333" text-anchor="middle">Cercar</text>
+<text x="1031" y="111" font-size="14" fill="#333333" text-anchor="middle">Netejar</text>
+<text x="339" y="172" font-size="14" fill="#444444" font-weight="bold"></text>
+<text x="385" y="172" font-size="14" fill="#444444" font-weight="bold">Usuari</text>
+<text x="549" y="172" font-size="14" fill="#444444" font-weight="bold">Nom</text>
+<text x="684" y="172" font-size="14" fill="#444444" font-weight="bold">Correu</text>
+<text x="898" y="172" font-size="14" fill="#444444" font-weight="bold">Activat</text>
+<text x="991" y="172" font-size="14" fill="#444444" font-weight="bold"></text>
+<text x="995" y="343" font-size="14" fill="#333333" text-anchor="middle">Veure mes correus</text>
+</svg></div>
+</p>
+<p>
+Els següents camps es mostren a la vista de llista:
+</p>
+
+<ul>
+<li>Usuari: Persona que és propietària o utilitza aquest compte de correu.
+</li>
+<li>Nom: Etiqueta descriptiva per identificar el compte dins del sistema.
+</li>
+<li>Correu electrònic: Adreça de correu configurada per a aquest compte.
+</li>
+<li>Actiu: Indica si el compte està habilitat i es sincronitza.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>Vista de formulari</h2>
+
+<p>
+Aquesta vista s'utilitza per crear, consultar o editar un compte de correu.
+</p>
+<p>
+En el mode <strong>crear</strong>, es configura un compte nou des de zero.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-2"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-2)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="zone"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="370" y="86" width="209" height="40" rx="20" class="button"/>
+<rect x="654" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="861" y="86" width="109" height="40" rx="20" class="button"/>
+<rect x="974" y="86" width="114" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="158" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="385" y="205" width="40" height="8" rx="4" class="stripe"/>
+<rect x="549" y="205" width="77" height="8" rx="4" class="stripe"/>
+<rect x="684" y="205" width="64" height="8" rx="4" class="stripe"/>
+<rect x="898" y="205" width="51" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="227" x2="1087" y2="227" class="grid"/>
+<rect x="385" y="242" width="63" height="8" rx="4" class="stripe"/>
+<rect x="549" y="242" width="50" height="8" rx="4" class="stripe"/>
+<rect x="684" y="242" width="87" height="8" rx="4" class="stripe"/>
+<rect x="898" y="242" width="69" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="264" x2="1087" y2="264" class="grid"/>
+<rect x="902" y="318" width="186" height="40" rx="20" class="button"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Llistat de comptes de correu</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panell</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clients</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunitats</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reunions</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Pressupostos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipus clients</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estat oportunitat</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estat pressupost</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Factures</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productes</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Ordres treball</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estat factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Mètodes pagament</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categories productes</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipus productes</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impostos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveïdors</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estat compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipus proveïdors</text>
+<text x="346" y="110" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="475" y="111" font-size="14" fill="#adadad" text-anchor="middle">Nou compte de correu</text>
+<text x="670" y="111" font-size="14" fill="#dddddd">Cercar</text>
+<text x="916" y="111" font-size="14" fill="#adadad" text-anchor="middle">Cercar</text>
+<text x="1031" y="111" font-size="14" fill="#adadad" text-anchor="middle">Netejar</text>
+<text x="339" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="385" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Usuari</text>
+<text x="549" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Nom</text>
+<text x="684" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Correu</text>
+<text x="898" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Activat</text>
+<text x="991" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="995" y="343" font-size="14" fill="#adadad" text-anchor="middle">Veure mes correus</text>
+<rect x="1110" y="64" width="806" height="1443" rx="12" class="focus"/>
+<rect x="1132" y="168" width="243" height="48" rx="6" class="field"/>
+<path d="M1350 189.5 L1355 194.5 L1360 189.5" class="chevron"/>
+<rect x="1132" y="242" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="242" width="243" height="48" rx="6" class="field"/>
+<rect x="1132" y="330" width="762" height="93" rx="4" class="field"/>
+<line x1="1132" y1="366" x2="1894" y2="366" class="grid"/>
+<rect x="1132" y="521" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="521" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 542.5 L1485 547.5 L1490 542.5" class="chevron"/>
+<rect x="1521" y="521" width="114" height="48" rx="6" class="field"/>
+<path d="M1610 542.5 L1615 547.5 L1620 542.5" class="chevron"/>
+<rect x="1651" y="523" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="595" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="595" width="195" height="48" rx="6" class="field"/>
+<rect x="1587" y="595" width="48" height="48" rx="24" class="button"/>
+<rect x="1132" y="669" width="114" height="48" rx="6" class="field"/>
+<path d="M1221 690.5 L1226 695.5 L1231 690.5" class="chevron"/>
+<rect x="1262" y="669" width="114" height="48" rx="6" class="field"/>
+<path d="M1351 690.5 L1356 695.5 L1361 690.5" class="chevron"/>
+<rect x="1391" y="669" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 690.5 L1485 695.5 L1490 690.5" class="chevron"/>
+<rect x="1521" y="669" width="114" height="48" rx="6" class="field"/>
+<rect x="1651" y="677" width="108" height="40" rx="20" class="button"/>
+<rect x="1132" y="815" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="815" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 836.5 L1485 841.5 L1490 836.5" class="chevron"/>
+<rect x="1521" y="815" width="114" height="48" rx="6" class="field"/>
+<path d="M1610 836.5 L1615 841.5 L1620 836.5" class="chevron"/>
+<rect x="1651" y="817" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="889" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="889" width="195" height="48" rx="6" class="field"/>
+<rect x="1587" y="889" width="48" height="48" rx="24" class="button"/>
+<rect x="1651" y="897" width="108" height="40" rx="20" class="button"/>
+<rect x="1132" y="1035" width="114" height="48" rx="6" class="field"/>
+<path d="M1221 1056.5 L1226 1061.5 L1231 1056.5" class="chevron"/>
+<rect x="1262" y="1035" width="114" height="48" rx="6" class="field"/>
+<rect x="1391" y="1035" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 1056.5 L1485 1061.5 L1490 1056.5" class="chevron"/>
+<rect x="1521" y="1035" width="114" height="48" rx="6" class="field"/>
+<rect x="1132" y="1111" width="40" height="24" rx="12" class="field"/>
+<rect x="1391" y="1111" width="40" height="24" rx="12" class="field"/>
+<rect x="1651" y="1111" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="1177" width="40" height="24" rx="12" class="field"/>
+<rect x="1391" y="1177" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="1241" width="762" height="88" rx="6" class="field"/>
+<rect x="1132" y="1355" width="762" height="80" rx="6" class="field"/>
+<rect x="1656" y="1451" width="102" height="40" rx="20" class="button"/>
+<rect x="1763" y="1451" width="131" height="40" rx="20" class="button"/>
+<text x="1148" y="119" font-size="22" fill="#222222">Configuració principal</text>
+<text x="1144" y="173" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuari*</text>
+<text x="1144" y="247" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nom*</text>
+<text x="1403" y="247" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Correu*</text>
+<text x="1136" y="321" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Signatura</text>
+<text x="1148" y="472" font-size="22" fill="#222222">Configuració servidor entrant</text>
+<text x="1144" y="526" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Servidor</text>
+<text x="1403" y="526" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Port</text>
+<text x="1533" y="526" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Extra</text>
+<text x="1703" y="541" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Insegur</text>
+<text x="1144" y="600" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuari</text>
+<text x="1403" y="600" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Contrasenya</text>
+<text x="1144" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Protocol</text>
+<text x="1274" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Còpia a Enviats</text>
+<text x="1403" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Esborrar</text>
+<text x="1533" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dies</text>
+<text x="1705" y="702" font-size="14" fill="#333333" text-anchor="middle">Provar</text>
+<text x="1148" y="766" font-size="22" fill="#222222">Configuració servidor sortint</text>
+<text x="1144" y="820" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Servidor</text>
+<text x="1403" y="820" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Port</text>
+<text x="1533" y="820" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Extra</text>
+<text x="1703" y="835" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Insegur</text>
+<text x="1144" y="894" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuari</text>
+<text x="1403" y="894" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Contrasenya</text>
+<text x="1705" y="922" font-size="14" fill="#333333" text-anchor="middle">Provar</text>
+<text x="1148" y="986" font-size="22" fill="#222222">Configuració adicional</text>
+<text x="1144" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Buidar paperera</text>
+<text x="1274" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dies</text>
+<text x="1403" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Buidar brossa</text>
+<text x="1533" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dies</text>
+<text x="1184" y="1129" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Desactivat</text>
+<text x="1443" y="1129" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Privat</text>
+<text x="1703" y="1129" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Per defecte</text>
+<text x="1184" y="1195" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Afegeix-me a CC</text>
+<text x="1443" y="1195" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Confirmació de lectura</text>
+<text x="1144" y="1246" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nous fitxers</text>
+<text x="1144" y="1360" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nova nota</text>
+<text x="1707" y="1476" font-size="14" fill="#333333" text-anchor="middle">Crear</text>
+<text x="1829" y="1476" font-size="14" fill="#333333" text-anchor="middle">Cancel·lar</text>
+</svg></div>
+</p>
+<p>
+En el mode <strong>visualització</strong>, es mostren les dades del compte però no es poden modificar.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-3"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-3)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="zone"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="370" y="86" width="209" height="40" rx="20" class="button"/>
+<rect x="654" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="861" y="86" width="109" height="40" rx="20" class="button"/>
+<rect x="974" y="86" width="114" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="158" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="385" y="205" width="40" height="8" rx="4" class="stripe"/>
+<rect x="549" y="205" width="77" height="8" rx="4" class="stripe"/>
+<rect x="684" y="205" width="64" height="8" rx="4" class="stripe"/>
+<rect x="898" y="205" width="51" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="227" x2="1087" y2="227" class="grid"/>
+<rect x="385" y="242" width="63" height="8" rx="4" class="stripe"/>
+<rect x="549" y="242" width="50" height="8" rx="4" class="stripe"/>
+<rect x="684" y="242" width="87" height="8" rx="4" class="stripe"/>
+<rect x="898" y="242" width="69" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="264" x2="1087" y2="264" class="grid"/>
+<rect x="902" y="318" width="186" height="40" rx="20" class="button"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Llistat de comptes de correu</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panell</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clients</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunitats</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reunions</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Pressupostos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipus clients</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estat oportunitat</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estat pressupost</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Factures</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productes</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Ordres treball</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estat factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Mètodes pagament</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categories productes</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipus productes</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impostos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveïdors</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estat compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipus proveïdors</text>
+<text x="346" y="110" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="475" y="111" font-size="14" fill="#adadad" text-anchor="middle">Nou compte de correu</text>
+<text x="670" y="111" font-size="14" fill="#dddddd">Cercar</text>
+<text x="916" y="111" font-size="14" fill="#adadad" text-anchor="middle">Cercar</text>
+<text x="1031" y="111" font-size="14" fill="#adadad" text-anchor="middle">Netejar</text>
+<text x="339" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="385" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Usuari</text>
+<text x="549" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Nom</text>
+<text x="684" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Correu</text>
+<text x="898" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Activat</text>
+<text x="991" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="995" y="343" font-size="14" fill="#adadad" text-anchor="middle">Veure mes correus</text>
+<rect x="1110" y="64" width="806" height="1223" rx="12" class="focus"/>
+<rect x="1132" y="168" width="243" height="48" rx="6" class="field"/>
+<path d="M1350 189.5 L1355 194.5 L1360 189.5" class="chevron"/>
+<rect x="1132" y="242" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="242" width="243" height="48" rx="6" class="field"/>
+<rect x="1132" y="330" width="762" height="93" rx="4" class="field"/>
+<line x1="1132" y1="366" x2="1894" y2="366" class="grid"/>
+<rect x="1156" y="390" width="536" height="8" rx="4" class="stripe"/>
+<rect x="1132" y="521" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="521" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 542.5 L1485 547.5 L1490 542.5" class="chevron"/>
+<rect x="1521" y="521" width="114" height="48" rx="6" class="field"/>
+<path d="M1610 542.5 L1615 547.5 L1620 542.5" class="chevron"/>
+<rect x="1651" y="523" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="595" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="595" width="195" height="48" rx="6" class="field"/>
+<rect x="1587" y="595" width="48" height="48" rx="24" class="button"/>
+<rect x="1132" y="669" width="114" height="48" rx="6" class="field"/>
+<path d="M1221 690.5 L1226 695.5 L1231 690.5" class="chevron"/>
+<rect x="1262" y="669" width="114" height="48" rx="6" class="field"/>
+<path d="M1351 690.5 L1356 695.5 L1361 690.5" class="chevron"/>
+<rect x="1391" y="669" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 690.5 L1485 695.5 L1490 690.5" class="chevron"/>
+<rect x="1521" y="669" width="114" height="48" rx="6" class="field"/>
+<rect x="1651" y="677" width="108" height="40" rx="20" class="button"/>
+<rect x="1132" y="815" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="815" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 836.5 L1485 841.5 L1490 836.5" class="chevron"/>
+<rect x="1521" y="815" width="114" height="48" rx="6" class="field"/>
+<path d="M1610 836.5 L1615 841.5 L1620 836.5" class="chevron"/>
+<rect x="1651" y="817" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="889" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="889" width="195" height="48" rx="6" class="field"/>
+<rect x="1587" y="889" width="48" height="48" rx="24" class="button"/>
+<rect x="1651" y="897" width="108" height="40" rx="20" class="button"/>
+<rect x="1132" y="1035" width="114" height="48" rx="6" class="field"/>
+<path d="M1221 1056.5 L1226 1061.5 L1231 1056.5" class="chevron"/>
+<rect x="1262" y="1035" width="114" height="48" rx="6" class="field"/>
+<rect x="1391" y="1035" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 1056.5 L1485 1061.5 L1490 1056.5" class="chevron"/>
+<rect x="1521" y="1035" width="114" height="48" rx="6" class="field"/>
+<rect x="1132" y="1111" width="40" height="24" rx="12" class="field"/>
+<rect x="1391" y="1111" width="40" height="24" rx="12" class="field"/>
+<rect x="1651" y="1111" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="1177" width="40" height="24" rx="12" class="field"/>
+<rect x="1391" y="1177" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="1231" width="151" height="40" rx="20" class="button"/>
+<rect x="1526" y="1231" width="128" height="40" rx="20" class="button"/>
+<rect x="1658" y="1231" width="122" height="40" rx="20" class="button"/>
+<rect x="1784" y="1231" width="110" height="40" rx="20" class="button"/>
+<text x="1148" y="119" font-size="22" fill="#222222">Configuració principal</text>
+<text x="1144" y="173" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuari*</text>
+<text x="1144" y="247" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nom*</text>
+<text x="1403" y="247" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Correu*</text>
+<text x="1136" y="321" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Signatura</text>
+<text x="1148" y="472" font-size="22" fill="#222222">Configuració servidor entrant</text>
+<text x="1144" y="526" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Servidor</text>
+<text x="1403" y="526" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Port</text>
+<text x="1533" y="526" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Extra</text>
+<text x="1703" y="541" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Insegur</text>
+<text x="1144" y="600" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuari</text>
+<text x="1403" y="600" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Contrasenya</text>
+<text x="1144" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Protocol</text>
+<text x="1274" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Còpia a Enviats</text>
+<text x="1403" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Esborrar</text>
+<text x="1533" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dies</text>
+<text x="1705" y="702" font-size="14" fill="#333333" text-anchor="middle">Provar</text>
+<text x="1148" y="766" font-size="22" fill="#222222">Configuració servidor sortint</text>
+<text x="1144" y="820" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Servidor</text>
+<text x="1403" y="820" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Port</text>
+<text x="1533" y="820" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Extra</text>
+<text x="1703" y="835" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Insegur</text>
+<text x="1144" y="894" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuari</text>
+<text x="1403" y="894" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Contrasenya</text>
+<text x="1705" y="922" font-size="14" fill="#333333" text-anchor="middle">Provar</text>
+<text x="1148" y="986" font-size="22" fill="#222222">Configuració adicional</text>
+<text x="1144" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Buidar paperera</text>
+<text x="1274" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dies</text>
+<text x="1403" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Buidar brossa</text>
+<text x="1533" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dies</text>
+<text x="1184" y="1129" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Desactivat</text>
+<text x="1443" y="1129" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Privat</text>
+<text x="1703" y="1129" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Per defecte</text>
+<text x="1184" y="1195" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Afegeix-me a CC</text>
+<text x="1443" y="1195" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Confirmació de lectura</text>
+<text x="1208" y="1256" font-size="14" fill="#333333" text-anchor="middle">Informació</text>
+<text x="1590" y="1256" font-size="14" fill="#333333" text-anchor="middle">Modificar</text>
+<text x="1719" y="1256" font-size="14" fill="#333333" text-anchor="middle">Esborrar</text>
+<text x="1839" y="1256" font-size="14" fill="#333333" text-anchor="middle">Tancar</text>
+</svg></div>
+</p>
+<p>
+En el mode <strong>edició</strong>, es poden corregir o actualitzar els paràmetres.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-4"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-4)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="zone"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="370" y="86" width="209" height="40" rx="20" class="button"/>
+<rect x="654" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="861" y="86" width="109" height="40" rx="20" class="button"/>
+<rect x="974" y="86" width="114" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="158" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="385" y="205" width="40" height="8" rx="4" class="stripe"/>
+<rect x="549" y="205" width="77" height="8" rx="4" class="stripe"/>
+<rect x="684" y="205" width="64" height="8" rx="4" class="stripe"/>
+<rect x="898" y="205" width="51" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="227" x2="1087" y2="227" class="grid"/>
+<rect x="385" y="242" width="63" height="8" rx="4" class="stripe"/>
+<rect x="549" y="242" width="50" height="8" rx="4" class="stripe"/>
+<rect x="684" y="242" width="87" height="8" rx="4" class="stripe"/>
+<rect x="898" y="242" width="69" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="264" x2="1087" y2="264" class="grid"/>
+<rect x="902" y="318" width="186" height="40" rx="20" class="button"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Llistat de comptes de correu</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panell</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clients</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunitats</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reunions</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Pressupostos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipus clients</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estat oportunitat</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estat pressupost</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Factures</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productes</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Ordres treball</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estat factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Mètodes pagament</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categories productes</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipus productes</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impostos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveïdors</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estat compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipus proveïdors</text>
+<text x="346" y="110" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="475" y="111" font-size="14" fill="#adadad" text-anchor="middle">Nou compte de correu</text>
+<text x="670" y="111" font-size="14" fill="#dddddd">Cercar</text>
+<text x="916" y="111" font-size="14" fill="#adadad" text-anchor="middle">Cercar</text>
+<text x="1031" y="111" font-size="14" fill="#adadad" text-anchor="middle">Netejar</text>
+<text x="339" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="385" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Usuari</text>
+<text x="549" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Nom</text>
+<text x="684" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Correu</text>
+<text x="898" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Activat</text>
+<text x="991" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="995" y="343" font-size="14" fill="#adadad" text-anchor="middle">Veure mes correus</text>
+<rect x="1110" y="64" width="806" height="1443" rx="12" class="focus"/>
+<rect x="1132" y="168" width="243" height="48" rx="6" class="field"/>
+<path d="M1350 189.5 L1355 194.5 L1360 189.5" class="chevron"/>
+<rect x="1132" y="242" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="242" width="243" height="48" rx="6" class="field"/>
+<rect x="1132" y="330" width="762" height="93" rx="4" class="field"/>
+<line x1="1132" y1="366" x2="1894" y2="366" class="grid"/>
+<rect x="1156" y="390" width="536" height="8" rx="4" class="stripe"/>
+<rect x="1132" y="521" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="521" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 542.5 L1485 547.5 L1490 542.5" class="chevron"/>
+<rect x="1521" y="521" width="114" height="48" rx="6" class="field"/>
+<path d="M1610 542.5 L1615 547.5 L1620 542.5" class="chevron"/>
+<rect x="1651" y="523" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="595" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="595" width="195" height="48" rx="6" class="field"/>
+<rect x="1587" y="595" width="48" height="48" rx="24" class="button"/>
+<rect x="1132" y="669" width="114" height="48" rx="6" class="field"/>
+<path d="M1221 690.5 L1226 695.5 L1231 690.5" class="chevron"/>
+<rect x="1262" y="669" width="114" height="48" rx="6" class="field"/>
+<path d="M1351 690.5 L1356 695.5 L1361 690.5" class="chevron"/>
+<rect x="1391" y="669" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 690.5 L1485 695.5 L1490 690.5" class="chevron"/>
+<rect x="1521" y="669" width="114" height="48" rx="6" class="field"/>
+<rect x="1651" y="677" width="108" height="40" rx="20" class="button"/>
+<rect x="1132" y="815" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="815" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 836.5 L1485 841.5 L1490 836.5" class="chevron"/>
+<rect x="1521" y="815" width="114" height="48" rx="6" class="field"/>
+<path d="M1610 836.5 L1615 841.5 L1620 836.5" class="chevron"/>
+<rect x="1651" y="817" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="889" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="889" width="195" height="48" rx="6" class="field"/>
+<rect x="1587" y="889" width="48" height="48" rx="24" class="button"/>
+<rect x="1651" y="897" width="108" height="40" rx="20" class="button"/>
+<rect x="1132" y="1035" width="114" height="48" rx="6" class="field"/>
+<path d="M1221 1056.5 L1226 1061.5 L1231 1056.5" class="chevron"/>
+<rect x="1262" y="1035" width="114" height="48" rx="6" class="field"/>
+<rect x="1391" y="1035" width="114" height="48" rx="6" class="field"/>
+<path d="M1480 1056.5 L1485 1061.5 L1490 1056.5" class="chevron"/>
+<rect x="1521" y="1035" width="114" height="48" rx="6" class="field"/>
+<rect x="1132" y="1111" width="40" height="24" rx="12" class="field"/>
+<rect x="1391" y="1111" width="40" height="24" rx="12" class="field"/>
+<rect x="1651" y="1111" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="1177" width="40" height="24" rx="12" class="field"/>
+<rect x="1391" y="1177" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="1241" width="762" height="88" rx="6" class="field"/>
+<rect x="1132" y="1355" width="762" height="80" rx="6" class="field"/>
+<rect x="1654" y="1451" width="105" height="40" rx="20" class="button"/>
+<rect x="1763" y="1451" width="131" height="40" rx="20" class="button"/>
+<text x="1148" y="119" font-size="22" fill="#222222">Configuració principal</text>
+<text x="1144" y="173" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuari*</text>
+<text x="1144" y="247" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nom*</text>
+<text x="1403" y="247" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Correu*</text>
+<text x="1136" y="321" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Signatura</text>
+<text x="1148" y="472" font-size="22" fill="#222222">Configuració servidor entrant</text>
+<text x="1144" y="526" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Servidor</text>
+<text x="1403" y="526" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Port</text>
+<text x="1533" y="526" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Extra</text>
+<text x="1703" y="541" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Insegur</text>
+<text x="1144" y="600" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuari</text>
+<text x="1403" y="600" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Contrasenya</text>
+<text x="1144" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Protocol</text>
+<text x="1274" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Còpia a Enviats</text>
+<text x="1403" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Esborrar</text>
+<text x="1533" y="674" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dies</text>
+<text x="1705" y="702" font-size="14" fill="#333333" text-anchor="middle">Provar</text>
+<text x="1148" y="766" font-size="22" fill="#222222">Configuració servidor sortint</text>
+<text x="1144" y="820" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Servidor</text>
+<text x="1403" y="820" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Port</text>
+<text x="1533" y="820" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Extra</text>
+<text x="1703" y="835" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Insegur</text>
+<text x="1144" y="894" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuari</text>
+<text x="1403" y="894" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Contrasenya</text>
+<text x="1705" y="922" font-size="14" fill="#333333" text-anchor="middle">Provar</text>
+<text x="1148" y="986" font-size="22" fill="#222222">Configuració adicional</text>
+<text x="1144" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Buidar paperera</text>
+<text x="1274" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dies</text>
+<text x="1403" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Buidar brossa</text>
+<text x="1533" y="1040" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dies</text>
+<text x="1184" y="1129" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Desactivat</text>
+<text x="1443" y="1129" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Privat</text>
+<text x="1703" y="1129" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Per defecte</text>
+<text x="1184" y="1195" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Afegeix-me a CC</text>
+<text x="1443" y="1195" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Confirmació de lectura</text>
+<text x="1144" y="1246" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nous fitxers</text>
+<text x="1144" y="1360" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nova nota</text>
+<text x="1707" y="1476" font-size="14" fill="#333333" text-anchor="middle">Desar</text>
+<text x="1829" y="1476" font-size="14" fill="#333333" text-anchor="middle">Cancel·lar</text>
+</svg></div>
+</p>
+<p>
+El formulari inclou els següents camps:
+</p>
+
+<ul>
+<li>Usuari: Persona propietària del compte.
+</li>
+<li>Nom: Nom visible o etiqueta per identificar el compte.
+</li>
+<li>Correu electrònic: Adreça de correu electrònic associada al compte.
+</li>
+<li>Signatura: Text o HTML afegit automàticament als correus sortints.
+</li>
+<li>Servidor: Nom del servidor entrant (POP3 o IMAP) per rebre correus.
+</li>
+<li>Port: Port del servidor entrant (ex: 110 o 995 per a POP3, 143 o 993 per a IMAP).
+</li>
+<li>Extra: Xifrat del servidor entrant: cap, SSL (xifrat des de l'inici) o TLS (STARTTLS).
+</li>
+<li>Insegur: No valida el certificat del servidor entrant; activa-ho només en servidors amb un certificat autosignat o caducat.
+</li>
+<li>Usuari: Nom d'usuari del servidor entrant.
+</li>
+<li>Contrasenya: Contrasenya del servidor entrant.
+</li>
+<li>Provar: Botó per provar la connexió i l'accés al servidor entrant, amb les dades del formulari sense desar-les.
+</li>
+<li>Protocol: POP3 o IMAP, es tria en crear el compte i no es pot canviar després.
+</li>
+<li>Esborrar: (només POP3) Si cal eliminar els correus del servidor passats els dies indicats.
+</li>
+<li>Dies: (només POP3) Nombre de dies que es conserven els correus al servidor.
+</li>
+<li>Còpia a Enviats: (només IMAP) Si es desa una còpia dels correus enviats a la carpeta Enviats del servidor; desactiva-ho als servidors que ja desen la còpia, com Gmail.
+</li>
+<li>Servidor SMTP: Nom del servidor per enviar correus (mail, sendmail o qmail per fer servir el servidor local).
+</li>
+<li>Port SMTP: Port per enviar (ex: 25, 465, 587).
+</li>
+<li>Xifrat SMTP: Tipus de connexió (cap, SSL o TLS).
+</li>
+<li>Insegur: No valida el certificat del servidor SMTP; activa-ho només en servidors amb un certificat autosignat o caducat.
+</li>
+<li>Usuari SMTP: Nom d'usuari per autenticar-se a l'SMTP.
+</li>
+<li>Contrasenya SMTP: Clau d'accés del compte SMTP.
+</li>
+<li>Provar: Botó per provar la connexió i l'autenticació amb el servidor SMTP, amb les dades del formulari sense desar-les.
+</li>
+<li>Buidar paperera: Si cal eliminar definitivament els correus de la Paperera passats els dies indicats.
+</li>
+<li>Dies: Nombre de dies que es conserven els correus a la Paperera; amb 0 s'eliminen a la següent sincronització.
+</li>
+<li>Buidar brossa: Si cal eliminar definitivament els correus de Correu brossa passats els dies indicats.
+</li>
+<li>Dies: Nombre de dies que es conserven els correus a Correu brossa; amb 0 s'eliminen a la següent sincronització.
+</li>
+<li>Inactiu: Indica si el compte no està actiu (no es sincronitza).
+</li>
+<li>Privat: Limita l'accés al propietari del compte.
+</li>
+<li>Per defecte: Marca aquest compte com el remitent per defecte.
+</li>
+<li>Afegir-me al CC: Afegeix automàticament l'usuari com a còpia.
+</li>
+<li>Confirmació de lectura: Afegeix sol·licitud de confirmació en cada correu.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>POP3 i IMAP</h2>
+
+<p>
+Amb POP3, SaltOS descarrega els correus de la safata d'entrada del servidor, i les carpetes del compte (Safata d'entrada, Enviats, Paperera, Correu brossa i les carpetes creades per l'usuari) només existeixen a SaltOS.
+</p>
+<p>
+Amb IMAP, les carpetes del compte són les carpetes del servidor, i els correus de les carpetes subscrites se sincronitzen en els dos sentits: els canvis fets a SaltOS (llegit, en espera, moure, esborrar, les respostes i reenviaments, i la còpia dels correus enviats a la carpeta Enviats, si està activada) s'apliquen al servidor a la següent sincronització, i els canvis fets des d'altres clients de correu arriben a SaltOS.
+</p>
+
+</section>
+<section>
+<h2>Eliminació</h2>
+
+<p>
+Els comptes es poden eliminar si no estan actius ni vinculats a activitat recent.
+</p>
+<p>
+Es recomana desactivar-los si cal conservar la configuració per a ús futur o auditories.
+</p>
+</section>
+</section>
+</div>
+
+</body>
+</html>

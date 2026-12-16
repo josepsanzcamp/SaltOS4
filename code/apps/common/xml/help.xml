@@ -22,9 +22,9 @@
         <title append="help">Help</title>
         <layout append="help">
             <row auto="true" type="form" col_size="xs:12">
-                <pdfjs id="pdfjs" invert="true">
+                <iframe id="help">
                     <src require="apps/common/php/help.php" eval="true">file_with_hash(detect_help_file(get_data('route/id'), current_lang()))</src>
-                </pdfjs>
+                </iframe>
             </row>
             <row auto="true" type="buttons" col_size="auto">
                 <div col_size="fill"/>

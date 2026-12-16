@@ -550,14 +550,14 @@ make docs file=api      # API reference
 make docs file=web      # Web client
 make docs file=devel    # Developer guide
 make docs file=user     # User manual
-make docs file=locale   # Per-app help PDFs
+make docs file=locale   # Per-app help pages (HTML)
 ```
 
 ### Documentation Sources
 
 - **API/Web/Apps docs**: Auto-generated from code comments
 - **Developer/User guides**: `docs/*.t2t` (txt2tags format)
-- **Per-app help**: `code/apps/*/locale/*/*.t2t`, one PDF per app and language
+- **Per-app help**: `code/apps/*/locale/*/*.t2t`, one HTML page per app and language
 
 ---
 

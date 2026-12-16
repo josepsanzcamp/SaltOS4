@@ -9,7 +9,7 @@ declare(strict_types=1);
  *
  * This script creates the apps directory of the web using symbolic links to
  * the public contents of the real apps directory, the public contents are
- * all the js, mjs, js.map, css and pdf files and all the files of the files
+ * all the js, mjs, js.map, css and html files and all the files of the files
  * directory of the tester app, they are linked one by one, in this way the
  * result only contains regular directories and links to files, a js file
  * is not published when its min.js equivalent exists, and the files
@@ -75,7 +75,7 @@ foreach ($iterator as $file) {
     if (str_contains($file, '/vendor/')) {
         continue;
     }
-    if (!preg_match('~\.(js|mjs|js\.map|css|pdf)$~', $file)) {
+    if (!preg_match('~\.(js|mjs|js\.map|css|html)$~', $file)) {
         continue;
     }
     if (str_ends_with($file, '.js') && file_exists(substr($file, 0, -3) . '.min.js')) {

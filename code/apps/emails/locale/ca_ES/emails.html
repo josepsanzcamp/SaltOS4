@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correus electrònics</title>
+<link rel="stylesheet" href="../../../../lib/atkinson/atkinson.min.css">
+<link rel="stylesheet" href="../../../../lib/symbols/symbols.css">
+<link rel="stylesheet" href="../../../../index.css">
+<style>
+body { padding: 16px 24px; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
+    font: 15px/1.6 "Atkinson Hyperlegible Next", sans-serif; }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+header .icon { width: 56px; height: 56px; flex: none; border-radius: 16px; display: flex; align-items: center;
+    justify-content: center; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+    font: 28px/1 "Material Symbols"; }
+header .label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--md-sys-color-primary); }
+h1 { font-size: 32px; line-height: 1.2; font-weight: 400; margin: 2px 0 0; }
+h2 { font-size: 20px; font-weight: 500; color: var(--md-sys-color-primary); margin: 32px 0 12px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+h3 { font-size: 16px; font-weight: 500; margin: 24px 0 8px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--md-sys-color-primary); }
+a { color: var(--md-sys-color-primary); }
+code, pre { font-family: "Atkinson Hyperlegible Mono", monospace; }
+pre { background: var(--md-sys-color-surface-container); padding: 8px 12px; border-radius: 8px; overflow-x: auto; }
+.diagram { margin: 16px 0 calc(24px + 4%); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
+    border: 1px solid var(--md-sys-color-outline-variant); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 40%); }
+.diagram .bar { display: flex; gap: 8px; align-items: center; height: 36px; padding: 0 14px; }
+.diagram .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--md-sys-color-outline-variant); }
+.diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.diagram text { fill: var(--md-sys-color-on-surface); }
+.diagram text[stroke] { stroke: var(--md-sys-color-surface-container-low); }
+.diagram .screen { fill: var(--md-sys-color-surface); stroke: none; }
+.diagram .bar, .diagram .sheethead { fill: var(--md-sys-color-surface-container); }
+.diagram .zone { fill: var(--md-sys-color-surface-container-low); stroke: var(--md-sys-color-outline-variant); }
+.diagram .focus { fill: var(--md-sys-color-surface-container-low); stroke: var(--md-sys-color-primary); }
+.diagram .backdrop { fill: var(--md-sys-color-scrim); }
+.diagram .chevron { stroke: var(--md-sys-color-on-surface-variant); }
+.diagram .field, .diagram .table { fill: var(--md-sys-color-surface); stroke: var(--md-sys-color-outline); }
+.diagram .button { fill: var(--md-sys-color-secondary-container); stroke: var(--md-sys-color-outline-variant); }
+.diagram .grid, .diagram .grid2 { stroke: var(--md-sys-color-outline-variant); }
+.diagram .stripe { fill: var(--md-sys-color-surface-container-highest); }
+.diagram .stripe2, .diagram .dot { fill: var(--md-sys-color-outline-variant); }
+</style>
+</head>
+<body>
+<div class="body">
+
+<section>
+<header><div class="icon"><span aria-hidden="true">&#xe159;</span></div><div><div class="label">Ajut · Nucli</div><h1>Correus electrònics</h1></div></header>
+
+<section>
+<h2>Descripció</h2>
+
+<p>
+L'aplicació de correus electrònics s'utilitza per rebre, consultar i respondre correus des dels comptes configurats dins de SaltOS4.
+Actua com un client de correu integrat simplificat, compatible amb la lectura de missatges via POP3 o IMAP,
+visualització de metadades i contingut, i resposta mitjançant servidors SMTP interns o externs.
+</p>
+<p>
+Cada missatge es mostra com una targeta visual a la vista de llista, amb camps clau com remitent, assumpte,
+data i un fragment del cos. Els correus es poden visualitzar en detall, respondre o eliminar. Aquesta aplicació
+està estretament integrada amb el mòdul de Comptes de correu electrònic i és essencial per a la gestió de comunicacions entrants.
+</p>
+
+</section>
+<section>
+<h2>Vista de llista</h2>
+
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-1"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-1)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="312" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="356" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="400" y="80" width="138" height="40" rx="20" class="button"/>
+<rect x="926" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="1133" y="80" width="109" height="40" rx="20" class="button"/>
+<rect x="1246" y="80" width="114" height="40" rx="20" class="button"/>
+<rect x="1364" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1476" y="80" width="150" height="40" rx="20" class="button"/>
+<rect x="1630" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1742" y="80" width="122" height="40" rx="20" class="button"/>
+<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="976" y="136" width="940" height="944" rx="12" class="zone"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Llistat de correus</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panell</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clients</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunitats</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reunions</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Pressupostos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipus clients</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estat oportunitat</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estat pressupost</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Factures</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productes</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Ordres treball</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estat factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Mètodes pagament</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categories productes</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipus productes</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impostos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveïdors</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estat compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipus proveïdors</text>
+<text x="332" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="376" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">folder</text>
+<text x="469" y="105" font-size="14" fill="#adadad" text-anchor="middle">Nou correu</text>
+<text x="942" y="105" font-size="14" fill="#dddddd">Cercar</text>
+<text x="1188" y="105" font-size="14" fill="#adadad" text-anchor="middle">Cercar</text>
+<text x="1303" y="105" font-size="14" fill="#adadad" text-anchor="middle">Netejar</text>
+<text x="1418" y="105" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
+<text x="1551" y="105" font-size="14" fill="#adadad" text-anchor="middle">Enviar/Rebre</text>
+<text x="1684" y="105" font-size="14" fill="#adadad" text-anchor="middle">Moure</text>
+<text x="1803" y="105" font-size="14" fill="#adadad" text-anchor="middle">Esborrar</text>
+<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<rect x="304" y="136" width="672" height="978" rx="12" class="focus"/>
+<rect x="310" y="142" width="660" height="900" rx="8" class="table"/>
+<rect x="327" y="167" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="200" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="241" x2="969" y2="241" class="grid"/>
+<rect x="327" y="266" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="298" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="340" x2="969" y2="340" class="grid"/>
+<rect x="327" y="366" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="400" width="454" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="443" x2="969" y2="443" class="grid"/>
+<rect x="327" y="468" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="500" width="500" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="542" x2="969" y2="542" class="grid"/>
+<rect x="327" y="567" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="599" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="641" x2="969" y2="641" class="grid"/>
+<rect x="327" y="666" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="698" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="740" x2="969" y2="740" class="grid"/>
+<rect x="327" y="765" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="797" width="454" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="839" x2="969" y2="839" class="grid"/>
+<rect x="327" y="865" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="899" width="500" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="942" x2="969" y2="942" class="grid"/>
+<rect x="327" y="967" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="999" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1041" x2="969" y2="1041" class="grid"/>
+<rect x="768" y="1058" width="186" height="40" rx="20" class="button"/>
+<text x="861" y="1083" font-size="14" fill="#333333" text-anchor="middle">Veure mes correus</text>
+</svg></div>
+</p>
+<p>
+La vista de llista mostra els correus entrants com a botons o targetes clicables.
+Cada entrada mostra habitualment:
+</p>
+
+<ul>
+<li>Capçalera: Resum visual utilitzat per representar el missatge a la interfície.
+</li>
+<li>Data i hora: Data i hora de recepció o enviament del missatge.
+</li>
+<li>Assumpte: Títol o línia d'assumpte del correu electrònic.
+</li>
+<li>Fragment: Avanç extractat de l'inici del cos del missatge.
+</li>
+<li>Adjunts: Llista d'arxius adjunts amb opció de descàrrega.
+</li>
+</ul>
+
+<p>
+El llistat també inclou aquests botons:
+</p>
+
+<ul>
+<li>Enviar/Rebre: Envia els correus pendents i rep els correus nous dels comptes.
+</li>
+<li>Moure: Mou els correus seleccionats a una altra carpeta.
+</li>
+</ul>
+
+<p>
+El botó de filtre obre el formulari de cerca:
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-2"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-2)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="926" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="1133" y="80" width="109" height="40" rx="20" class="button"/>
+<rect x="1246" y="80" width="114" height="40" rx="20" class="button"/>
+<rect x="1364" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1476" y="80" width="150" height="40" rx="20" class="button"/>
+<rect x="1630" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1742" y="80" width="122" height="40" rx="20" class="button"/>
+<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
+<rect x="976" y="136" width="940" height="944" rx="12" class="zone"/>
+</g>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="942" y="105" font-size="14" fill="#dddddd">Cercar</text>
+<text x="1188" y="105" font-size="14" fill="#adadad" text-anchor="middle">Cercar</text>
+<text x="1303" y="105" font-size="14" fill="#adadad" text-anchor="middle">Netejar</text>
+<text x="1418" y="105" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
+<text x="1551" y="105" font-size="14" fill="#adadad" text-anchor="middle">Enviar/Rebre</text>
+<text x="1684" y="105" font-size="14" fill="#adadad" text-anchor="middle">Moure</text>
+<text x="1803" y="105" font-size="14" fill="#adadad" text-anchor="middle">Esborrar</text>
+<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<rect x="0" y="0" width="1920" height="1080" class="backdrop"/>
+<rect x="0" y="0" width="420" height="1080" rx="12" class="focus"/>
+<rect x="364" y="24" width="40" height="40" rx="20" class="button"/>
+<rect x="24" y="90" width="372" height="48" rx="6" class="field"/>
+<rect x="24" y="164" width="372" height="48" rx="6" class="field"/>
+<path d="M371 185.5 L376 190.5 L381 185.5" class="chevron"/>
+<rect x="24" y="238" width="178" height="48" rx="6" class="field"/>
+<path d="M177 259.5 L182 264.5 L187 259.5" class="chevron"/>
+<rect x="218" y="238" width="178" height="48" rx="6" class="field"/>
+<path d="M371 259.5 L376 264.5 L381 259.5" class="chevron"/>
+<rect x="24" y="312" width="178" height="50" rx="6" class="field"/>
+<rect x="218" y="312" width="178" height="50" rx="6" class="field"/>
+<rect x="24" y="390" width="40" height="24" rx="12" class="field"/>
+<rect x="218" y="390" width="40" height="24" rx="12" class="field"/>
+<rect x="24" y="456" width="40" height="24" rx="12" class="field"/>
+<rect x="218" y="456" width="40" height="24" rx="12" class="field"/>
+<rect x="91" y="510" width="97" height="40" rx="20" class="button"/>
+<rect x="192" y="510" width="102" height="40" rx="20" class="button"/>
+<rect x="298" y="510" width="98" height="40" rx="20" class="button"/>
+<rect x="56" y="616" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="80" y="619" width="90" height="8" rx="4" class="stripe"/>
+<rect x="24" y="665" width="372" height="48" rx="6" class="field"/>
+<path d="M371 686.5 L376 691.5 L381 686.5" class="chevron"/>
+<rect x="43" y="729" width="111" height="40" rx="20" class="button"/>
+<rect x="158" y="729" width="124" height="40" rx="20" class="button"/>
+<rect x="286" y="729" width="110" height="40" rx="20" class="button"/>
+<rect x="24" y="795" width="372" height="48" rx="6" class="field"/>
+<rect x="176" y="859" width="90" height="40" rx="20" class="button"/>
+<rect x="270" y="859" width="126" height="40" rx="20" class="button"/>
+<text x="24" y="50" font-size="22" fill="#222222">Formulari de cerca</text>
+<text x="384" y="48" font-size="11" fill="#666666" text-anchor="middle">close</text>
+<text x="36" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Cercar</text>
+<text x="36" y="169" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Comptes de correu</text>
+<text x="36" y="243" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Cercar als camps</text>
+<text x="230" y="243" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dates típiques</text>
+<text x="36" y="317" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Data d'inici</text>
+<text x="230" y="317" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Fins la data</text>
+<text x="76" y="408" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Només nou</text>
+<text x="270" y="408" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Només pendent</text>
+<text x="76" y="474" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Amb adjunts</text>
+<text x="270" y="474" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sense adjunts</text>
+<text x="140" y="535" font-size="14" fill="#333333" text-anchor="middle">Cercar</text>
+<text x="243" y="535" font-size="14" fill="#333333" text-anchor="middle">Netejar</text>
+<text x="347" y="535" font-size="14" fill="#333333" text-anchor="middle">Tancar</text>
+<text x="28" y="598" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Filtres guardats</text>
+<text x="36" y="670" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Gestió dels filtres</text>
+<text x="99" y="754" font-size="14" fill="#333333" text-anchor="middle">Carregar</text>
+<text x="220" y="754" font-size="14" fill="#333333" text-anchor="middle">Actualitzar</text>
+<text x="341" y="754" font-size="14" fill="#333333" text-anchor="middle">Esborrar</text>
+<text x="36" y="800" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nom del nou filtre</text>
+<text x="221" y="884" font-size="14" fill="#333333" text-anchor="middle">Crear</text>
+<text x="333" y="884" font-size="14" fill="#333333" text-anchor="middle">Renombrar</text>
+</svg></div>
+</p>
+<p>
+El formulari de cerca inclou:
+</p>
+
+<ul>
+<li>Cercar: Text a cercar als correus.
+</li>
+<li>Comptes de correu: Mostra només els correus del compte seleccionat.
+</li>
+<li>Cercar als camps: Cerca el text a tots els camps, o només a les adreces, l'assumpte o el missatge.
+</li>
+<li>Dates típiques: Mostra només els correus d'avui, d'ahir, dels darrers 7 dies o dels darrers 30 dies.
+</li>
+<li>Data d'inici / Fins la data: Mostra només els correus entre aquestes dates.
+</li>
+<li>Només nou: Mostra només els correus nous.
+</li>
+<li>Només pendent: Mostra només els correus marcats com a pendents; juntament amb Només nou, mostra els correus nous o pendents.
+</li>
+<li>Amb adjunts / Sense adjunts: Mostra només els correus amb o sense adjunts.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>Carpetes</h2>
+
+<p>
+El botó de carpetes obre un panell amb l'arbre de carpetes, amb els comptes i les seves carpetes. En seleccionar un compte es mostren tots els seus correus excepte els de la paperera i el correu brossa, i en seleccionar una carpeta només es mostren els seus correus.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-3"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-3)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="926" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="1133" y="80" width="109" height="40" rx="20" class="button"/>
+<rect x="1246" y="80" width="114" height="40" rx="20" class="button"/>
+<rect x="1364" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1476" y="80" width="150" height="40" rx="20" class="button"/>
+<rect x="1630" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1742" y="80" width="122" height="40" rx="20" class="button"/>
+<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
+<rect x="976" y="136" width="940" height="944" rx="12" class="zone"/>
+</g>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="942" y="105" font-size="14" fill="#dddddd">Cercar</text>
+<text x="1188" y="105" font-size="14" fill="#adadad" text-anchor="middle">Cercar</text>
+<text x="1303" y="105" font-size="14" fill="#adadad" text-anchor="middle">Netejar</text>
+<text x="1418" y="105" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
+<text x="1551" y="105" font-size="14" fill="#adadad" text-anchor="middle">Enviar/Rebre</text>
+<text x="1684" y="105" font-size="14" fill="#adadad" text-anchor="middle">Moure</text>
+<text x="1803" y="105" font-size="14" fill="#adadad" text-anchor="middle">Esborrar</text>
+<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<rect x="0" y="0" width="1920" height="1080" class="backdrop"/>
+<rect x="0" y="0" width="420" height="1080" rx="12" class="focus"/>
+<rect x="364" y="24" width="40" height="40" rx="20" class="button"/>
+<rect x="56" y="89" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="80" y="92" width="90" height="8" rx="4" class="stripe"/>
+<rect x="88" y="121" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="112" y="124" width="113" height="8" rx="4" class="stripe"/>
+<rect x="88" y="153" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="112" y="156" width="58" height="8" rx="4" class="stripe"/>
+<rect x="88" y="185" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="112" y="188" width="69" height="8" rx="4" class="stripe"/>
+<rect x="88" y="217" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="112" y="220" width="100" height="8" rx="4" class="stripe"/>
+<rect x="56" y="249" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="80" y="252" width="115" height="8" rx="4" class="stripe"/>
+<rect x="88" y="281" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="112" y="284" width="113" height="8" rx="4" class="stripe"/>
+<rect x="88" y="313" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="112" y="316" width="58" height="8" rx="4" class="stripe"/>
+<rect x="88" y="345" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="112" y="348" width="69" height="8" rx="4" class="stripe"/>
+<rect x="88" y="377" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="112" y="380" width="100" height="8" rx="4" class="stripe"/>
+<rect x="57" y="416" width="82" height="40" rx="20" class="button"/>
+<rect x="143" y="416" width="130" height="40" rx="20" class="button"/>
+<rect x="277" y="416" width="119" height="40" rx="20" class="button"/>
+<text x="24" y="50" font-size="22" fill="#222222">Carpetes</text>
+<text x="384" y="48" font-size="11" fill="#666666" text-anchor="middle">close</text>
+<text x="98" y="441" font-size="14" fill="#333333" text-anchor="middle">Tots</text>
+<text x="208" y="441" font-size="14" fill="#333333" text-anchor="middle">Opcions</text>
+<text x="337" y="441" font-size="14" fill="#333333" text-anchor="middle">Buidar</text>
+</svg></div>
+</p>
+<p>
+El botó Tots mostra els correus de tots els comptes junts a la mateixa llista, excepte els de la paperera i el correu brossa, mantenint els altres filtres del formulari de cerca. El menú Opcions permet crear, reanomenar, moure i esborrar carpetes i, als comptes IMAP, triar les carpetes del servidor que se sincronitzen (Carpetes del servidor), i el menú Buidar elimina definitivament els correus de la paperera o del correu brossa. Les carpetes especials (Safata d'entrada, Enviats, Paperera i Correu brossa) no es poden modificar.
+</p>
+<p>
+Les carpetes dels comptes POP3 només existeixen a SaltOS. Les carpetes dels comptes IMAP són les carpetes del servidor (les carpetes Enviats, Paperera i Correu brossa es creen al servidor si no existeixen), i les accions sobre els correus i les carpetes també s'apliquen al servidor: els correus amb canvis que encara no s'han aplicat al servidor mostren l'etiqueta Pendent fins a la següent sincronització.
+</p>
+
+</section>
+<section>
+<h2>Visualització del missatge</h2>
+
+<p>
+Aquesta vista mostra el contingut complet del correu, incloent metadades de la capçalera i adjunts.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-4"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-4)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="312" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="356" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="400" y="80" width="138" height="40" rx="20" class="button"/>
+<rect x="926" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="1133" y="80" width="109" height="40" rx="20" class="button"/>
+<rect x="1246" y="80" width="114" height="40" rx="20" class="button"/>
+<rect x="1364" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1476" y="80" width="150" height="40" rx="20" class="button"/>
+<rect x="1630" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1742" y="80" width="122" height="40" rx="20" class="button"/>
+<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
+<rect x="310" y="142" width="660" height="2520" rx="8" class="table"/>
+<rect x="327" y="167" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="200" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="241" x2="969" y2="241" class="grid"/>
+<rect x="327" y="266" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="298" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="340" x2="969" y2="340" class="grid"/>
+<rect x="327" y="366" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="400" width="454" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="443" x2="969" y2="443" class="grid"/>
+<rect x="327" y="468" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="500" width="500" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="542" x2="969" y2="542" class="grid"/>
+<rect x="327" y="567" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="599" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="641" x2="969" y2="641" class="grid"/>
+<rect x="327" y="666" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="698" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="740" x2="969" y2="740" class="grid"/>
+<rect x="327" y="765" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="797" width="454" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="839" x2="969" y2="839" class="grid"/>
+<rect x="327" y="865" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="899" width="500" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="942" x2="969" y2="942" class="grid"/>
+<rect x="327" y="967" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="999" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1041" x2="969" y2="1041" class="grid"/>
+<rect x="327" y="1066" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="1098" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1140" x2="969" y2="1140" class="grid"/>
+<rect x="327" y="167" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="200" width="23" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="241" x2="345" y2="241" class="grid"/>
+<rect x="327" y="266" width="17" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="298" width="26" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="340" x2="345" y2="340" class="grid"/>
+<rect x="327" y="366" width="12" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="400" width="19" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="443" x2="345" y2="443" class="grid"/>
+<rect x="327" y="468" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="500" width="21" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="542" x2="345" y2="542" class="grid"/>
+<rect x="327" y="567" width="17" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="599" width="23" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="641" x2="345" y2="641" class="grid"/>
+<rect x="327" y="666" width="12" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="698" width="26" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="740" x2="345" y2="740" class="grid"/>
+<rect x="327" y="765" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="797" width="19" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="839" x2="345" y2="839" class="grid"/>
+<rect x="327" y="865" width="17" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="899" width="21" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="942" x2="345" y2="942" class="grid"/>
+<rect x="327" y="967" width="12" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="999" width="23" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1041" x2="345" y2="1041" class="grid"/>
+<rect x="327" y="1066" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="1098" width="26" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1140" x2="345" y2="1140" class="grid"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Llistat de correus</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panell</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clients</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunitats</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reunions</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Pressupostos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipus clients</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estat oportunitat</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estat pressupost</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Factures</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productes</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Ordres treball</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estat factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Mètodes pagament</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categories productes</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipus productes</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impostos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveïdors</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estat compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipus proveïdors</text>
+<text x="332" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="376" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">folder</text>
+<text x="469" y="105" font-size="14" fill="#adadad" text-anchor="middle">Nou correu</text>
+<text x="942" y="105" font-size="14" fill="#dddddd">Cercar</text>
+<text x="1188" y="105" font-size="14" fill="#adadad" text-anchor="middle">Cercar</text>
+<text x="1303" y="105" font-size="14" fill="#adadad" text-anchor="middle">Netejar</text>
+<text x="1418" y="105" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
+<text x="1551" y="105" font-size="14" fill="#adadad" text-anchor="middle">Enviar/Rebre</text>
+<text x="1684" y="105" font-size="14" fill="#adadad" text-anchor="middle">Moure</text>
+<text x="1803" y="105" font-size="14" fill="#adadad" text-anchor="middle">Esborrar</text>
+<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<rect x="976" y="136" width="940" height="1017" rx="12" class="focus"/>
+<rect x="998" y="168" width="896" height="48" rx="6" class="field"/>
+<rect x="998" y="242" width="896" height="48" rx="6" class="field"/>
+<rect x="998" y="316" width="212" height="50" rx="6" class="field"/>
+<rect x="1226" y="316" width="212" height="48" rx="6" class="field"/>
+<rect x="1454" y="316" width="212" height="48" rx="6" class="field"/>
+<path d="M1641 337.5 L1646 342.5 L1651 337.5" class="chevron"/>
+<rect x="1682" y="316" width="212" height="48" rx="6" class="field"/>
+<path d="M1869 337.5 L1874 342.5 L1879 337.5" class="chevron"/>
+<rect x="998" y="394" width="40" height="24" rx="12" class="field"/>
+<rect x="1150" y="394" width="40" height="24" rx="12" class="field"/>
+<rect x="1302" y="394" width="40" height="24" rx="12" class="field"/>
+<rect x="1454" y="394" width="40" height="24" rx="12" class="field"/>
+<rect x="1606" y="394" width="40" height="24" rx="12" class="field"/>
+<rect x="998" y="458" width="896" height="48" rx="6" class="field"/>
+<rect x="1858" y="528" width="36" height="20" rx="10" class="field"/>
+<rect x="999" y="557" width="894" height="523" rx="4" class="field"/>
+<rect x="1023" y="581" width="635" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="603" width="719" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="625" width="804" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="647" width="677" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="669" width="761" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="691" width="296" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="727" width="719" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="749" width="804" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="771" width="677" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="793" width="761" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="815" width="635" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="837" width="296" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="873" width="804" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="895" width="677" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="917" width="761" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="939" width="635" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="961" width="719" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="983" width="296" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="1019" width="677" height="8" rx="4" class="stripe"/>
+<rect x="1023" y="1041" width="761" height="8" rx="4" class="stripe"/>
+<rect x="998" y="1097" width="96" height="40" rx="20" class="button"/>
+<rect x="1098" y="1097" width="108" height="40" rx="20" class="button"/>
+<rect x="1210" y="1097" width="126" height="40" rx="20" class="button"/>
+<rect x="1381" y="1097" width="124" height="40" rx="20" class="button"/>
+<rect x="1506" y="1097" width="36" height="40" rx="20" class="button"/>
+<rect x="1546" y="1097" width="108" height="40" rx="20" class="button"/>
+<rect x="1658" y="1097" width="122" height="40" rx="20" class="button"/>
+<rect x="1784" y="1097" width="110" height="40" rx="20" class="button"/>
+<text x="1010" y="173" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">De</text>
+<text x="1010" y="247" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Per</text>
+<text x="1010" y="321" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Data i hora</text>
+<text x="1238" y="321" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">UIDL</text>
+<text x="1466" y="321" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Prioritat</text>
+<text x="1694" y="321" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sensibilitat</text>
+<text x="1050" y="412" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nou</text>
+<text x="1202" y="412" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Respondre</text>
+<text x="1354" y="412" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Reenviar</text>
+<text x="1506" y="412" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Pendent</text>
+<text x="1658" y="418" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sol·licitar confirmació de recepció</text>
+<text x="1010" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Assumpte</text>
+<text x="1002" y="537" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Missatge</text>
+<text x="1046" y="1122" font-size="14" fill="#333333" text-anchor="middle">Font</text>
+<text x="1152" y="1122" font-size="14" fill="#333333" text-anchor="middle">PDF</text>
+<text x="1273" y="1122" font-size="14" fill="#333333" text-anchor="middle">Marcar</text>
+<text x="1443" y="1122" font-size="14" fill="#333333" text-anchor="middle">Respondre</text>
+<text x="1600" y="1122" font-size="14" fill="#333333" text-anchor="middle">Moure</text>
+<text x="1719" y="1122" font-size="14" fill="#333333" text-anchor="middle">Esborrar</text>
+<text x="1839" y="1122" font-size="14" fill="#333333" text-anchor="middle">Tancar</text>
+</svg></div>
+</p>
+<p>
+La informació mostrada inclou:
+</p>
+
+<ul>
+<li>De: Adreça del remitent.
+</li>
+<li>A: Destinataris principals.
+</li>
+<li>CC: Còpia visible a altres destinataris.
+</li>
+<li>CCO: Còpia oculta per a altres destinataris.
+</li>
+<li>Data i hora: Marca temporal d'enviament o recepció.
+</li>
+<li>UIDL: Identificador únic al servidor, útil per a sincronització.
+</li>
+<li>Prioritat: Nivell d'importància establert pel remitent (Baixa, Normal, Alta).
+</li>
+<li>Sensibilitat: Marca si és Normal, Personal, Privat o Confidencial.
+</li>
+<li>Enviat: Indica si s'ha enviat correctament.
+</li>
+<li>Nou: Marca si el correu és nou o no llegit.
+</li>
+<li>Resposta: Marca si s'ha respost.
+</li>
+<li>Reenviat: Marca si s'ha reenviat.
+</li>
+<li>Espera: Indicador de seguiment o pendent de resposta.
+</li>
+<li>Confirmació de lectura: Indica si es va sol·licitar confirmació de lectura.
+</li>
+<li>Error: Mostra un missatge d'error si l'enviament ha fallat.
+</li>
+<li>Assumpte: Línia d'assumpte del missatge.
+</li>
+<li>Cos: Contingut principal del correu, mostrat dins d'un visor.
+</li>
+<li>Adjunts: Arxius adjunts al missatge.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>Respondre / Redactar</h2>
+
+<p>
+Els usuaris poden respondre un missatge existent o redactar-ne un de nou mitjançant un formulari simplificat.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-5"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-5)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="312" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="356" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="400" y="80" width="138" height="40" rx="20" class="button"/>
+<rect x="926" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="1133" y="80" width="109" height="40" rx="20" class="button"/>
+<rect x="1246" y="80" width="114" height="40" rx="20" class="button"/>
+<rect x="1364" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1476" y="80" width="150" height="40" rx="20" class="button"/>
+<rect x="1630" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1742" y="80" width="122" height="40" rx="20" class="button"/>
+<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
+<rect x="310" y="142" width="660" height="2520" rx="8" class="table"/>
+<rect x="327" y="167" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="200" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="241" x2="969" y2="241" class="grid"/>
+<rect x="327" y="266" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="298" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="340" x2="969" y2="340" class="grid"/>
+<rect x="327" y="366" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="400" width="454" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="443" x2="969" y2="443" class="grid"/>
+<rect x="327" y="468" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="500" width="500" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="542" x2="969" y2="542" class="grid"/>
+<rect x="327" y="567" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="599" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="641" x2="969" y2="641" class="grid"/>
+<rect x="327" y="666" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="698" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="740" x2="969" y2="740" class="grid"/>
+<rect x="327" y="765" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="797" width="454" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="839" x2="969" y2="839" class="grid"/>
+<rect x="327" y="865" width="283" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="899" width="500" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="942" x2="969" y2="942" class="grid"/>
+<rect x="327" y="967" width="336" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="999" width="362" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1041" x2="969" y2="1041" class="grid"/>
+<rect x="327" y="1066" width="230" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="1098" width="408" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1140" x2="969" y2="1140" class="grid"/>
+<rect x="327" y="167" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="200" width="23" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="241" x2="345" y2="241" class="grid"/>
+<rect x="327" y="266" width="17" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="298" width="26" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="340" x2="345" y2="340" class="grid"/>
+<rect x="327" y="366" width="12" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="400" width="19" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="443" x2="345" y2="443" class="grid"/>
+<rect x="327" y="468" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="500" width="21" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="542" x2="345" y2="542" class="grid"/>
+<rect x="327" y="567" width="17" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="599" width="23" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="641" x2="345" y2="641" class="grid"/>
+<rect x="327" y="666" width="12" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="698" width="26" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="740" x2="345" y2="740" class="grid"/>
+<rect x="327" y="765" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="797" width="19" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="839" x2="345" y2="839" class="grid"/>
+<rect x="327" y="865" width="17" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="899" width="21" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="942" x2="345" y2="942" class="grid"/>
+<rect x="327" y="967" width="12" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="999" width="23" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1041" x2="345" y2="1041" class="grid"/>
+<rect x="327" y="1066" width="15" height="10" rx="5" class="stripe2"/>
+<rect x="327" y="1098" width="26" height="8" rx="4" class="stripe"/>
+<line x1="311" y1="1140" x2="345" y2="1140" class="grid"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Llistat de correus</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panell</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clients</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunitats</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reunions</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Pressupostos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipus clients</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estat oportunitat</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estat pressupost</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Factures</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productes</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Ordres treball</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estat factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Mètodes pagament</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categories productes</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipus productes</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impostos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveïdors</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estat compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipus proveïdors</text>
+<text x="332" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="376" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">folder</text>
+<text x="469" y="105" font-size="14" fill="#adadad" text-anchor="middle">Nou correu</text>
+<text x="942" y="105" font-size="14" fill="#dddddd">Cercar</text>
+<text x="1188" y="105" font-size="14" fill="#adadad" text-anchor="middle">Cercar</text>
+<text x="1303" y="105" font-size="14" fill="#adadad" text-anchor="middle">Netejar</text>
+<text x="1418" y="105" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
+<text x="1551" y="105" font-size="14" fill="#adadad" text-anchor="middle">Enviar/Rebre</text>
+<text x="1684" y="105" font-size="14" fill="#adadad" text-anchor="middle">Moure</text>
+<text x="1803" y="105" font-size="14" fill="#adadad" text-anchor="middle">Esborrar</text>
+<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<rect x="976" y="136" width="940" height="944" rx="12" class="focus"/>
+<rect x="998" y="168" width="896" height="48" rx="6" class="field"/>
+<path d="M1869 189.5 L1874 194.5 L1879 189.5" class="chevron"/>
+<rect x="998" y="242" width="896" height="48" rx="6" class="field"/>
+<path d="M1869 263.5 L1874 268.5 L1879 263.5" class="chevron"/>
+<rect x="998" y="316" width="896" height="48" rx="6" class="field"/>
+<path d="M1869 337.5 L1874 342.5 L1879 337.5" class="chevron"/>
+<rect x="998" y="390" width="896" height="48" rx="6" class="field"/>
+<path d="M1869 411.5 L1874 416.5 L1879 411.5" class="chevron"/>
+<rect x="998" y="466" width="40" height="24" rx="12" class="field"/>
+<rect x="1454" y="464" width="212" height="48" rx="6" class="field"/>
+<path d="M1641 485.5 L1646 490.5 L1651 485.5" class="chevron"/>
+<rect x="1682" y="464" width="212" height="48" rx="6" class="field"/>
+<path d="M1869 485.5 L1874 490.5 L1879 485.5" class="chevron"/>
+<rect x="998" y="538" width="896" height="48" rx="6" class="field"/>
+<rect x="998" y="626" width="896" height="165" rx="4" class="field"/>
+<line x1="998" y1="662" x2="1894" y2="662" class="grid"/>
+<rect x="1022" y="686" width="636" height="8" rx="4" class="stripe"/>
+<rect x="1022" y="708" width="721" height="8" rx="4" class="stripe"/>
+<rect x="1022" y="730" width="806" height="8" rx="4" class="stripe"/>
+<rect x="1022" y="752" width="678" height="8" rx="4" class="stripe"/>
+<rect x="998" y="817" width="896" height="88" rx="6" class="field"/>
+<rect x="1651" y="921" width="107" height="40" rx="20" class="button"/>
+<rect x="1763" y="921" width="131" height="40" rx="20" class="button"/>
+<text x="1010" y="173" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">De*</text>
+<text x="1010" y="247" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Per*</text>
+<text x="1010" y="321" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">CC</text>
+<text x="1010" y="395" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">BCC</text>
+<text x="1050" y="484" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sol·licitar confirmació de recepció</text>
+<text x="1466" y="469" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Prioritat</text>
+<text x="1694" y="469" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sensibilitat</text>
+<text x="1010" y="543" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Assumpte*</text>
+<text x="1002" y="617" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Missatge*</text>
+<text x="1010" y="822" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Adjunts</text>
+<text x="1705" y="946" font-size="14" fill="#333333" text-anchor="middle">Enviar</text>
+<text x="1829" y="946" font-size="14" fill="#333333" text-anchor="middle">Cancel·lar</text>
+</svg></div>
+</p>
+<p>
+El formulari inclou:
+</p>
+
+<ul>
+<li>Des de: Compte de correu remitent.
+</li>
+<li>A: Destinataris principals.
+</li>
+<li>CC: Destinataris amb còpia visible.
+</li>
+<li>CCO: Destinataris amb còpia oculta.
+</li>
+<li>Confirmació de lectura: Opció per sol·licitar notificació de lectura.
+</li>
+<li>Prioritat: Nivell d'importància (Baixa, Normal, Alta).
+</li>
+<li>Sensibilitat: Confidencialitat: Normal, Personal, Privat o Confidencial.
+</li>
+<li>Assumpte: Títol del missatge.
+</li>
+<li>Cos: Contingut en text enriquit.
+</li>
+<li>Adjunts: Fitxers que s'inclouran amb el correu.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>Eliminació</h2>
+
+<p>
+Els correus es poden eliminar des de la vista de llista mitjançant la icona o acció corresponent.
+</p>
+<p>
+En esborrar un correu es mou a la paperera del seu compte, i en esborrar un correu que és a la paperera s'elimina definitivament. Als comptes IMAP, el correu també es mou o s'elimina al servidor.
+</p>
+
+</section>
+<section>
+<h2>Generació de PDF</h2>
+
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-6"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-6)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="312" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="1630" y="80" width="108" height="40" rx="20" class="button"/>
+<rect x="1742" y="80" width="122" height="40" rx="20" class="button"/>
+<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
+<rect x="976" y="136" width="940" height="944" rx="12" class="zone"/>
+<rect x="1682" y="316" width="212" height="48" rx="6" class="field"/>
+<path d="M1869 337.5 L1874 342.5 L1879 337.5" class="chevron"/>
+<rect x="1606" y="394" width="40" height="24" rx="12" class="field"/>
+<rect x="1858" y="528" width="36" height="20" rx="10" class="field"/>
+</g>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panell</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clients</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunitats</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reunions</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Pressupostos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipus clients</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estat oportunitat</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estat pressupost</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Factures</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productes</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Ordres treball</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estat factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Mètodes pagament</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categories productes</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipus productes</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impostos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveïdors</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estat compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipus proveïdors</text>
+<text x="332" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="1684" y="105" font-size="14" fill="#adadad" text-anchor="middle">Moure</text>
+<text x="1803" y="105" font-size="14" fill="#adadad" text-anchor="middle">Esborrar</text>
+<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<text x="1694" y="321" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sensibilitat</text>
+<text x="1658" y="418" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sol·licitar confirmació de recepció</text>
+<rect x="0" y="0" width="1920" height="1080" class="backdrop"/>
+<rect x="390" y="16" width="1140" height="1112" rx="12" class="focus"/>
+<rect x="1474" y="40" width="40" height="40" rx="20" class="button"/>
+<rect x="1470" y="102" width="36" height="20" rx="10" class="field"/>
+<rect x="414" y="120" width="1092" height="944" rx="4" class="field"/>
+<rect x="438" y="144" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="166" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="188" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="210" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="232" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="254" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="290" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="312" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="334" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="356" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="378" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="400" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="436" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="458" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="480" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="502" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="524" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="546" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="582" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="604" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="626" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="648" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="670" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="692" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="728" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="750" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="772" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="794" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="816" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="838" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="874" width="783" height="8" rx="4" class="stripe"/>
+<rect x="438" y="896" width="887" height="8" rx="4" class="stripe"/>
+<rect x="438" y="918" width="992" height="8" rx="4" class="stripe"/>
+<rect x="438" y="940" width="835" height="8" rx="4" class="stripe"/>
+<rect x="438" y="962" width="940" height="8" rx="4" class="stripe"/>
+<rect x="438" y="984" width="365" height="8" rx="4" class="stripe"/>
+<rect x="438" y="1020" width="887" height="8" rx="4" class="stripe"/>
+<rect x="1247" y="1072" width="145" height="40" rx="20" class="button"/>
+<rect x="1396" y="1072" width="110" height="40" rx="20" class="button"/>
+<text x="414" y="67" font-size="22" fill="#222222">correu_100_catching_up.pdf</text>
+<text x="1494" y="64" font-size="11" fill="#666666" text-anchor="middle">close</text>
+<text x="1320" y="1097" font-size="14" fill="#333333" text-anchor="middle">Descarregar</text>
+<text x="1451" y="1097" font-size="14" fill="#333333" text-anchor="middle">Tancar</text>
+</svg></div>
+</p>
+<p>
+Des de la vista individual d’un registre (view), l’usuari pot generar i descarregar un PDF amb totes les dades rellevants d’aquest registre.
+</p>
+<p>
+Des de la vista de llista (list), és possible seleccionar diversos registres mitjançant les caselles de selecció i generar un únic PDF que els inclogui tots.
+</p>
+
+</section>
+<section>
+<h2>Giny al tauler</h2>
+
+<p>
+L'aplicació de correu electrònic (`emails`) publica un giny al tauler principal (dashboard) que mostra una llista compacta amb els 5 últims correus rebuts.
+</p>
+<p>
+Aquest giny permet a l'usuari consultar ràpidament els missatges més recents sense haver d'accedir a l'aplicació completa, millorant la visibilitat de l'activitat recent i facilitant l'accés directe a cada correu.
+</p>
+</section>
+</section>
+</div>
+
+</body>
+</html>

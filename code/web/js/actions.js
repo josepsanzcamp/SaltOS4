@@ -155,7 +155,7 @@ saltos.actions.register('remove', arg => saltos.common.delete(arg));
 saltos.actions.register('allfiles', () => saltos.common.allfiles());
 saltos.actions.register('allnotes', () => saltos.common.allnotes());
 saltos.actions.register('help_open', () => {
-    saltos.window.open(document.getElementById('pdfjs').src);
+    saltos.window.open(document.getElementById('help').src);
     saltos.common.help();
 });
 saltos.actions.register('profile', arg => saltos.common.profile(arg));

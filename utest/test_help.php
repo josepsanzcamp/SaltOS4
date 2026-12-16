@@ -57,39 +57,39 @@ final class test_help extends TestCase
     public function test_help(): void
     {
         $file = detect_help_file('nada', 'nada');
-        $this->assertStringContainsString('notfound.pdf', $file);
+        $this->assertStringContainsString('notfound.html', $file);
 
         $file = detect_help_file('nada', 'en_US');
-        $this->assertStringContainsString('apps/common/locale/en_US/notfound.pdf', $file);
+        $this->assertStringContainsString('apps/common/locale/en_US/notfound.html', $file);
 
         $file = detect_help_file('nada', 'es_ES');
-        $this->assertStringContainsString('apps/common/locale/es_ES/notfound.pdf', $file);
+        $this->assertStringContainsString('apps/common/locale/es_ES/notfound.html', $file);
 
         $file = detect_help_file('nada', 'ca_ES');
-        $this->assertStringContainsString('apps/common/locale/ca_ES/notfound.pdf', $file);
+        $this->assertStringContainsString('apps/common/locale/ca_ES/notfound.html', $file);
 
         $file = detect_help_file('emails', 'nada');
-        $this->assertStringContainsString('emails.pdf', $file);
+        $this->assertStringContainsString('emails.html', $file);
 
         $file = detect_help_file('emails', 'en_US');
-        $this->assertStringContainsString('apps/emails/locale/en_US/emails.pdf', $file);
+        $this->assertStringContainsString('apps/emails/locale/en_US/emails.html', $file);
 
         $file = detect_help_file('emails', 'es_ES');
-        $this->assertStringContainsString('apps/emails/locale/es_ES/emails.pdf', $file);
+        $this->assertStringContainsString('apps/emails/locale/es_ES/emails.html', $file);
 
         $file = detect_help_file('emails', 'ca_ES');
-        $this->assertStringContainsString('apps/emails/locale/ca_ES/emails.pdf', $file);
+        $this->assertStringContainsString('apps/emails/locale/ca_ES/emails.html', $file);
 
         $file = detect_help_file('emails_accounts', 'nada');
-        $this->assertStringContainsString('emails_accounts.pdf', $file);
+        $this->assertStringContainsString('emails_accounts.html', $file);
 
         $file = detect_help_file('emails_accounts', 'en_US');
-        $this->assertStringContainsString('apps/emails/locale/en_US/emails_accounts.pdf', $file);
+        $this->assertStringContainsString('apps/emails/locale/en_US/emails_accounts.html', $file);
 
         $file = detect_help_file('emails_accounts', 'es_ES');
-        $this->assertStringContainsString('apps/emails/locale/es_ES/emails_accounts.pdf', $file);
+        $this->assertStringContainsString('apps/emails/locale/es_ES/emails_accounts.html', $file);
 
         $file = detect_help_file('emails_accounts', 'ca_ES');
-        $this->assertStringContainsString('apps/emails/locale/ca_ES/emails_accounts.pdf', $file);
+        $this->assertStringContainsString('apps/emails/locale/ca_ES/emails_accounts.html', $file);
     }
 }

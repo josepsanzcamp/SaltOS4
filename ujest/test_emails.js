@@ -201,7 +201,7 @@ describe('App Emails', () => {
             await page.$$eval('#username ~ ul button', buttons => buttons[1].click()); // this trigger help
 
             await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
-            await page.waitForSelector('#pdfjs', timeout);
+            await page.waitForSelector('#help', timeout);
 
             // Special case to allow the pdf load
             await mypause(page, 500);
@@ -209,7 +209,7 @@ describe('App Emails', () => {
             await expect(await page.screenshot()).toMatchScreenshot();
         } finally {
             await page.evaluate(() => { saltos.common.help(); });
-            await page.waitForFunction(() => !document.querySelector('#pdfjs'), timeout);
+            await page.waitForFunction(() => !document.querySelector('#help'), timeout);
         }
     });
 
@@ -233,7 +233,7 @@ describe('App Emails', () => {
             await expect(await page.screenshot()).toMatchScreenshot();
         } finally {
             await page.evaluate(() => { saltos.common.help(); });
-            await page.waitForFunction(() => !document.querySelector('#pdfjs'), timeout);
+            await page.waitForFunction(() => !document.querySelector('#help'), timeout);
         }
     });
 

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empresa</title>
+<link rel="stylesheet" href="../../../../lib/atkinson/atkinson.min.css">
+<link rel="stylesheet" href="../../../../lib/symbols/symbols.css">
+<link rel="stylesheet" href="../../../../index.css">
+<style>
+body { padding: 16px 24px; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
+    font: 15px/1.6 "Atkinson Hyperlegible Next", sans-serif; }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+header .icon { width: 56px; height: 56px; flex: none; border-radius: 16px; display: flex; align-items: center;
+    justify-content: center; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+    font: 28px/1 "Material Symbols"; }
+header .label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--md-sys-color-primary); }
+h1 { font-size: 32px; line-height: 1.2; font-weight: 400; margin: 2px 0 0; }
+h2 { font-size: 20px; font-weight: 500; color: var(--md-sys-color-primary); margin: 32px 0 12px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+h3 { font-size: 16px; font-weight: 500; margin: 24px 0 8px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--md-sys-color-primary); }
+a { color: var(--md-sys-color-primary); }
+code, pre { font-family: "Atkinson Hyperlegible Mono", monospace; }
+pre { background: var(--md-sys-color-surface-container); padding: 8px 12px; border-radius: 8px; overflow-x: auto; }
+.diagram { margin: 16px 0 calc(24px + 4%); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
+    border: 1px solid var(--md-sys-color-outline-variant); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 40%); }
+.diagram .bar { display: flex; gap: 8px; align-items: center; height: 36px; padding: 0 14px; }
+.diagram .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--md-sys-color-outline-variant); }
+.diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.diagram text { fill: var(--md-sys-color-on-surface); }
+.diagram text[stroke] { stroke: var(--md-sys-color-surface-container-low); }
+.diagram .screen { fill: var(--md-sys-color-surface); stroke: none; }
+.diagram .bar, .diagram .sheethead { fill: var(--md-sys-color-surface-container); }
+.diagram .zone { fill: var(--md-sys-color-surface-container-low); stroke: var(--md-sys-color-outline-variant); }
+.diagram .focus { fill: var(--md-sys-color-surface-container-low); stroke: var(--md-sys-color-primary); }
+.diagram .backdrop { fill: var(--md-sys-color-scrim); }
+.diagram .chevron { stroke: var(--md-sys-color-on-surface-variant); }
+.diagram .field, .diagram .table { fill: var(--md-sys-color-surface); stroke: var(--md-sys-color-outline); }
+.diagram .button { fill: var(--md-sys-color-secondary-container); stroke: var(--md-sys-color-outline-variant); }
+.diagram .grid, .diagram .grid2 { stroke: var(--md-sys-color-outline-variant); }
+.diagram .stripe { fill: var(--md-sys-color-surface-container-highest); }
+.diagram .stripe2, .diagram .dot { fill: var(--md-sys-color-outline-variant); }
+</style>
+</head>
+<body>
+<div class="body">
+
+<section>
+<header><div class="icon"><span aria-hidden="true">&#xe7ee;</span></div><div><div class="label">Ayuda · Núcleo</div><h1>Empresa</h1></div></header>
+
+<section>
+<h2>Descripción</h2>
+
+<p>
+La aplicación de empresa almacena los datos de identificación y contacto de la organización que utiliza SaltOS4.
+Esta información se utiliza en todo el sistema para personalizar documentos (presupuestos, facturas, correos, etc.) y definir la identidad legal y fiscal de la empresa.
+</p>
+<p>
+Normalmente incluye el nombre de la empresa, su código fiscal, dirección, logotipo e idioma preferido.
+</p>
+
+</section>
+<section>
+<h2>Vista de lista</h2>
+
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-1"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-1)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="1110" y="64" width="806" height="1016" rx="12" class="zone"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Listado - Empresa</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="focus"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="370" y="86" width="108" height="40" rx="20" class="button"/>
+<rect x="650" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="857" y="86" width="111" height="40" rx="20" class="button"/>
+<rect x="972" y="86" width="116" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="158" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="339" y="205" width="40" height="8" rx="4" class="stripe"/>
+<rect x="516" y="205" width="77" height="8" rx="4" class="stripe"/>
+<rect x="625" y="205" width="64" height="8" rx="4" class="stripe"/>
+<rect x="730" y="205" width="51" height="8" rx="4" class="stripe"/>
+<rect x="814" y="205" width="46" height="8" rx="4" class="stripe"/>
+<rect x="884" y="205" width="75" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="227" x2="1087" y2="227" class="grid"/>
+<rect x="339" y="242" width="63" height="8" rx="4" class="stripe"/>
+<rect x="516" y="242" width="50" height="8" rx="4" class="stripe"/>
+<rect x="625" y="242" width="80" height="8" rx="4" class="stripe"/>
+<rect x="730" y="242" width="60" height="8" rx="4" class="stripe"/>
+<rect x="814" y="242" width="46" height="8" rx="4" class="stripe"/>
+<rect x="884" y="242" width="48" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="264" x2="1087" y2="264" class="grid"/>
+<rect x="948" y="318" width="140" height="40" rx="20" class="button"/>
+<text x="346" y="110" font-size="11" fill="#666666" text-anchor="middle">filter</text>
+<text x="424" y="111" font-size="14" fill="#333333" text-anchor="middle">Nuevo</text>
+<text x="666" y="111" font-size="14" fill="#aaaaaa">Buscar</text>
+<text x="913" y="111" font-size="14" fill="#333333" text-anchor="middle">Buscar</text>
+<text x="1030" y="111" font-size="14" fill="#333333" text-anchor="middle">Limpiar</text>
+<text x="339" y="172" font-size="14" fill="#444444" font-weight="bold">Nombre</text>
+<text x="516" y="172" font-size="14" fill="#444444" font-weight="bold">CIF</text>
+<text x="625" y="172" font-size="14" fill="#444444" font-weight="bold">Ciudad</text>
+<text x="730" y="172" font-size="14" fill="#444444" font-weight="bold">País</text>
+<text x="814" y="172" font-size="14" fill="#444444" font-weight="bold">Activo</text>
+<text x="884" y="172" font-size="14" fill="#444444" font-weight="bold">Por defecto</text>
+<text x="991" y="172" font-size="14" fill="#444444" font-weight="bold"></text>
+<text x="1018" y="343" font-size="14" fill="#333333" text-anchor="middle">Cargar más</text>
+</svg></div>
+</p>
+<p>
+Los siguientes campos se muestran en la vista de lista:
+</p>
+
+<ul>
+<li>Nombre: Nombre oficial de la empresa u organización.
+</li>
+<li>CIF: Código de identificación fiscal (NIF, CIF, IVA, etc.) de la empresa.
+</li>
+<li>Ciudad: Ciudad donde se encuentra la empresa.
+</li>
+<li>País: País donde la empresa está legalmente registrada o donde opera.
+</li>
+<li>Activa: Indica si este perfil de empresa está activo en el sistema.
+</li>
+<li>Por defecto: Indica si es la empresa que usan los documentos nuevos.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>Vista de formulario</h2>
+
+<p>
+Esta vista se utiliza para definir o editar el perfil de la empresa.
+</p>
+<p>
+En el modo <strong>crear</strong>, el formulario está vacío y listo para ingresar los datos.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-2"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-2)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="zone"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="370" y="86" width="108" height="40" rx="20" class="button"/>
+<rect x="650" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="857" y="86" width="111" height="40" rx="20" class="button"/>
+<rect x="972" y="86" width="116" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="158" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="339" y="205" width="40" height="8" rx="4" class="stripe"/>
+<rect x="516" y="205" width="77" height="8" rx="4" class="stripe"/>
+<rect x="625" y="205" width="64" height="8" rx="4" class="stripe"/>
+<rect x="730" y="205" width="51" height="8" rx="4" class="stripe"/>
+<rect x="814" y="205" width="46" height="8" rx="4" class="stripe"/>
+<rect x="884" y="205" width="75" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="227" x2="1087" y2="227" class="grid"/>
+<rect x="339" y="242" width="63" height="8" rx="4" class="stripe"/>
+<rect x="516" y="242" width="50" height="8" rx="4" class="stripe"/>
+<rect x="625" y="242" width="80" height="8" rx="4" class="stripe"/>
+<rect x="730" y="242" width="60" height="8" rx="4" class="stripe"/>
+<rect x="814" y="242" width="46" height="8" rx="4" class="stripe"/>
+<rect x="884" y="242" width="48" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="264" x2="1087" y2="264" class="grid"/>
+<rect x="948" y="318" width="140" height="40" rx="20" class="button"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Listado - Empresa</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<text x="346" y="110" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="424" y="111" font-size="14" fill="#adadad" text-anchor="middle">Nuevo</text>
+<text x="666" y="111" font-size="14" fill="#dddddd">Buscar</text>
+<text x="913" y="111" font-size="14" fill="#adadad" text-anchor="middle">Buscar</text>
+<text x="1030" y="111" font-size="14" fill="#adadad" text-anchor="middle">Limpiar</text>
+<text x="339" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Nombre</text>
+<text x="516" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">CIF</text>
+<text x="625" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Ciudad</text>
+<text x="730" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">País</text>
+<text x="814" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Activo</text>
+<text x="884" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Por defecto</text>
+<text x="991" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="1018" y="343" font-size="14" fill="#adadad" text-anchor="middle">Cargar más</text>
+<rect x="1110" y="64" width="806" height="1016" rx="12" class="focus"/>
+<rect x="1132" y="98" width="40" height="24" rx="12" class="field"/>
+<rect x="1521" y="98" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="162" width="373" height="48" rx="6" class="field"/>
+<rect x="1521" y="162" width="179" height="48" rx="6" class="field"/>
+<rect x="1716" y="162" width="179" height="48" rx="6" class="field"/>
+<rect x="1132" y="236" width="373" height="48" rx="6" class="field"/>
+<rect x="1521" y="236" width="179" height="48" rx="6" class="field"/>
+<rect x="1716" y="236" width="179" height="48" rx="6" class="field"/>
+<rect x="1132" y="310" width="179" height="48" rx="6" class="field"/>
+<rect x="1327" y="310" width="179" height="48" rx="6" class="field"/>
+<rect x="1132" y="384" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="384" width="243" height="48" rx="6" class="field"/>
+<rect x="1651" y="384" width="243" height="48" rx="6" class="field"/>
+<rect x="1132" y="458" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="458" width="179" height="48" rx="6" class="field"/>
+<rect x="1586" y="458" width="179" height="48" rx="6" class="field"/>
+<rect x="1780" y="458" width="114" height="48" rx="6" class="field"/>
+<rect x="1132" y="532" width="179" height="48" rx="6" class="field"/>
+<path d="M1286 553.5 L1291 558.5 L1296 553.5" class="chevron"/>
+<rect x="1327" y="532" width="179" height="48" rx="6" class="field"/>
+<path d="M1481 553.5 L1486 558.5 L1491 553.5" class="chevron"/>
+<rect x="1132" y="606" width="762" height="80" rx="6" class="field"/>
+<rect x="1132" y="712" width="762" height="88" rx="6" class="field"/>
+<rect x="1132" y="826" width="762" height="80" rx="6" class="field"/>
+<rect x="1664" y="922" width="102" height="40" rx="20" class="button"/>
+<rect x="1770" y="922" width="124" height="40" rx="20" class="button"/>
+<text x="1184" y="116" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Activo</text>
+<text x="1573" y="116" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Por defecto</text>
+<text x="1144" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nombre*</text>
+<text x="1533" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código</text>
+<text x="1728" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Prefijo</text>
+<text x="1144" y="241" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dirección</text>
+<text x="1533" y="241" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Ciudad</text>
+<text x="1728" y="241" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Provincia / Estado</text>
+<text x="1144" y="315" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código postal</text>
+<text x="1339" y="315" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">País</text>
+<text x="1144" y="389" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Teléfono</text>
+<text x="1403" y="389" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Correo</text>
+<text x="1663" y="389" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sitio web</text>
+<text x="1144" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">IBAN</text>
+<text x="1403" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">SWIFT/BIC</text>
+<text x="1598" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Régimen fiscal</text>
+<text x="1792" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código actividad</text>
+<text x="1144" y="537" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Modo de impuesto</text>
+<text x="1339" y="537" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Modo de retención</text>
+<text x="1144" y="611" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Notas adicionales</text>
+<text x="1144" y="717" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nuevos archivos</text>
+<text x="1144" y="831" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nueva nota</text>
+<text x="1715" y="947" font-size="14" fill="#333333" text-anchor="middle">Crear</text>
+<text x="1832" y="947" font-size="14" fill="#333333" text-anchor="middle">Cancelar</text>
+</svg></div>
+</p>
+<p>
+En el modo <strong>visualización</strong>, los campos se muestran rellenos pero no se pueden editar.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-3"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-3)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="zone"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="370" y="86" width="108" height="40" rx="20" class="button"/>
+<rect x="650" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="857" y="86" width="111" height="40" rx="20" class="button"/>
+<rect x="972" y="86" width="116" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="158" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="339" y="205" width="40" height="8" rx="4" class="stripe"/>
+<rect x="516" y="205" width="77" height="8" rx="4" class="stripe"/>
+<rect x="625" y="205" width="64" height="8" rx="4" class="stripe"/>
+<rect x="730" y="205" width="51" height="8" rx="4" class="stripe"/>
+<rect x="814" y="205" width="46" height="8" rx="4" class="stripe"/>
+<rect x="884" y="205" width="75" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="227" x2="1087" y2="227" class="grid"/>
+<rect x="339" y="242" width="63" height="8" rx="4" class="stripe"/>
+<rect x="516" y="242" width="50" height="8" rx="4" class="stripe"/>
+<rect x="625" y="242" width="80" height="8" rx="4" class="stripe"/>
+<rect x="730" y="242" width="60" height="8" rx="4" class="stripe"/>
+<rect x="814" y="242" width="46" height="8" rx="4" class="stripe"/>
+<rect x="884" y="242" width="48" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="264" x2="1087" y2="264" class="grid"/>
+<rect x="948" y="318" width="140" height="40" rx="20" class="button"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Listado - Empresa</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<text x="346" y="110" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="424" y="111" font-size="14" fill="#adadad" text-anchor="middle">Nuevo</text>
+<text x="666" y="111" font-size="14" fill="#dddddd">Buscar</text>
+<text x="913" y="111" font-size="14" fill="#adadad" text-anchor="middle">Buscar</text>
+<text x="1030" y="111" font-size="14" fill="#adadad" text-anchor="middle">Limpiar</text>
+<text x="339" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Nombre</text>
+<text x="516" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">CIF</text>
+<text x="625" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Ciudad</text>
+<text x="730" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">País</text>
+<text x="814" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Activo</text>
+<text x="884" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Por defecto</text>
+<text x="991" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="1018" y="343" font-size="14" fill="#adadad" text-anchor="middle">Cargar más</text>
+<rect x="1110" y="64" width="806" height="1016" rx="12" class="focus"/>
+<rect x="1132" y="98" width="40" height="24" rx="12" class="field"/>
+<rect x="1521" y="98" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="162" width="373" height="48" rx="6" class="field"/>
+<rect x="1521" y="162" width="179" height="48" rx="6" class="field"/>
+<rect x="1716" y="162" width="179" height="48" rx="6" class="field"/>
+<rect x="1132" y="236" width="373" height="48" rx="6" class="field"/>
+<rect x="1521" y="236" width="179" height="48" rx="6" class="field"/>
+<rect x="1716" y="236" width="179" height="48" rx="6" class="field"/>
+<rect x="1132" y="310" width="179" height="48" rx="6" class="field"/>
+<rect x="1327" y="310" width="179" height="48" rx="6" class="field"/>
+<rect x="1132" y="384" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="384" width="243" height="48" rx="6" class="field"/>
+<rect x="1651" y="384" width="243" height="48" rx="6" class="field"/>
+<rect x="1132" y="458" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="458" width="179" height="48" rx="6" class="field"/>
+<rect x="1586" y="458" width="179" height="48" rx="6" class="field"/>
+<rect x="1780" y="458" width="114" height="48" rx="6" class="field"/>
+<rect x="1132" y="532" width="179" height="48" rx="6" class="field"/>
+<path d="M1286 553.5 L1291 558.5 L1296 553.5" class="chevron"/>
+<rect x="1327" y="532" width="179" height="48" rx="6" class="field"/>
+<path d="M1481 553.5 L1486 558.5 L1491 553.5" class="chevron"/>
+<rect x="1132" y="606" width="762" height="80" rx="6" class="field"/>
+<rect x="1132" y="702" width="159" height="40" rx="20" class="button"/>
+<rect x="1530" y="702" width="128" height="40" rx="20" class="button"/>
+<rect x="1662" y="702" width="120" height="40" rx="20" class="button"/>
+<rect x="1787" y="702" width="107" height="40" rx="20" class="button"/>
+<text x="1184" y="116" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Activo</text>
+<text x="1573" y="116" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Por defecto</text>
+<text x="1144" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nombre*</text>
+<text x="1533" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código</text>
+<text x="1728" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Prefijo</text>
+<text x="1144" y="241" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dirección</text>
+<text x="1533" y="241" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Ciudad</text>
+<text x="1728" y="241" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Provincia / Estado</text>
+<text x="1144" y="315" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código postal</text>
+<text x="1339" y="315" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">País</text>
+<text x="1144" y="389" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Teléfono</text>
+<text x="1403" y="389" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Correo</text>
+<text x="1663" y="389" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sitio web</text>
+<text x="1144" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">IBAN</text>
+<text x="1403" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">SWIFT/BIC</text>
+<text x="1598" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Régimen fiscal</text>
+<text x="1792" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código actividad</text>
+<text x="1144" y="537" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Modo de impuesto</text>
+<text x="1339" y="537" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Modo de retención</text>
+<text x="1144" y="611" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Notas adicionales</text>
+<text x="1212" y="727" font-size="14" fill="#333333" text-anchor="middle">Información</text>
+<text x="1594" y="727" font-size="14" fill="#333333" text-anchor="middle">Modificar</text>
+<text x="1722" y="727" font-size="14" fill="#333333" text-anchor="middle">Eliminar</text>
+<text x="1841" y="727" font-size="14" fill="#333333" text-anchor="middle">Cerrar</text>
+</svg></div>
+</p>
+<p>
+En el modo <strong>edición</strong>, el formulario está precargado y permite realizar modificaciones.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-4"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-4)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="zone"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="370" y="86" width="108" height="40" rx="20" class="button"/>
+<rect x="650" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="857" y="86" width="111" height="40" rx="20" class="button"/>
+<rect x="972" y="86" width="116" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="158" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="339" y="205" width="40" height="8" rx="4" class="stripe"/>
+<rect x="516" y="205" width="77" height="8" rx="4" class="stripe"/>
+<rect x="625" y="205" width="64" height="8" rx="4" class="stripe"/>
+<rect x="730" y="205" width="51" height="8" rx="4" class="stripe"/>
+<rect x="814" y="205" width="46" height="8" rx="4" class="stripe"/>
+<rect x="884" y="205" width="75" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="227" x2="1087" y2="227" class="grid"/>
+<rect x="339" y="242" width="63" height="8" rx="4" class="stripe"/>
+<rect x="516" y="242" width="50" height="8" rx="4" class="stripe"/>
+<rect x="625" y="242" width="80" height="8" rx="4" class="stripe"/>
+<rect x="730" y="242" width="60" height="8" rx="4" class="stripe"/>
+<rect x="814" y="242" width="46" height="8" rx="4" class="stripe"/>
+<rect x="884" y="242" width="48" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="264" x2="1087" y2="264" class="grid"/>
+<rect x="948" y="318" width="140" height="40" rx="20" class="button"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Listado - Empresa</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<text x="346" y="110" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="424" y="111" font-size="14" fill="#adadad" text-anchor="middle">Nuevo</text>
+<text x="666" y="111" font-size="14" fill="#dddddd">Buscar</text>
+<text x="913" y="111" font-size="14" fill="#adadad" text-anchor="middle">Buscar</text>
+<text x="1030" y="111" font-size="14" fill="#adadad" text-anchor="middle">Limpiar</text>
+<text x="339" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Nombre</text>
+<text x="516" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">CIF</text>
+<text x="625" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Ciudad</text>
+<text x="730" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">País</text>
+<text x="814" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Activo</text>
+<text x="884" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Por defecto</text>
+<text x="991" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="1018" y="343" font-size="14" fill="#adadad" text-anchor="middle">Cargar más</text>
+<rect x="1110" y="64" width="806" height="1016" rx="12" class="focus"/>
+<rect x="1132" y="98" width="40" height="24" rx="12" class="field"/>
+<rect x="1521" y="98" width="40" height="24" rx="12" class="field"/>
+<rect x="1132" y="162" width="373" height="48" rx="6" class="field"/>
+<rect x="1521" y="162" width="179" height="48" rx="6" class="field"/>
+<rect x="1716" y="162" width="179" height="48" rx="6" class="field"/>
+<rect x="1132" y="236" width="373" height="48" rx="6" class="field"/>
+<rect x="1521" y="236" width="179" height="48" rx="6" class="field"/>
+<rect x="1716" y="236" width="179" height="48" rx="6" class="field"/>
+<rect x="1132" y="310" width="179" height="48" rx="6" class="field"/>
+<rect x="1327" y="310" width="179" height="48" rx="6" class="field"/>
+<rect x="1132" y="384" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="384" width="243" height="48" rx="6" class="field"/>
+<rect x="1651" y="384" width="243" height="48" rx="6" class="field"/>
+<rect x="1132" y="458" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="458" width="179" height="48" rx="6" class="field"/>
+<rect x="1586" y="458" width="179" height="48" rx="6" class="field"/>
+<rect x="1780" y="458" width="114" height="48" rx="6" class="field"/>
+<rect x="1132" y="532" width="179" height="48" rx="6" class="field"/>
+<path d="M1286 553.5 L1291 558.5 L1296 553.5" class="chevron"/>
+<rect x="1327" y="532" width="179" height="48" rx="6" class="field"/>
+<path d="M1481 553.5 L1486 558.5 L1491 553.5" class="chevron"/>
+<rect x="1132" y="606" width="762" height="80" rx="6" class="field"/>
+<rect x="1132" y="712" width="762" height="88" rx="6" class="field"/>
+<rect x="1132" y="826" width="762" height="80" rx="6" class="field"/>
+<rect x="1648" y="922" width="119" height="40" rx="20" class="button"/>
+<rect x="1770" y="922" width="124" height="40" rx="20" class="button"/>
+<text x="1184" y="116" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Activo</text>
+<text x="1573" y="116" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Por defecto</text>
+<text x="1144" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nombre*</text>
+<text x="1533" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código</text>
+<text x="1728" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Prefijo</text>
+<text x="1144" y="241" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Dirección</text>
+<text x="1533" y="241" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Ciudad</text>
+<text x="1728" y="241" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Provincia / Estado</text>
+<text x="1144" y="315" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código postal</text>
+<text x="1339" y="315" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">País</text>
+<text x="1144" y="389" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Teléfono</text>
+<text x="1403" y="389" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Correo</text>
+<text x="1663" y="389" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sitio web</text>
+<text x="1144" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">IBAN</text>
+<text x="1403" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">SWIFT/BIC</text>
+<text x="1598" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Régimen fiscal</text>
+<text x="1792" y="463" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código actividad</text>
+<text x="1144" y="537" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Modo de impuesto</text>
+<text x="1339" y="537" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Modo de retención</text>
+<text x="1144" y="611" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Notas adicionales</text>
+<text x="1144" y="717" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nuevos archivos</text>
+<text x="1144" y="831" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nueva nota</text>
+<text x="1708" y="947" font-size="14" fill="#333333" text-anchor="middle">Guardar</text>
+<text x="1832" y="947" font-size="14" fill="#333333" text-anchor="middle">Cancelar</text>
+</svg></div>
+</p>
+<p>
+El formulario incluye los siguientes campos:
+</p>
+
+<ul>
+<li>Activa: Indica si este perfil de empresa está activo en el sistema.
+</li>
+<li>Por defecto: Empresa que se propone en las facturas y presupuestos nuevos; si ninguna está marcada, se usa la primera empresa activa.
+</li>
+<li>Nombre: Nombre oficial de la empresa u organización.
+</li>
+<li>Código: Código fiscal (NIF, CIF, IVA, etc.) de la empresa.
+</li>
+<li>Prefijo: Texto opcional que se añade delante de los códigos de las proformas, facturas y presupuestos de la empresa, para distinguir las series de cada empresa (por ejemplo AF2026-1).
+</li>
+<li>Dirección: Dirección oficial o postal de la empresa.
+</li>
+<li>Ciudad: Ciudad donde se encuentra la empresa.
+</li>
+<li>Provincia / Estado: Provincia, estado o región donde tiene sede la empresa.
+</li>
+<li>Código postal: Código postal de la dirección registrada.
+</li>
+<li>País: País donde la empresa está registrada u opera.
+</li>
+<li>Teléfono: Número de teléfono principal de contacto.
+</li>
+<li>Correo electrónico: Dirección de correo electrónico utilizada para contacto administrativo o legal.
+</li>
+<li>Sitio web: Página web pública de la empresa.
+</li>
+<li>IBAN: Número de cuenta bancaria internacional para transferencias.
+</li>
+<li>SWIFT/BIC: Código SWIFT/BIC que identifica el banco de la empresa en transferencias internacionales.
+</li>
+<li>Régimen fiscal: Régimen tributario bajo el cual opera la empresa (ej: general, simplificado, pymes).
+</li>
+<li>Código actividad: Código de clasificación económica (ej: CNAE, NACE).
+</li>
+<li>Modo de impuesto: Define cómo se piden los impuestos en las facturas y presupuestos: por línea, uno por documento o no se usa.
+</li>
+<li>Modo de retención: Define cómo se piden las retenciones en las facturas y presupuestos: no se usa, una por documento o por línea.
+</li>
+<li>Notas adicionales: Observaciones internas o información adicional sobre la empresa.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>Eliminación</h2>
+
+<p>
+El perfil de empresa no puede eliminarse si es el único activo en el sistema.
+</p>
+<p>
+En la mayoría de configuraciones, solo se permite su desactivación.
+</p>
+</section>
+</section>
+</div>
+
+</body>
+</html>

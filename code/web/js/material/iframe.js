@@ -83,8 +83,34 @@ saltos.material.__field.iframe = field => {
     if (field.height !== '') {
         element.style.minHeight = field.height;
     }
+    // The documents of the same origin receive the theme and the color mode of the app, the
+    // help pages use them to paint with the colors of the app
+    const sync = () => {
+        let doc = null;
+        try {
+            doc = element.contentDocument;
+        } catch (error) {
+            return;
+        }
+        if (doc && doc.documentElement) {
+            ['mdTheme', 'mdMode'].forEach(key => {
+                if (key in document.documentElement.dataset) {
+                    doc.documentElement.dataset[key] = document.documentElement.dataset[key];
+                }
+            });
+        }
+    };
+    const sync_observer = new MutationObserver(sync);
+    sync_observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-md-theme', 'data-md-mode'],
+    });
+    saltos.core.on_destroy(element, () => {
+        sync_observer.disconnect();
+    });
     // When new load is detected
     element.addEventListener('load', event => {
+        sync();
         // To prevent the infinite grow when the contents define a height relative to the iframe
         const body = element.contentWindow.document.body;
         if (body) {

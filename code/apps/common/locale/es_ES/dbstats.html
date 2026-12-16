@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DB Stats</title>
+<link rel="stylesheet" href="../../../../lib/atkinson/atkinson.min.css">
+<link rel="stylesheet" href="../../../../lib/symbols/symbols.css">
+<link rel="stylesheet" href="../../../../index.css">
+<style>
+body { padding: 16px 24px; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
+    font: 15px/1.6 "Atkinson Hyperlegible Next", sans-serif; }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+header .icon { width: 56px; height: 56px; flex: none; border-radius: 16px; display: flex; align-items: center;
+    justify-content: center; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+    font: 28px/1 "Material Symbols"; }
+header .label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--md-sys-color-primary); }
+h1 { font-size: 32px; line-height: 1.2; font-weight: 400; margin: 2px 0 0; }
+h2 { font-size: 20px; font-weight: 500; color: var(--md-sys-color-primary); margin: 32px 0 12px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+h3 { font-size: 16px; font-weight: 500; margin: 24px 0 8px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--md-sys-color-primary); }
+a { color: var(--md-sys-color-primary); }
+code, pre { font-family: "Atkinson Hyperlegible Mono", monospace; }
+pre { background: var(--md-sys-color-surface-container); padding: 8px 12px; border-radius: 8px; overflow-x: auto; }
+.diagram { margin: 16px 0 calc(24px + 4%); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
+    border: 1px solid var(--md-sys-color-outline-variant); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 40%); }
+.diagram .bar { display: flex; gap: 8px; align-items: center; height: 36px; padding: 0 14px; }
+.diagram .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--md-sys-color-outline-variant); }
+.diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.diagram text { fill: var(--md-sys-color-on-surface); }
+.diagram text[stroke] { stroke: var(--md-sys-color-surface-container-low); }
+.diagram .screen { fill: var(--md-sys-color-surface); stroke: none; }
+.diagram .bar, .diagram .sheethead { fill: var(--md-sys-color-surface-container); }
+.diagram .zone { fill: var(--md-sys-color-surface-container-low); stroke: var(--md-sys-color-outline-variant); }
+.diagram .focus { fill: var(--md-sys-color-surface-container-low); stroke: var(--md-sys-color-primary); }
+.diagram .backdrop { fill: var(--md-sys-color-scrim); }
+.diagram .chevron { stroke: var(--md-sys-color-on-surface-variant); }
+.diagram .field, .diagram .table { fill: var(--md-sys-color-surface); stroke: var(--md-sys-color-outline); }
+.diagram .button { fill: var(--md-sys-color-secondary-container); stroke: var(--md-sys-color-outline-variant); }
+.diagram .grid, .diagram .grid2 { stroke: var(--md-sys-color-outline-variant); }
+.diagram .stripe { fill: var(--md-sys-color-surface-container-highest); }
+.diagram .stripe2, .diagram .dot { fill: var(--md-sys-color-outline-variant); }
+</style>
+</head>
+<body>
+<div class="body">
+
+<section>
+<header><div class="icon"><span aria-hidden="true">&#xe26b;</span></div><div><div class="label">Ayuda · Núcleo</div><h1>DB Stats</h1></div></header>
+
+<section>
+<h2>Descripción</h2>
+
+<p>
+La aplicación DB Stats muestra las estadísticas de uso por consulta que recopila SaltOS4 cuando se activa el parámetro de configuración
+debug/slowquerystats. Registra, para cada punto de llamada de consulta distinto, cuántas veces se ejecutó y cuánto tiempo tardó,
+permitiendo detectar patrones de uso como consultas repetidas (problemas de N+1) durante la depuración.
+</p>
+<p>
+Estos datos se guardan en su propio fichero SQLite aislado, separado de la base de datos principal de la aplicación, y el listado
+aparece vacío hasta que se activa el parámetro debug/slowquerystats y la aplicación procesa algunas consultas.
+</p>
+
+</section>
+<section>
+<h2>Vista de listado</h2>
+
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-1"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-1)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="1110" y="64" width="806" height="1016" rx="12" class="zone"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Listado - DB stats</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="focus"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="650" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="857" y="86" width="111" height="40" rx="20" class="button"/>
+<rect x="972" y="86" width="116" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="140" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="339" y="215" width="40" height="8" rx="4" class="stripe"/>
+<rect x="640" y="215" width="77" height="8" rx="4" class="stripe"/>
+<rect x="749" y="215" width="64" height="8" rx="4" class="stripe"/>
+<rect x="840" y="215" width="51" height="8" rx="4" class="stripe"/>
+<rect x="926" y="215" width="88" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="247" x2="1087" y2="247" class="grid"/>
+<rect x="948" y="300" width="140" height="40" rx="20" class="button"/>
+<text x="346" y="110" font-size="11" fill="#666666" text-anchor="middle">filter</text>
+<text x="666" y="111" font-size="14" fill="#aaaaaa">Buscar</text>
+<text x="913" y="111" font-size="14" fill="#333333" text-anchor="middle">Buscar</text>
+<text x="1030" y="111" font-size="14" fill="#333333" text-anchor="middle">Limpiar</text>
+<text x="339" y="172" font-size="14" fill="#444444" font-weight="bold">Origen</text>
+<text x="640" y="172" font-size="14" fill="#444444" font-weight="bold">Recuento</text>
+<text x="749" y="172" font-size="14" fill="#444444" font-weight="bold">Media</text>
+<text x="840" y="172" font-size="14" fill="#444444" font-weight="bold">Suma</text>
+<text x="926" y="172" font-size="14" fill="#444444" font-weight="bold">Fecha y hora</text>
+<text x="1063" y="172" font-size="14" fill="#444444" font-weight="bold"></text>
+<text x="1018" y="325" font-size="14" fill="#333333" text-anchor="middle">Cargar más</text>
+</svg></div>
+</p>
+<p>
+Los siguientes campos se muestran en la vista de listado:
+</p>
+
+<ul>
+<li>Origen: Punto de llamada (fichero, línea y función) que ejecutó la consulta.
+</li>
+<li>Recuento: Número de veces que se ha ejecutado esta consulta.
+</li>
+<li>Media: Tiempo medio de ejecución, en segundos.
+</li>
+<li>Suma: Tiempo total acumulado de ejecución, en segundos.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>Vista de entrada</h2>
+
+<p>
+Esta vista muestra información detallada sobre un punto de llamada de consulta concreto.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-2"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-2)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="304" y="64" width="806" height="1016" rx="12" class="zone"/>
+<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
+<rect x="650" y="86" width="203" height="40" rx="6" class="field"/>
+<rect x="857" y="86" width="111" height="40" rx="20" class="button"/>
+<rect x="972" y="86" width="116" height="40" rx="20" class="button"/>
+<rect x="327" y="143" width="760" height="140" rx="8" class="table"/>
+<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
+<rect x="339" y="215" width="40" height="8" rx="4" class="stripe"/>
+<rect x="640" y="215" width="77" height="8" rx="4" class="stripe"/>
+<rect x="749" y="215" width="64" height="8" rx="4" class="stripe"/>
+<rect x="840" y="215" width="51" height="8" rx="4" class="stripe"/>
+<rect x="926" y="215" width="88" height="8" rx="4" class="stripe"/>
+<line x1="327" y1="247" x2="1087" y2="247" class="grid"/>
+<rect x="948" y="300" width="140" height="40" rx="20" class="button"/>
+</g>
+<text x="250" y="38" font-size="22" fill="#a7a7a7">Listado - DB stats</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<text x="346" y="110" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="666" y="111" font-size="14" fill="#dddddd">Buscar</text>
+<text x="913" y="111" font-size="14" fill="#adadad" text-anchor="middle">Buscar</text>
+<text x="1030" y="111" font-size="14" fill="#adadad" text-anchor="middle">Limpiar</text>
+<text x="339" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Origen</text>
+<text x="640" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Recuento</text>
+<text x="749" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Media</text>
+<text x="840" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Suma</text>
+<text x="926" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Fecha y hora</text>
+<text x="1063" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="1018" y="325" font-size="14" fill="#adadad" text-anchor="middle">Cargar más</text>
+<rect x="1110" y="64" width="806" height="1016" rx="12" class="focus"/>
+<rect x="1132" y="96" width="762" height="48" rx="6" class="field"/>
+<rect x="1132" y="170" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="170" width="243" height="48" rx="6" class="field"/>
+<rect x="1651" y="170" width="243" height="48" rx="6" class="field"/>
+<rect x="1132" y="244" width="243" height="48" rx="6" class="field"/>
+<rect x="1391" y="244" width="243" height="48" rx="6" class="field"/>
+<rect x="1651" y="244" width="243" height="48" rx="6" class="field"/>
+<rect x="1787" y="308" width="107" height="40" rx="20" class="button"/>
+<text x="1144" y="101" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Origen</text>
+<text x="1144" y="175" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Recuento</text>
+<text x="1403" y="175" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Mín</text>
+<text x="1663" y="175" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Máx</text>
+<text x="1144" y="249" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Media</text>
+<text x="1403" y="249" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Suma</text>
+<text x="1663" y="249" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Fecha y hora</text>
+<text x="1841" y="333" font-size="14" fill="#333333" text-anchor="middle">Cerrar</text>
+</svg></div>
+</p>
+<p>
+Incluye:
+</p>
+
+<ul>
+<li>Origen: Punto de llamada (fichero, línea y función) que ejecutó la consulta.
+</li>
+<li>Recuento: Número de veces que se ha ejecutado esta consulta.
+</li>
+<li>Mín: Tiempo de ejecución más rápido registrado, en segundos.
+</li>
+<li>Máx: Tiempo de ejecución más lento registrado, en segundos.
+</li>
+<li>Media: Tiempo medio de ejecución, en segundos.
+</li>
+<li>Suma: Tiempo total acumulado de ejecución, en segundos.
+</li>
+<li>Fecha y hora: Fecha y hora de la última ejecución registrada.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>Eliminar</h2>
+
+<p>
+Las entradas de DB Stats no se pueden eliminar individualmente desde esta aplicación; solo se reinician al vaciar el fichero SQLite subyacente.
+</p>
+</section>
+</section>
+</div>
+
+</body>
+</html>
