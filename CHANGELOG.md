@@ -17,6 +17,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The colors no longer accept an opacity suffix, as `primary-75`, and the render throws an error. Remove the suffix from the `color` of the manifests of your own apps.
 - The Material render no longer uses the class names of Bootstrap for its components and states. The custom CSS or JavaScript of an instance that styles or selects them (as `.btn`, `.form-control`, `.modal-body` or `.active`) must use the new classes and attributes described in the Material class names section of the developer docs.
 - The instances created with `scripts/make_instance.sh` link the files of `code/web` one by one. Link the new `code/web/index.css` file.
+- The history of the repository was rewritten to remove the screenshots of the tests and the generated PDFs. Clone it again, or update an old clone with `git fetch` and `git reset --hard origin/master`, because `git pull` fails.
 
 ### Added
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
@@ -29,7 +30,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 
 ### Changed
 - The incoming and SMTP servers of the email accounts validate the certificate, unless the Insecure option of the account is enabled.
-- Updated libraries: tcpdf, tc-lib-pdf, joditeditor, md5, gridstack, phpspreadsheet, interactjs, symfony/yaml, mroonga, phpmailer.
+- Updated libraries: tcpdf, tc-lib-pdf, joditeditor, md5, gridstack, phpspreadsheet, interactjs, symfony/yaml, mroonga, phpmailer, fpdi, jsuites, semver.
 - The web client reads and builds the hash with `saltos.hash.decode` and `saltos.hash.encode` instead of positions; unknown hashes throw an error.
 - The API decodes the app requests with `decode_route()` and `encode_route()`, and the XML files read `route/*` instead of `rest/*` positions; unknown routes return an error.
 - The render functions `*_bs_theme` and `*_css_theme` are renamed to `*_mode` and `*_theme`. The render provides the list of themes and the default theme.
@@ -42,6 +43,8 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The empty zones of the Material render show a scene where the logo jumps over some cards of a list, with a neutral message that is translated and valid for all the apps, instead of the plain logo.
 - The web client uses a Material Design 3 render, with its own CSS and JavaScript, Material Symbols and generated themes, instead of Bootstrap.
 - The view screens show the fields as readonly instead of disabled, and the disabled fields are dimmed like in Material Design 3.
+- The help of each app is an HTML page with its diagrams embedded, painted with the theme and the mode of the user, instead of a PDF.
+- The PDFs of the documentation are no longer stored in the repository. They are published at https://www.saltos.org/docs/ and `make docs` generates them.
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.
