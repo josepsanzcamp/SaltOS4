@@ -124,7 +124,7 @@ saltos.form.dashboard = data => {
     const grid = GridStack.init({
         column: 12,
         margin: '6 8',
-        cellHeight: 50,
+        cellHeight: 52,
         columnOpts: {
             breakpoints: [
                 {w: 1200, c: 8},

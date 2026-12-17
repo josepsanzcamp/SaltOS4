@@ -128,8 +128,23 @@
 }
 
 /* Zones, the zones of the screens are surfaces over the background unless the preset of the
-   screen says the opposite (data-surface), the transparent border keeps the space between the
-   surfaces */
+   screen says the opposite (data-surface), the spaces are the same in all the screens: nothing
+   at the top, 16px at the sides and at the bottom and 8px between the zones. The rows do not use
+   gutters, each zone keeps a transparent border of 4px at the sides (half of the space between
+   the zones) and the footer adds the space of the bottom */
+
+#screen[data-surface] > [class^="container"] > .row {
+    --md-gutter-x: 0;
+    --md-gutter-y: 0;
+}
+
+#screen[data-surface] > #footer {
+    padding-bottom: var(--md-space-4);
+}
+
+#screen[data-surface] :is(#top, #bottom) {
+    padding: 0 var(--md-space-1);
+}
 
 :root {
     --md-zone-bg: var(--md-sys-color-surface-container-lowest);
@@ -146,18 +161,15 @@
 #screen[data-surface] :is(#one, #two, #three) {
     --md-field-label-bg: var(--md-zone-bg);
     padding: var(--md-space-4);
-    border: 6px solid transparent;
-    border-radius: calc(var(--md-sys-shape-corner-large) + 6px);
+    border: solid transparent;
+    border-width: 0 var(--md-space-1);
+    border-radius: calc(var(--md-sys-shape-corner-large) + var(--md-space-1)) / var(--md-sys-shape-corner-large);
     background: var(--md-zone-bg);
     background-clip: padding-box;
 }
 
 #screen[data-surface] :is(#one, #two, #three):empty {
     display: none;
-}
-
-#screen[data-surface] > [class^="container"] > .row > #one:only-child {
-    margin-bottom: var(--md-space-4);
 }
 
 /* The flush rows use all the width of the zone, they remove the space of the zone at the top and

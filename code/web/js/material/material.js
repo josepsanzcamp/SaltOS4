@@ -256,7 +256,7 @@ saltos.material.__field.row = field => {
         form: 'row g-3 mb-3',
         'form-tester': 'row g-3 mb-3',
         toolbar: 'row g-1 mb-3 md-toolbar',
-        'toolbar-top': 'row g-1 py-3 md-toolbar',
+        'toolbar-top': 'row g-1 pt-1 pb-2 md-toolbar',
         buttons: 'row g-1',
         flush: 'row g-0 mb-3 md-flush',
     };

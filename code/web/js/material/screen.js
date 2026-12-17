@@ -406,10 +406,9 @@ saltos.material.screen_update = key => {
         document.getElementById('saltos-driver-styles').remove();
     }
     screen.append(saltos.material.__screen_styles());
-    const has_top = document.getElementById('top').innerHTML.length;
     const has_bottom = document.getElementById('bottom').innerHTML.length;
     const cols = [...document.querySelectorAll('#one, #two, #three')];
-    saltos.material.__screen_padding(cols, has_top, has_bottom);
+    saltos.material.__screen_padding(cols, has_bottom);
 };
 
 /**
@@ -443,24 +442,15 @@ saltos.material.__screen_cols = (elements, sizes) => {
 /**
  * Screen padding helper
  *
- * This function sets the vertical padding of the columns of the screen depending on the
- * existence of contents in the top and bottom areas.
+ * This function sets the bottom padding of the columns of the screen depending on the
+ * existence of contents in the bottom area, the columns never use top padding because the
+ * contents of the screens start just below the top bar.
  *
  * @elements => an array with the elements of the columns
- * @top      => true if the top area has contents
  * @bottom   => true if the bottom area has contents
  */
-saltos.material.__screen_padding = (elements, top, bottom) => {
-    let new_class;
-    if (!top && !bottom) {
-        new_class = 'py-3';
-    } else if (!top) {
-        new_class = 'pt-3';
-    } else if (!bottom) {
-        new_class = 'pb-3';
-    } else {
-        new_class = '';
-    }
+saltos.material.__screen_padding = (elements, bottom) => {
+    const new_class = bottom ? '' : 'pb-3';
     // Remove and apply the old and new paddings
     elements.forEach(item => {
         ['py-3', 'pt-3', 'pb-3'].forEach(item2 => {

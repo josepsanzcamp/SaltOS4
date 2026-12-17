@@ -40,7 +40,7 @@
                     pointer-events: none;
                 }
                 .grid-stack {
-                    margin: -6px -8px;
+                    margin: -6px -4px;
                 }
             </inline>
         </style>
