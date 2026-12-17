@@ -1591,7 +1591,9 @@ attr:
 - `list`: defines the list columns; each entry is [field, type, label]
 - `form`: defines the form fields; each entry is [field, type, label]
 - `select`: defines relationships between fields and external tables
+- `options`: defines fixed lists of values and labels for the fields of type `options`
 - `attr`: specifies additional attributes per field inside `form`
+- `overload`: optional XML file whose nodes are added to the app, as extra actions (a node with the name of an existing node is added as another node, it does not replace it)
 
 
 +++List and Form schema+++
@@ -1602,20 +1604,40 @@ For `list`, supported `type` values are:
 
 - `text`: displays plain text
 - `select`: resolves the field by querying a related table and displaying the linked label
+- `options`: displays the label of the value using the `options` section
 - `boolean`: shows a green or red icon (true if value != 0, false if value == 0)
 - `hastext`: like `boolean`, but true if the field contains text, false if empty
 
 
 For `form`, supported `type` values are:
 
-- `text`, `date`, `time`, `datetime`, `checkbox`, `switch`, `integer`, `float`, `color`, `textarea`, `joditeditor`, `codemirror`, `select`, `multiselect`, `newline`, `hrline`
+- `text`, `date`, `time`, `datetime`, `checkbox`, `switch`, `integer`, `float`, `color`, `textarea`, `joditeditor`, `codemirror`, `select`, `options`, `multiselect`, `newline`, `hrline`
+
+The `select` and `multiselect` types use the `select` section to get their rows, and the `options` type uses the `options` section. Any other type throws an error when the app is loaded.
 
 
 All these types correspond to widgets provided by SaltOS4, **except `newline` and `hrline`**, which are special cases. The `newline` type injects a `<div>` with `col_type="newline"` in the XML, an empty col that uses all the row without adding vertical space, effectively creating a line break in the form layout for grouping fields visually, and the `hrline` type injects an `<hr>` with `col_size="xs:12"` and `type="form"`, that adds a visible horizontal line.
 
 +++Select section+++
 
-The `select` section allows mapping form fields to other tables. Each entry is `[id, table, optional_field]`. If `optional_field` is omitted, SaltOS4 tries to auto-resolve the master field from the target app's manifest.
+The `select` section allows mapping form fields to other tables. Each entry is `[id, table, optional_field, optional_where]`. If `optional_field` is omitted, SaltOS4 tries to auto-resolve the master field from the target app's manifest. The `optional_where` filters the rows offered by the form widget, as `type=0`, and does not apply to the list.
+
++++Options section+++
+
+The `options` section defines a fixed list of values for a field, without another table. Each field has a list of `[value, label]` pairs, the table stores the value and the list and the form show the label:
+
+```
+list:
+    - [type, options, Type]
+form:
+    - [type, options, Type]
+options:
+    type:
+        - [0, Tax]
+        - [1, Withholding]
+```
+
+The field is usually an `INTEGER` of the `dbschema.xml`, with a `default` for the existing rows, and the `value` attribute of the `attr` section sets the initial value of the form.
 
 +++Attr section+++
 
@@ -1628,6 +1650,7 @@ The YAML file defines:
 - Declarative structure for the app’s form and list
 - Default and override attributes for fields
 - Table relationships via `select`
+- Fixed lists of values via `options`
 - UI behaviors like dropdowns and line breaks
 
 

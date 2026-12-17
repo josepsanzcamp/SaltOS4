@@ -47,10 +47,18 @@ declare(strict_types=1);
  *                           false and some text is true
  * @form      => the list of fields used in the form screen, this must be a list of
  *               arrays with 3 elements: id, type and label, types can be as follow:
- *               - text, date, time, datetime, checkbox, switch => default widget
+ *               - text, date, time, datetime, checkbox, switch, integer, float,
+ *                 color => default widget
  *               - textarea, joditeditor, codemirror => widget with 5em of height
  *               - select => widget that uses the select spec to resolve the contents
  *               - options => widget that uses the options spec to resolve the contents
+ *               - multiselect => widget that uses the select spec to resolve the
+ *                 contents, the value is the list of the selected ids joined by
+ *                 the separator of the widget (comma by default)
+ *               - newline => empty col that breaks the line of the form
+ *               - hrline => horizontal line that uses all the row of the form
+ *               the newline and hrline types do not use the id and the label, so
+ *               they can be written alone instead of an array
  * @select    => this spec is intended to defined the selects used in the list and
  *               forms, requires an array of 3 elements: id, table and field, if the
  *               last field is not specified, saltos tries to resolve it using the
@@ -65,6 +73,13 @@ declare(strict_types=1);
  *               widgets, the spec requires to use a named array that defines the
  *               id of the field and each array entry must to be another pair of
  *               key and val with the name of the property and the value of it
+ * @col_size  => the default size of the form fields, as columns of a 12 columns row
+ *               (6 by default)
+ * @dropdown  => true, false or auto (by default) to show the actions of the rows of
+ *               the list in a dropdown or as buttons
+ * @overload  => optional xml file whose nodes are added to the app, as extra actions,
+ *               a node with the name of an existing node does not replace it, it
+ *               is added as another node with the same name
  */
 function make_app_file($data)
 {
