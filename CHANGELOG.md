@@ -45,6 +45,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The view screens show the fields as readonly instead of disabled, and the disabled fields are dimmed like in Material Design 3.
 - The help of each app is an HTML page with its diagrams embedded, painted with the theme and the mode of the user, instead of a PDF.
 - The PDFs of the documentation are no longer stored in the repository. They are published at https://www.saltos.org/docs/ and `make docs` generates them.
+- The developer manual is generated from the `agents/*.md` files, one per topic, and `AGENTS.md` is the index that the AI agents read first.
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.
@@ -73,6 +74,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The disabled actions of the rows of the tables of the Material render keep their color with the disabled opacity, as the light red of the danger actions.
 - The items with color of the menus of the Material render paint the icon with the color of the text, as the red icon of the delete actions.
 - The files of a view screen can not be deleted.
+- The tables of the PDF manuals wrap the long cells instead of overflowing the page.
 
 ## [4.2] - 2026-11-13
 

@@ -1,0 +1,172 @@
+# Quick Setup with Debian 13
+
+This section explains how to install SaltOS4 from scratch using a minimal Debian 13 (netinst) environment and SQLite3 as the backend. It also includes optional steps to configure MariaDB and enable Mroonga for full-text search support.
+
+## Install Debian 13 (netinst)
+
+During the installation, do **not** select any graphical environment. Only select the **SSH server** and **Web server** task options.
+
+After the system is installed and you log in, install some minimal utilities:
+
+```
+sudo apt install net-tools sudo vim
+```
+
+This ensures you have access to `ifconfig`, `sudo` (configure it for your user), and `vim`.
+
+## Install PHP and required packages
+
+Install PHP with the required dependencies and the web server that you prefer,
+nginx with PHP-FPM:
+
+```
+sudo apt install php-fpm php-mbstring php-xml php-gd php-mysql php-sqlite3 php-curl php-zip nginx
+sudo systemctl restart php*-fpm nginx
+```
+
+Or apache with the PHP module:
+
+```
+sudo apt install php php-mbstring php-xml php-gd php-mysql php-sqlite3 php-curl php-zip
+sudo systemctl restart apache2
+```
+
+In both cases, configure the web server with the recipe of `scripts/` that
+matches it (`server.nginx.conf` or `server.apache.conf`).
+
+To enable the digital signature feature in SaltOS4, install the following packages:
+
+```
+sudo apt install poppler-utils libnss3-tools
+```
+
+**Note:** this packages provide commands like pdfsig and certutil.
+
+## Download and extract SaltOS4
+
+Download the SaltOS4 code outside of the default document root, only the
+`web/` directory must be published:
+
+```
+cd /var/www
+sudo wget -L --content-disposition https://download.saltos.org/
+sudo tar xvzf SaltOS4-master.tar.gz
+cd SaltOS4-master/code
+chmod ugo+rwx data/*
+```
+
+Then use `/var/www/SaltOS4-master/code/web` as the path of the web directory
+in the recipe of your web server.
+
+## Configure SQLite3 database access
+
+If you are using the Makefile (recommended), no manual configuration is required.
+The target `make setupsqlite` automatically creates the correct database configuration file.
+
+If you prefer manual configuration instead of using Make, create the following file:
+
+```
+echo '<root><db><type>pdo_sqlite</type></db></root>' > data/files/config.xml
+```
+
+## Run the initial setup
+
+If you are using the Makefile (recommended), make sure the project root contains the Makefile and required symbolic links.
+You can verify the environment with:
+
+```
+make check
+```
+
+Then initialize the system with SQLite:
+
+```
+make setupsqlite
+make setupdemo
+```
+
+If you prefer MariaDB/MySQL:
+
+```
+make setupmysql
+make setupdemo
+```
+
+Use `make setuponly` instead of `make setupdemo` to install only the core
+schema and static data, without demo data.
+
+`make setupall` is a full reset, not an alternative install: it drops the
+`saltos` MariaDB database, empties `data/*`, installs demo data on both
+MySQL and SQLite, and finally removes `config.xml` (back to the default
+engine, MySQL). It ignores any engine selected before, and it destroys
+existing data.
+
+If you prefer manual CLI execution instead of Make:
+
+```
+php api/index.php setup
+```
+
+To install demo data manually:
+
+```
+user=admin php api/index.php setup/common
+user=admin php api/index.php setup/certs
+user=admin php api/index.php setup/company
+user=admin php api/index.php setup/emails
+user=admin php api/index.php setup/crm
+user=admin php api/index.php setup/hr
+user=admin php api/index.php setup/purchases
+user=admin php api/index.php setup/sales
+```
+
+## Optional: use MariaDB or MySQL instead of SQLite3
+
+If you prefer MariaDB/MySQL, the easiest way to get a ready-to-use instance
+with Mroonga (full-text search) support, without compiling anything by
+hand, is the `db` Docker profile. It builds a MariaDB + Mroonga image from
+`scripts/Dockerfile.db` and runs it like a native system service - host
+networking, bind-mounted onto the real `/var/lib/mysql` and `/run/mysqld`,
+so it behaves the same as an `apt`-installed MariaDB reachable at
+`localhost:3306`:
+
+```
+make dbbuild
+make dbstart
+```
+
+On first boot this seeds `/var/lib/mysql`, installs the Mroonga plugin, and
+creates the `saltos` database plus a `saltos` user (password `saltos`).
+Manage it with `make dbstatus`, `make dblogs`, `make dbbash`, and
+`make dbstop`.
+
+If you prefer installing MariaDB directly on the host instead:
+
+```
+sudo apt install mariadb-server
+sudo systemctl restart mariadb
+sudo mariadb -uroot <<EOF
+CREATE DATABASE saltos;
+CREATE USER 'saltos'@'localhost' IDENTIFIED BY 'saltos';
+GRANT ALL PRIVILEGES ON saltos.* TO 'saltos'@'localhost';
+FLUSH PRIVILEGES;
+EOF
+```
+
+Optionally, you may enable the `mroonga` engine to get full-text support -
+check whether your distribution ships `mariadb-plugin-mroonga`. If it
+doesn't, `scripts/Dockerfile.db` is a ready-made recipe for building
+Mroonga from source against a matching MariaDB version, so you don't have
+to work out the build steps yourself.
+
+Then configure the database like this:
+
+```
+echo '<root><db><type>pdo_mysql</type><pdo_mysql host="localhost" port="3306" name="saltos" user="saltos" pass="saltos"/></db></root>' > data/files/config.xml
+```
+
+**Note:** replace `host`, `port`, `name`, `user` and `pass` with your actual database settings.
+
+## Pitfalls
+
+- **Only `code/web/` is published** by the web server, `api/`, `apps/` and `data/` stay outside of the document root. `code/web/api/index.php` is a two-line jump to the real `api/index.php`, and `code/web/apps/` is generated: `make web` fills it with links to the public files of the apps (`scripts/makeapps.php`: js, mjs, js.map, css, html and `tester/files`, skipping the composer `vendor` directories), and `make devel` replaces it by a link to the full `apps/`. Never publish a new kind of file by adding web server rules: the web server recipes (`scripts/server.nginx.conf`, `server.apache.conf`, `server.htaccess`) have no access rules, and the `.htaccess` files of `api/`, `apps/` and `data/` only contain `Require all denied` as a safety net. After touching any of this, `php api/index.php setup/server <api url>` must return `count` 0 (`check_server()` in `code/api/php/lib/server.php`).

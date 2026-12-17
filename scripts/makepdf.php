@@ -158,6 +158,10 @@ $buffer1 = [
     '\\usepackage{listings}',
     '\\usepackage{xcolor}',
     '\\usepackage{adjustbox}',
+    '\\usepackage{tabulary}',
+    '\\setlength{\\tymin}{30mm}',
+    '\\sloppy',
+    '\\setlength{\\emergencystretch}{3em}',
     '\\usepackage{sectsty}',
     '\\allsectionsfont{\\color{myblue}}',
     '\\definecolor{myblue}{RGB}{39,128,227}',
@@ -177,6 +181,13 @@ $buffer2 = array_slice($buffer, 8);
 $buffer2 = str_replace("\\begin{verbatim}", "\\begin{lstlisting}", $buffer2);
 $buffer2 = str_replace("\\end{verbatim}", "\\end{lstlisting}", $buffer2);
 $buffer2 = str_replace("\t", str_repeat(' ', 4), $buffer2);
+// The tables use the natural width when they fit and wrap the text of the cells when not
+$buffer2 = preg_replace_callback(
+    '~^\\\\begin\{tabular\}\{(.*)\}$~',
+    fn($match) => '\\begin{tabulary}{\\textwidth}{' . strtoupper($match[1]) . '}',
+    $buffer2
+);
+$buffer2 = str_replace('\\end{tabular}', '\\end{tabulary}', $buffer2);
 $buffer2 = str_replace('\\item', "\\item[\\color{myblue}\$\\bullet\$]", $buffer2);
 if ($is_locale) {
     $buffer2 = str_replace('\\maketitle', '', $buffer2);

@@ -175,7 +175,7 @@ ifneq (,$(findstring ujest,$(file)))
 #~ 	php scripts/makehtml.php docs/ujest.t2t
 endif
 ifneq (,$(findstring devel,$(file)))
-	php scripts/updatet2t.php docs/devel.t2t
+	php scripts/makedevel.php docs/devel.t2t
 	php scripts/makepdf.php docs/devel.t2t
 #~ 	php scripts/makehtml.php docs/devel.t2t
 endif

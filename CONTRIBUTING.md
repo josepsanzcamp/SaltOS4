@@ -4,8 +4,8 @@ Thank you for your interest in contributing to SaltOS 4! This document provides 
 
 This is the canonical reference for setup, commands, coding standards and
 project structure. If you are an AI coding agent, also read
-[AGENTS.md](AGENTS.md) for agent-specific behavior rules and known
-pitfalls - it defers to this file for anything not agent-specific.
+[AGENTS.md](AGENTS.md), the entry point to the technical documentation of
+the `agents/` directory, with the rules and the known pitfalls.
 
 ## 🌟 Ways to Contribute
 
