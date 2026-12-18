@@ -25,12 +25,37 @@ declare(strict_types=1);
  *
  * Functions included:
  * - __dashboard_helper(): Generates the full dashboard widget layout (alerts, buttons, separators)
- * - __dashboard_config(): Applies user-specific configuration to customize the dashboard layout
+ * - __dashboard_layout(): Validates the layout of a group, app or widget of the dashboard
  * - __navbar_helper(): Builds the application menu structure for the top navigation bar
  *
  * These functions are used internally by the SaltOS UI rendering engine to generate
  * the initial layout and navigation menus seen by each user on login.
  */
+
+/**
+ * Dashboard layout helper
+ *
+ * This function validates the layout of a group, app or widget of the dashboard, the layout
+ * is optional and the items without layout are not shown in the dashboard, but a layout
+ * that is not valid throws an error.
+ *
+ * @layout => the layout as x,y,w,h, x and y from 0, w and h from 1 and x + w up to 12
+ *
+ * Returns the array with x, y, w and h, or null if the layout is empty
+ */
+function __dashboard_layout(?string $layout): ?array
+{
+    if ($layout === null || $layout === '') {
+        return null;
+    }
+    if (!preg_match('/^(\d+),(\d+),([1-9]\d*),([1-9]\d*)$/', $layout, $matches)) {
+        show_php_error(['phperror' => "Dashboard layout $layout not valid"]);
+    }
+    if ($matches[1] + $matches[3] > 12) {
+        show_php_error(['phperror' => "Dashboard layout $layout out of the grid"]);
+    }
+    return array_slice($matches, 1);
+}
 
 /**
  * Build the default dashboard layout with groups and application buttons.
@@ -59,8 +84,9 @@ function __dashboard_helper()
         if ($row['group'] !== null && !isset($group2app[$row['group']])) {
             $group2app[$row['group']] = $row['code'];
         }
-        if (check_user($row['code'], 'menu')) {
-            [$row['x'], $row['y'], $row['w'], $row['h']] = explode(',', $row['layout']);
+        $layout = __dashboard_layout($row['layout']);
+        if ($layout !== null && check_user($row['code'], 'menu')) {
+            [$row['x'], $row['y'], $row['w'], $row['h']] = $layout;
             $apps[] = $row;
         }
     }
@@ -71,8 +97,11 @@ function __dashboard_helper()
     $rows = execute_query_array($query);
     $groups = [];
     foreach ($rows as $row) {
-        [$row['x'], $row['y'], $row['w'], $row['h']] = explode(',', $row['layout']);
-        $groups[] = $row;
+        $layout = __dashboard_layout($row['layout']);
+        if ($layout !== null) {
+            [$row['x'], $row['y'], $row['w'], $row['h']] = $layout;
+            $groups[] = $row;
+        }
     }
 
     // Create the widgets list
@@ -81,8 +110,9 @@ function __dashboard_helper()
     $rows = execute_query_array($query);
     $widgets = [];
     foreach ($rows as $row) {
-        if (check_user($row['app'], 'widget')) {
-            [$row['x'], $row['y'], $row['w'], $row['h']] = explode(',', $row['layout']);
+        $layout = __dashboard_layout($row['layout']);
+        if ($layout !== null && check_user($row['app'], 'widget')) {
+            [$row['x'], $row['y'], $row['w'], $row['h']] = $layout;
             $widgets[] = $row;
         }
     }

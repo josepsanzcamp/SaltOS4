@@ -94,6 +94,21 @@ final class test_dashboard extends TestCase
         $args = array_column($this->collect($menu, 'item'), 'arg');
         $this->assertContains('app/users', $args);
 
+        // The items without layout are not shown in the dashboard
+        $layout = execute_query("SELECT layout FROM tbl_apps WHERE code='users'");
+        execute_query("UPDATE tbl_apps SET layout='' WHERE code='users'");
+        $items = __dashboard_helper();
+        execute_query("UPDATE tbl_apps SET layout='$layout' WHERE code='users'");
+        $button_ids = array_column($this->collect($items, 'button'), 'id');
+        $this->assertNotContains('button_users', $button_ids);
+
+        // The layout is optional, but a layout that is not valid throws an error
+        $this->assertNull(__dashboard_layout(null));
+        $this->assertNull(__dashboard_layout(''));
+        $this->assertSame(['0', '19', '4', '2'], __dashboard_layout('0,19,4,2'));
+        test_external_exec('php/dashboard1.php', 'phperror.log', 'dashboard layout 1,2,0,1 not valid');
+        test_external_exec('php/dashboard2.php', 'phperror.log', 'dashboard layout 11,2,2,1 out of the grid');
+
         // The current app is marked as active
         set_data('route/app', 'users');
         $menu = __navbar_helper();

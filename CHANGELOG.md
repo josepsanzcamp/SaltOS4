@@ -47,6 +47,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The PDFs of the documentation are no longer stored in the repository. They are published at https://www.saltos.org/docs/ and `make docs` generates them.
 - The developer manual is generated from the `agents/*.md` files, one per topic, and `AGENTS.md` is the index that the AI agents read first.
 - The screens use the same spaces everywhere, the contents start just below the top bar, the logo is aligned with the drawer labels and the active item of the open drawer is one pill.
+- The `layout` of the groups, apps and widgets of the manifests is optional. The items without it are not shown in the dashboard, and a layout that is not valid throws an error.
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.
