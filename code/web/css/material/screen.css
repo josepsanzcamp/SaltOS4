@@ -177,13 +177,16 @@
     display: none;
 }
 
-/* The flush rows use all the width of the zone, they remove the space of the zone at the top and
-   at the sides, and the lists inside them follow the shape of the zone at the top */
+/* Flush rows span the full width of the zone. Lists also extend to the top edge
+   and follow the shape of the zone. */
 
 #screen[data-surface] :is(#one, #two, #three) > .row.md-flush {
-    margin-top: calc(-1 * var(--md-space-4));
     margin-right: calc(-1 * var(--md-space-4));
     margin-left: calc(-1 * var(--md-space-4));
+}
+
+#screen[data-surface] :is(#one, #two, #three) > .row.md-flush:has(.md-list) {
+    margin-top: calc(-1 * var(--md-space-4));
 }
 
 #screen[data-surface] :is(#one, #two, #three) > .row.md-flush .md-list {

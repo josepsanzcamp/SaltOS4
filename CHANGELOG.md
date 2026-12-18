@@ -49,6 +49,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The developer manual is generated from the `agents/*.md` files, one per topic, and `AGENTS.md` is the index that the AI agents read first.
 - The screens use the same spaces everywhere, the contents start just below the top bar, the logo is aligned with the drawer labels and the active item of the open drawer is one pill.
 - The brand of the login uses all the width of the box and the brand of the top bar keeps its proportions. `brand/mask` chooses between the theme color and the original colors of the image, and an invalid size throws an error.
+- The tables of the lists use all the width of the zone, like the lists.
 - The `layout` of the groups, apps and widgets of the manifests is optional. The items without it are not shown in the dashboard, and a layout that is not valid throws an error.
 
 ### Removed

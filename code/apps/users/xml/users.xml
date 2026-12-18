@@ -48,7 +48,7 @@
                 <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
-            <row auto="true" type="form" col_size="xs:12">
+            <row auto="true" type="flush" col_size="xs:12">
                 <table id="list" onorder="order" arg="order" nodata="Data not found" dropdown="false">
                     <header>
                         <login label="Username" order="true"/>

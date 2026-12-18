@@ -132,7 +132,7 @@
     height: 36px;
     padding: 0;
     border: 0;
-    border-radius: var(--md-sys-shape-corner-full);
+    border-radius: 0;
     color: var(--md-sys-color-on-surface-variant);
 }
 
