@@ -8,6 +8,10 @@ This file is the entry point for AI agents. It does not explain the system itsel
 2. Then read the files of your task, using the index below.
 3. When a file and the code disagree, the code is right: fix the file and say it.
 
+For a new app, read the manifest, database, new app and YAML or XML chapters together. For an existing app, inspect its current files before editing. If you cannot access a required file or linked chapter, ask for it.
+
+For a fresh local instance, see [CONTRIBUTING.md](CONTRIBUTING.md) for the PHP development server and the installation chapter below for database setup.
+
 ## Documentation Index
 
 These files are also the chapters, in this order, of the developer manual (`docs/devel.t2t`, built by `scripts/makedevel.php`), so a change here changes the manual too:
@@ -19,6 +23,7 @@ These files are also the chapters, in this order, of the developer manual (`docs
 - [agents/frontend.md](agents/frontend.md) - web/: core.js and app.js, widgets, deployment, offline and build
 - [agents/apps.md](agents/apps.md) - the folders of the apps
 - [agents/manifest.md](agents/manifest.md) - manifest.yaml: groups, apps, permissions and features
+- [agents/dashboard.md](agents/dashboard.md) - dashboard layouts of groups, app buttons and widgets
 - [agents/apps-yaml.md](agents/apps-yaml.md) - declarative apps defined in YAML
 - [agents/apps-xml.md](agents/apps-xml.md) - complex apps defined in XML
 - [agents/screens.md](agents/screens.md) - layouts, actions and render of the screens

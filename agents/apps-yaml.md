@@ -12,7 +12,7 @@ When a YAML-defined app is loaded, SaltOS4 uses the `require` and `template` key
 <!-- source: apps/crm/xml/customers.yaml -->
 ```
 
-This comment traces the XML back to its original YAML source. Lines starting with `#` are comments in YAML and are ignored by the parser.
+This comment traces the XML back to its original YAML source. The cache is rebuilt by itself when the YAML or its template changes, so there is nothing to clear after editing an app. Lines starting with `#` are comments in YAML and are ignored by the parser.
 
 ## Keys
 

@@ -1,6 +1,6 @@
 # How to Add a New App
 
-Adding a new app in SaltOS4 involves several steps that combine both backend and frontend configuration.
+This example installs a standalone app with three files in `code/apps/myapp/xml/`. If you received a ZIP with paths beginning with `code/apps/`, extract it at the project root and check the paths before setup. Avoid overwriting existing apps.
 
 ## Create the App Folder
 
@@ -13,28 +13,36 @@ Inside code/apps/, create a new folder with the app name, e.g. myapp/. This fold
 
 ## Define the Manifest
 
-Create xml/manifest.yaml inside the app folder. This file declares the app to the system, specifying:
-
-- Unique id (check unused IDs in existing manifests).
-- code, name, description.
-- Associated group (like crm, sales, etc).
-- Main table, field, and optional subtables.
-- Flags like has_index, has_control, has_version, etc.
-- Required permissions (perms).
-
-Example:
+Create `xml/manifest.yaml`. Check the ID, codes, table and dashboard space against the installed apps. Here we assume ID 9000 and rows 19 to 21 are free. Choose an unused ID and follow the Dashboard chapter (`agents/dashboard.md`) to place the group and button. To reuse an existing group, omit the `groups` section and use its code in `group`. Keep the app's own layout.
 
 ```
+groups:
+    - active: 1
+      code: examples
+      name: Examples
+      description: Example applications
+      position: 10
+      color: info
+      layout: "0,19,4,2"
+
 apps:
-    - id: 100
+    - id: 9000
       active: 1
-      group: crm
+      group: examples
       code: myapp
       name: My App
       description: My new application
+      position: 1
+      color: info
+      icon: people
+      layout: "0,21,1,1"
       table: app_myapp
       field: name
+      has_control: 1
+      has_version: 1
+      has_log: 1
       perms: main,menu,create,list*,view*,edit*,delete*
+      folder: myapp
 ```
 
 ## Define the Database Schema
@@ -97,7 +105,7 @@ Nothing must be linked by hand: `code/api/apps` and `code/api/data` are links of
 
 ## Run Database Setup
 
-Apply the new schema and static data:
+From the project root, run `make setupsqlite` first only for a fresh SQLite installation. Keep the configured engine on an existing instance. Register the app and apply its schema on the target instance with:
 
 ```
 make setuponly
@@ -109,10 +117,16 @@ On a new installation the setup gives all the permissions to the admin user and 
 
 ## Test the App
 
-Navigate to the app from the SaltOS4 interface and check that:
+For a local test in a development checkout, run these commands from the project root and open `http://127.0.0.1:8080/` in a browser.
+
+```
+cd code
+php -S 127.0.0.1:8080 -t web ../scripts/router.php
+```
+
+Sign in with a user who has menu access. Verify that the dashboard loads and open the app from its button. Check that:
 
 - Lists and forms load correctly.
 - Data can be inserted, updated, and deleted.
 - Permissions are enforced.
-
-This structured process ensures the new app integrates smoothly with the SaltOS4 framework and follows its conventions.
+- After reloading, saved values and translated option labels agree in the list and form.

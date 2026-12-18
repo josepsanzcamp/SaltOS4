@@ -54,6 +54,8 @@ widgets:
 
 The `groups` and `widgets` nodes are optional, and the groups defined in different files are merged.
 
+Before adding or enabling groups, apps or widgets, read the Dashboard chapter (`agents/dashboard.md`) to choose their layouts.
+
 ## Groups (<group>)
 
 - **Identity:**
@@ -67,7 +69,7 @@ The `groups` and `widgets` nodes are optional, and the groups defined in differe
   - `color`: name of the colors vocabulary (see Colors).
   - `layout`: position and size of the group in the grid of the dashboard, as `x,y,w,h`.
 
-Note: All visual attributes are optional; if not defined, they are not applied.
+Note: All visual attributes are optional; if not defined, they are not applied. A group, app or widget without `layout` is not shown in the dashboard.
 
 ## Apps (<app>)
 
@@ -106,7 +108,7 @@ Note: All visual attributes are optional; if not defined, they are not applied.
 
 Notes:
 
-All visual attributes are optional; if not defined, they are not applied.
+All visual attributes are optional; if not defined, they are not applied. New apps with the `menu` permission should define `layout`, or they have no button in the dashboard.
 
 If the permission refers to a permission code without an `owner` (e.g., `main`, `menu`, `create`), you can simply write the code as is.
 
@@ -189,7 +191,7 @@ The feature modules (`has_*`) add extra functionality:
 - Apps without `group`: e.g., `login` (embedded or functional apps).
 - Apps without `table` and `field`: e.g., `login`, `dashboard`, `certs` (use backend functions).
 - Groups defined in different files are globally merged.
-- If visual attributes are not defined → no effect (equivalent to null).
+- If visual attributes are not defined → no effect (equivalent to null), and an item without `layout` is not shown in the dashboard.
 
 ## Example
 

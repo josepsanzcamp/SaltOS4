@@ -1,5 +1,5 @@
 Devel Documentation
-SaltOS 4.2 r2920
+SaltOS 4.2 r2922
 December 2026
 
 
@@ -238,6 +238,13 @@ When an AI assistant changes or creates an app for a user:
 - Use only the keys, types and attributes documented in these chapters, and say it when a request needs something that is not documented, instead of guessing a syntax.
 - Change only what the request asks, and keep the rest of each file as it is.
 - Return each changed file complete, with its path, and say which files do not change.
+
+
+Before delivering an app:
+
+- Check the app code, folder, file names, table, fields and permissions against the manifest and schema. Verify that option values match the stored data type.
+- Check IDs against existing manifests and follow the Dashboard chapter (``agents/dashboard.md``) when changing a manifest. Identify any assumptions when the target installation is unavailable.
+- When possible, test setup in an isolated instance, sign in, open the app from the dashboard, create a record, edit it and reload the list. Report what you tested and what remains unverified.
 
 
 ++Documentation++
@@ -1290,6 +1297,8 @@ widgets:
 
 The ``groups`` and ``widgets`` nodes are optional, and the groups defined in different files are merged.
 
+Before adding or enabling groups, apps or widgets, read the Dashboard chapter (``agents/dashboard.md``) to choose their layouts.
+
 ++Groups (<group>)++
 
 - **Identity:**
@@ -1304,7 +1313,7 @@ The ``groups`` and ``widgets`` nodes are optional, and the groups defined in dif
   - ``layout``: position and size of the group in the grid of the dashboard, as ``x,y,w,h``.
 
 
-Note: All visual attributes are optional; if not defined, they are not applied.
+Note: All visual attributes are optional; if not defined, they are not applied. A group, app or widget without ``layout`` is not shown in the dashboard.
 
 ++Apps (<app>)++
 
@@ -1344,7 +1353,7 @@ Note: All visual attributes are optional; if not defined, they are not applied.
 
 Notes:
 
-All visual attributes are optional; if not defined, they are not applied.
+All visual attributes are optional; if not defined, they are not applied. New apps with the ``menu`` permission should define ``layout``, or they have no button in the dashboard.
 
 If the permission refers to a permission code without an ``owner`` (e.g., ``main``, ``menu``, ``create``), you can simply write the code as is.
 
@@ -1429,7 +1438,7 @@ The feature modules (``has_*``) add extra functionality:
 - Apps without ``group``: e.g., ``login`` (embedded or functional apps).
 - Apps without ``table`` and ``field``: e.g., ``login``, ``dashboard``, ``certs`` (use backend functions).
 - Groups defined in different files are globally merged.
-- If visual attributes are not defined → no effect (equivalent to null).
+- If visual attributes are not defined → no effect (equivalent to null), and an item without ``layout`` is not shown in the dashboard.
 
 
 ++Example++
@@ -1509,6 +1518,27 @@ This manifest system makes SaltOS4 highly modular and easy to extend.
 |---|---|---|
 
 
++Dashboard+
+
+++When to set the layout++
+
+The ``layout`` of groups, apps and widgets is optional. The dashboard reads it in ``__dashboard_helper()`` in ``code/apps/dashboard/php/dashboard.php``, and an item without ``layout`` is not shown in the dashboard. A layout that is not valid throws an error and breaks the whole dashboard.
+
+A new app should set ``layout`` for its group, for its button when it has the ``menu`` permission and for each widget with the ``widget`` permission. An app such as ``login`` with no menu button needs no layout.
+
+++Grid coordinates++
+
+Use a quoted string ``"x,y,w,h"`` with four integers and no spaces. The column ``x`` and row ``y`` start at zero. Width ``w`` and height ``h`` are positive, and ``x + w`` must fit in the 12 columns. The ``position`` field controls ordering separately.
+
+++Finding free space++
+
+Check the layouts in all installed manifests, including widgets. Choose unused rectangles. To append below everything, use the largest existing ``y + h`` as the first free row. For example, if that row is 19, place a group at ``"0,19,4,2"`` and its button at ``"0,21,1,1"``. Coordinates are relative to the whole grid, including for buttons in a group.
+
+++Verify the dashboard++
+
+After ``make setuponly``, sign in with a user who has the relevant permissions. Check that the dashboard loads, that the new items appear without overlapping existing items and that the app button opens the intended list. If the dashboard fails, check the layouts of all active groups, menu apps and widgets. If an item is missing, check that it has a layout.
+
+
 +YAML-based Apps+
 
 SaltOS4 allows simple applications to be defined using YAML. This format is ideal for CRUD-style interfaces with a list and a form. Use only the keys, types and attributes of this chapter: an unknown type throws an error when the app is loaded. When an app needs more than this, it must be defined in XML (see the chapter XML-based Complex Apps).
@@ -1523,7 +1553,7 @@ When a YAML-defined app is loaded, SaltOS4 uses the ``require`` and ``template``
 <!-- source: apps/crm/xml/customers.yaml -->
 ```
 
-This comment traces the XML back to its original YAML source. Lines starting with ``#`` are comments in YAML and are ignored by the parser.
+This comment traces the XML back to its original YAML source. The cache is rebuilt by itself when the YAML or its template changes, so there is nothing to clear after editing an app. Lines starting with ``#`` are comments in YAML and are ignored by the parser.
 
 ++Keys++
 
@@ -2402,7 +2432,7 @@ This static data ensures consistent behavior across installations and is critica
 
 +How to Add a New App+
 
-Adding a new app in SaltOS4 involves several steps that combine both backend and frontend configuration.
+This example installs a standalone app with three files in ``code/apps/myapp/xml/``. If you received a ZIP with paths beginning with ``code/apps/``, extract it at the project root and check the paths before setup. Avoid overwriting existing apps.
 
 ++Create the App Folder++
 
@@ -2416,29 +2446,36 @@ Inside code/apps/, create a new folder with the app name, e.g. myapp/. This fold
 
 ++Define the Manifest++
 
-Create xml/manifest.yaml inside the app folder. This file declares the app to the system, specifying:
-
-- Unique id (check unused IDs in existing manifests).
-- code, name, description.
-- Associated group (like crm, sales, etc).
-- Main table, field, and optional subtables.
-- Flags like has_index, has_control, has_version, etc.
-- Required permissions (perms).
-
-
-Example:
+Create ``xml/manifest.yaml``. Check the ID, codes, table and dashboard space against the installed apps. Here we assume ID 9000 and rows 19 to 21 are free. Choose an unused ID and follow the Dashboard chapter (``agents/dashboard.md``) to place the group and button. To reuse an existing group, omit the ``groups`` section and use its code in ``group``. Keep the app's own layout.
 
 ```
+groups:
+    - active: 1
+      code: examples
+      name: Examples
+      description: Example applications
+      position: 10
+      color: info
+      layout: "0,19,4,2"
+
 apps:
-    - id: 100
+    - id: 9000
       active: 1
-      group: crm
+      group: examples
       code: myapp
       name: My App
       description: My new application
+      position: 1
+      color: info
+      icon: people
+      layout: "0,21,1,1"
       table: app_myapp
       field: name
+      has_control: 1
+      has_version: 1
+      has_log: 1
       perms: main,menu,create,list*,view*,edit*,delete*
+      folder: myapp
 ```
 
 ++Define the Database Schema++
@@ -2501,7 +2538,7 @@ Nothing must be linked by hand: ``code/api/apps`` and ``code/api/data`` are link
 
 ++Run Database Setup++
 
-Apply the new schema and static data:
+From the project root, run ``make setupsqlite`` first only for a fresh SQLite installation. Keep the configured engine on an existing instance. Register the app and apply its schema on the target instance with:
 
 ```
 make setuponly
@@ -2513,14 +2550,19 @@ On a new installation the setup gives all the permissions to the admin user and 
 
 ++Test the App++
 
-Navigate to the app from the SaltOS4 interface and check that:
+For a local test in a development checkout, run these commands from the project root and open ``http://127.0.0.1:8080/`` in a browser.
+
+```
+cd code
+php -S 127.0.0.1:8080 -t web ../scripts/router.php
+```
+
+Sign in with a user who has menu access. Verify that the dashboard loads and open the app from its button. Check that:
 
 - Lists and forms load correctly.
 - Data can be inserted, updated, and deleted.
 - Permissions are enforced.
-
-
-This structured process ensures the new app integrates smoothly with the SaltOS4 framework and follows its conventions.
+- After reloading, saved values and translated option labels agree in the list and form.
 
 
 +Makefile Overview+

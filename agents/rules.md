@@ -55,6 +55,12 @@ When an AI assistant changes or creates an app for a user:
 - Change only what the request asks, and keep the rest of each file as it is.
 - Return each changed file complete, with its path, and say which files do not change.
 
+Before delivering an app:
+
+- Check the app code, folder, file names, table, fields and permissions against the manifest and schema. Verify that option values match the stored data type.
+- Check IDs against existing manifests and follow the Dashboard chapter (`agents/dashboard.md`) when changing a manifest. Identify any assumptions when the target installation is unavailable.
+- When possible, test setup in an isolated instance, sign in, open the app from the dashboard, create a record, edit it and reload the list. Report what you tested and what remains unverified.
+
 ## Documentation
 
 - When this documentation and the code disagree, the code is right: fix the documentation and say it.
