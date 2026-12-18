@@ -29,16 +29,16 @@
  * This component creates a navbar intended to be used as header
  *
  * @id    => the id used by the object
- * @brand => contains an object with the label, image, width, height and onclick to be used
+ * @brand => contains an object with the label, image, navbar dimensions and onclick to be used
  * @color => the color of the widget (primary, secondary, success, danger, warning, info, none)
  * @pos   => position of the navbar, can be fixed-top, fixed-bottom, sticky-top, sticky-bottom
  * @shadow => the shadow of the navbar, a neutral value
  *
  * @label  => text used in the brand
  * @image  => filename of the brand image
+ * @mask   => use the brand image as a theme-colored mask by default
  * @alt    => alt text used in the brand image
- * @width  => width of the brand image
- * @height => height of the brand image
+ * @navbar => width and height in pixels or auto, width also accepts 1% to 100%
  * @onclick   => callback function that is executed when the button is pressed
  *
  * @items => contains an array with the objects that will be added to the navbar, the menus
@@ -51,7 +51,7 @@ saltos.material.navbar = args => {
     saltos.material.__reject_class_style(args, 'navbar');
     saltos.material.__reject_class_style(args.brand, 'navbar brand');
     saltos.core.check_params(args, ['id', 'color', 'pos', 'shadow']);
-    saltos.core.check_params(args.brand, ['label', 'image', 'alt', 'width', 'height', 'onclick']);
+    saltos.core.check_params(args.brand, ['label', 'image', 'alt', 'onclick']);
     saltos.core.check_params(args, ['items'], []);
     const obj = saltos.core.html(`
         <div class="md-navbar" id="${args.id}">
@@ -67,18 +67,11 @@ saltos.material.navbar = args => {
     `);
     const brand = obj.querySelector('.md-topbar-brand');
     if (args.brand.image !== '') {
-        // The brand image is used as a mask painted with the primary color of the theme
-        const img = saltos.core.html(`
-            <span class="md-brand" role="img" aria-label="${args.brand.alt}"></span>
-        `);
-        img.style.maskImage = `url("${args.brand.image}")`;
-        img.style.webkitMaskImage = `url("${args.brand.image}")`;
-        // The proportion of the brand is the proportion of the image
-        const probe = new Image();
-        probe.onload = () => {
-            img.style.aspectRatio = `${probe.naturalWidth} / ${probe.naturalHeight}`;
-        };
-        probe.src = args.brand.image;
+        const img = new Image();
+        img.className = 'md-brand';
+        img.alt = args.brand.alt;
+        img.src = args.brand.image;
+        saltos.material.__brand_image(img, args.brand.mask, args.brand.navbar);
         brand.append(img);
         if (args.brand.onclick !== '') {
             saltos.material.__onclick_helper(img, args.brand.onclick);

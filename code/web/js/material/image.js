@@ -39,6 +39,8 @@
  * @height  => this parameter is used as height for the image
  * @color   => the color of the widget (primary, secondary, success, danger, warning, info, none)
  * @invert  => enable the invert feature in the widget contents
+ * @dimensions => width and height in pixels or auto, width also accepts 1% to 100%
+ * @mask    => use the login image as a theme-colored mask by default
  * @onclick   => callback function that is executed when the button is pressed
  */
 saltos.material.__field.image = field => {
@@ -68,10 +70,8 @@ saltos.material.__field.image = field => {
         </div>
     `);
     const element = obj.querySelector('img');
-    // The login image is the brand, used as a mask painted with the primary color
     if (field.type === 'login') {
-        element.style.maskImage = `url("${field.value}")`;
-        element.style.webkitMaskImage = `url("${field.value}")`;
+        saltos.material.__brand_image(element, field.mask, field.dimensions);
     }
     if (field.tooltip !== '') {
         saltos.material.__tooltip_helper(element);
@@ -130,4 +130,31 @@ saltos.material.__field.image = field => {
         });
     }
     return obj;
+};
+
+/**
+ * Apply the brand settings to an image in the login or the navbar.
+ *
+ * Leave missing dimensions to the stylesheet, an error is thrown if a dimension is invalid.
+ *
+ * @image      => image element with the source and alternative text
+ * @mask       => paint the image with the theme color
+ * @dimensions => width and height in pixels or auto, width also accepts 1% to 100%
+ */
+saltos.material.__brand_image = (image, mask, dimensions) => {
+    for (const key of ['width', 'height']) {
+        const value = dimensions ? dimensions[key] : undefined;
+        if (value === 'auto' || (key === 'width' && /^(?:[1-9][0-9]?|100)%$/.test(value))) {
+            image.style[key] = value;
+        } else if (/^[1-9][0-9]*$/.test(value)) {
+            image.style[key] = value + 'px';
+        } else if (value !== undefined && value !== null && value !== '') {
+            throw new Error(`Brand ${key} ${value} not valid`);
+        }
+    }
+    if (mask === undefined || mask === null || mask === '' || saltos.core.eval_bool(mask)) {
+        image.classList.add('md-brand-mask');
+        image.style.maskImage = `url("${image.src}")`;
+        image.style.webkitMaskImage = image.style.maskImage;
+    }
 };

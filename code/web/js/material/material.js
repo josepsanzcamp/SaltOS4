@@ -332,7 +332,7 @@ saltos.material.__col_class = (size, type) => {
         bottom: 'align-self-end',
         login: 'col-12 mb-3 px-5',
         'login-image': 'col-12 mb-4 px-5',
-        'login-button': 'col-12 my-3 px-5 pb-5',
+        'login-button': 'col-12 my-3 px-5 pb-4',
     };
     const classes = [];
     for (const token of size.trim().split(/\s+/).filter(item => item !== '')) {
@@ -599,7 +599,7 @@ saltos.material.__check_color = color => {
  *             dashboard for the buttons of the dashboard
  * @alert   => dashboard for the alerts of the dashboard, that use all the height of the cell
  * @modal   => xl for the extra large modals, used by the modal_size argument
- * @rounded => pill for the fully rounded corners and top for the rounded top corners
+ * @rounded => pill for the fully rounded corners and large for the large rounded corners
  * @shadow  => none to remove the default shadow of the widget
  * @menu_align => start or end, the side used to open the dropdown menus of the navbar
  *
@@ -653,7 +653,7 @@ saltos.material.__widget_class = (widget, type) => {
         rounded: {
             '': '',
             pill: 'rounded-pill',
-            top: 'rounded-top-4',
+            large: 'rounded-4',
         },
         shadow: {
             '': '',

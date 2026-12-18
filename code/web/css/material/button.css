@@ -193,8 +193,7 @@
     border-radius: 0;
 }
 
-.md-btn.rounded,
-.md-btn.rounded-top {
+.md-btn.rounded {
     border-radius: var(--md-sys-shape-corner-small);
 }
 

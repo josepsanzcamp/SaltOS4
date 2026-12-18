@@ -23,9 +23,16 @@
     </db>
     <brand>
         <image>img/logo_saltos.png</image>
+        <mask>1</mask><!-- Use 0 to display the original brand colors -->
         <alt>SaltOS</alt>
-        <width>182</width>
-        <height>56</height>
+        <login>
+            <width>100%</width>
+            <height>auto</height>
+        </login>
+        <navbar>
+            <width>auto</width>
+            <height>24</height>
+        </navbar>
         <onclick>about</onclick>
     </brand>
     <auth>

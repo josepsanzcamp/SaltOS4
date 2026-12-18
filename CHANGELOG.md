@@ -18,6 +18,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Material render no longer uses the class names of Bootstrap for its components and states. The custom CSS or JavaScript of an instance that styles or selects them (as `.btn`, `.form-control`, `.modal-body` or `.active`) must use the new classes and attributes described in the Material class names section of the developer docs.
 - The instances created with `scripts/make_instance.sh` link the files of `code/web` one by one. Link the new `code/web/index.css` file.
 - The history of the repository was rewritten to remove the screenshots of the tests and the generated PDFs. Clone it again, or update an old clone with `git fetch` and `git reset --hard origin/master`, because `git pull` fails.
+- The `brand/width` and `brand/height` keys of `config.xml` are replaced by `brand/login` and `brand/navbar`, each one with its own `width` and `height`. Move the sizes of the own brand of an instance to the new keys.
 
 ### Added
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
@@ -47,6 +48,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The PDFs of the documentation are no longer stored in the repository. They are published at https://www.saltos.org/docs/ and `make docs` generates them.
 - The developer manual is generated from the `agents/*.md` files, one per topic, and `AGENTS.md` is the index that the AI agents read first.
 - The screens use the same spaces everywhere, the contents start just below the top bar, the logo is aligned with the drawer labels and the active item of the open drawer is one pill.
+- The brand of the login uses all the width of the box and the brand of the top bar keeps its proportions. `brand/mask` chooses between the theme color and the original colors of the image, and an invalid size throws an error.
 - The `layout` of the groups, apps and widgets of the manifests is optional. The items without it are not shown in the dashboard, and a layout that is not valid throws an error.
 
 ### Removed

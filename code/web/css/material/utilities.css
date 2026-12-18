@@ -776,21 +776,6 @@
     border-radius: var(--md-sys-shape-corner-full) !important;
 }
 
-.rounded-top {
-    border-top-left-radius: var(--md-sys-shape-corner-small) !important;
-    border-top-right-radius: var(--md-sys-shape-corner-small) !important;
-}
-
-.rounded-top-4 {
-    border-top-left-radius: var(--md-sys-shape-corner-large) !important;
-    border-top-right-radius: var(--md-sys-shape-corner-large) !important;
-}
-
-.rounded-top-pill {
-    border-top-left-radius: var(--md-sys-shape-corner-full) !important;
-    border-top-right-radius: var(--md-sys-shape-corner-full) !important;
-}
-
 .rounded-bottom {
     border-bottom-left-radius: var(--md-sys-shape-corner-small) !important;
     border-bottom-right-radius: var(--md-sys-shape-corner-small) !important;

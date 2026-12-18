@@ -27,8 +27,11 @@
         <layout>
             <div id="screen" type="login">
                 <container id="login-box" auto="true" type="login" col_type="login">
-                    <image col_type="login-image" color="none" type="login" shadow="none" rounded="top">
+                    <image col_type="login-image" color="none" type="login" shadow="none" rounded="large">
                         <value eval="true">get_config('brand/image')</value>
+                        <alt eval="true">get_config('brand/alt')</alt>
+                        <dimensions eval="true">get_config('brand/login')</dimensions>
+                        <mask eval="true">get_config('brand/mask')</mask>
                         <onclick eval="true">get_config('brand/onclick')</onclick>
                     </image>
                     <label type="login-title" label="Please login"/>
@@ -37,8 +40,11 @@
                     <button type="login" onclick="login.authenticate" label="Login" icon="login" col_type="login-button"/>
                 </container>
                 <container id="renew-box" auto="true" type="login none" col_type="login">
-                    <image col_type="login-image" color="none" type="login" shadow="none" rounded="top">
+                    <image col_type="login-image" color="none" type="login" shadow="none" rounded="large">
                         <value eval="true">get_config('brand/image')</value>
+                        <alt eval="true">get_config('brand/alt')</alt>
+                        <dimensions eval="true">get_config('brand/login')</dimensions>
+                        <mask eval="true">get_config('brand/mask')</mask>
                         <onclick eval="true">get_config('brand/onclick')</onclick>
                     </image>
                     <label type="login-title" label="Password expired"/>

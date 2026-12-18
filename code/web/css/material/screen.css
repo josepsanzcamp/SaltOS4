@@ -34,14 +34,19 @@
     box-shadow: var(--md-sys-elevation-level1);
 }
 
-/* The brand of the login is a mask painted with the primary color, the pixels of the image
-   are moved out of the box with object-position */
-
 .md-login-image,
 .md-login-image.img-fluid {
     display: block;
-    width: 100%;
+    margin-inline: auto;
+    max-width: 100%;
+    max-height: 40vh;
     height: 44px;
+    object-fit: contain;
+}
+
+/* Keep the natural proportions of the image but show only its theme-colored mask. */
+
+.md-brand-mask {
     object-position: -99999px 0;
     background: var(--md-sys-color-primary);
     -webkit-mask-size: contain;

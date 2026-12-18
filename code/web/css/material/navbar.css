@@ -55,20 +55,18 @@
 .md-topbar-brand {
     display: flex;
     align-items: center;
-    flex: none;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 50%;
 }
 
 .md-brand {
     display: inline-block;
     height: 24px;
     margin-left: var(--md-space-2);
-    background: var(--md-sys-color-primary);
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: left center;
-    mask-position: left center;
+    min-width: 0;
+    max-height: var(--md-topbar-height);
+    object-fit: contain;
 }
 
 
@@ -493,10 +491,6 @@ body.md-drawer-open .md-drawer {
     .md-topbar {
         gap: var(--md-space-1);
         padding-right: var(--md-space-2);
-    }
-
-    .md-brand {
-        height: 24px;
     }
 
     .md-topbar-title {

@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r2917
+SaltOS 4.2 r2922
 December 2026
 
 
@@ -3109,7 +3109,22 @@ This function returns an image object, you can pass some arguments as:
 - @height  => this parameter is used as height for the image
 - @color   => the color of the widget (primary, secondary, success, danger, warning, info, none)
 - @invert  => enable the invert feature in the widget contents
+- @dimensions => width and height in pixels or auto, width also accepts 1% to 100%
+- @mask    => use the login image as a theme-colored mask by default
 - @onclick   => callback function that is executed when the button is pressed
+
+
++++Apply the brand settings to an image in the login or the navbar.+++
+
+```
+saltos.material.__brand_image = (image, mask, dimensions)
+```
+
+Leave missing dimensions to the stylesheet, an error is thrown if a dimension is invalid.
+
+- @image      => image element with the source and alternative text
+- @mask       => paint the image with the theme color
+- @dimensions => width and height in pixels or auto, width also accepts 1% to 100%
 
 
 ++Material helper module++
@@ -4045,7 +4060,7 @@ of the widget, the types are:
             dashboard for the buttons of the dashboard
 - @alert   => dashboard for the alerts of the dashboard, that use all the height of the cell
 - @modal   => xl for the extra large modals, used by the modal_size argument
-- @rounded => pill for the fully rounded corners and top for the rounded top corners
+- @rounded => pill for the fully rounded corners and large for the large rounded corners
 - @shadow  => none to remove the default shadow of the widget
 - @menu_align => start or end, the side used to open the dropdown menus of the navbar
 
@@ -4447,7 +4462,7 @@ saltos.material.navbar = args
 This component creates a navbar intended to be used as header
 
 - @id    => the id used by the object
-- @brand => contains an object with the label, image, width, height and onclick to be used
+- @brand => contains an object with the label, image, navbar dimensions and onclick to be used
 - @color => the color of the widget (primary, secondary, success, danger, warning, info, none)
 - @pos   => position of the navbar, can be fixed-top, fixed-bottom, sticky-top, sticky-bottom
 - @shadow => the shadow of the navbar, a neutral value
@@ -4455,9 +4470,9 @@ This component creates a navbar intended to be used as header
 
 - @label  => text used in the brand
 - @image  => filename of the brand image
+- @mask   => use the brand image as a theme-colored mask by default
 - @alt    => alt text used in the brand image
-- @width  => width of the brand image
-- @height => height of the brand image
+- @navbar => width and height in pixels or auto, width also accepts 1% to 100%
 - @onclick   => callback function that is executed when the button is pressed
 
 
@@ -4973,14 +4988,14 @@ without sizes returns an array with the current widths (0 if unknown), with size
 +++Screen padding helper+++
 
 ```
-saltos.material.__screen_padding = (elements, top, bottom)
+saltos.material.__screen_padding = (elements, bottom)
 ```
 
-This function sets the vertical padding of the columns of the screen depending on the
-existence of contents in the top and bottom areas.
+This function sets the bottom padding of the columns of the screen depending on the
+existence of contents in the bottom area, the columns never use top padding because the
+contents of the screens start just below the top bar.
 
 - @elements => an array with the elements of the columns
-- @top      => true if the top area has contents
 - @bottom   => true if the bottom area has contents
 
 
