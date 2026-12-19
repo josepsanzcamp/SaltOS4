@@ -1,0 +1,70 @@
+% SaltOS manuals. The language and the document metadata come from txt2tags.
+\usepackage[a4paper,hmargin=18mm,top=16mm,bottom=22mm,footskip=11mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{listings}
+\usepackage{zi4}
+\usepackage{needspace}
+\usepackage{adjustbox}
+\usepackage{tabulary}
+
+\definecolor{ink}{HTML}{182B43}
+\definecolor{myblue}{HTML}{155CA8}
+\definecolor{muted}{HTML}{506681}
+\definecolor{divider}{HTML}{B7CDE3}
+\definecolor{codebg}{HTML}{F1F6FB}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2mm}
+\setlength{\leftmargini}{5mm}
+\setlength{\plparsep}{1.6mm}
+\sloppy
+\setlength{\emergencystretch}{3em}
+\linespread{1.08}
+\def\htmladdnormallink#1#2{\href{#2}{#1}}
+
+% Cover and running footer
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{empty}
+  \vspace*{.21\textheight}
+  {\Large\color{myblue}\@author\par}
+  \vspace{3mm}
+  {\fontsize{32}{39}\selectfont\bfseries\color{ink}\raggedright\@title\par}
+  \vspace{2mm}{\color{divider}\hrule height 1pt}
+  \vspace{3mm}
+  {\large\color{muted}\@date\par}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\color{divider}\hrule height 0.4pt}
+\fancyfoot[L]{\small\color{muted}\@author\quad\@title}
+\fancyfoot[R]{\small\bfseries\color{myblue}\thepage}
+\makeatother
+
+% Contents and numbered headings
+\tocloftpagestyle{fancy}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{ink}}
+\renewcommand{\cftaftertoctitle}{\par\vspace{1mm}{\color{divider}\hrule}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{3mm}
+\setlength{\cftsecnumwidth}{9mm}
+\setlength{\cftsubsecnumwidth}{12mm}
+\setlength{\cftsubsubsecnumwidth}{17mm}
+\setlength{\cftparskip}{2mm}
+\AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}
+\titleformat{\section}{\Large\bfseries\color{myblue}}{\rule[-.15em]{3pt}{1em}\hspace{.6em}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\textcolor{myblue}{\thesubsection}}{.65em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{myblue}}{\thesubsubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{6mm}{2.5mm}
+\titlespacing*{\subsection}{0pt}{4mm}{1mm}
+\titlespacing*{\subsubsection}{0pt}{3mm}{1mm}
+
+% Tables and code examples
+\AtBeginEnvironment{tabulary}{\small\arrayrulecolor{divider}}
+\setlength{\tymin}{39mm}
+\renewcommand{\arraystretch}{1.15}
+\lstset{basicstyle=\small\ttfamily\color{ink},backgroundcolor=\color{codebg},
+  frame=l,rulecolor=\color{divider},framerule=1pt,framesep=4pt,
+  xleftmargin=5pt,xrightmargin=5pt,breaklines=true,columns=fullflexible,keepspaces=true}
