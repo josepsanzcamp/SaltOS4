@@ -314,15 +314,42 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
     color: var(--md-sys-color-on-surface);
 }
 
-/* Switches, the handle is painted using a radial gradient */
+/* Checkboxes and switches use the same layout, the box and the label centered in a line */
 
-.md-switch {
+.md-check {
     display: flex;
     align-items: center;
     gap: var(--md-space-3);
-    min-height: 48px;
     padding-left: 0;
 }
+
+.md-check .md-check-input.md-outline {
+    float: none;
+    margin: 0;
+}
+
+/* The col of the checkbox or switch uses the height of its line: alone it uses the height of
+   the widget, and with other fields it is centered with their boxes, the spacer grows up to
+   the 10px used by the labels of the fields and it does not add height when it is alone */
+
+.md-check:not(.md-switch-small) {
+    min-height: 32px;
+    margin-bottom: 0;
+}
+
+.row > div:has(> .md-check:not(.md-switch-small)) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.row > div:has(> .md-check:not(.md-switch-small))::before {
+    content: "";
+    flex: 1 1 0;
+    max-height: 10px;
+}
+
+/* Switches, the handle is painted using a radial gradient */
 
 .md-switch .md-check-input.md-outline {
     flex: none;
