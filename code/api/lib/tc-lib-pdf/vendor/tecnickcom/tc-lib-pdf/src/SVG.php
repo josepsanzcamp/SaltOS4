@@ -109,8 +109,7 @@ use TSVGStyle;
  *    'xref'?: string,
  *    'type': int,
  *    'gradientUnits': string,
- *    'mode': string,
- *    'coords': array<float>,
+ *    'coords': array<float|string>,
  *    'stops': array<int, array{
  *            'color': string,
  *            'exponent'?: float,
@@ -482,6 +481,7 @@ use TSVGStyle;
  *    'placement': TTMatrix,
  *    'defs': array<string, TSVGAttribs>,
  *    'cliptm': TTMatrix,
+ *    'cliprule': string,
  *    'styles': array<int, TSVGStyle>,
  *    'xmldepth': int,
  *    'switchstack'?: array<int, TSVGSwitchState>,
@@ -629,6 +629,17 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
     ];
 
     /**
+     * SVG tags that contribute geometry to a clipping path but are not replayed
+     * as clipping geometry.
+     *
+     * @var array<int, string>
+     */
+    protected const SVGCLIPUNSUPPORTEDTAGS = [
+        'text',
+        'use',
+    ];
+
+    /**
      * Default unit of measure for SVG (px = pixels).
      *
      * @var string
@@ -651,6 +662,13 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
      * @var string
      */
     protected const SVGNUMREGEX = '/' . self::SVGNUMPATTERN . '/';
+
+    /**
+     * Regular expression matching one path command letter and its parameter text.
+     *
+     * @var string
+     */
+    protected const SVGPATHCMDREGEX = '/([ACHLMQSTVZachlmqstvz])[\t\n\x0B\f\r ]*+([^ACHLMQSTVZachlmqstvz\"]*+)/s';
 
     /**
      * Regular expression matching one parameter set of a path 'A' command:
@@ -1009,6 +1027,7 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
         'styledepth' => 0,
         'placement' => self::TMXID,
         'cliptm' => self::TMXID,
+        'cliprule' => 'nonzero',
         'defs' => [],
         'styles' => [0 => self::DEFSVGSTYLE],
         'xmldepth' => 0,
@@ -1093,6 +1112,11 @@ abstract class SVG extends \Com\Tecnick\Pdf\Text
      * @var array<int, TSVGObj>
      */
     protected array $svgobjs = [];
+
+    /**
+     * Number of elements left unpainted because their clipping region is empty.
+     */
+    protected int $svgemptyclips = 0;
 
     /**
      * State of the nested SVG image chain of the current addSVG() call: active source

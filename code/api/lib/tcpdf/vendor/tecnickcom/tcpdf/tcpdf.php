@@ -2,7 +2,7 @@
 
 //============================================================+
 // File name    : tcpdf.php
-// Version      : 7.0.33
+// Version      : 7.0.34
 // Author       : Nicola Asuni - Tecnick.com LTD - www.tecnick.com - info@tecnick.com
 // License      : GNU-LGPL v3 (https://www.gnu.org/copyleft/lesser.html)
 // Copyright (C): 2002-2026 Nicola Asuni - Tecnick.com LTD
@@ -15,7 +15,7 @@
  * See: https://tcpdf.org
  * @package com.tecnick.tcpdf
  * @author Nicola Asuni
- * @version 7.0.33
+ * @version 7.0.34
  */
 
 // TCPDF configuration
@@ -8014,7 +8014,7 @@ class TCPDF
             static fn(array $decl): string => (string) preg_replace_callback(
                 '/"[^"]*"|\'[^\']*\'|(?<!&)#[0-9a-zA-Z]+\b/',
                 static fn(array $item): string => str_starts_with($item[0] ?? '', '#')
-                    ? self::repairHexColor($item[0] ?? '')
+                    ? self::repairHexColor($item[0])
                     : $item[0] ?? '',
                 $decl[0] ?? '',
             ),
