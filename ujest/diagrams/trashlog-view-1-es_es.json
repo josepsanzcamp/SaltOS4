@@ -1,15 +1,86 @@
 [
  {
-  "type": "title",
-  "text": "Error"
+  "type": "label",
+  "text": "ID antiguo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Usuario"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Fecha y hora"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "ID de registro"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Aplicación"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "ID único"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nombre"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tamaño"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Archivo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hash"
+ },
+ {
+  "type": "field"
  },
  {
   "type": "button",
-  "icon": "close"
- },
- {
-  "type": "button",
-  "text": "Close",
+  "text": "Cerrar",
   "icon": "close"
  }
 ]

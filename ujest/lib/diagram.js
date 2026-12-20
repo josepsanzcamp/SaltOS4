@@ -111,7 +111,19 @@ const measure = `(category => {
             }).filter(item => item);
             const items = limit([...el.querySelectorAll('tbody tr')].map(tr => box(tr)).filter(item => item));
             const sheet = el.closest('.jss_container, .jexcel_container, .jss, .jexcel') !== null;
-            add(sheet ? 'sheet' : 'table', el, {heads, rows: items});
+            // Keep every column in the structure, but draw only the viewport of the spreadsheet.
+            const r = box(el);
+            if (r && sheet) {
+                for (let item = el.parentElement; item && item !== root; item = item.parentElement) {
+                    if (item.scrollWidth > item.clientWidth && getComputedStyle(item).overflowX !== 'visible') {
+                        const right = rect(item).x + item.clientLeft + item.clientWidth;
+                        r.w = Math.min(r.w, right - r.x);
+                    }
+                }
+            }
+            if (r && r.w > 0) {
+                out.push({el, type: sheet ? 'sheet' : 'table', ...r, heads, rows: items});
+            }
             done.add(el);
         });
         // The trees use the element of the library as container and the texts of the nodes as
@@ -461,8 +473,11 @@ const svg = data => {
                         back.push(`<rect x="${x}" y="${y}" width="${w}" height="${hh}" class="sheethead"/>`);
                     }
                     for (const th of b.heads) {
+                        if (th.x >= x + w) {
+                            continue;
+                        }
                         back.push(`<line x1="${th.x}" y1="${y}" x2="${th.x}" y2="${y + h}" class="grid2"/>`);
-                        if (th.text) {
+                        if (th.text && th.x + th.w <= x + w) {
                             front.push(txt(th.x + Math.round(th.w / 2), th.y + Math.round(th.h / 2) + 5,
                                 th.text, st.shead));
                         }

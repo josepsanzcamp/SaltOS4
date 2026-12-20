@@ -275,8 +275,6 @@ ifeq ($(part),1)
 	$(MAKE) ujest file=core,filter,gettext,hash,proxy,push,storage,token,window
 else ifeq ($(part),2)
 	$(MAKE) ujest file=apps,widgets,customers,emails,invoices,tester
-else ifeq ($(part),3)
-	$(MAKE) ujest file=screenshots
 endif
 
 ################################################################################

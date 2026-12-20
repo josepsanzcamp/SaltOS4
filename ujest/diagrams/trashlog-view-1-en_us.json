@@ -1,11 +1,82 @@
 [
  {
-  "type": "title",
-  "text": "Error"
+  "type": "label",
+  "text": "Old ID"
  },
  {
-  "type": "button",
-  "icon": "close"
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "User"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Datetime"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Reg ID"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "App"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Uniq ID"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Name"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Size"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Type"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "File"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hash"
+ },
+ {
+  "type": "field"
  },
  {
   "type": "button",

@@ -29,11 +29,58 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="652" y="80" width="203" height="40" rx="6" class="field"/>
 <rect x="859" y="80" width="111" height="40" rx="20" class="button"/>
 <rect x="974" y="80" width="116" height="40" rx="20" class="button"/>
-<rect x="317" y="137" width="788" height="83" rx="8" class="table"/>
+<rect x="317" y="137" width="788" height="1008" rx="8" class="table"/>
 <line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
 <rect x="329" y="199" width="40" height="8" rx="4" class="stripe"/>
 <line x1="317" y1="221" x2="1105" y2="221" class="grid"/>
-<rect x="950" y="237" width="140" height="40" rx="20" class="button"/>
+<rect x="329" y="236" width="63" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="258" x2="1105" y2="258" class="grid"/>
+<rect x="329" y="273" width="86" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="295" x2="1105" y2="295" class="grid"/>
+<rect x="329" y="310" width="59" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="332" x2="1105" y2="332" class="grid"/>
+<rect x="329" y="347" width="82" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="369" x2="1105" y2="369" class="grid"/>
+<rect x="329" y="384" width="55" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="406" x2="1105" y2="406" class="grid"/>
+<rect x="329" y="421" width="78" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="443" x2="1105" y2="443" class="grid"/>
+<rect x="329" y="458" width="51" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="480" x2="1105" y2="480" class="grid"/>
+<rect x="329" y="495" width="74" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="517" x2="1105" y2="517" class="grid"/>
+<rect x="329" y="532" width="47" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="554" x2="1105" y2="554" class="grid"/>
+<rect x="329" y="569" width="70" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="591" x2="1105" y2="591" class="grid"/>
+<rect x="329" y="606" width="43" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="628" x2="1105" y2="628" class="grid"/>
+<rect x="329" y="643" width="66" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="665" x2="1105" y2="665" class="grid"/>
+<rect x="329" y="680" width="89" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="702" x2="1105" y2="702" class="grid"/>
+<rect x="329" y="717" width="62" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="739" x2="1105" y2="739" class="grid"/>
+<rect x="329" y="754" width="85" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="776" x2="1105" y2="776" class="grid"/>
+<rect x="329" y="791" width="58" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="813" x2="1105" y2="813" class="grid"/>
+<rect x="329" y="828" width="81" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="850" x2="1105" y2="850" class="grid"/>
+<rect x="329" y="865" width="54" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="887" x2="1105" y2="887" class="grid"/>
+<rect x="329" y="902" width="77" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="924" x2="1105" y2="924" class="grid"/>
+<rect x="329" y="939" width="50" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="961" x2="1105" y2="961" class="grid"/>
+<rect x="329" y="976" width="73" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="998" x2="1105" y2="998" class="grid"/>
+<rect x="329" y="1013" width="46" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="1035" x2="1105" y2="1035" class="grid"/>
+<rect x="329" y="1050" width="69" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="1072" x2="1105" y2="1072" class="grid"/>
+<rect x="329" y="1087" width="42" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="1109" x2="1105" y2="1109" class="grid"/>
 </g>
 <text x="244" y="38" font-size="22" fill="#a7a7a7">Listado - Certificados</text>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
@@ -63,8 +110,7 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <text x="915" y="105" font-size="14" fill="#adadad" text-anchor="middle">Buscar</text>
 <text x="1032" y="105" font-size="14" fill="#adadad" text-anchor="middle">Limpiar</text>
 <text x="329" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Alias de certificado disponibles</text>
-<text x="1093" y="166" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
-<text x="1020" y="262" font-size="14" fill="#adadad" text-anchor="middle">Cargar más</text>
+<text x="1045" y="166" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
 <rect x="1110" y="64" width="798" height="1000" rx="12" class="focus"/>
 <rect x="1130" y="90" width="500" height="88" rx="6" class="field"/>
 <rect x="1646" y="90" width="194" height="48" rx="6" class="field"/>

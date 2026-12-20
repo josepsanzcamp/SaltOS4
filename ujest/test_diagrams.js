@@ -124,6 +124,9 @@ describe('Diagrams', () => {
             expect(list.rows.length).toBeGreaterThan(0);
             expect(list.y + list.h).toBeLessThanOrEqual(data.screen.height);
         }
+        for (const sheet of data.focus.boxes.filter(box => box.type === 'sheet')) {
+            expect(sheet.x + sheet.w).toBeLessThanOrEqual(data.focus.x + data.focus.w);
+        }
         const action = info.action.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'main';
         const name = `${dir}/${info.app}-${action}-${info.lang.toLowerCase()}`;
         const svg = diagram.svg(data);

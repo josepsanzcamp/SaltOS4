@@ -28,98 +28,59 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="664" y="80" width="203" height="40" rx="6" class="field"/>
 <rect x="871" y="80" width="112" height="40" rx="20" class="button"/>
 <rect x="986" y="80" width="104" height="40" rx="20" class="button"/>
-<rect x="317" y="137" width="788" height="1429" rx="8" class="table"/>
+<rect x="317" y="137" width="788" height="653" rx="8" class="table"/>
 <line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
 <rect x="329" y="209" width="40" height="8" rx="4" class="stripe"/>
-<rect x="833" y="209" width="77" height="8" rx="4" class="stripe"/>
+<rect x="830" y="209" width="77" height="8" rx="4" class="stripe"/>
 <rect x="990" y="209" width="23" height="8" rx="4" class="stripe"/>
 <rect x="1037" y="209" width="20" height="8" rx="4" class="stripe"/>
 <line x1="317" y1="241" x2="1105" y2="241" class="grid"/>
-<rect x="329" y="256" width="63" height="8" rx="4" class="stripe"/>
-<rect x="833" y="256" width="50" height="8" rx="4" class="stripe"/>
-<rect x="990" y="256" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="256" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="278" x2="1105" y2="278" class="grid"/>
-<rect x="329" y="293" width="86" height="8" rx="4" class="stripe"/>
-<rect x="833" y="293" width="73" height="8" rx="4" class="stripe"/>
-<rect x="990" y="293" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="293" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="315" x2="1105" y2="315" class="grid"/>
-<rect x="329" y="340" width="59" height="8" rx="4" class="stripe"/>
-<rect x="833" y="340" width="46" height="8" rx="4" class="stripe"/>
-<rect x="990" y="340" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="340" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="372" x2="1105" y2="372" class="grid"/>
-<rect x="329" y="387" width="82" height="8" rx="4" class="stripe"/>
-<rect x="833" y="387" width="69" height="8" rx="4" class="stripe"/>
-<rect x="990" y="387" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="387" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="409" x2="1105" y2="409" class="grid"/>
-<rect x="329" y="424" width="55" height="8" rx="4" class="stripe"/>
-<rect x="833" y="424" width="42" height="8" rx="4" class="stripe"/>
-<rect x="990" y="424" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="424" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="446" x2="1105" y2="446" class="grid"/>
-<rect x="329" y="472" width="78" height="8" rx="4" class="stripe"/>
-<rect x="833" y="472" width="65" height="8" rx="4" class="stripe"/>
-<rect x="990" y="472" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="472" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="504" x2="1105" y2="504" class="grid"/>
-<rect x="329" y="529" width="51" height="8" rx="4" class="stripe"/>
-<rect x="833" y="529" width="88" height="8" rx="4" class="stripe"/>
-<rect x="990" y="529" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="529" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="561" x2="1105" y2="561" class="grid"/>
-<rect x="329" y="586" width="74" height="8" rx="4" class="stripe"/>
-<rect x="833" y="586" width="61" height="8" rx="4" class="stripe"/>
-<rect x="990" y="586" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="586" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="618" x2="1105" y2="618" class="grid"/>
-<rect x="329" y="643" width="47" height="8" rx="4" class="stripe"/>
-<rect x="833" y="643" width="84" height="8" rx="4" class="stripe"/>
-<rect x="990" y="643" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="643" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="675" x2="1105" y2="675" class="grid"/>
-<rect x="329" y="700" width="70" height="8" rx="4" class="stripe"/>
-<rect x="833" y="700" width="57" height="8" rx="4" class="stripe"/>
-<rect x="990" y="700" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="700" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="732" x2="1105" y2="732" class="grid"/>
-<rect x="329" y="757" width="43" height="8" rx="4" class="stripe"/>
-<rect x="833" y="757" width="80" height="8" rx="4" class="stripe"/>
-<rect x="990" y="757" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="757" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="789" x2="1105" y2="789" class="grid"/>
-<rect x="329" y="814" width="66" height="8" rx="4" class="stripe"/>
-<rect x="833" y="814" width="53" height="8" rx="4" class="stripe"/>
-<rect x="990" y="814" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="814" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="846" x2="1105" y2="846" class="grid"/>
-<rect x="329" y="871" width="89" height="8" rx="4" class="stripe"/>
-<rect x="833" y="871" width="76" height="8" rx="4" class="stripe"/>
-<rect x="990" y="871" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="871" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="903" x2="1105" y2="903" class="grid"/>
-<rect x="329" y="928" width="62" height="8" rx="4" class="stripe"/>
-<rect x="833" y="928" width="49" height="8" rx="4" class="stripe"/>
-<rect x="990" y="928" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="928" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="960" x2="1105" y2="960" class="grid"/>
-<rect x="329" y="985" width="85" height="8" rx="4" class="stripe"/>
-<rect x="833" y="985" width="72" height="8" rx="4" class="stripe"/>
-<rect x="990" y="985" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="985" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="1017" x2="1105" y2="1017" class="grid"/>
-<rect x="329" y="1042" width="58" height="8" rx="4" class="stripe"/>
-<rect x="833" y="1042" width="45" height="8" rx="4" class="stripe"/>
-<rect x="990" y="1042" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="1042" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="1074" x2="1105" y2="1074" class="grid"/>
-<rect x="329" y="1099" width="81" height="8" rx="4" class="stripe"/>
-<rect x="833" y="1099" width="68" height="8" rx="4" class="stripe"/>
-<rect x="990" y="1099" width="23" height="8" rx="4" class="stripe"/>
-<rect x="1037" y="1099" width="20" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="1131" x2="1105" y2="1131" class="grid"/>
+<rect x="329" y="266" width="63" height="8" rx="4" class="stripe"/>
+<rect x="830" y="266" width="50" height="8" rx="4" class="stripe"/>
+<rect x="990" y="266" width="23" height="8" rx="4" class="stripe"/>
+<rect x="1037" y="266" width="20" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="298" x2="1105" y2="298" class="grid"/>
+<rect x="329" y="323" width="86" height="8" rx="4" class="stripe"/>
+<rect x="830" y="323" width="73" height="8" rx="4" class="stripe"/>
+<rect x="990" y="323" width="23" height="8" rx="4" class="stripe"/>
+<rect x="1037" y="323" width="20" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="355" x2="1105" y2="355" class="grid"/>
+<rect x="329" y="380" width="59" height="8" rx="4" class="stripe"/>
+<rect x="830" y="380" width="46" height="8" rx="4" class="stripe"/>
+<rect x="990" y="380" width="23" height="8" rx="4" class="stripe"/>
+<rect x="1037" y="380" width="20" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="412" x2="1105" y2="412" class="grid"/>
+<rect x="329" y="437" width="82" height="8" rx="4" class="stripe"/>
+<rect x="830" y="437" width="69" height="8" rx="4" class="stripe"/>
+<rect x="990" y="437" width="23" height="8" rx="4" class="stripe"/>
+<rect x="1037" y="437" width="20" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="469" x2="1105" y2="469" class="grid"/>
+<rect x="329" y="494" width="55" height="8" rx="4" class="stripe"/>
+<rect x="830" y="494" width="42" height="8" rx="4" class="stripe"/>
+<rect x="990" y="494" width="23" height="8" rx="4" class="stripe"/>
+<rect x="1037" y="494" width="20" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="526" x2="1105" y2="526" class="grid"/>
+<rect x="329" y="551" width="78" height="8" rx="4" class="stripe"/>
+<rect x="830" y="551" width="65" height="8" rx="4" class="stripe"/>
+<rect x="990" y="551" width="23" height="8" rx="4" class="stripe"/>
+<rect x="1037" y="551" width="20" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="583" x2="1105" y2="583" class="grid"/>
+<rect x="329" y="608" width="51" height="8" rx="4" class="stripe"/>
+<rect x="830" y="608" width="88" height="8" rx="4" class="stripe"/>
+<rect x="990" y="608" width="23" height="8" rx="4" class="stripe"/>
+<rect x="1037" y="608" width="20" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="640" x2="1105" y2="640" class="grid"/>
+<rect x="329" y="665" width="74" height="8" rx="4" class="stripe"/>
+<rect x="830" y="665" width="61" height="8" rx="4" class="stripe"/>
+<rect x="990" y="665" width="23" height="8" rx="4" class="stripe"/>
+<rect x="1037" y="665" width="20" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="697" x2="1105" y2="697" class="grid"/>
+<rect x="329" y="722" width="47" height="8" rx="4" class="stripe"/>
+<rect x="830" y="722" width="84" height="8" rx="4" class="stripe"/>
+<rect x="990" y="722" width="23" height="8" rx="4" class="stripe"/>
+<rect x="1037" y="722" width="20" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="754" x2="1105" y2="754" class="grid"/>
+<rect x="954" y="807" width="136" height="40" rx="20" class="button"/>
 </g>
 <text x="244" y="38" font-size="22" fill="#a7a7a7">List - Cron log</text>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
@@ -148,10 +109,11 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <text x="927" y="105" font-size="14" fill="#adadad" text-anchor="middle">Search</text>
 <text x="1038" y="105" font-size="14" fill="#adadad" text-anchor="middle">Reset</text>
 <text x="329" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Command</text>
-<text x="833" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Start time</text>
+<text x="830" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Start time</text>
 <text x="990" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Out</text>
 <text x="1037" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Err</text>
 <text x="1081" y="166" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="1022" y="832" font-size="14" fill="#adadad" text-anchor="middle">Load more</text>
 <rect x="1110" y="64" width="798" height="1000" rx="12" class="focus"/>
 <rect x="1131" y="105" width="756" height="72" rx="4" class="field"/>
 <rect x="1155" y="129" width="531" height="8" rx="4" class="stripe"/>

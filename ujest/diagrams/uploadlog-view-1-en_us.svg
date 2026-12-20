@@ -20,12 +20,120 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <clipPath id="window"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
 <rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
 <g clip-path="url(#window)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="312" y="64" width="798" height="1000" rx="12" class="zone"/>
+<rect x="332" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="664" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="871" y="80" width="112" height="40" rx="20" class="button"/>
+<rect x="986" y="80" width="104" height="40" rx="20" class="button"/>
+<rect x="317" y="137" width="788" height="453" rx="8" class="table"/>
+<line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
+<rect x="329" y="199" width="40" height="8" rx="4" class="stripe"/>
+<rect x="496" y="199" width="77" height="8" rx="4" class="stripe"/>
+<rect x="718" y="199" width="64" height="8" rx="4" class="stripe"/>
+<rect x="848" y="199" width="51" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="221" x2="1105" y2="221" class="grid"/>
+<rect x="329" y="236" width="63" height="8" rx="4" class="stripe"/>
+<rect x="496" y="236" width="50" height="8" rx="4" class="stripe"/>
+<rect x="718" y="236" width="87" height="8" rx="4" class="stripe"/>
+<rect x="848" y="236" width="74" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="258" x2="1105" y2="258" class="grid"/>
+<rect x="329" y="273" width="86" height="8" rx="4" class="stripe"/>
+<rect x="496" y="273" width="73" height="8" rx="4" class="stripe"/>
+<rect x="718" y="273" width="60" height="8" rx="4" class="stripe"/>
+<rect x="848" y="273" width="47" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="295" x2="1105" y2="295" class="grid"/>
+<rect x="329" y="310" width="59" height="8" rx="4" class="stripe"/>
+<rect x="496" y="310" width="46" height="8" rx="4" class="stripe"/>
+<rect x="718" y="310" width="83" height="8" rx="4" class="stripe"/>
+<rect x="848" y="310" width="70" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="332" x2="1105" y2="332" class="grid"/>
+<rect x="329" y="347" width="82" height="8" rx="4" class="stripe"/>
+<rect x="496" y="347" width="69" height="8" rx="4" class="stripe"/>
+<rect x="718" y="347" width="56" height="8" rx="4" class="stripe"/>
+<rect x="848" y="347" width="43" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="369" x2="1105" y2="369" class="grid"/>
+<rect x="329" y="384" width="55" height="8" rx="4" class="stripe"/>
+<rect x="496" y="384" width="42" height="8" rx="4" class="stripe"/>
+<rect x="718" y="384" width="79" height="8" rx="4" class="stripe"/>
+<rect x="848" y="384" width="66" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="406" x2="1105" y2="406" class="grid"/>
+<rect x="329" y="421" width="78" height="8" rx="4" class="stripe"/>
+<rect x="496" y="421" width="65" height="8" rx="4" class="stripe"/>
+<rect x="718" y="421" width="52" height="8" rx="4" class="stripe"/>
+<rect x="848" y="421" width="89" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="443" x2="1105" y2="443" class="grid"/>
+<rect x="329" y="458" width="51" height="8" rx="4" class="stripe"/>
+<rect x="496" y="458" width="88" height="8" rx="4" class="stripe"/>
+<rect x="718" y="458" width="75" height="8" rx="4" class="stripe"/>
+<rect x="848" y="458" width="62" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="480" x2="1105" y2="480" class="grid"/>
+<rect x="329" y="495" width="74" height="8" rx="4" class="stripe"/>
+<rect x="496" y="495" width="61" height="8" rx="4" class="stripe"/>
+<rect x="718" y="495" width="48" height="8" rx="4" class="stripe"/>
+<rect x="848" y="495" width="85" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="517" x2="1105" y2="517" class="grid"/>
+<rect x="329" y="532" width="47" height="8" rx="4" class="stripe"/>
+<rect x="496" y="532" width="84" height="8" rx="4" class="stripe"/>
+<rect x="718" y="532" width="71" height="8" rx="4" class="stripe"/>
+<rect x="848" y="532" width="58" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="554" x2="1105" y2="554" class="grid"/>
+<rect x="954" y="607" width="136" height="40" rx="20" class="button"/>
 </g>
-<rect x="0" y="0" width="1920" height="1080" class="backdrop"/>
-<rect x="680" y="448" width="560" height="184" rx="12" class="focus"/>
-<rect x="1184" y="472" width="40" height="40" rx="20" class="button"/>
-<rect x="1113" y="568" width="103" height="40" rx="20" class="button"/>
-<text x="704" y="499" font-size="22" fill="#222222">Error</text>
-<text x="1204" y="496" font-size="11" fill="#666666" text-anchor="middle">close</text>
-<text x="1165" y="593" font-size="14" fill="#333333" text-anchor="middle">Close</text>
+<text x="244" y="38" font-size="22" fill="#a7a7a7">List - Upload log</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="18" y="97" font-size="14" fill="#bbbbbb">Dashboard</text>
+<text x="18" y="186" font-size="14" fill="#bbbbbb">Customers</text>
+<text x="18" y="226" font-size="14" fill="#bbbbbb">Leads</text>
+<text x="18" y="266" font-size="14" fill="#bbbbbb">Meetings</text>
+<text x="18" y="306" font-size="14" fill="#bbbbbb">Quotes</text>
+<text x="18" y="346" font-size="14" fill="#bbbbbb">Customer Types</text>
+<text x="18" y="386" font-size="14" fill="#bbbbbb">Lead Status</text>
+<text x="18" y="426" font-size="14" fill="#bbbbbb">Quote Status</text>
+<text x="18" y="515" font-size="14" fill="#bbbbbb">Invoices</text>
+<text x="18" y="555" font-size="14" fill="#bbbbbb">Products</text>
+<text x="18" y="595" font-size="14" fill="#bbbbbb">Workorders</text>
+<text x="18" y="635" font-size="14" fill="#bbbbbb">Invoice Status</text>
+<text x="18" y="675" font-size="14" fill="#bbbbbb">Payment methods</text>
+<text x="18" y="715" font-size="14" fill="#bbbbbb">Product Categories</text>
+<text x="18" y="755" font-size="14" fill="#bbbbbb">Product Types</text>
+<text x="18" y="795" font-size="14" fill="#bbbbbb">Taxes</text>
+<text x="18" y="884" font-size="14" fill="#bbbbbb">Purchase</text>
+<text x="18" y="924" font-size="14" fill="#bbbbbb">Suppliers</text>
+<text x="18" y="964" font-size="14" fill="#bbbbbb">Purchase Status</text>
+<text x="18" y="1004" font-size="14" fill="#bbbbbb">Supplier Types</text>
+<text x="352" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="680" y="105" font-size="14" fill="#dddddd">Search</text>
+<text x="927" y="105" font-size="14" fill="#adadad" text-anchor="middle">Search</text>
+<text x="1038" y="105" font-size="14" fill="#adadad" text-anchor="middle">Reset</text>
+<text x="329" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">User</text>
+<text x="496" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Datetime</text>
+<text x="718" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">App</text>
+<text x="848" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Name</text>
+<text x="1081" y="166" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="1022" y="632" font-size="14" fill="#adadad" text-anchor="middle">Load more</text>
+<rect x="1110" y="64" width="798" height="1000" rx="12" class="focus"/>
+<rect x="1130" y="90" width="371" height="48" rx="6" class="field"/>
+<path d="M1476 111.5 L1481 116.5 L1486 111.5" class="chevron"/>
+<rect x="1517" y="90" width="371" height="50" rx="6" class="field"/>
+<rect x="1130" y="166" width="371" height="48" rx="6" class="field"/>
+<rect x="1517" y="166" width="371" height="48" rx="6" class="field"/>
+<rect x="1130" y="240" width="371" height="48" rx="6" class="field"/>
+<rect x="1517" y="240" width="371" height="48" rx="6" class="field"/>
+<rect x="1130" y="314" width="371" height="48" rx="6" class="field"/>
+<rect x="1517" y="314" width="371" height="48" rx="6" class="field"/>
+<rect x="1130" y="388" width="371" height="48" rx="6" class="field"/>
+<rect x="1785" y="452" width="103" height="40" rx="20" class="button"/>
+<text x="1142" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">User</text>
+<text x="1529" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Datetime</text>
+<text x="1142" y="171" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Uniq ID</text>
+<text x="1529" y="171" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">App</text>
+<text x="1142" y="245" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Name</text>
+<text x="1529" y="245" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Size</text>
+<text x="1142" y="319" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Type</text>
+<text x="1529" y="319" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">File</text>
+<text x="1142" y="393" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Hash</text>
+<text x="1837" y="477" font-size="14" fill="#333333" text-anchor="middle">Close</text>
 </svg>

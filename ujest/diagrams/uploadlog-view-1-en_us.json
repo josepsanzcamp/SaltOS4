@@ -1,11 +1,67 @@
 [
  {
-  "type": "title",
-  "text": "Error"
+  "type": "label",
+  "text": "User"
  },
  {
-  "type": "button",
-  "icon": "close"
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Datetime"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Uniq ID"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "App"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Name"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Size"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Type"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "File"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hash"
+ },
+ {
+  "type": "field"
  },
  {
   "type": "button",

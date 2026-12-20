@@ -1,15 +1,71 @@
 [
  {
-  "type": "title",
-  "text": "Error"
+  "type": "label",
+  "text": "Usuari"
+ },
+ {
+  "type": "field",
+  "select": true
+ },
+ {
+  "type": "label",
+  "text": "Data i hora"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "ID únic"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Aplicació"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Nom"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Mida"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipus"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Fitxer"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Hash"
+ },
+ {
+  "type": "field"
  },
  {
   "type": "button",
-  "icon": "close"
- },
- {
-  "type": "button",
-  "text": "Close",
+  "text": "Tancar",
   "icon": "close"
  }
 ]

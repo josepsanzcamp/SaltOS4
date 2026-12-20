@@ -47,30 +47,22 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="364" y="24" width="40" height="40" rx="20" class="button"/>
 <rect x="56" y="89" width="16" height="14" rx="3" class="stripe2"/>
 <rect x="80" y="92" width="90" height="8" rx="4" class="stripe"/>
-<rect x="88" y="121" width="16" height="14" rx="3" class="stripe2"/>
-<rect x="112" y="124" width="113" height="8" rx="4" class="stripe"/>
+<rect x="56" y="121" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="80" y="124" width="127" height="8" rx="4" class="stripe"/>
 <rect x="88" y="153" width="16" height="14" rx="3" class="stripe2"/>
-<rect x="112" y="156" width="58" height="8" rx="4" class="stripe"/>
+<rect x="112" y="156" width="113" height="8" rx="4" class="stripe"/>
 <rect x="88" y="185" width="16" height="14" rx="3" class="stripe2"/>
-<rect x="112" y="188" width="69" height="8" rx="4" class="stripe"/>
+<rect x="112" y="188" width="58" height="8" rx="4" class="stripe"/>
 <rect x="88" y="217" width="16" height="14" rx="3" class="stripe2"/>
-<rect x="112" y="220" width="100" height="8" rx="4" class="stripe"/>
-<rect x="56" y="249" width="16" height="14" rx="3" class="stripe2"/>
-<rect x="80" y="252" width="115" height="8" rx="4" class="stripe"/>
-<rect x="88" y="281" width="16" height="14" rx="3" class="stripe2"/>
-<rect x="112" y="284" width="113" height="8" rx="4" class="stripe"/>
-<rect x="88" y="313" width="16" height="14" rx="3" class="stripe2"/>
-<rect x="112" y="316" width="58" height="8" rx="4" class="stripe"/>
-<rect x="88" y="345" width="16" height="14" rx="3" class="stripe2"/>
-<rect x="112" y="348" width="69" height="8" rx="4" class="stripe"/>
-<rect x="88" y="377" width="16" height="14" rx="3" class="stripe2"/>
-<rect x="112" y="380" width="100" height="8" rx="4" class="stripe"/>
-<rect x="57" y="416" width="82" height="40" rx="20" class="button"/>
-<rect x="143" y="416" width="130" height="40" rx="20" class="button"/>
-<rect x="277" y="416" width="119" height="40" rx="20" class="button"/>
+<rect x="112" y="220" width="69" height="8" rx="4" class="stripe"/>
+<rect x="88" y="249" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="112" y="252" width="100" height="8" rx="4" class="stripe"/>
+<rect x="57" y="288" width="82" height="40" rx="20" class="button"/>
+<rect x="143" y="288" width="130" height="40" rx="20" class="button"/>
+<rect x="277" y="288" width="119" height="40" rx="20" class="button"/>
 <text x="24" y="50" font-size="22" fill="#222222">Carpetes</text>
 <text x="384" y="48" font-size="11" fill="#666666" text-anchor="middle">close</text>
-<text x="98" y="441" font-size="14" fill="#333333" text-anchor="middle">Tots</text>
-<text x="208" y="441" font-size="14" fill="#333333" text-anchor="middle">Opcions</text>
-<text x="337" y="441" font-size="14" fill="#333333" text-anchor="middle">Buidar</text>
+<text x="98" y="313" font-size="14" fill="#333333" text-anchor="middle">Tots</text>
+<text x="208" y="313" font-size="14" fill="#333333" text-anchor="middle">Opcions</text>
+<text x="337" y="313" font-size="14" fill="#333333" text-anchor="middle">Buidar</text>
 </svg>
