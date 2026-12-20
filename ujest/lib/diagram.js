@@ -115,7 +115,8 @@ const measure = `(category => {
             const r = box(el);
             if (r && sheet) {
                 for (let item = el.parentElement; item && item !== root; item = item.parentElement) {
-                    if (item.scrollWidth > item.clientWidth && getComputedStyle(item).overflowX !== 'visible') {
+                    if (item.scrollWidth > item.clientWidth &&
+                        getComputedStyle(item).overflowX !== 'visible') {
                         const right = rect(item).x + item.clientLeft + item.clientWidth;
                         r.w = Math.min(r.w, right - r.x);
                     }

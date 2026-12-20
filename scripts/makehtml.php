@@ -31,7 +31,10 @@ function inline_svg($file, $count)
     if (preg_match($pattern, $svg, $matches)) {
         $width = round(floatval($matches[2]) + 2 * floatval($matches[1]));
         $height = round(floatval($matches[3]) + 2 * floatval($matches[1]));
-        if (preg_match('~viewBox="0 0 [0-9.]+ ([0-9.]+)"~', $svg, $view) && $view[1] > $height) {
+        if (
+            preg_match('~viewBox="0 0 [0-9.]+ ([0-9.]+)"~', $svg, $view) &&
+            is_numeric($view[1]) && $view[1] > $height && $width > 0
+        ) {
             $extra = round(100 * ($view[1] - $height) / $width, 5);
             $style = ' style="--extra: ' . $extra . '%"';
         }
