@@ -60,4 +60,9 @@ final class test_invoices extends permission_profiles
             $this->check_document($text, $documents[$id], $documents[$other]);
         }
     }
+
+    public function test_proforma_without_company(): void
+    {
+        $this->missing_company('invoices');
+    }
 }

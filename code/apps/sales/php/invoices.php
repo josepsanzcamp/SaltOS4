@@ -413,6 +413,9 @@ function set_proforma_invoice($json, $invoice_id)
     unset($json['company_id']);
     $query = 'SELECT * FROM app_company WHERE id = ?';
     $company = execute_query($query, [$company_id]);
+    if (!$company) {
+        show_json_error('Company not found');
+    }
     $prefix = strval($company['prefix'] ?? '');
 
     // The codes and their dates are set here and never by the client

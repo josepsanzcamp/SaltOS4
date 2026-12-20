@@ -91,4 +91,9 @@ final class test_quotes extends permission_profiles
         $second = $this->document_text('quotes', 'david', $other);
         $this->check_document($second, $foreign, ['alice', 'Installation', 'Maintenance', $view['code']]);
     }
+
+    public function test_quote_without_company(): void
+    {
+        $this->missing_company('quotes');
+    }
 }

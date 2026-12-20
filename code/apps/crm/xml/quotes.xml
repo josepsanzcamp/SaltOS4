@@ -191,7 +191,7 @@
 
     <!-- Form part -->
     <_form>
-        <select id="company_id" label="Company" col_size="3" onchange="quotes.oncompany" require="apps/sales/php/taxes.php">
+        <select id="company_id" label="Company" col_size="3" required="true" onchange="quotes.oncompany" require="apps/sales/php/taxes.php">
             <rows eval="true">array_map(fn($row) => [
                 'label' => $row['name'],
                 'value' => $row['id'],

@@ -153,6 +153,29 @@ abstract class permission_profiles extends TestCase
         return (int)$insert['created_id'];
     }
 
+    protected function missing_company(string $app): void
+    {
+        // A clean installation has no issuing company. Documents need one.
+        $this->permission('sales_a', 'create', true, $app);
+        $base = [
+            'customer_id' => $this->customers['alice'],
+            'customer_name' => 'alice',
+            'lines' => [['Item', '1', '10', '0', '21', '', '10']],
+        ];
+        $cases = [
+            'absent' => $base,
+            'zero' => ['company_id' => 0, ...$base],
+            'unknown' => ['company_id' => 999999, ...$base],
+        ];
+        foreach ($cases as $case => $data) {
+            $result = $this->api('alice', "app/$app/insert", $data);
+            $this->assertSame(['error'], array_keys($result), "$app $case");
+            $this->assertSame('Company not found', $result['error']['text'], "$app $case");
+            $this->assertSame(0, $this->db->query("SELECT COUNT(*) FROM app_$app")->fetchColumn());
+            $this->assertSame(0, $this->db->query("SELECT COUNT(*) FROM app_{$app}_control")->fetchColumn());
+        }
+    }
+
     protected function document_text(string $app, string $user, int $id): string
     {
         $pdf = $this->api($user, "app/$app/view/download/$id");
