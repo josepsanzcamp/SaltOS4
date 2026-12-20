@@ -65,6 +65,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Logins without a limit of failed attempts. Every attempt to login or to renew the password is stored with its address, browser and result. Five failures of a login from the same address, or twenty from the same address, within fifteen minutes lock it for fifteen minutes from the last failure (`auth/loginattempts`, `auth/loginaddrattempts`, `auth/loginwindow`), and the response time no longer reveals which logins exist.
 - Any client could choose the address stored in the tokens and the logs with the `X-Real-IP` header.
 - Disabling a user did not close its open sessions.
+- Anonymous requests could write in the logs with `add/log` and `add/error`, both require a session now.
 - Quotes and proforma invoices could be saved without an issuing company. The company is required in the form and checked by the server.
 - Saving offline in a compact screen reported a JavaScript error when the list was not loaded.
 - Reply, reply all and forward check the permissions of the original email.

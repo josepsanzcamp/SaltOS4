@@ -36,6 +36,11 @@ declare(strict_types=1);
  * @backtrace => array with the backtrace used in the error report
  */
 
+db_connect();
+if (!current_user()) {
+    show_json_error('Permission denied');
+}
+
 switch (get_data('rest/1')) {
     case 'log':
         if (get_data('json/msg') === null) {

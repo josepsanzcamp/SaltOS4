@@ -198,4 +198,18 @@ final class test_hardening extends permission_profiles
         $query->closeCursor();
         $this->assertSame('alice', $this->request('alice', "view/$id")['data']['name']);
     }
+
+    public function test_anonymous_reports(): void
+    {
+        $logs = $this->instance->configuration()['dirs']['logsdir'];
+        $before = scandir($logs);
+        $denied = ['error' => ['text' => 'Permission denied']];
+        $log = $this->instance->request('add/log', ['msg' => 'Forged entry']);
+        $this->assertSame($denied, ['error' => ['text' => $log['error']['text'] ?? null]]);
+        $report = ['jserror' => 'x', 'details' => 'y', 'backtrace' => 'z'];
+        $error = $this->instance->request('add/error', $report);
+        $this->assertSame('Permission denied', $error['error']['text'] ?? null);
+        $this->assertSame($before, scandir($logs));
+        $this->assertSame(['status' => 'ok'], $this->api('alice', 'add/log', ['msg' => 'Signed entry']));
+    }
 }
