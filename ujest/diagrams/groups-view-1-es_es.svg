@@ -23,141 +23,142 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="0" y="0" width="1920" height="64" class="bar"/>
 <circle cx="34" cy="32" r="9" class="dot"/>
 <rect x="0" y="64" width="300" height="1016" class="bar"/>
-<rect x="304" y="64" width="806" height="1016" rx="12" class="zone"/>
-<rect x="326" y="86" width="40" height="40" rx="20" class="button"/>
-<rect x="370" y="86" width="149" height="40" rx="20" class="button"/>
-<rect x="650" y="86" width="203" height="40" rx="6" class="field"/>
-<rect x="857" y="86" width="111" height="40" rx="20" class="button"/>
-<rect x="972" y="86" width="116" height="40" rx="20" class="button"/>
-<rect x="327" y="143" width="760" height="120" rx="8" class="table"/>
-<line x1="327" y1="190" x2="1087" y2="190" class="grid"/>
-<rect x="339" y="205" width="40" height="8" rx="4" class="stripe"/>
-<rect x="505" y="205" width="77" height="8" rx="4" class="stripe"/>
-<rect x="674" y="205" width="64" height="8" rx="4" class="stripe"/>
-<rect x="884" y="205" width="51" height="8" rx="4" class="stripe"/>
-<line x1="327" y1="227" x2="1087" y2="227" class="grid"/>
-<rect x="946" y="280" width="142" height="40" rx="20" class="button"/>
+<rect x="312" y="64" width="798" height="1000" rx="12" class="zone"/>
+<rect x="332" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="376" y="80" width="149" height="40" rx="20" class="button"/>
+<rect x="652" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="859" y="80" width="111" height="40" rx="20" class="button"/>
+<rect x="974" y="80" width="116" height="40" rx="20" class="button"/>
+<rect x="317" y="137" width="788" height="120" rx="8" class="table"/>
+<line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
+<rect x="329" y="199" width="40" height="8" rx="4" class="stripe"/>
+<rect x="502" y="199" width="77" height="8" rx="4" class="stripe"/>
+<rect x="679" y="199" width="64" height="8" rx="4" class="stripe"/>
+<rect x="898" y="199" width="51" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="221" x2="1105" y2="221" class="grid"/>
+<rect x="948" y="274" width="142" height="40" rx="20" class="button"/>
 </g>
-<text x="250" y="38" font-size="22" fill="#a7a7a7">Lista de grupos</text>
+<text x="244" y="38" font-size="22" fill="#a7a7a7">Lista de grupos</text>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
-<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
-<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
-<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
-<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
-<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
-<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
-<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
-<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
-<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
-<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
-<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
-<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
-<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
-<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
-<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
-<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
-<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
-<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
-<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
-<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
-<text x="346" y="110" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
-<text x="445" y="111" font-size="14" fill="#adadad" text-anchor="middle">Nuevo grupo</text>
-<text x="666" y="111" font-size="14" fill="#dddddd">Buscar</text>
-<text x="913" y="111" font-size="14" fill="#adadad" text-anchor="middle">Buscar</text>
-<text x="1030" y="111" font-size="14" fill="#adadad" text-anchor="middle">Limpiar</text>
-<text x="339" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Código</text>
-<text x="505" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Nombre</text>
-<text x="674" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Descripción</text>
-<text x="884" y="172" font-size="14" fill="#b4b4b4" font-weight="bold">Activo</text>
-<text x="991" y="172" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
-<text x="1017" y="305" font-size="14" fill="#adadad" text-anchor="middle">Más grupos</text>
-<rect x="1110" y="64" width="806" height="1095" rx="12" class="focus"/>
-<rect x="1132" y="98" width="40" height="24" rx="12" class="field"/>
-<rect x="1132" y="162" width="243" height="48" rx="6" class="field"/>
-<rect x="1391" y="162" width="243" height="48" rx="6" class="field"/>
-<rect x="1132" y="236" width="762" height="80" rx="6" class="field"/>
-<rect x="1132" y="356" width="219" height="199" rx="6" class="field"/>
-<path d="M1326 453.5 L1331 458.5 L1336 453.5" class="chevron"/>
-<rect x="1363" y="408" width="40" height="40" rx="20" class="button"/>
-<rect x="1363" y="464" width="40" height="40" rx="20" class="button"/>
-<rect x="1415" y="356" width="219" height="199" rx="6" class="field"/>
-<path d="M1609 453.5 L1614 458.5 L1619 453.5" class="chevron"/>
-<rect x="1132" y="595" width="2202" height="484" class="table"/>
-<rect x="1132" y="595" width="2202" height="26" class="sheethead"/>
-<line x1="1133" y1="595" x2="1133" y2="1079" class="grid2"/>
-<line x1="1333" y1="595" x2="1333" y2="1079" class="grid2"/>
-<line x1="1433" y1="595" x2="1433" y2="1079" class="grid2"/>
-<line x1="1533" y1="595" x2="1533" y2="1079" class="grid2"/>
-<line x1="1633" y1="595" x2="1633" y2="1079" class="grid2"/>
-<line x1="1733" y1="595" x2="1733" y2="1079" class="grid2"/>
-<line x1="1833" y1="595" x2="1833" y2="1079" class="grid2"/>
-<line x1="1933" y1="595" x2="1933" y2="1079" class="grid2"/>
-<line x1="2033" y1="595" x2="2033" y2="1079" class="grid2"/>
-<line x1="2133" y1="595" x2="2133" y2="1079" class="grid2"/>
-<line x1="2233" y1="595" x2="2233" y2="1079" class="grid2"/>
-<line x1="2333" y1="595" x2="2333" y2="1079" class="grid2"/>
-<line x1="2433" y1="595" x2="2433" y2="1079" class="grid2"/>
-<line x1="2533" y1="595" x2="2533" y2="1079" class="grid2"/>
-<line x1="2633" y1="595" x2="2633" y2="1079" class="grid2"/>
-<line x1="2733" y1="595" x2="2733" y2="1079" class="grid2"/>
-<line x1="2833" y1="595" x2="2833" y2="1079" class="grid2"/>
-<line x1="2933" y1="595" x2="2933" y2="1079" class="grid2"/>
-<line x1="3033" y1="595" x2="3033" y2="1079" class="grid2"/>
-<line x1="3133" y1="595" x2="3133" y2="1079" class="grid2"/>
-<line x1="3233" y1="595" x2="3233" y2="1079" class="grid2"/>
-<line x1="1132" y1="646" x2="3334" y2="646" class="grid2"/>
-<line x1="1132" y1="670" x2="3334" y2="670" class="grid2"/>
-<line x1="1132" y1="694" x2="3334" y2="694" class="grid2"/>
-<line x1="1132" y1="718" x2="3334" y2="718" class="grid2"/>
-<line x1="1132" y1="742" x2="3334" y2="742" class="grid2"/>
-<line x1="1132" y1="766" x2="3334" y2="766" class="grid2"/>
-<line x1="1132" y1="790" x2="3334" y2="790" class="grid2"/>
-<line x1="1132" y1="814" x2="3334" y2="814" class="grid2"/>
-<line x1="1132" y1="838" x2="3334" y2="838" class="grid2"/>
-<line x1="1132" y1="862" x2="3334" y2="862" class="grid2"/>
-<line x1="1132" y1="886" x2="3334" y2="886" class="grid2"/>
-<line x1="1132" y1="910" x2="3334" y2="910" class="grid2"/>
-<line x1="1132" y1="934" x2="3334" y2="934" class="grid2"/>
-<line x1="1132" y1="958" x2="3334" y2="958" class="grid2"/>
-<line x1="1132" y1="982" x2="3334" y2="982" class="grid2"/>
-<line x1="1132" y1="1006" x2="3334" y2="1006" class="grid2"/>
-<line x1="1132" y1="1030" x2="3334" y2="1030" class="grid2"/>
-<line x1="1132" y1="1054" x2="3334" y2="1054" class="grid2"/>
-<line x1="1132" y1="1078" x2="3334" y2="1078" class="grid2"/>
-<rect x="1132" y="1103" width="159" height="40" rx="20" class="button"/>
-<rect x="1530" y="1103" width="128" height="40" rx="20" class="button"/>
-<rect x="1662" y="1103" width="120" height="40" rx="20" class="button"/>
-<rect x="1787" y="1103" width="107" height="40" rx="20" class="button"/>
-<text x="1184" y="116" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Activo</text>
-<text x="1144" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código*</text>
-<text x="1403" y="167" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nombre*</text>
-<text x="1144" y="241" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Descripción*</text>
-<text x="1136" y="347" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuarios</text>
-<text x="1383" y="432" font-size="5" fill="#666666" text-anchor="middle">double-right</text>
-<text x="1383" y="488" font-size="6" fill="#666666" text-anchor="middle">double-left</text>
-<text x="1136" y="586" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Aplicaciones y permisos</text>
-<text x="1383" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">main</text>
-<text x="1483" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">menu</text>
-<text x="1583" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">Crear</text>
-<text x="1683" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">widget</text>
-<text x="1783" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">action</text>
-<text x="1883" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">config</text>
-<text x="1983" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">Ayuda</text>
-<text x="2083" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">Información</text>
-<text x="2183" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">list/user</text>
-<text x="2283" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">list/group</text>
-<text x="2383" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">list/all</text>
-<text x="2483" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">view/user</text>
-<text x="2583" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">view/group</text>
-<text x="2683" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">view/all</text>
-<text x="2783" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">edit/user</text>
-<text x="2883" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">edit/group</text>
-<text x="2983" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">edit/all</text>
-<text x="3083" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">delete/user</text>
-<text x="3183" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">delete/group</text>
-<text x="3283" y="614" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">delete/all</text>
-<text x="1212" y="1128" font-size="14" fill="#333333" text-anchor="middle">Información</text>
-<text x="1594" y="1128" font-size="14" fill="#333333" text-anchor="middle">Modificar</text>
-<text x="1722" y="1128" font-size="14" fill="#333333" text-anchor="middle">Eliminar</text>
-<text x="1841" y="1128" font-size="14" fill="#333333" text-anchor="middle">Cerrar</text>
+<text x="18" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="18" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="18" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="18" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="18" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="18" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="18" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="18" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="18" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="18" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="18" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="18" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="18" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="18" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="18" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="18" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="18" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="18" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="18" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="18" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<text x="352" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="451" y="105" font-size="14" fill="#adadad" text-anchor="middle">Nuevo grupo</text>
+<text x="668" y="105" font-size="14" fill="#dddddd">Buscar</text>
+<text x="915" y="105" font-size="14" fill="#adadad" text-anchor="middle">Buscar</text>
+<text x="1032" y="105" font-size="14" fill="#adadad" text-anchor="middle">Limpiar</text>
+<text x="329" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Código</text>
+<text x="502" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Nombre</text>
+<text x="679" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Descripción</text>
+<text x="898" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Activo</text>
+<text x="1009" y="166" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="1019" y="299" font-size="14" fill="#adadad" text-anchor="middle">Más grupos</text>
+<rect x="1110" y="64" width="798" height="1095" rx="12" class="focus"/>
+<rect x="1130" y="84" width="40" height="24" rx="12" class="field"/>
+<rect x="1130" y="138" width="242" height="48" rx="6" class="field"/>
+<rect x="1388" y="138" width="242" height="48" rx="6" class="field"/>
+<rect x="1130" y="212" width="758" height="80" rx="6" class="field"/>
+<rect x="1130" y="332" width="218" height="199" rx="6" class="field"/>
+<path d="M1323 429.5 L1328 434.5 L1333 429.5" class="chevron"/>
+<rect x="1360" y="384" width="40" height="40" rx="20" class="button"/>
+<rect x="1360" y="440" width="40" height="40" rx="20" class="button"/>
+<rect x="1412" y="332" width="218" height="199" rx="6" class="field"/>
+<path d="M1605 429.5 L1610 434.5 L1615 429.5" class="chevron"/>
+<rect x="1130" y="571" width="2202" height="508" class="table"/>
+<rect x="1130" y="571" width="2202" height="26" class="sheethead"/>
+<line x1="1131" y1="571" x2="1131" y2="1079" class="grid2"/>
+<line x1="1331" y1="571" x2="1331" y2="1079" class="grid2"/>
+<line x1="1431" y1="571" x2="1431" y2="1079" class="grid2"/>
+<line x1="1531" y1="571" x2="1531" y2="1079" class="grid2"/>
+<line x1="1631" y1="571" x2="1631" y2="1079" class="grid2"/>
+<line x1="1731" y1="571" x2="1731" y2="1079" class="grid2"/>
+<line x1="1831" y1="571" x2="1831" y2="1079" class="grid2"/>
+<line x1="1931" y1="571" x2="1931" y2="1079" class="grid2"/>
+<line x1="2031" y1="571" x2="2031" y2="1079" class="grid2"/>
+<line x1="2131" y1="571" x2="2131" y2="1079" class="grid2"/>
+<line x1="2231" y1="571" x2="2231" y2="1079" class="grid2"/>
+<line x1="2331" y1="571" x2="2331" y2="1079" class="grid2"/>
+<line x1="2431" y1="571" x2="2431" y2="1079" class="grid2"/>
+<line x1="2531" y1="571" x2="2531" y2="1079" class="grid2"/>
+<line x1="2631" y1="571" x2="2631" y2="1079" class="grid2"/>
+<line x1="2731" y1="571" x2="2731" y2="1079" class="grid2"/>
+<line x1="2831" y1="571" x2="2831" y2="1079" class="grid2"/>
+<line x1="2931" y1="571" x2="2931" y2="1079" class="grid2"/>
+<line x1="3031" y1="571" x2="3031" y2="1079" class="grid2"/>
+<line x1="3131" y1="571" x2="3131" y2="1079" class="grid2"/>
+<line x1="3231" y1="571" x2="3231" y2="1079" class="grid2"/>
+<line x1="1130" y1="622" x2="3332" y2="622" class="grid2"/>
+<line x1="1130" y1="646" x2="3332" y2="646" class="grid2"/>
+<line x1="1130" y1="670" x2="3332" y2="670" class="grid2"/>
+<line x1="1130" y1="694" x2="3332" y2="694" class="grid2"/>
+<line x1="1130" y1="718" x2="3332" y2="718" class="grid2"/>
+<line x1="1130" y1="742" x2="3332" y2="742" class="grid2"/>
+<line x1="1130" y1="766" x2="3332" y2="766" class="grid2"/>
+<line x1="1130" y1="790" x2="3332" y2="790" class="grid2"/>
+<line x1="1130" y1="814" x2="3332" y2="814" class="grid2"/>
+<line x1="1130" y1="838" x2="3332" y2="838" class="grid2"/>
+<line x1="1130" y1="862" x2="3332" y2="862" class="grid2"/>
+<line x1="1130" y1="886" x2="3332" y2="886" class="grid2"/>
+<line x1="1130" y1="910" x2="3332" y2="910" class="grid2"/>
+<line x1="1130" y1="934" x2="3332" y2="934" class="grid2"/>
+<line x1="1130" y1="958" x2="3332" y2="958" class="grid2"/>
+<line x1="1130" y1="982" x2="3332" y2="982" class="grid2"/>
+<line x1="1130" y1="1006" x2="3332" y2="1006" class="grid2"/>
+<line x1="1130" y1="1030" x2="3332" y2="1030" class="grid2"/>
+<line x1="1130" y1="1054" x2="3332" y2="1054" class="grid2"/>
+<line x1="1130" y1="1078" x2="3332" y2="1078" class="grid2"/>
+<rect x="1130" y="1103" width="159" height="40" rx="20" class="button"/>
+<rect x="1524" y="1103" width="128" height="40" rx="20" class="button"/>
+<rect x="1656" y="1103" width="120" height="40" rx="20" class="button"/>
+<rect x="1781" y="1103" width="107" height="40" rx="20" class="button"/>
+<text x="1182" y="102" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Activo</text>
+<text x="1142" y="143" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Código*</text>
+<text x="1400" y="143" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nombre*</text>
+<text x="1142" y="217" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Descripción*</text>
+<text x="1134" y="323" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Usuarios</text>
+<text x="1380" y="408" font-size="5" fill="#666666" text-anchor="middle">double-right</text>
+<text x="1380" y="464" font-size="6" fill="#666666" text-anchor="middle">double-left</text>
+<text x="1134" y="562" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Aplicaciones y permisos</text>
+<text x="1381" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">main</text>
+<text x="1481" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">menu</text>
+<text x="1581" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">Crear</text>
+<text x="1681" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">widget</text>
+<text x="1781" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">action</text>
+<text x="1881" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">config</text>
+<text x="1981" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">Ayuda</text>
+<text x="2081" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">Información</text>
+<text x="2181" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">list/user</text>
+<text x="2281" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">list/group</text>
+<text x="2381" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">list/all</text>
+<text x="2481" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">view/user</text>
+<text x="2581" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">view/group</text>
+<text x="2681" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">view/all</text>
+<text x="2781" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">edit/user</text>
+<text x="2881" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">edit/group</text>
+<text x="2981" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">edit/all</text>
+<text x="3081" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">delete/user</text>
+<text x="3181" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">delete/group</text>
+<text x="3281" y="590" font-size="13" fill="#444444" font-weight="bold" text-anchor="middle">delete/all</text>
+<text x="1210" y="1128" font-size="14" fill="#333333" text-anchor="middle">Información</text>
+<text x="1588" y="1128" font-size="14" fill="#333333" text-anchor="middle">Modificar</text>
+<text x="1716" y="1128" font-size="14" fill="#333333" text-anchor="middle">Eliminar</text>
+<text x="1835" y="1128" font-size="14" fill="#333333" text-anchor="middle">Cerrar</text>
 </svg>

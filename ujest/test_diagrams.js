@@ -119,9 +119,17 @@ describe('Diagrams', () => {
 
         const category = ['list', ''].includes(info.action.split('/')[0]) ? 'list' : 'detail';
         const data = diagram.cut(await page.evaluate(`${diagram.measure}('${category}')`));
+        if (info.app === 'dashboard' || (info.app === 'emails' && info.action === 'list')) {
+            const list = data.focus.boxes.find(box => box.type === 'list');
+            expect(list.rows.length).toBeGreaterThan(0);
+            expect(list.y + list.h).toBeLessThanOrEqual(data.screen.height);
+        }
         const action = info.action.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'main';
         const name = `${dir}/${info.app}-${action}-${info.lang.toLowerCase()}`;
-        fs.writeFileSync(`${name}.svg`, diagram.svg(data));
+        const svg = diagram.svg(data);
+        expect(svg).toMatch(/<text\b/);
+        expect(svg).toContain('class="focus"');
+        fs.writeFileSync(`${name}.svg`, svg);
 
         const json = JSON.stringify(diagram.structure(data), null, 1) + '\n';
         const update = expect.getState().snapshotState._updateSnapshot === 'all';

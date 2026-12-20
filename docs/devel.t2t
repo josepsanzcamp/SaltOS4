@@ -1,5 +1,5 @@
 Devel Documentation
-SaltOS 4.2 r2929
+SaltOS 4.2 r2932
 December 2026
 
 
@@ -2607,7 +2607,7 @@ Supported sections:
 - ``utest``: generates the php unit test doc ``docs/utest.t2t`` from ``utest/``
 - ``ujest``: generates the javascript unit test ``docs/ujest.t2t`` from ``ujest/``
 - ``devel``: generates the developer manual ``docs/devel.t2t`` from the ``agents/*.md`` files, in the order of the documentation index of ``AGENTS.md``, and regenerates its PDF
-- ``locale``: regenerates the localization files via ``scripts/makelocale.php``
+- ``locale``: regenerates all localized HTML help pages via ``scripts/makelocale.php``
 - ``user``: regenerates the per-language user manuals (``docs/user_*.t2t``) via
   ``scripts/makeuser.php``
 
@@ -2643,8 +2643,9 @@ Testing is divided into static analysis and unit testing.
 - ``make ujest file=diagrams``:
   Measures the screens of the apps with the Material render and writes in
   ``ujest/diagrams/`` a ``.json`` with the structure of each screen (it only changes
-  when the screen changes) and a ``.svg`` diagram used by the helps of the apps
-  (it also changes when the styles change), ``name=invoices`` regenerates the
+  when the screen changes) and a localized ``.svg`` for each help language.
+  Both files use the name ``<app>-<action>-<locale>``, for example ``emails-list-es_es.svg``.
+  The SVG also reflects style changes. Use ``name=invoices`` to regenerate the
   diagrams of one app (``name`` filters the tests by name in any ``make ujest``).
 
 
@@ -2868,7 +2869,7 @@ This section describes the purpose of each file in the ``scripts/`` directory, g
 - ``makepdf.php``: Converts a ``.t2t`` documentation file into a ``.pdf`` using LaTeX, the ``.svg`` diagrams are converted to vectorial ``.pdf`` files using ``rsvg-convert``.
 - ``imagest2t.php``: Processes image resources for inclusion in ``.t2t`` documentation outputs.
 - ``makedevel.php``: Generates the developer manual ``docs/devel.t2t`` joining the ``agents/*.md`` files in the order of the documentation index of ``AGENTS.md``, translating the markdown headings and table headers to ``txt2tags``.
-- ``makelocale.php``: Generates the per-app help pages (html with the svg diagrams embedded, via ``makehtml.php``) from ``apps/<app>/locale/<lang>/*.t2t``, only for the sources newer than their html.
+- ``makelocale.php``: Generates the per-app help pages (html with the svg diagrams embedded, via ``makehtml.php``) from ``apps/<app>/locale/<lang>/*.t2t`` in a single PHP process, including pages whose diagrams or translations changed.
 - ``makeuser.php``: Assembles the per-language user manuals (``docs/user_*.t2t``) by concatenating each app's hand-written help snippets (``apps/<app>/locale/<lang>/*.t2t``), then generates their PDFs.
 - ``make_instance.sh``: Creates a new runnable SaltOS4 instance by linking the files of ``code/``, creating its own ``web/api/`` and ``web/apps/`` directories with links to the contents of ``code/web/``, preparing directories like ``data/`` and ``tmp/``, and applying correct permissions.
 - ``migrate_instance.sh``: Migrates an instance created by an old ``make_instance.sh``, that publishes the full ``api/`` and ``apps/`` directories, to the current layout, without touching its data.

@@ -23,44 +23,44 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="0" y="0" width="1920" height="64" class="bar"/>
 <circle cx="34" cy="32" r="9" class="dot"/>
 <rect x="0" y="64" width="300" height="1016" class="bar"/>
-<rect x="312" y="80" width="40" height="40" rx="20" class="button"/>
-<rect x="1633" y="80" width="107" height="40" rx="20" class="button"/>
-<rect x="1744" y="80" width="120" height="40" rx="20" class="button"/>
-<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
-<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
-<rect x="976" y="136" width="940" height="944" rx="12" class="zone"/>
-<rect x="1682" y="316" width="212" height="48" rx="6" class="field"/>
-<path d="M1869 337.5 L1874 342.5 L1879 337.5" class="chevron"/>
-<rect x="1606" y="394" width="40" height="24" rx="12" class="field"/>
-<rect x="1858" y="528" width="36" height="20" rx="10" class="field"/>
+<rect x="316" y="68" width="40" height="40" rx="20" class="button"/>
+<rect x="1629" y="68" width="107" height="40" rx="20" class="button"/>
+<rect x="1740" y="68" width="120" height="40" rx="20" class="button"/>
+<rect x="1864" y="68" width="40" height="40" rx="20" class="button"/>
+<rect x="312" y="116" width="665" height="948" rx="12" class="zone"/>
+<rect x="977" y="116" width="931" height="948" rx="12" class="zone"/>
+<rect x="1677" y="290" width="211" height="48" rx="6" class="field"/>
+<path d="M1863 311.5 L1868 316.5 L1873 311.5" class="chevron"/>
+<rect x="1602" y="368" width="40" height="24" rx="12" class="field"/>
+<rect x="1852" y="500" width="36" height="20" rx="10" class="field"/>
 </g>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
-<text x="12" y="97" font-size="14" fill="#bbbbbb">Panel</text>
-<text x="12" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
-<text x="12" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
-<text x="12" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
-<text x="12" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
-<text x="12" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
-<text x="12" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
-<text x="12" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
-<text x="12" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
-<text x="12" y="555" font-size="14" fill="#bbbbbb">Productos</text>
-<text x="12" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
-<text x="12" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
-<text x="12" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
-<text x="12" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
-<text x="12" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
-<text x="12" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
-<text x="12" y="884" font-size="14" fill="#bbbbbb">Compra</text>
-<text x="12" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
-<text x="12" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
-<text x="12" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
-<text x="332" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
-<text x="1687" y="105" font-size="14" fill="#adadad" text-anchor="middle">Mover</text>
-<text x="1804" y="105" font-size="14" fill="#adadad" text-anchor="middle">Eliminar</text>
-<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
-<text x="1694" y="321" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sensibilidad</text>
-<text x="1658" y="418" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Solicitar confirmación de recepción</text>
+<text x="18" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="18" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="18" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="18" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="18" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="18" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="18" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="18" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="18" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="18" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="18" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="18" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="18" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="18" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="18" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="18" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="18" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="18" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="18" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="18" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<text x="336" y="92" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="1683" y="93" font-size="14" fill="#adadad" text-anchor="middle">Mover</text>
+<text x="1800" y="93" font-size="14" fill="#adadad" text-anchor="middle">Eliminar</text>
+<text x="1884" y="92" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<text x="1689" y="295" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sensibilidad</text>
+<text x="1654" y="392" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Solicitar confirmación de recepción</text>
 <rect x="0" y="0" width="1920" height="1080" class="backdrop"/>
 <rect x="390" y="16" width="1140" height="1112" rx="12" class="focus"/>
 <rect x="1474" y="40" width="40" height="40" rx="20" class="button"/>

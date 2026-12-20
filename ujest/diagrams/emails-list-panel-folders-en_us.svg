@@ -22,26 +22,26 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <g clip-path="url(#window)" opacity="0.5">
 <rect x="0" y="0" width="1920" height="64" class="bar"/>
 <rect x="0" y="64" width="300" height="1016" class="bar"/>
-<rect x="948" y="80" width="203" height="40" rx="6" class="field"/>
-<rect x="1155" y="80" width="112" height="40" rx="20" class="button"/>
-<rect x="1270" y="80" width="104" height="40" rx="20" class="button"/>
-<rect x="1378" y="80" width="108" height="40" rx="20" class="button"/>
-<rect x="1490" y="80" width="155" height="40" rx="20" class="button"/>
-<rect x="1649" y="80" width="102" height="40" rx="20" class="button"/>
-<rect x="1755" y="80" width="109" height="40" rx="20" class="button"/>
-<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
-<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
-<rect x="976" y="136" width="940" height="944" rx="12" class="zone"/>
+<rect x="944" y="68" width="203" height="40" rx="6" class="field"/>
+<rect x="1151" y="68" width="112" height="40" rx="20" class="button"/>
+<rect x="1266" y="68" width="104" height="40" rx="20" class="button"/>
+<rect x="1374" y="68" width="108" height="40" rx="20" class="button"/>
+<rect x="1486" y="68" width="155" height="40" rx="20" class="button"/>
+<rect x="1645" y="68" width="102" height="40" rx="20" class="button"/>
+<rect x="1751" y="68" width="109" height="40" rx="20" class="button"/>
+<rect x="1864" y="68" width="40" height="40" rx="20" class="button"/>
+<rect x="312" y="116" width="665" height="948" rx="12" class="zone"/>
+<rect x="977" y="116" width="931" height="948" rx="12" class="zone"/>
 </g>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
-<text x="964" y="105" font-size="14" fill="#dddddd">Search</text>
-<text x="1211" y="105" font-size="14" fill="#adadad" text-anchor="middle">Search</text>
-<text x="1322" y="105" font-size="14" fill="#adadad" text-anchor="middle">Reset</text>
-<text x="1432" y="105" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
-<text x="1568" y="105" font-size="14" fill="#adadad" text-anchor="middle">Send/Receive</text>
-<text x="1700" y="105" font-size="14" fill="#adadad" text-anchor="middle">Move</text>
-<text x="1810" y="105" font-size="14" fill="#adadad" text-anchor="middle">Delete</text>
-<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<text x="960" y="93" font-size="14" fill="#dddddd">Search</text>
+<text x="1207" y="93" font-size="14" fill="#adadad" text-anchor="middle">Search</text>
+<text x="1318" y="93" font-size="14" fill="#adadad" text-anchor="middle">Reset</text>
+<text x="1428" y="93" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
+<text x="1564" y="93" font-size="14" fill="#adadad" text-anchor="middle">Send/Receive</text>
+<text x="1696" y="93" font-size="14" fill="#adadad" text-anchor="middle">Move</text>
+<text x="1806" y="93" font-size="14" fill="#adadad" text-anchor="middle">Delete</text>
+<text x="1884" y="92" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
 <rect x="0" y="0" width="1920" height="1080" class="backdrop"/>
 <rect x="0" y="0" width="420" height="1080" rx="12" class="focus"/>
 <rect x="364" y="24" width="40" height="40" rx="20" class="button"/>

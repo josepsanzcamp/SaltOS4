@@ -124,11 +124,6 @@ const measure = `(category => {
                 done.add(el);
             }
         });
-        root.querySelectorAll('.list-group').forEach(el => {
-            const items = limit([...el.children].map(item => box(item)).filter(item => item));
-            add('list', el, {rows: items});
-            done.add(el);
-        });
         // The editors use the visible part of the box that contains them, as the pages of the
         // pdf viewer, that use their own scroll
         const visible = el => {
@@ -144,6 +139,16 @@ const measure = `(category => {
             }
             return r;
         };
+        root.querySelectorAll('.md-list').forEach(el => {
+            const r = visible(el);
+            if (r && r.h > 0) {
+                // Rows hidden inside a widget do not displace the widgets below it.
+                const rows = [...el.children].map(item => box(item)).filter(item =>
+                    item && item.y >= r.y && item.y + item.h <= r.y + r.h + 1);
+                out.push({el, type: 'list', ...r, rows: limit(rows)});
+            }
+            done.add(el);
+        });
         // The pages of the pdf viewer use the container of the viewer as editor
         const editors = new Set();
         root.querySelectorAll('.jodit, .cm-editor, .CodeMirror, .jss_container, .jexcel_container, ' +

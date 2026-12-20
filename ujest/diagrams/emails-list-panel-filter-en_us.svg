@@ -22,26 +22,26 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <g clip-path="url(#window)" opacity="0.5">
 <rect x="0" y="0" width="1920" height="64" class="bar"/>
 <rect x="0" y="64" width="300" height="1016" class="bar"/>
-<rect x="948" y="80" width="203" height="40" rx="6" class="field"/>
-<rect x="1155" y="80" width="112" height="40" rx="20" class="button"/>
-<rect x="1270" y="80" width="104" height="40" rx="20" class="button"/>
-<rect x="1378" y="80" width="108" height="40" rx="20" class="button"/>
-<rect x="1490" y="80" width="155" height="40" rx="20" class="button"/>
-<rect x="1649" y="80" width="102" height="40" rx="20" class="button"/>
-<rect x="1755" y="80" width="109" height="40" rx="20" class="button"/>
-<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
-<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
-<rect x="976" y="136" width="940" height="944" rx="12" class="zone"/>
+<rect x="944" y="68" width="203" height="40" rx="6" class="field"/>
+<rect x="1151" y="68" width="112" height="40" rx="20" class="button"/>
+<rect x="1266" y="68" width="104" height="40" rx="20" class="button"/>
+<rect x="1374" y="68" width="108" height="40" rx="20" class="button"/>
+<rect x="1486" y="68" width="155" height="40" rx="20" class="button"/>
+<rect x="1645" y="68" width="102" height="40" rx="20" class="button"/>
+<rect x="1751" y="68" width="109" height="40" rx="20" class="button"/>
+<rect x="1864" y="68" width="40" height="40" rx="20" class="button"/>
+<rect x="312" y="116" width="665" height="948" rx="12" class="zone"/>
+<rect x="977" y="116" width="931" height="948" rx="12" class="zone"/>
 </g>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
-<text x="964" y="105" font-size="14" fill="#dddddd">Search</text>
-<text x="1211" y="105" font-size="14" fill="#adadad" text-anchor="middle">Search</text>
-<text x="1322" y="105" font-size="14" fill="#adadad" text-anchor="middle">Reset</text>
-<text x="1432" y="105" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
-<text x="1568" y="105" font-size="14" fill="#adadad" text-anchor="middle">Send/Receive</text>
-<text x="1700" y="105" font-size="14" fill="#adadad" text-anchor="middle">Move</text>
-<text x="1810" y="105" font-size="14" fill="#adadad" text-anchor="middle">Delete</text>
-<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<text x="960" y="93" font-size="14" fill="#dddddd">Search</text>
+<text x="1207" y="93" font-size="14" fill="#adadad" text-anchor="middle">Search</text>
+<text x="1318" y="93" font-size="14" fill="#adadad" text-anchor="middle">Reset</text>
+<text x="1428" y="93" font-size="14" fill="#adadad" text-anchor="middle">PDF</text>
+<text x="1564" y="93" font-size="14" fill="#adadad" text-anchor="middle">Send/Receive</text>
+<text x="1696" y="93" font-size="14" fill="#adadad" text-anchor="middle">Move</text>
+<text x="1806" y="93" font-size="14" fill="#adadad" text-anchor="middle">Delete</text>
+<text x="1884" y="92" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
 <rect x="0" y="0" width="1920" height="1080" class="backdrop"/>
 <rect x="0" y="0" width="420" height="1080" rx="12" class="focus"/>
 <rect x="364" y="24" width="40" height="40" rx="20" class="button"/>
@@ -54,23 +54,23 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <path d="M371 259.5 L376 264.5 L381 259.5" class="chevron"/>
 <rect x="24" y="312" width="178" height="50" rx="6" class="field"/>
 <rect x="218" y="312" width="178" height="50" rx="6" class="field"/>
-<rect x="24" y="390" width="40" height="24" rx="12" class="field"/>
-<rect x="218" y="390" width="40" height="24" rx="12" class="field"/>
-<rect x="24" y="456" width="40" height="24" rx="12" class="field"/>
-<rect x="218" y="456" width="40" height="24" rx="12" class="field"/>
-<rect x="105" y="510" width="100" height="40" rx="20" class="button"/>
-<rect x="209" y="510" width="92" height="40" rx="20" class="button"/>
-<rect x="305" y="510" width="91" height="40" rx="20" class="button"/>
-<rect x="56" y="616" width="16" height="14" rx="3" class="stripe2"/>
-<rect x="80" y="619" width="90" height="8" rx="4" class="stripe"/>
-<rect x="24" y="665" width="372" height="48" rx="6" class="field"/>
-<path d="M371 686.5 L376 691.5 L381 686.5" class="chevron"/>
-<rect x="102" y="729" width="87" height="40" rx="20" class="button"/>
-<rect x="193" y="729" width="102" height="40" rx="20" class="button"/>
-<rect x="299" y="729" width="97" height="40" rx="20" class="button"/>
-<rect x="24" y="795" width="372" height="48" rx="6" class="field"/>
-<rect x="187" y="859" width="97" height="40" rx="20" class="button"/>
-<rect x="288" y="859" width="108" height="40" rx="20" class="button"/>
+<rect x="24" y="382" width="40" height="24" rx="12" class="field"/>
+<rect x="218" y="382" width="40" height="24" rx="12" class="field"/>
+<rect x="24" y="443" width="40" height="24" rx="12" class="field"/>
+<rect x="218" y="438" width="40" height="24" rx="12" class="field"/>
+<rect x="105" y="490" width="100" height="40" rx="20" class="button"/>
+<rect x="209" y="490" width="92" height="40" rx="20" class="button"/>
+<rect x="305" y="490" width="91" height="40" rx="20" class="button"/>
+<rect x="56" y="596" width="16" height="14" rx="3" class="stripe2"/>
+<rect x="80" y="599" width="90" height="8" rx="4" class="stripe"/>
+<rect x="24" y="645" width="372" height="48" rx="6" class="field"/>
+<path d="M371 666.5 L376 671.5 L381 666.5" class="chevron"/>
+<rect x="102" y="709" width="87" height="40" rx="20" class="button"/>
+<rect x="193" y="709" width="102" height="40" rx="20" class="button"/>
+<rect x="299" y="709" width="97" height="40" rx="20" class="button"/>
+<rect x="24" y="775" width="372" height="48" rx="6" class="field"/>
+<rect x="187" y="839" width="97" height="40" rx="20" class="button"/>
+<rect x="288" y="839" width="108" height="40" rx="20" class="button"/>
 <text x="24" y="50" font-size="22" fill="#222222">Search form</text>
 <text x="384" y="48" font-size="11" fill="#666666" text-anchor="middle">close</text>
 <text x="36" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Search</text>
@@ -79,19 +79,19 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <text x="230" y="243" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Common dates</text>
 <text x="36" y="317" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">From date</text>
 <text x="230" y="317" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Until date</text>
-<text x="76" y="408" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Only new</text>
-<text x="270" y="408" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Only pending</text>
-<text x="76" y="474" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">With attachments</text>
-<text x="270" y="480" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Without attachments</text>
-<text x="155" y="535" font-size="14" fill="#333333" text-anchor="middle">Search</text>
-<text x="255" y="535" font-size="14" fill="#333333" text-anchor="middle">Reset</text>
-<text x="351" y="535" font-size="14" fill="#333333" text-anchor="middle">Close</text>
-<text x="28" y="598" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Saved filters</text>
-<text x="36" y="670" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Manage filters</text>
-<text x="146" y="754" font-size="14" fill="#333333" text-anchor="middle">Load</text>
-<text x="244" y="754" font-size="14" fill="#333333" text-anchor="middle">Update</text>
-<text x="348" y="754" font-size="14" fill="#333333" text-anchor="middle">Delete</text>
-<text x="36" y="800" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">New filter name</text>
-<text x="236" y="884" font-size="14" fill="#333333" text-anchor="middle">Create</text>
-<text x="342" y="884" font-size="14" fill="#333333" text-anchor="middle">Rename</text>
+<text x="76" y="400" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Only new</text>
+<text x="270" y="400" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Only pending</text>
+<text x="76" y="461" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">With attachments</text>
+<text x="270" y="462" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Without attachments</text>
+<text x="155" y="515" font-size="14" fill="#333333" text-anchor="middle">Search</text>
+<text x="255" y="515" font-size="14" fill="#333333" text-anchor="middle">Reset</text>
+<text x="351" y="515" font-size="14" fill="#333333" text-anchor="middle">Close</text>
+<text x="28" y="578" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Saved filters</text>
+<text x="36" y="650" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Manage filters</text>
+<text x="146" y="734" font-size="14" fill="#333333" text-anchor="middle">Load</text>
+<text x="244" y="734" font-size="14" fill="#333333" text-anchor="middle">Update</text>
+<text x="348" y="734" font-size="14" fill="#333333" text-anchor="middle">Delete</text>
+<text x="36" y="780" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">New filter name</text>
+<text x="236" y="864" font-size="14" fill="#333333" text-anchor="middle">Create</text>
+<text x="342" y="864" font-size="14" fill="#333333" text-anchor="middle">Rename</text>
 </svg>

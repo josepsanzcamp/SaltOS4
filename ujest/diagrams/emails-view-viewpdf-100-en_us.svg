@@ -23,44 +23,44 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="0" y="0" width="1920" height="64" class="bar"/>
 <circle cx="34" cy="32" r="9" class="dot"/>
 <rect x="0" y="64" width="300" height="1016" class="bar"/>
-<rect x="312" y="80" width="40" height="40" rx="20" class="button"/>
-<rect x="1649" y="80" width="102" height="40" rx="20" class="button"/>
-<rect x="1755" y="80" width="109" height="40" rx="20" class="button"/>
-<rect x="1868" y="80" width="40" height="40" rx="20" class="button"/>
-<rect x="304" y="136" width="672" height="944" rx="12" class="zone"/>
-<rect x="976" y="136" width="940" height="944" rx="12" class="zone"/>
-<rect x="1682" y="316" width="212" height="48" rx="6" class="field"/>
-<path d="M1869 337.5 L1874 342.5 L1879 337.5" class="chevron"/>
-<rect x="1606" y="394" width="40" height="24" rx="12" class="field"/>
-<rect x="1858" y="528" width="36" height="20" rx="10" class="field"/>
+<rect x="316" y="68" width="40" height="40" rx="20" class="button"/>
+<rect x="1645" y="68" width="102" height="40" rx="20" class="button"/>
+<rect x="1751" y="68" width="109" height="40" rx="20" class="button"/>
+<rect x="1864" y="68" width="40" height="40" rx="20" class="button"/>
+<rect x="312" y="116" width="665" height="948" rx="12" class="zone"/>
+<rect x="977" y="116" width="931" height="948" rx="12" class="zone"/>
+<rect x="1677" y="290" width="211" height="48" rx="6" class="field"/>
+<path d="M1863 311.5 L1868 316.5 L1873 311.5" class="chevron"/>
+<rect x="1602" y="360" width="40" height="24" rx="12" class="field"/>
+<rect x="1852" y="484" width="36" height="20" rx="10" class="field"/>
 </g>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
-<text x="12" y="97" font-size="14" fill="#bbbbbb">Dashboard</text>
-<text x="12" y="186" font-size="14" fill="#bbbbbb">Customers</text>
-<text x="12" y="226" font-size="14" fill="#bbbbbb">Leads</text>
-<text x="12" y="266" font-size="14" fill="#bbbbbb">Meetings</text>
-<text x="12" y="306" font-size="14" fill="#bbbbbb">Quotes</text>
-<text x="12" y="346" font-size="14" fill="#bbbbbb">Customer Types</text>
-<text x="12" y="386" font-size="14" fill="#bbbbbb">Lead Status</text>
-<text x="12" y="426" font-size="14" fill="#bbbbbb">Quote Status</text>
-<text x="12" y="515" font-size="14" fill="#bbbbbb">Invoices</text>
-<text x="12" y="555" font-size="14" fill="#bbbbbb">Products</text>
-<text x="12" y="595" font-size="14" fill="#bbbbbb">Workorders</text>
-<text x="12" y="635" font-size="14" fill="#bbbbbb">Invoice Status</text>
-<text x="12" y="675" font-size="14" fill="#bbbbbb">Payment methods</text>
-<text x="12" y="715" font-size="14" fill="#bbbbbb">Product Categories</text>
-<text x="12" y="755" font-size="14" fill="#bbbbbb">Product Types</text>
-<text x="12" y="795" font-size="14" fill="#bbbbbb">Taxes</text>
-<text x="12" y="884" font-size="14" fill="#bbbbbb">Purchase</text>
-<text x="12" y="924" font-size="14" fill="#bbbbbb">Suppliers</text>
-<text x="12" y="964" font-size="14" fill="#bbbbbb">Purchase Status</text>
-<text x="12" y="1004" font-size="14" fill="#bbbbbb">Supplier Types</text>
-<text x="332" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
-<text x="1700" y="105" font-size="14" fill="#adadad" text-anchor="middle">Move</text>
-<text x="1810" y="105" font-size="14" fill="#adadad" text-anchor="middle">Delete</text>
-<text x="1888" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
-<text x="1694" y="321" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sensitivity</text>
-<text x="1658" y="412" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Request confirmation of receipt</text>
+<text x="18" y="97" font-size="14" fill="#bbbbbb">Dashboard</text>
+<text x="18" y="186" font-size="14" fill="#bbbbbb">Customers</text>
+<text x="18" y="226" font-size="14" fill="#bbbbbb">Leads</text>
+<text x="18" y="266" font-size="14" fill="#bbbbbb">Meetings</text>
+<text x="18" y="306" font-size="14" fill="#bbbbbb">Quotes</text>
+<text x="18" y="346" font-size="14" fill="#bbbbbb">Customer Types</text>
+<text x="18" y="386" font-size="14" fill="#bbbbbb">Lead Status</text>
+<text x="18" y="426" font-size="14" fill="#bbbbbb">Quote Status</text>
+<text x="18" y="515" font-size="14" fill="#bbbbbb">Invoices</text>
+<text x="18" y="555" font-size="14" fill="#bbbbbb">Products</text>
+<text x="18" y="595" font-size="14" fill="#bbbbbb">Workorders</text>
+<text x="18" y="635" font-size="14" fill="#bbbbbb">Invoice Status</text>
+<text x="18" y="675" font-size="14" fill="#bbbbbb">Payment methods</text>
+<text x="18" y="715" font-size="14" fill="#bbbbbb">Product Categories</text>
+<text x="18" y="755" font-size="14" fill="#bbbbbb">Product Types</text>
+<text x="18" y="795" font-size="14" fill="#bbbbbb">Taxes</text>
+<text x="18" y="884" font-size="14" fill="#bbbbbb">Purchase</text>
+<text x="18" y="924" font-size="14" fill="#bbbbbb">Suppliers</text>
+<text x="18" y="964" font-size="14" fill="#bbbbbb">Purchase Status</text>
+<text x="18" y="1004" font-size="14" fill="#bbbbbb">Supplier Types</text>
+<text x="336" y="92" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="1696" y="93" font-size="14" fill="#adadad" text-anchor="middle">Move</text>
+<text x="1806" y="93" font-size="14" fill="#adadad" text-anchor="middle">Delete</text>
+<text x="1884" y="92" font-size="11" fill="#c2c2c2" text-anchor="middle">gear</text>
+<text x="1689" y="295" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Sensitivity</text>
+<text x="1654" y="378" font-size="14" fill="#bbbbbb" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Request confirmation of receipt</text>
 <rect x="0" y="0" width="1920" height="1080" class="backdrop"/>
 <rect x="390" y="16" width="1140" height="1112" rx="12" class="focus"/>
 <rect x="1474" y="40" width="40" height="40" rx="20" class="button"/>
