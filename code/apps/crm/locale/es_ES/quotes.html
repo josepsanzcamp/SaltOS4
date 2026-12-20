@@ -25,7 +25,7 @@ li::marker { color: var(--md-sys-color-primary); }
 a { color: var(--md-sys-color-primary); }
 code, pre { font-family: "Atkinson Hyperlegible Mono", monospace; }
 pre { background: var(--md-sys-color-surface-container); padding: 8px 12px; border-radius: 8px; overflow-x: auto; }
-.diagram { margin: 16px 0 calc(24px + 4%); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
+.diagram { margin: 16px 0 calc(24px + var(--extra, 0%)); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
     border: 1px solid var(--md-sys-color-outline-variant); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 40%); }
 .diagram .bar { display: flex; gap: 8px; align-items: center; height: 36px; padding: 0 14px; }
 .diagram .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--md-sys-color-outline-variant); }
@@ -65,7 +65,7 @@ Estos presupuestos pueden convertirse fácilmente en facturas una vez sean acept
 <h2>Vista de lista</h2>
 
 <p>
-<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<div class="diagram" style="--extra: 6.09375%"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
 <style>
 text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
 .screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
@@ -316,7 +316,7 @@ Esta vista se utiliza para crear, editar o consultar un presupuesto.
 En el modo <strong>crear</strong>, el formulario está vacío y listo para introducir un nuevo presupuesto.
 </p>
 <p>
-<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<div class="diagram" style="--extra: 7.39583%"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
 <style>
 text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
 .screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
@@ -944,7 +944,7 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 En el modo <strong>edición</strong>, se pueden modificar los datos existentes del presupuesto.
 </p>
 <p>
-<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<div class="diagram" style="--extra: 8.75%"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
 <style>
 text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
 .screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
@@ -1319,7 +1319,7 @@ Esta acción no se puede deshacer y puede requerir permisos especiales.
 <h2>Generación de PDF</h2>
 
 <p>
-<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<div class="diagram" style="--extra: 3.33333%"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
 <style>
 text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
 .screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }

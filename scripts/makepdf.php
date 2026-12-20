@@ -25,7 +25,28 @@ function ob_passthru($cmd)
  */
 function svg2latex($file)
 {
-    $cache = __DIR__ . '/../code/data/cache/' . md5(realpath($file));
+    // Resolve the help palette against the default light theme before rendering with librsvg.
+    static $colors, $css;
+    if (!isset($css)) {
+        $theme = file_get_contents(__DIR__ . '/../code/web/css/material/themes.css');
+        $theme = strstr($theme, '}', true);
+        preg_match_all('~--md-sys-color-([a-z-]+): (#[a-f0-9]+);~i', $theme, $matches);
+        $colors = array_combine($matches[1], $matches[2]);
+        $css = <<<CSS
+        .diagram .screen { fill: {$colors['surface']}; stroke: none; }
+        .diagram .bar, .diagram .sheethead { fill: {$colors['surface-container']}; }
+        .diagram .zone { fill: {$colors['surface-container-low']}; stroke: {$colors['outline-variant']}; }
+        .diagram .focus { fill: {$colors['surface-container-low']}; stroke: {$colors['primary']}; }
+        .diagram .backdrop { fill: {$colors['scrim']}; }
+        .diagram .chevron { stroke: {$colors['on-surface-variant']}; }
+        .diagram .field, .diagram .table { fill: {$colors['surface']}; stroke: {$colors['outline']}; }
+        .diagram .button { fill: {$colors['secondary-container']}; stroke: {$colors['outline-variant']}; }
+        .diagram .grid, .diagram .grid2 { stroke: {$colors['outline-variant']}; }
+        .diagram .stripe { fill: {$colors['surface-container-highest']}; }
+        .diagram .stripe2, .diagram .dot { fill: {$colors['outline-variant']}; }
+        CSS;
+    }
+    $cache = __DIR__ . '/../code/data/cache/' . md5(realpath($file) . $css);
     $doc = new DOMDocument();
     $doc->load($file);
     $width = intval($doc->documentElement->getAttribute('width'));
@@ -36,15 +57,17 @@ function svg2latex($file)
             'x' => floatval($node->getAttribute('x')),
             'y' => floatval($node->getAttribute('y')),
             'size' => floatval($node->getAttribute('font-size') ?: 14),
-            'fill' => $node->getAttribute('fill'),
+            'fill' => $colors['on-surface'],
             'anchor' => $node->getAttribute('text-anchor'),
             'bold' => $node->getAttribute('font-weight') === 'bold',
-            'back' => $node->getAttribute('stroke'),
+            'back' => $node->hasAttribute('stroke') ? $colors['surface-container-low'] : '',
             'text' => $node->textContent,
         ];
         $node->parentNode->removeChild($node);
     }
     if (!file_exists("$cache.pdf") || filemtime("$cache.pdf") < filemtime($file)) {
+        $doc->documentElement->setAttribute('class', 'diagram');
+        $doc->documentElement->appendChild($doc->createElement('style', $css));
         $doc->save("$cache.svg");
         ob_passthru("rsvg-convert -f pdf -o $cache.pdf $cache.svg");
         unlink("$cache.svg");

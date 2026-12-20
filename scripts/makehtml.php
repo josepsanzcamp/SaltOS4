@@ -25,11 +25,16 @@ function inline_svg($file, $count)
 {
     $svg = trim(file_get_contents($file));
     $svg = preg_replace('~^<svg([^>]*?) width="[^"]*" height="[^"]*"~', '<svg$1', $svg);
-    // The viewbox ends with the screen, the zones that go out of the screen are painted out of the window
+    // Keep the frame at screen height and reserve the overflow in proportion to the rendered width.
+    $style = '';
     $pattern = '~<rect x="[^"]*" y="([^"]*)" width="([^"]*)" height="([^"]*)" class="screen"/>~';
     if (preg_match($pattern, $svg, $matches)) {
         $width = round(floatval($matches[2]) + 2 * floatval($matches[1]));
         $height = round(floatval($matches[3]) + 2 * floatval($matches[1]));
+        if (preg_match('~viewBox="0 0 [0-9.]+ ([0-9.]+)"~', $svg, $view) && $view[1] > $height) {
+            $extra = round(100 * ($view[1] - $height) / $width, 5);
+            $style = ' style="--extra: ' . $extra . '%"';
+        }
         $svg = preg_replace('~viewBox="0 0 [0-9.]+ [0-9.]+"~', "viewBox=\"0 0 $width $height\"", $svg, 1);
     }
     $ids = [];
@@ -37,7 +42,8 @@ function inline_svg($file, $count)
     foreach (array_unique($ids[1]) as $id) {
         $svg = str_replace([" id=\"$id\"", "url(#$id)"], [" id=\"$id-$count\"", "url(#$id-$count)"], $svg);
     }
-    return $svg;
+    $bar = '<div class="bar"><i></i><i></i><i></i></div>';
+    return '<div class="diagram"' . $style . '>' . $bar . $svg . '</div>';
 }
 
 /**
@@ -121,8 +127,7 @@ function main($temp)
     $pattern = '~<img class="center" src="([^"]+\.svg)" alt="">~';
     $body = preg_replace_callback($pattern, function ($matches) use (&$count) {
         $count++;
-        $bar = '<div class="bar"><i></i><i></i><i></i></div>';
-        return '<div class="diagram">' . $bar . inline_svg($matches[1], $count) . '</div>';
+        return inline_svg($matches[1], $count);
     }, $body);
 
     // Finish, the html output is not code and its lines can be longer
@@ -155,7 +160,7 @@ function main($temp)
     a { color: var(--md-sys-color-primary); }
     code, pre { font-family: "Atkinson Hyperlegible Mono", monospace; }
     pre { background: var(--md-sys-color-surface-container); padding: 8px 12px; border-radius: 8px; overflow-x: auto; }
-    .diagram { margin: 16px 0 calc(24px + 4%); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
+    .diagram { margin: 16px 0 calc(24px + var(--extra, 0%)); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
         border: 1px solid var(--md-sys-color-outline-variant); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 40%); }
     .diagram .bar { display: flex; gap: 8px; align-items: center; height: 36px; padding: 0 14px; }
     .diagram .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--md-sys-color-outline-variant); }

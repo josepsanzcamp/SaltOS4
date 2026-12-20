@@ -25,7 +25,7 @@ li::marker { color: var(--md-sys-color-primary); }
 a { color: var(--md-sys-color-primary); }
 code, pre { font-family: "Atkinson Hyperlegible Mono", monospace; }
 pre { background: var(--md-sys-color-surface-container); padding: 8px 12px; border-radius: 8px; overflow-x: auto; }
-.diagram { margin: 16px 0 calc(24px + 4%); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
+.diagram { margin: 16px 0 calc(24px + var(--extra, 0%)); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
     border: 1px solid var(--md-sys-color-outline-variant); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 40%); }
 .diagram .bar { display: flex; gap: 8px; align-items: center; height: 36px; padding: 0 14px; }
 .diagram .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--md-sys-color-outline-variant); }
@@ -70,7 +70,7 @@ está estrechamente integrada con el módulo de Cuentas de correo electrónico y
 <h2>Vista de lista</h2>
 
 <p>
-<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<div class="diagram" style="--extra: 1.25%"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
 <style>
 text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
 .screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
@@ -207,7 +207,7 @@ El listado también incluye estos botones:
 El botón de filtro abre el formulario de búsqueda:
 </p>
 <p>
-<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<div class="diagram" style="--extra: 0.83333%"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
 <style>
 text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
 .screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
@@ -336,7 +336,7 @@ El formulario de búsqueda incluye:
 El botón de carpetas abre un panel con el árbol de carpetas, con las cuentas y sus carpetas. Al seleccionar una cuenta se muestran todos sus correos excepto los de la papelera y el correo no deseado, y al seleccionar una carpeta solo se muestran sus correos.
 </p>
 <p>
-<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<div class="diagram" style="--extra: 0.83333%"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
 <style>
 text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
 .screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
@@ -420,7 +420,7 @@ Las carpetas de las cuentas POP3 solo existen en SaltOS. Las carpetas de las cue
 Esta vista muestra el contenido completo del mensaje, incluyendo metadatos y archivos adjuntos.
 </p>
 <p>
-<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<div class="diagram" style="--extra: 4.63542%"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
 <style>
 text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
 .screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
@@ -872,7 +872,7 @@ Al eliminar un correo se mueve a la papelera de su cuenta, y al eliminar un corr
 <h2>Generación de PDF</h2>
 
 <p>
-<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<div class="diagram" style="--extra: 3.33333%"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
 <style>
 text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
 .screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
