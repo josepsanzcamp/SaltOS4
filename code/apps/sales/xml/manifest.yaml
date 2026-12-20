@@ -195,7 +195,7 @@ widgets:
       name: Last invoices
       description: Shows the latest created invoices
       app: invoices
-      layout: "0,12,4,7"
+      layout: "0,12,4,8"
 
     - active: 1
       code: invoice_total_by_day
@@ -223,18 +223,18 @@ widgets:
       name: Top 5 customers
       description: Displays top 5 customers by invoiced total
       app: invoices
-      layout: "8,11,4,5"
+      layout: "8,12,4,5"
 
     - active: 1
       code: invoice_paid_vs_pending
       name: Paid vs pending invoices
       description: Compares paid invoices against pending ones
       app: invoices
-      layout: "8,16,2,3"
+      layout: "8,17,2,3"
 
     - active: 1
       code: invoice_open_vs_closed
       name: Open vs closed invoices
       description: Compares open invoices against closed ones
       app: invoices
-      layout: "10,16,2,3"
+      layout: "10,17,2,3"

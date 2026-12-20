@@ -1,0 +1,42 @@
+[
+ {
+  "type": "label",
+  "text": "Creado"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Acceso"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Dirección remota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Estado"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Agente de usuario"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

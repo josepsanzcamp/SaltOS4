@@ -27,7 +27,7 @@ apps:
       position: 1
       color: primary
       icon: mail
-      layout: "3,3,1,1"
+      layout: "8,11,1,1"
       folder: emails
 
     - id: 15

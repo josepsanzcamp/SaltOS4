@@ -23,5 +23,5 @@ apps:
       position: 2
       color: primary
       icon: bug
-      layout: "11,9,1,1"
+      layout: "9,11,1,1"
       folder: tester

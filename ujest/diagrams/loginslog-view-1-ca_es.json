@@ -1,0 +1,42 @@
+[
+ {
+  "type": "label",
+  "text": "Creat"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Accés"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Adreça remota"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Estat"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Agent d'usuari"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

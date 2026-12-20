@@ -72,6 +72,7 @@ const apps = {
         'configlog': ['list', 'create', 'view/10', 'edit/10'],
         'trashlog': ['list', 'view/1'],
         'tokenslog': ['list', 'view/1'],
+        'loginslog': ['list', 'view/1'],
         'fileslog': ['list'],
         'dbstats': ['list', 'view/1']
     },

@@ -139,6 +139,33 @@ final class test_hardening extends permission_profiles
         $this->assertSame('Permission denied', $response['text']);
     }
 
+    public function test_logins_log(): void
+    {
+        $this->login('alice', 'wrong');
+        $this->permission('supervisors', 'list|all', true, 'loginslog');
+        $this->permission('supervisors', 'view|all', true, 'loginslog');
+        $list = $this->api('eva', 'app/loginslog/list/data', ['page' => 0]);
+        $rows = array_column($list['data'], null, 'id');
+        $failure = $this->db->query("SELECT id, login, remote_addr, status FROM tbl_users_logins
+            WHERE status = 'ko'")->fetch(PDO::FETCH_ASSOC);
+        $this->assertSame('test_alice', $rows[$failure['id']]['login']);
+        $this->assertSame('ko', $rows[$failure['id']]['status']);
+        $view = $this->api('eva', 'app/loginslog/view/' . $failure['id'])['data'];
+        $expected = [$failure['login'], $failure['remote_addr']];
+        $this->assertSame($expected, [$view['login'], $view['remote_addr']]);
+        // The attempts can not be read without permission nor changed by anyone.
+        $this->denied($this->api('frank', 'app/loginslog/list/data', ['page' => 0]), 'Frank list');
+        $this->denied($this->api('alice', 'app/loginslog/view/' . $failure['id']), 'Alice view');
+        $update = $this->api('eva', 'app/loginslog/update/' . $failure['id'], ['status' => 'ok']);
+        $this->denied($update, 'Update');
+        $this->denied($this->api('eva', 'app/loginslog/delete/' . $failure['id']), 'Delete');
+        $this->denied($this->api('eva', 'app/loginslog/insert', ['login' => 'x']), 'Insert');
+        $query = $this->db->prepare('SELECT status FROM tbl_users_logins WHERE id = ?');
+        $query->execute([$failure['id']]);
+        $this->assertSame('ko', $query->fetchColumn());
+        $query->closeCursor();
+    }
+
     public function test_address_attempts(): void
     {
         for ($i = 0; $i < 20; $i++) {

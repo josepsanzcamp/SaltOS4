@@ -110,6 +110,21 @@ apps:
       layout: "9,9,1,1"
       folder: common
 
+    - id: 29
+      active: 1
+      code: loginslog
+      name: Logins log
+      description: Logins log application
+      table: tbl_users_logins
+      field: id
+      perms: main,menu,help,listall,viewall
+      group: core
+      position: 2
+      color: primary
+      icon: login
+      layout: "11,9,1,1"
+      folder: common
+
     - id: 7
       active: 1
       code: widgets
@@ -142,5 +157,5 @@ apps:
       position: 2
       color: primary
       icon: chart
-      layout: "11,5,1,1"
+      layout: "10,11,1,1"
       folder: common

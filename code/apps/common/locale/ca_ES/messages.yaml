@@ -29,6 +29,9 @@ cron_log: Cron log
 files_log: Files log
 config_log: Configuració
 tokens_log_application: Aplicació registre de tokens
+logins_log: Logins log
+logins_log_application: Aplicació registre d'accessos
+login: Accés
 push_log_application: Aplicació registre de push
 push_log: Push log
 cron_log_application: Aplicació registre del cron

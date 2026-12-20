@@ -1,0 +1,42 @@
+
+
+=Registre d'accessos=
+
+==Descripció==
+
+L'aplicació de registre d'accessos mostra els intents d'iniciar sessió i de renovar una contrasenya caducada.
+Cada intent desa l'accés utilitzat, l'adreça i el navegador del client i el seu resultat, i els intents no s'eliminen mai.
+Aquest mòdul permet als administradors auditar qui va intentar accedir al sistema, quan i des d'on, i detectar intents d'endevinar contrasenyes.
+
+==Vista de llista==
+
+[../../../../../ujest/diagrams/loginslog-list-ca_es.svg]
+
+Els camps següents es mostren a la vista de llista:
+
+- Creat: Data i hora de l'intent.
+- Accés: Accés utilitzat en l'intent, pot no pertànyer a cap usuari.
+- Adreça remota: Adreça IP del client.
+- Estat: Resultat de l'intent: ok quan es va acceptar, ko quan l'accés o la contrasenya eren incorrectes, expired quan la contrasenya era correcta però havia caducat, i blocked quan es va rebutjar sense comprovar la contrasenya per excés d'errors.
+
+
+==Vista de registre==
+
+Aquesta vista mostra tota la informació relacionada amb un intent.
+
+[../../../../../ujest/diagrams/loginslog-view-1-ca_es.svg]
+
+Inclou:
+
+- Creat: Data i hora de l'intent.
+- Accés: Accés utilitzat en l'intent.
+- Adreça remota: Adreça IP del client.
+- Estat: Resultat de l'intent.
+- Agent d'usuari: Navegador o client utilitzat en l'intent.
+
+
+==Eliminació==
+
+Les entrades del registre d'accessos no es poden eliminar.
+
+Formen part de l'historial d'auditoria i control d'accessos del sistema, i s'utilitzen per bloquejar un accés o una adreça després de massa errors.

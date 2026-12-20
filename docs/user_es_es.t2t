@@ -1,5 +1,5 @@
 Manual de usuario
-SaltOS 4.2 r2934
+SaltOS 4.2 r2944
 December 2026
 
 
@@ -1996,6 +1996,48 @@ Incluye:
 Las entradas del registro de archivos generalmente no se eliminan de forma manual.
 
 Se conservan por motivos de auditoría y control de seguridad, y pueden depurarse automáticamente según la configuración del sistema.
+
+
++Registro de accesos+
+
+++Descripción++
+
+La aplicación de registro de accesos muestra los intentos de iniciar sesión y de renovar una contraseña caducada.
+Cada intento guarda el acceso utilizado, la dirección y el navegador del cliente y su resultado, y los intentos nunca se eliminan.
+Este módulo permite a los administradores auditar quién intentó acceder al sistema, cuándo y desde dónde, y detectar intentos de adivinar contraseñas.
+
+++Vista de lista++
+
+[../ujest/diagrams/loginslog-list-es_es.svg]
+
+Los siguientes campos se muestran en la vista de lista:
+
+- Creado: Fecha y hora del intento.
+- Acceso: Acceso utilizado en el intento, puede no pertenecer a ningún usuario.
+- Dirección remota: Dirección IP del cliente.
+- Estado: Resultado del intento: ok cuando se aceptó, ko cuando el acceso o la contraseña eran incorrectos, expired cuando la contraseña era correcta pero había caducado, y blocked cuando se rechazó sin comprobar la contraseña por exceso de fallos.
+
+
+++Vista de registro++
+
+Esta vista muestra toda la información relacionada con un intento.
+
+[../ujest/diagrams/loginslog-view-1-es_es.svg]
+
+Incluye:
+
+- Creado: Fecha y hora del intento.
+- Acceso: Acceso utilizado en el intento.
+- Dirección remota: Dirección IP del cliente.
+- Estado: Resultado del intento.
+- Agente de usuario: Navegador o cliente usado en el intento.
+
+
+++Eliminación++
+
+Las entradas del registro de accesos no se pueden eliminar.
+
+Forman parte del historial de auditoría y control de accesos del sistema, y se usan para bloquear un acceso o una dirección tras demasiados fallos.
 
 
 

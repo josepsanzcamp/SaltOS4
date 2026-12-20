@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logins Log</title>
+<link rel="stylesheet" href="../../../../lib/atkinson/atkinson.min.css">
+<link rel="stylesheet" href="../../../../lib/symbols/symbols.css">
+<link rel="stylesheet" href="../../../../index.css">
+<style>
+body { padding: 16px 24px; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
+    font: 15px/1.6 "Atkinson Hyperlegible Next", sans-serif; }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+header .icon { width: 56px; height: 56px; flex: none; border-radius: 16px; display: flex; align-items: center;
+    justify-content: center; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+    font: 28px/1 "Material Symbols"; }
+header .label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--md-sys-color-primary); }
+h1 { font-size: 32px; line-height: 1.2; font-weight: 400; margin: 2px 0 0; }
+h2 { font-size: 20px; font-weight: 500; color: var(--md-sys-color-primary); margin: 32px 0 12px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+h3 { font-size: 16px; font-weight: 500; margin: 24px 0 8px; }
+ul, ol { padding-left: 24px; }
+li::marker { color: var(--md-sys-color-primary); }
+a { color: var(--md-sys-color-primary); }
+code, pre { font-family: "Atkinson Hyperlegible Mono", monospace; }
+pre { background: var(--md-sys-color-surface-container); padding: 8px 12px; border-radius: 8px; overflow-x: auto; }
+.diagram { margin: 16px 0 calc(24px + var(--extra, 0%)); border-radius: 16px 16px 4px 4px; background: var(--md-sys-color-surface-container-high);
+    border: 1px solid var(--md-sys-color-outline-variant); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 40%); }
+.diagram .bar { display: flex; gap: 8px; align-items: center; height: 36px; padding: 0 14px; }
+.diagram .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--md-sys-color-outline-variant); }
+.diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.diagram text { fill: var(--md-sys-color-on-surface); }
+.diagram text[stroke] { stroke: var(--md-sys-color-surface-container-low); }
+.diagram .screen { fill: var(--md-sys-color-surface); stroke: none; }
+.diagram .bar, .diagram .sheethead { fill: var(--md-sys-color-surface-container); }
+.diagram .zone { fill: var(--md-sys-color-surface-container-low); stroke: var(--md-sys-color-outline-variant); }
+.diagram .focus { fill: var(--md-sys-color-surface-container-low); stroke: var(--md-sys-color-primary); }
+.diagram .backdrop { fill: var(--md-sys-color-scrim); }
+.diagram .chevron { stroke: var(--md-sys-color-on-surface-variant); }
+.diagram .field, .diagram .table { fill: var(--md-sys-color-surface); stroke: var(--md-sys-color-outline); }
+.diagram .button { fill: var(--md-sys-color-secondary-container); stroke: var(--md-sys-color-outline-variant); }
+.diagram .grid, .diagram .grid2 { stroke: var(--md-sys-color-outline-variant); }
+.diagram .stripe { fill: var(--md-sys-color-surface-container-highest); }
+.diagram .stripe2, .diagram .dot { fill: var(--md-sys-color-outline-variant); }
+</style>
+</head>
+<body>
+<div class="body">
+
+<section>
+<header><div class="icon"><span aria-hidden="true">&#xea77;</span></div><div><div class="label">Help · Core</div><h1>Logins Log</h1></div></header>
+
+<section>
+<h2>Description</h2>
+
+<p>
+The Logins Log application shows the attempts to sign in and to renew an expired password.
+Each attempt keeps the login used, the address and the browser of the client and its result, and the attempts are never removed.
+This module allows administrators to audit who tried to access the system, when and from where, and to detect password guessing.
+</p>
+
+</section>
+<section>
+<h2>List view</h2>
+
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-1"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-1)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="1110" y="64" width="798" height="1000" rx="12" class="zone"/>
+</g>
+<text x="244" y="38" font-size="22" fill="#a7a7a7">List - Logins log</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="18" y="97" font-size="14" fill="#bbbbbb">Dashboard</text>
+<text x="18" y="186" font-size="14" fill="#bbbbbb">Customers</text>
+<text x="18" y="226" font-size="14" fill="#bbbbbb">Leads</text>
+<text x="18" y="266" font-size="14" fill="#bbbbbb">Meetings</text>
+<text x="18" y="306" font-size="14" fill="#bbbbbb">Quotes</text>
+<text x="18" y="346" font-size="14" fill="#bbbbbb">Customer Types</text>
+<text x="18" y="386" font-size="14" fill="#bbbbbb">Lead Status</text>
+<text x="18" y="426" font-size="14" fill="#bbbbbb">Quote Status</text>
+<text x="18" y="515" font-size="14" fill="#bbbbbb">Invoices</text>
+<text x="18" y="555" font-size="14" fill="#bbbbbb">Products</text>
+<text x="18" y="595" font-size="14" fill="#bbbbbb">Workorders</text>
+<text x="18" y="635" font-size="14" fill="#bbbbbb">Invoice Status</text>
+<text x="18" y="675" font-size="14" fill="#bbbbbb">Payment methods</text>
+<text x="18" y="715" font-size="14" fill="#bbbbbb">Product Categories</text>
+<text x="18" y="755" font-size="14" fill="#bbbbbb">Product Types</text>
+<text x="18" y="795" font-size="14" fill="#bbbbbb">Taxes</text>
+<text x="18" y="884" font-size="14" fill="#bbbbbb">Purchase</text>
+<text x="18" y="924" font-size="14" fill="#bbbbbb">Suppliers</text>
+<text x="18" y="964" font-size="14" fill="#bbbbbb">Purchase Status</text>
+<text x="18" y="1004" font-size="14" fill="#bbbbbb">Supplier Types</text>
+<rect x="312" y="64" width="798" height="1000" rx="12" class="focus"/>
+<rect x="332" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="664" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="871" y="80" width="112" height="40" rx="20" class="button"/>
+<rect x="986" y="80" width="104" height="40" rx="20" class="button"/>
+<rect x="317" y="137" width="788" height="157" rx="8" class="table"/>
+<line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
+<rect x="329" y="199" width="40" height="8" rx="4" class="stripe"/>
+<rect x="583" y="199" width="77" height="8" rx="4" class="stripe"/>
+<rect x="712" y="199" width="64" height="8" rx="4" class="stripe"/>
+<rect x="945" y="199" width="51" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="221" x2="1105" y2="221" class="grid"/>
+<rect x="329" y="236" width="63" height="8" rx="4" class="stripe"/>
+<rect x="583" y="236" width="50" height="8" rx="4" class="stripe"/>
+<rect x="712" y="236" width="87" height="8" rx="4" class="stripe"/>
+<rect x="945" y="236" width="74" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="258" x2="1105" y2="258" class="grid"/>
+<rect x="954" y="311" width="136" height="40" rx="20" class="button"/>
+<text x="352" y="104" font-size="11" fill="#666666" text-anchor="middle">filter</text>
+<text x="680" y="105" font-size="14" fill="#aaaaaa">Search</text>
+<text x="927" y="105" font-size="14" fill="#333333" text-anchor="middle">Search</text>
+<text x="1038" y="105" font-size="14" fill="#333333" text-anchor="middle">Reset</text>
+<text x="329" y="166" font-size="14" fill="#444444" font-weight="bold">Created</text>
+<text x="583" y="166" font-size="14" fill="#444444" font-weight="bold">Login</text>
+<text x="712" y="166" font-size="14" fill="#444444" font-weight="bold">Remote Address</text>
+<text x="945" y="166" font-size="14" fill="#444444" font-weight="bold">Status</text>
+<text x="1081" y="166" font-size="14" fill="#444444" font-weight="bold"></text>
+<text x="1022" y="336" font-size="14" fill="#333333" text-anchor="middle">Load more</text>
+</svg></div>
+</p>
+<p>
+The following fields are displayed in the list view:
+</p>
+
+<ul>
+<li>Created: Date and time of the attempt.
+</li>
+<li>Login: Login used in the attempt, it may not belong to any user.
+</li>
+<li>Remote Address: IP address of the client.
+</li>
+<li>Status: Result of the attempt: ok when it succeeded, ko when the login or the password were wrong, expired when the password was right but expired, and blocked when the attempt was rejected without checking the password because of too many failures.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>View entry</h2>
+
+<p>
+This view displays all information related to a specific attempt.
+</p>
+<p>
+<div class="diagram"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-2"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-2)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="312" y="64" width="798" height="1000" rx="12" class="zone"/>
+<rect x="332" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="664" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="871" y="80" width="112" height="40" rx="20" class="button"/>
+<rect x="986" y="80" width="104" height="40" rx="20" class="button"/>
+<rect x="317" y="137" width="788" height="157" rx="8" class="table"/>
+<line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
+<rect x="329" y="199" width="40" height="8" rx="4" class="stripe"/>
+<rect x="583" y="199" width="77" height="8" rx="4" class="stripe"/>
+<rect x="712" y="199" width="64" height="8" rx="4" class="stripe"/>
+<rect x="945" y="199" width="51" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="221" x2="1105" y2="221" class="grid"/>
+<rect x="329" y="236" width="63" height="8" rx="4" class="stripe"/>
+<rect x="583" y="236" width="50" height="8" rx="4" class="stripe"/>
+<rect x="712" y="236" width="87" height="8" rx="4" class="stripe"/>
+<rect x="945" y="236" width="74" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="258" x2="1105" y2="258" class="grid"/>
+<rect x="954" y="311" width="136" height="40" rx="20" class="button"/>
+</g>
+<text x="244" y="38" font-size="22" fill="#a7a7a7">List - Logins log</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="18" y="97" font-size="14" fill="#bbbbbb">Dashboard</text>
+<text x="18" y="186" font-size="14" fill="#bbbbbb">Customers</text>
+<text x="18" y="226" font-size="14" fill="#bbbbbb">Leads</text>
+<text x="18" y="266" font-size="14" fill="#bbbbbb">Meetings</text>
+<text x="18" y="306" font-size="14" fill="#bbbbbb">Quotes</text>
+<text x="18" y="346" font-size="14" fill="#bbbbbb">Customer Types</text>
+<text x="18" y="386" font-size="14" fill="#bbbbbb">Lead Status</text>
+<text x="18" y="426" font-size="14" fill="#bbbbbb">Quote Status</text>
+<text x="18" y="515" font-size="14" fill="#bbbbbb">Invoices</text>
+<text x="18" y="555" font-size="14" fill="#bbbbbb">Products</text>
+<text x="18" y="595" font-size="14" fill="#bbbbbb">Workorders</text>
+<text x="18" y="635" font-size="14" fill="#bbbbbb">Invoice Status</text>
+<text x="18" y="675" font-size="14" fill="#bbbbbb">Payment methods</text>
+<text x="18" y="715" font-size="14" fill="#bbbbbb">Product Categories</text>
+<text x="18" y="755" font-size="14" fill="#bbbbbb">Product Types</text>
+<text x="18" y="795" font-size="14" fill="#bbbbbb">Taxes</text>
+<text x="18" y="884" font-size="14" fill="#bbbbbb">Purchase</text>
+<text x="18" y="924" font-size="14" fill="#bbbbbb">Suppliers</text>
+<text x="18" y="964" font-size="14" fill="#bbbbbb">Purchase Status</text>
+<text x="18" y="1004" font-size="14" fill="#bbbbbb">Supplier Types</text>
+<text x="352" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="680" y="105" font-size="14" fill="#dddddd">Search</text>
+<text x="927" y="105" font-size="14" fill="#adadad" text-anchor="middle">Search</text>
+<text x="1038" y="105" font-size="14" fill="#adadad" text-anchor="middle">Reset</text>
+<text x="329" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Created</text>
+<text x="583" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Login</text>
+<text x="712" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Remote Address</text>
+<text x="945" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Status</text>
+<text x="1081" y="166" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="1022" y="336" font-size="14" fill="#adadad" text-anchor="middle">Load more</text>
+<rect x="1110" y="64" width="798" height="1000" rx="12" class="focus"/>
+<rect x="1130" y="90" width="371" height="50" rx="6" class="field"/>
+<rect x="1517" y="90" width="371" height="48" rx="6" class="field"/>
+<rect x="1130" y="166" width="371" height="48" rx="6" class="field"/>
+<rect x="1517" y="166" width="371" height="48" rx="6" class="field"/>
+<rect x="1130" y="240" width="758" height="48" rx="6" class="field"/>
+<rect x="1785" y="304" width="103" height="40" rx="20" class="button"/>
+<text x="1142" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Created</text>
+<text x="1529" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Login</text>
+<text x="1142" y="171" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Remote Address</text>
+<text x="1529" y="171" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Status</text>
+<text x="1142" y="245" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">User Agent</text>
+<text x="1837" y="329" font-size="14" fill="#333333" text-anchor="middle">Close</text>
+</svg></div>
+</p>
+<p>
+It includes:
+</p>
+
+<ul>
+<li>Created: Date and time of the attempt.
+</li>
+<li>Login: Login used in the attempt.
+</li>
+<li>Remote Address: IP address of the client.
+</li>
+<li>Status: Result of the attempt.
+</li>
+<li>User Agent: Browser or client used in the attempt.
+</li>
+</ul>
+
+</section>
+<section>
+<h2>Delete</h2>
+
+<p>
+Login log entries can not be deleted.
+</p>
+<p>
+They form part of the system's audit and access control history, and they are used to lock a login or an address after too many failures.
+</p>
+</section>
+</section>
+</div>
+
+</body>
+</html>

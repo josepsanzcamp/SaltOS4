@@ -23,6 +23,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The `X-Real-IP` header is only used when the request comes from an address of the new `server/trustedproxies` setting, by default `127.0.0.1,::1`. A reverse proxy on another host or container must be added there, otherwise all the clients share the address of the proxy in the tokens, the logs and the limits of failed logins.
 
 ### Added
+- Logins log app (core group) to audit the attempts to login and to renew the password, with their address, browser and result.
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
 - The hash keeps the filters and the open panel as params (`#/app/X/?/k1/v1`), so the history can go back to each search and panel.
 - Demo data for the push, cron, upload, trash and DB stats logs (`setup/common`).
@@ -32,6 +33,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - A visible keyboard focus ring in checkboxes, switches, links and menu items, and stronger borders and texts when the system asks for more contrast.
 
 ### Changed
+- The dashboard core block gains a row: the Emails button moves there from the CRM block and the DB stats button from the HR block, together with Tester, and the sales widgets move one row down.
 - The incoming and SMTP servers of the email accounts validate the certificate, unless the Insecure option of the account is enabled.
 - Updated libraries: tcpdf, tc-lib-pdf, joditeditor, md5, gridstack, phpspreadsheet, interactjs, symfony/yaml, mroonga, phpmailer, fpdi, jsuites, semver.
 - The web client reads and builds the hash with `saltos.hash.decode` and `saltos.hash.encode` instead of positions; unknown hashes throw an error.

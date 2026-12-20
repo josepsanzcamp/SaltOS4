@@ -1,5 +1,5 @@
 User Manual
-SaltOS 4.2 r2934
+SaltOS 4.2 r2944
 December 2026
 
 
@@ -1999,6 +1999,48 @@ It includes:
 Files log entries are usually not deleted manually.
 
 They are retained for accountability and security monitoring, and may be purged automatically based on system settings.
+
+
++Logins Log+
+
+++Description++
+
+The Logins Log application shows the attempts to sign in and to renew an expired password.
+Each attempt keeps the login used, the address and the browser of the client and its result, and the attempts are never removed.
+This module allows administrators to audit who tried to access the system, when and from where, and to detect password guessing.
+
+++List view++
+
+[../ujest/diagrams/loginslog-list-en_us.svg]
+
+The following fields are displayed in the list view:
+
+- Created: Date and time of the attempt.
+- Login: Login used in the attempt, it may not belong to any user.
+- Remote Address: IP address of the client.
+- Status: Result of the attempt: ok when it succeeded, ko when the login or the password were wrong, expired when the password was right but expired, and blocked when the attempt was rejected without checking the password because of too many failures.
+
+
+++View entry++
+
+This view displays all information related to a specific attempt.
+
+[../ujest/diagrams/loginslog-view-1-en_us.svg]
+
+It includes:
+
+- Created: Date and time of the attempt.
+- Login: Login used in the attempt.
+- Remote Address: IP address of the client.
+- Status: Result of the attempt.
+- User Agent: Browser or client used in the attempt.
+
+
+++Delete++
+
+Login log entries can not be deleted.
+
+They form part of the system's audit and access control history, and they are used to lock a login or an address after too many failures.
 
 
 
