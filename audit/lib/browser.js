@@ -1,0 +1,267 @@
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+'use strict';
+
+/* global saltos, navigator, document */
+
+// One isolated HTTPS origin for the built web app and the temporary PHP API.
+// The SaltOS service worker is registered only on HTTPS.
+
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const https = require('node:https');
+const crypto = require('node:crypto');
+const {execFileSync} = require('node:child_process');
+const puppeteer = require('puppeteer').default;
+const readline = require('node:readline');
+const input = readline.createInterface({input: process.stdin})[Symbol.asyncIterator]();
+let api;
+let profiles;
+const web = path.resolve(__dirname, '../../code/web');
+const types = {js: 'text/javascript', css: 'text/css', html: 'text/html', svg: 'image/svg+xml',
+    woff2: 'font/woff2', png: 'image/png'};
+let unavailable = false;
+let updates = 0;
+
+function serve(req, res) {
+    const url = new URL(req.url, 'https://localhost');
+    if (url.pathname === '/api/') {
+        if (unavailable) {
+            res.writeHead(503).end();
+            return;
+        }
+        if (url.search.startsWith('?/app/customers/update/')) {
+            updates++;
+        }
+        const proxy = http.request(api + '/' + url.search, {
+            method: req.method,
+            headers: req.headers,
+        }, response => {
+            res.writeHead(response.statusCode, response.headers);
+            response.pipe(res);
+        });
+        proxy.on('error', () => res.writeHead(502).end());
+        req.pipe(proxy);
+        return;
+    }
+    const asset = url.pathname === '/' ? '/index.html' : url.pathname;
+    if (!/^\/(index\.(html|css|js)|proxy\.js|apps\/\w+\/js\/[\w.-]+\.js|(lib|img)\/[\w./-]+)$/.test(asset)) {
+        res.writeHead(404).end();
+        return;
+    }
+    fs.readFile(web + asset, (error, data) => {
+        if (error) {
+            res.writeHead(404).end();
+            return;
+        }
+        const type = types[path.extname(asset).slice(1)] || 'application/octet-stream';
+        res.writeHead(200, {'Content-Type': type}).end(data);
+    });
+}
+
+async function list(page, source, navigate) {
+    const [response] = await Promise.all([
+        page.waitForResponse(r => r.url().includes('?/app/customers/list/data') &&
+            r.headers()['x-proxy-type'] === source),
+        navigate(),
+    ]);
+    const rows = (await response.json()).data;
+    await page.waitForSelector('#list tbody tr');
+    const rendered = await page.$$eval('#list tbody tr', items => items.map(row => {
+        const buttons = Array.from(row.querySelectorAll('.md-menu-item'));
+        const actions = {};
+        for (const button of buttons) {
+            const label = button.textContent.replace(/^[^a-z]+/i, '').trim().toLowerCase();
+            actions[label] = !button.disabled;
+        }
+        return {name: row.cells[0].innerText.trim(), actions};
+    }));
+    const permissions = {};
+    for (const row of rows) {
+        permissions[row.name] = {};
+        for (const [action, value] of Object.entries(row.actions)) {
+            permissions[row.name][action] = !!value.arg;
+        }
+    }
+    const visible = rendered.map(row => row.name);
+    const buttons = Object.fromEntries(rendered.map(row => [row.name, row.actions]));
+    return {names: rows.map(row => row.name), visible, permissions, buttons};
+}
+
+// Chromium runs the service worker in a separate network context.
+async function disconnect(page) {
+    const target = await page.browser().waitForTarget(t => t.type() === 'service_worker' &&
+        t.url() === new URL('/proxy.js', page.url()).href);
+    const worker = await target.createCDPSession();
+    const conditions = {latency: 0, downloadThroughput: -1, uploadThroughput: -1};
+    await worker.send('Network.enable');
+    await worker.send('Network.emulateNetworkConditions', {...conditions, offline: true});
+    await page.setOfflineMode(true);
+    await page.waitForFunction(() => !navigator.onLine);
+    return async () => {
+        await worker.send('Network.emulateNetworkConditions', {...conditions, offline: false});
+        await worker.detach();
+        await page.setOfflineMode(false);
+        await page.waitForFunction(() => navigator.onLine);
+    };
+}
+
+async function login(page, origin, profile) {
+    // Start a new navigation without clearing the previous user's browser storage.
+    await page.goto('about:blank');
+    await page.goto(origin + '/#/app/customers');
+    await page.waitForSelector('#user');
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await page.waitForFunction(() => !saltos.form.screen('isloading'));
+    await page.$eval('#user', el => el.value = '');
+    await page.type('#user', profile.user);
+    await page.type('#pass', profile.password);
+    return list(page, 'network', () =>
+        page.$$eval('button', buttons => buttons[1].click()));
+}
+
+async function editOffline(page, origin, edit) {
+    await page.goto(origin + '/#/app/customers/edit/' + edit.id);
+    await page.waitForSelector('#city');
+    await page.waitForFunction(() => !saltos.form.screen('isloading'));
+    const reconnect = await disconnect(page);
+    await page.type('#city', edit.city);
+    const [response] = await Promise.all([
+        page.waitForResponse(r => r.url().endsWith('?/app/customers/update/' + edit.id)),
+        page.$$eval('button', items => items.find(b => b.innerText.trim().endsWith('Save')).click()),
+    ]);
+    await page.waitForFunction(() => !document.querySelector('#city') && !saltos.form.screen('isloading'));
+    const source = response.headers()['x-proxy-type'];
+    const owner = await page.evaluate(() => saltos.token.get_user_id());
+    const pendingForOwner = () => page.evaluate(user =>
+        saltos.core.proxy({action: 'pending', user_id: user}), owner);
+    const pending = await pendingForOwner();
+    const logout = page.evaluate(() => saltos.common.logout());
+    await page.waitForFunction(() => document.body.innerText.includes('pending changes'));
+    await page.$$eval('button', (items, choice) =>
+        items.find(b => b.innerText.trim().endsWith(choice)).click(), edit.discard ? 'Yes' : 'No');
+    await logout;
+    const retained = await pendingForOwner();
+    if (edit.discard) {
+        // Check the previous owner's queue before the next login can trigger synchronization.
+        await page.waitForFunction(() => !saltos.token.get() && !saltos.token.get_user_id() &&
+            !saltos.token.get_expires_at());
+        await reconnect();
+        const next = await login(page, origin, profiles.carol);
+        const user = await page.evaluate(() => Number(saltos.token.get_user_id()));
+        await page.evaluate(() => saltos.core.sync());
+        return {source, pending, retained, user, next, after: updates};
+    }
+    const user = await page.evaluate(() => Number(saltos.token.get_user_id()));
+    const before = updates;
+    await reconnect();
+    // Only SaltOS's online listener should initiate synchronization.
+    await page.waitForFunction(async () => {
+        const count = await saltos.core.proxy({action: 'pending', user_id: saltos.token.get_user_id()});
+        return count === 0;
+    });
+    return {source, pending, retained, user, before, after: updates};
+}
+
+async function expireSession(page, online) {
+    // Ask PHPUnit to expire this session after the list is visible, without sending the token.
+    process.stdout.write('ready\n');
+    if ((await input.next()).value !== 'continue') {
+        throw new Error('Session expiration was not confirmed');
+    }
+    const [check] = await Promise.all([
+        page.waitForResponse(r => r.url().endsWith('?/auth/check')),
+        page.reload(),
+    ]);
+    await page.waitForSelector('#user');
+    const cleared = await sessionCleared(page);
+    return {online, status: (await check.json()).status, cleared};
+}
+
+async function sessionCleared(page) {
+    return page.evaluate(() => !saltos.token.get() && !saltos.token.get_user_id() &&
+        !saltos.token.get_expires_at() && !document.querySelector('#list tbody tr'));
+}
+
+async function run(page, origin) {
+    const sessions = {};
+    for (const [name, profile] of Object.entries(profiles)) {
+        const online = await login(page, origin, profile);
+        if (profile.expire) {
+            return expireSession(page, online);
+        }
+        if (profile.edit) {
+            return editOffline(page, origin, profile.edit);
+        }
+        const id = await page.evaluate(() => Number(saltos.token.get_user_id()));
+
+        // Only the API is unavailable. Require the actual service worker cache response.
+        unavailable = true;
+        const cached = await list(page, 'cache', () => page.reload());
+        unavailable = false;
+        const reconnect = await disconnect(page);
+        const offline = await list(page, 'cache', async () => {
+            const response = await page.reload();
+            if (response.headers()['x-proxy-type'] !== 'cache') {
+                throw new Error('Offline frontend was not served from the SaltOS cache');
+            }
+        });
+        await reconnect();
+        await page.evaluate(() => saltos.common.logout());
+        await page.waitForSelector('#user');
+        const logout = await sessionCleared(page);
+        sessions[name] = {id, online, unavailable: cached, offline, logout};
+    }
+    return sessions;
+}
+
+async function main() {
+    ({api, profiles} = JSON.parse((await input.next()).value));
+    // The certificate and browser are private to this test.
+    execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
+        '-subj', '/CN=localhost', '-keyout', 'key.pem', '-out', 'cert.pem'], {stdio: 'ignore'});
+    const cert = fs.readFileSync('cert.pem');
+    const key = fs.readFileSync('key.pem');
+    const der = crypto.createPublicKey(cert).export({format: 'der', type: 'spki'});
+    const pin = crypto.createHash('sha256').update(der).digest('base64');
+    const server = https.createServer({cert, key}, serve);
+    let browser;
+    try {
+        await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+        browser = await puppeteer.launch({
+            executablePath: '/usr/bin/chromium',
+            args: ['--ignore-certificate-errors-spki-list=' + pin],
+        });
+        const page = await browser.newPage();
+        const compact = process.env.SALTOS_AUDIT_COMPACT === '1';
+        await page.setViewport(compact ? {width: 800, height: 600} : {width: 1920, height: 1080});
+        page.setDefaultTimeout(10000);
+        page.on('pageerror', err => console.error(err.stack));
+        const result = await run(page, 'https://127.0.0.1:' + server.address().port);
+        process.stdout.write(JSON.stringify(result));
+    } finally {
+        if (browser) {
+            await browser.close();
+        }
+        server.close();
+    }
+}
+
+main().catch(error => {
+    console.error(error);
+    process.stdin.destroy();
+    process.exitCode = 1;
+});

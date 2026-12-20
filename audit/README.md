@@ -1,0 +1,207 @@
+# Isolated audits
+
+## Recovery and continuity
+
+Run `make audit file=recovery` with `tar` and gzip available. The restart
+case stops the PHP server between completed HTTP writes. It reuses the
+original sessions and checks team access, saved values and version numbers.
+
+The recovery case closes the test database connection and stops the source
+HTTP server while creating a temporary archive. It includes files, inbox,
+outbox, logs, trash and pending uploads. SQLite lives under files. MariaDB
+uses a full schema and data dump from the existing audit container.
+The archive gets its final name only after tar succeeds.
+
+After restarting the source, the test deletes its sample customer and
+checks that the attachment has left customer storage. A separate empty
+directory receives the archive and uses the same SaltOS code. Cache,
+cron and temporary directories start empty. MariaDB imports into a new
+database with a separate application account in the same container.
+
+Before any restored login, the test compares ownership, version history,
+access events, attachment metadata and notes with the original rows.
+Fresh HTTP sessions check the customer, note and attachment contents,
+team permissions and an owner edit that appends a version. The recovery
+directory is discarded after the case. The archive and temporary database
+are discarded with the audit instance.
+
+This exercise uses synthetic data, an idle source and the same software
+revision. It does not run the example database scripts, validate external
+backups, simulate a host failure or interrupt an in-flight transaction.
+
+## New applications
+
+Run `make audit file=newapp` for a working example based on the standard
+YAML template. The temporary installation links the existing app directories
+and `audit/files/auditcase` into its own apps directory before setup. The
+fixture uses ID 9011, has no dashboard button and lives only in the audit
+installation. Setup stops on an ID, code, table or folder conflict.
+
+Use the following matrix when adapting `test_newapp.php` to an app with
+team visibility and owner-only writes. Define the expected policy before
+assigning permissions. A passing example covers only the fixture.
+
+| Profile | List and detail | Writes |
+|---|---|---|
+| Alice and Carol | Each sees her own team's records | Create records, edit and delete own records |
+| Bob and David | See Alice's and Carol's records respectively | Cannot change a teammate's record |
+| Other team | Its records only | Cannot change the first team's records |
+| Grace | No list permission | No grants |
+
+1. Check the manifest identity, schema, declared permissions, ownership,
+   version and log settings against the app's requirements.
+2. Use distinct data for both teams. Compare list IDs and detail fields.
+   Check persisted values after rejected writes and after an authorized edit.
+3. Check owner and group, version authors, final deletion and the surviving
+   event history. Test both database engines and repeat in reverse order.
+4. Extend the matrix for any additional features. See `test_files.php`,
+   `test_quotes.php` and `test_browser.php` for attachments, PDF contents,
+   rendered controls and offline state. Record any untested features.
+
+## Installation and settings
+
+Run `make audit file=config` to check the selected database driver, the runtime
+directories and the PHP requirements reported by SaltOS's Composer check.
+Audit supplies the private directories. A CLI process loads SaltOS configuration
+and checks its response to a missing upload directory using an in-memory setting.
+An HTTP test follows a text attachment from upload to storage and trash.
+
+The session test checks the default lifetime and changes the short lifetime to
+30 minutes in the temporary instance. The normal case teardown restores the
+original configuration. The filter test saves the same filter name for three
+users, deletes one copy and checks that the others retain their own settings.
+
+These checks apply to the temporary deployment. Production filesystem permissions,
+web server settings and dependency advisories require separate review.
+
+## Deployment and cleanup
+
+Run `make audit file=deployment` to exercise the production packaging script
+and the CLI cleanup task in the temporary installation.
+
+The packaging test starts with a development symlink to a synthetic app tree.
+It runs `scripts/makeapps.php` twice, checks the public links and verifies
+that the source files remain intact. The fixtures cover minified JavaScript,
+source maps, modules, styles, help pages, tester files, Composer vendor files,
+PHP and declarative app definitions. The working frontend stays unchanged.
+
+The cleanup test runs `php index.php gc` directly. It compares current,
+two-day-old and 31-day-old files with the default one-day and 30-day limits.
+It also stages real HTTP uploads and moves attachments to trash by deleting
+a customer. The test backdates one database row in each pair and verifies
+the resulting files and rows. The filesystem test covers files without rows.
+
+### Evidence to collect for a deployment
+
+| Item | Evidence outside the isolated suite |
+|---|---|
+| Web root | Active site configuration and release build. The Apache and nginx templates publish `code/web`. The shared hosting recipe uses `scripts/server.htaccess` at the code root. |
+| Runtime | Effective PHP and database versions, selected site configuration and the service accounts used for HTTP and scheduled tasks. Omit credentials. |
+| Cleanup | Effective cache and trash intervals, scheduler timezone, last successful run and next due run. The default `code/api/xml/cron.xml` schedules `gc` at 22:00. |
+| Logs | Retention period, responsible service, archive destination and evidence of the most recent expiry run. The tested cleanup leaves the sample log files intact. |
+
+The suite runs the CLI task directly and uses PHP's built-in HTTP server.
+It does not validate the live scheduler, Apache, nginx or hosting overrides.
+
+## Diagnostics and log rotation
+
+Run `make audit file=diagnostics` to submit synthetic events and JavaScript
+error reports over HTTP. The test omits each required report field in turn,
+checks the JSON error and verifies that no partial report is written. It
+then checks that complete reports and ordinary messages go to separate files.
+
+A temporary 1024-byte limit triggers two rotations. The test compares each
+gzip archive with the previous active file and reads all three generations
+through Files log. Eva receives list and view permissions for this case.
+Alice can submit an event but cannot list or view the files.
+
+The instance restores its original configuration and files after each case.
+Rotation preserves older messages. This test makes no assumption about a
+deployment's retention period or scheduled deletion of archives.
+
+## Third-party dependencies
+
+Run `make audit file=dependencies db=sqlite` for a local check without starting
+a database or contacting package repositories. The full suite repeats this
+check for each engine.
+
+SaltOS tracks upstream releases with `make libs`. That command can update
+`scripts/checklibs.txt`. Audit reads the file without changing it and checks
+entry structure, unique identifiers, URL syntax and nonempty patterns and
+decoded references. It checks coverage of the API, web and application
+`lib/licenses.yaml` catalogs except for the Atkinson and Gorri Sans fonts.
+Some feeds track dates or prereleases. A saved feed value is not necessarily
+the version deployed by SaltOS.
+
+For each Composer project in `code/api/lib` and `code/apps/*/lib`, the test
+compares production package names, versions and source and distribution
+references in `composer.lock` and `vendor/composer/installed.json`. It checks
+direct package constraints and reads each installed package's own manifest.
+Each project has its own lock file, so versions can differ between projects.
+The standalone PHPass check reads the package name and checks for its class
+file and a nonempty version file.
+
+The checks cover local metadata. They do not authenticate file contents,
+check advisories or determine the versions in the built frontend.
+
+### Reviewing published advisories
+
+Keep the dated review separate from the reproducible local tests. For each
+release or dependency change, record the revision and the actual package
+name, version and path. Keep separate entries for different installed copies.
+
+1. Run the local dependency tests. Reconcile any metadata mismatch before
+   selecting the version to review. Use `checklibs` for release tracking.
+2. For each Composer project, review published notices for its production
+   lock file, including indirect packages. The [Composer audit documentation](https://getcomposer.org/doc/03-cli.md#audit)
+   describes the locked, production-only and JSON report options.
+3. For standalone libraries, frontend assets and runtime components, match
+   the shipped version to the maintainer's notices. The [GitHub Advisory Database](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/fix-reported-vulnerabilities/browse-advisory-database)
+   supports package and ecosystem filters. Record unknown versions or
+   unavailable sources as pending.
+4. Record the review date, source URL, advisory ID, applicable version
+   range, decision and rationale, responsible maintainer and next review.
+   Store the review privately. After a change, verify the shipped version
+   and repeat the relevant app tests on both engines before closing the item.
+
+## Browser and documents
+
+Run `make audit file=browser` from the repository root to test two sales teams
+in a single Chromium profile. Add `db=sqlite` or `db=mariadb` to select one engine.
+The full `make audit` includes this test.
+
+Use the built frontend in `code/web` and the Node.js environment used by the
+frontend tests. The browser test requires Node.js and npm on PATH, Puppeteer
+available to Node, Chromium at `/usr/bin/chromium` and the OpenSSL command.
+The makefile sets NODE_PATH to the global npm module directory.
+
+The test starts an HTTPS server on a temporary loopback port. Chromium accepts
+the public key of the temporary certificate for this run. The server forwards
+API calls to the audit instance. It first returns HTTP 503 for API calls while
+static assets remain available. A separate step takes both the tab and the
+service worker offline in Chromium and reloads the frontend. The test checks the SaltOS
+service worker response source and compares the returned and displayed customer
+names with the expected team. It also checks each row's view, edit and delete
+permissions in the API response and the rendered menu against the same team
+policy. Browser storage persists across the two logins.
+The browser profile is discarded when Chromium closes.
+
+The second case edits a customer offline, cancels logout at the pending changes
+prompt and reconnects. SaltOS handles synchronization through its online event.
+The test checks the queue, the number of submitted edits and the author in the
+database.
+
+The third case confirms logout while offline. It verifies that the first user's
+queue is empty before reconnecting and signing in as a different team. It checks
+that the discarded edit never reaches the API and the original row stays intact.
+
+The fourth case expires an active session in the temporary database after the
+customer list is visible. Reloading must trigger a failed session check, clear
+local session fields and return the user to the login form.
+
+The default viewport is 1920 × 1080. To repeat the cases at 800 × 600,
+run `SALTOS_AUDIT_COMPACT=1 make audit file=browser db=sqlite` or use `db=mariadb`.
+
+Run `make audit file=quotes,invoices` for PDF isolation checks. These require
+`pdftotext` from Poppler on PATH and check extracted text across customer
+documents, including quote revisions and proformas.

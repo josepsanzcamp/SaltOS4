@@ -1,0 +1,124 @@
+<?php
+
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+declare(strict_types=1);
+
+// phpcs:disable PSR1.Classes.ClassDeclaration
+// phpcs:disable Squiz.Classes.ValidClassName
+// phpcs:disable PSR1.Methods.CamelCapsMethodName
+// phpcs:disable PSR1.Files.SideEffects
+
+require_once __DIR__ . '/lib/permission_profiles.php';
+
+final class test_browser extends permission_profiles
+{
+    public function test_shared_browser(): void
+    {
+        $this->permission('sales_a', 'main', true);
+        $this->permission('sales_b', 'main', true);
+        $profiles = [];
+        foreach (['alice', 'carol'] as $name) {
+            $profiles[$name] = ['user' => "test_$name", 'password' => $this->password];
+        }
+        $sessions = $this->instance->browser($profiles);
+        $this->assertCount(2, $sessions);
+        foreach (['alice' => ['alice', 'bob'], 'carol' => ['carol', 'david']] as $name => $expected) {
+            $session = $sessions[$name];
+            $this->assertSame($this->users[$name], $session['id']);
+            $this->assertTrue($session['logout']);
+            foreach (['online', 'unavailable', 'offline'] as $mode) {
+                $this->assertEqualsCanonicalizing($expected, $session[$mode]['names'], "$name $mode data");
+                $this->assertEqualsCanonicalizing($expected, $session[$mode]['visible'], "$name $mode UI");
+                foreach ($expected as $customer) {
+                    $actions = ['view' => true, 'edit' => $customer === $name, 'delete' => false];
+                    $context = "$name $mode on $customer";
+                    $this->assertSame($actions, $session[$mode]['permissions'][$customer], "$context API");
+                    $this->assertSame($actions, $session[$mode]['buttons'][$customer], "$context UI");
+                }
+            }
+        }
+    }
+
+    public function test_offline_update(): void
+    {
+        $this->permission('sales_a', 'main', true);
+        $id = $this->customers['alice'];
+        $city = 'Vic';
+        $result = $this->instance->browser([
+            'alice' => [
+                'user' => 'test_alice',
+                'password' => $this->password,
+                'edit' => ['id' => $id, 'city' => $city],
+            ],
+        ]);
+        $this->assertSame('queue', $result['source']);
+        $this->assertSame($result['pending'], $result['retained'], 'Cancel logout preserves the queue');
+        $this->assertSame($this->users['alice'], $result['user']);
+        $this->assertSame(0, $result['before']);
+        $this->assertSame(1, $result['after']);
+        $view = $this->request('bob', "view/$id");
+        $this->assertSame($city, $view['data']['city']);
+        $query = $this->db->prepare("SELECT user_id FROM app_customers_log
+            WHERE reg_id = ? AND log = 'update'");
+        $query->execute([$id]);
+        $this->assertSame([$this->users['alice']], array_map('intval', $query->fetchAll(PDO::FETCH_COLUMN)));
+        $this->assertSame(1, $result['pending'], 'Only the customer edit should be queued');
+    }
+
+    public function test_discard_offline_update(): void
+    {
+        $this->permission('sales_a', 'main', true);
+        $this->permission('sales_b', 'main', true);
+        $id = $this->customers['alice'];
+        $query = $this->db->prepare('SELECT * FROM app_customers WHERE id = ?');
+        $query->execute([$id]);
+        $before = $query->fetch(PDO::FETCH_ASSOC);
+        $query->closeCursor();
+        $result = $this->instance->browser([
+            'alice' => [
+                'user' => 'test_alice',
+                'password' => $this->password,
+                'edit' => ['id' => $id, 'city' => 'Vic', 'discard' => true],
+            ],
+            'carol' => ['user' => 'test_carol', 'password' => $this->password],
+        ]);
+        $this->assertSame('queue', $result['source']);
+        $this->assertGreaterThan(0, $result['pending']);
+        $this->assertSame(0, $result['retained'], 'Confirming logout clears the previous queue');
+        $this->assertSame($this->users['carol'], $result['user']);
+        $this->assertEqualsCanonicalizing(['carol', 'david'], $result['next']['names']);
+        $this->assertEqualsCanonicalizing(['carol', 'david'], $result['next']['visible']);
+        $this->assertSame(0, $result['after']);
+        $query->execute([$id]);
+        $this->assertSame($before, $query->fetch(PDO::FETCH_ASSOC));
+    }
+
+    public function test_session_expiration(): void
+    {
+        $this->permission('sales_a', 'main', true);
+        $result = $this->instance->browser([
+            'alice' => ['user' => 'test_alice', 'password' => $this->password, 'expire' => true],
+        ], function () {
+            $query = $this->db->prepare("UPDATE tbl_users_tokens SET expires_at = '2000-01-01 00:00:00'
+                WHERE user_id = ? AND active = 1");
+            $query->execute([$this->users['alice']]);
+            $this->assertSame(1, $query->rowCount());
+        });
+        $this->assertEqualsCanonicalizing(['alice', 'bob'], $result['online']['visible']);
+        $this->assertSame('ko', $result['status']);
+        $this->assertTrue($result['cleared']);
+    }
+}

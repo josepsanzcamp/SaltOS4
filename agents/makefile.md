@@ -60,6 +60,18 @@ Testing is divided into static analysis and unit testing.
   Executes PHPUnit test suites located in the `utest/` directory.
   Supports optional filtering by file.
 
+- `make audit` runs the isolated HTTP tests in `audit/` on SQLite and then MariaDB.
+  Use `db=sqlite` or `db=mariadb` to select one engine, and `file=profiles,sharing` to select scenarios.
+  Use `file=auth,sessions` for authentication and token lifecycle tests or `file=perms` for permissions.
+  Use `file=api` for customer record changes, rejected writes and paginated search.
+  Use `file=files,resources` for attachments, notes, history and meeting PDFs.
+  Use `file=log` for customer access logs, changes and download attribution.
+  Use `file=integrity` for customer ownership, version history and quote dependencies.
+  Each engine gets one setup, one loopback PHP server on a dynamic port and one reference dataset.
+  The tests restore the initial database contents and runtime files after each scenario.
+  MariaDB requires the local `saltos4db` image built by `make dbbuild`. The suite starts its own
+  disposable container with Docker, independently of the Compose services.
+
 - `make ujest`:
   Executes Jest test suites located in the `ujest/` directory.
   - Cleans snapshot diffs and temporary coverage data

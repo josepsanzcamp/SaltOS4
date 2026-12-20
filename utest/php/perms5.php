@@ -33,7 +33,9 @@ global $_CONFIG;
 $_CONFIG = eval_attr(prepare_config_files(xmlfiles2array(detect_config_files('xml/config.xml'))));
 db_connect();
 
-set_data('server/token', file_get_contents('/tmp/phpunit.token'));
-set_data('server/remote_addr', file_get_contents('/tmp/phpunit.remote_addr'));
-set_data('server/user_agent', file_get_contents('/tmp/phpunit.user_agent'));
+set_data('server/token', getenv('SALTOS_TEST_TOKEN'));
+set_data('server/remote_addr', getenv('SALTOS_TEST_REMOTE_ADDR'));
+set_data('server/user_agent', getenv('SALTOS_TEST_USER_AGENT'));
+// Hide the permission catalogue only for this process.
+db_query('CREATE TEMPORARY TABLE tbl_apps_perms (app_id INT, perm_id INT, allow INT, deny INT)');
 check_user('customers', 'view');

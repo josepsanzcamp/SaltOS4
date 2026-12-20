@@ -125,6 +125,7 @@ The root directory of SaltOS4 is organized as follows:
 - `scripts/`: Collection of PHP utilities that extract documentation from code comments, produce `.t2t`, `.pdf`, or `.html` outputs and more...
 - `ujest/`: JavaScript unit tests using Jest.
 - `utest/`: PHP unit tests using PHPUnit.
+- `audit/`: isolated HTTP integration tests for SQLite and MariaDB using PHPUnit.
 
 This structure keeps the system cleanly separated between source code, documentation, automation, and testing components.
 

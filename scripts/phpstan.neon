@@ -6,6 +6,7 @@ parameters:
         - ../code/api/php
         - ../code/api/lib
         - ../utest
+        - ../audit
         - ../code/apps/certs/php
         - ../code/apps/certs/lib
         - ../code/apps/common/php

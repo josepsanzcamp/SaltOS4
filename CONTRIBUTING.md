@@ -178,11 +178,58 @@ make utest              # Run modified tests only
 make utest file=all     # Run all tests
 make utest file=core    # Run specific test file
 
+# Isolated HTTP audits (PHPUnit)
+make audit                        # Run SQLite, then MariaDB
+make audit db=sqlite              # No Docker required
+make audit db=mariadb             # Requires a local saltos4db image
+make audit file=profiles,sharing  # Run selected scenarios on both engines
+make audit file=auth,sessions     # Account and session lifecycle on both engines
+make audit file=api               # Customer data and list behavior on both engines
+make audit file=files,resources   # Attachments, notes, history and meeting PDFs
+make audit file=log               # Customer access and change history
+make audit file=integrity         # Customer versions and linked quotes
+
 # Frontend tests (Jest)
 make ujest              # Run modified tests only
 make ujest file=all     # Run all tests
 make ujest file=filter  # Run specific test file
 ```
+
+### Isolated HTTP tests
+
+Use `make audit file=api` to check customer data round trips, partial updates, deletion,
+rejected writes and search results across page boundaries for two teams.
+
+Use `make audit file=files` to check that removing one of two attachments and replacing
+a note preserves the remaining download and its association with the customer.
+
+Use `make audit file=log` to check who accessed or changed a customer, which records
+appeared in a list, which attachment was downloaded and who can read the access log.
+
+Use `make audit file=integrity` to compare customer versions and ownership across edits.
+The tests create a temporary issuing company and a quote, check that the quote prevents
+customer deletion, then remove the quote and verify cleanup and retained history.
+
+Use `make audit file=auth` for login, disabled accounts, password changes and renewal.
+Use `make audit file=sessions` for session replacement, logout and expiration.
+The tests move timestamps in the temporary database to exercise expiration without
+changing the system clock. They use the default session lifetime in `code/api/xml/config.xml`.
+
+
+Use `make audit file=perms` for the permission suite or select files by their short names
+(`groups`, `policy`, `profiles`, `resources`, `sharing`). The internal permission helper tests
+remain in `utest/test_perms.php`. The Material table tests in `ujest/test_perms.js` share the
+expected HTTP row actions in `audit/files/customer_actions.json`.
+
+Each engine starts from a clean setup under `code/data/temp/`. The suite creates its own
+users, groups and customers, then serves the API with `php -S` on a dynamic loopback port.
+It restores the data and files after each case, including failed assertions. To check for
+order dependencies, run `SALTOS_AUDIT_DB=sqlite phpunit -c scripts/phpunit_audit.xml --order-by=reverse`.
+
+For MariaDB, build the local image once with `make dbbuild` if needed. The tests use
+`docker run --rm` with temporary filesystems, a dynamic loopback port and a generated
+database password. They wait for Mroonga and remove the container on shutdown.
+Neither a running Compose service nor a preconfigured development database is required.
 
 ### Code Quality
 

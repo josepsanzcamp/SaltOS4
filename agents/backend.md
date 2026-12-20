@@ -191,9 +191,13 @@ SaltOS4 implements token-based authentication for both HTTP and CLI access. The 
 Supported authentication actions:
 
 - `auth/login`: Authenticates a user using `user` and `pass` (JSON fields). Returns the token with its creation and expiration dates.
-- `auth/check`: Validates the current token.
+- `auth/check`: Validates the current token and refreshes its expiration within the absolute session lifetime.
 - `auth/logout`: Invalidates the current token and ends the session.
 - `auth/update`: Changes the password of the currently authenticated user.
+- `auth/renew`: Replaces an expired password using the login, expired password and confirmed new password.
+
+Successful login, update and renewal issue a fresh token and revoke earlier active tokens for that user.
+The HTTP regression tests are in `audit/test_auth.php` and `audit/test_sessions.php`.
 
 Each request is handled in `api/php/action/auth.php`, which delegates to utility functions defined in `php/lib/auth.php`.
 

@@ -1,0 +1,22 @@
+{
+    "alice": {
+        "view": {"arg": "app/customers/view/1"},
+        "edit": {"arg": "app/customers/edit/1"},
+        "delete": {"arg": ""}
+    },
+    "bob": {
+        "view": {"arg": "app/customers/view/1"},
+        "edit": {"arg": ""},
+        "delete": {"arg": ""}
+    },
+    "frank": {
+        "view": {"arg": "app/customers/view/1"},
+        "edit": {"arg": ""},
+        "delete": {"arg": ""}
+    },
+    "eva": {
+        "view": {"arg": "app/customers/view/1"},
+        "edit": {"arg": "app/customers/edit/1"},
+        "delete": {"arg": "app/customers/delete/1"}
+    }
+}

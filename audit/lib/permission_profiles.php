@@ -1,0 +1,229 @@
+<?php
+
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+declare(strict_types=1);
+
+// phpcs:disable PSR1.Classes.ClassDeclaration
+// phpcs:disable Squiz.Classes.ValidClassName
+// phpcs:disable PSR1.Methods.CamelCapsMethodName
+// phpcs:disable PSR1.Files.SideEffects
+
+use PHPUnit\Framework\TestCase;
+
+require_once __DIR__ . '/instance.php';
+
+/**
+ * Create the reference dataset once. Each test starts with fresh HTTP sessions.
+ */
+abstract class permission_profiles extends TestCase
+{
+    private static array $baseline = [];
+    protected audit_instance $instance;
+    protected string $password;
+    private array $tokens = [];
+    protected ?PDO $db = null;
+    protected array $users = [];
+    protected array $groups = [];
+    protected array $customers = [];
+
+    protected function setUp(): void
+    {
+        $this->instance = audit_instance::get();
+        $this->db = $this->instance->connect();
+        if (!self::$baseline) {
+            $this->create_profiles();
+            foreach (['alice', 'bob', 'carol', 'david'] as $name) {
+                $data = ['active' => 1, 'name' => $name, 'code' => strtoupper($name)];
+                $result = $this->request($name, 'insert', $data);
+                $this->assertSame('ok', $result['status'] ?? null, "Create customer for $name");
+                $this->customers[$name] = (int)$result['created_id'];
+            }
+            foreach ($this->tokens as $token) {
+                $this->assertSame('ok', $this->instance->request('auth/logout', [], $token)['status']);
+            }
+            $this->tokens = [];
+            $this->instance->snapshot();
+            self::$baseline = [$this->password, $this->users, $this->groups, $this->customers];
+        }
+        [$this->password, $this->users, $this->groups, $this->customers] = self::$baseline;
+    }
+
+    protected function tearDown(): void
+    {
+        $this->db = null;
+        if (self::$baseline) {
+            $this->instance->restore();
+        }
+    }
+
+    private function create_profiles(): void
+    {
+        $sales = ['list|group', 'view|group', 'create', 'edit|user'];
+        $profiles = [
+            'sales_a' => $sales,
+            'sales_b' => $sales,
+            'supervisors' => ['list|all', 'view|all', 'create', 'edit|all', 'delete|all'],
+            'readonly' => ['list|all', 'view|all'],
+            'individual' => ['list|user', 'view|user'],
+            'restricted' => [],
+        ];
+        foreach ($profiles as $name => $perms) {
+            $this->db->prepare('INSERT INTO tbl_groups (active, code, name) VALUES (1, ?, ?)')
+                ->execute(["test_$name", $name]);
+            $this->groups[$name] = (int)$this->db->lastInsertId();
+            foreach ($perms as $perm) {
+                $this->permission($name, $perm, true);
+            }
+        }
+        $this->password = bin2hex(random_bytes(16));
+        $hash = password_hash($this->password, PASSWORD_DEFAULT);
+        $user = $this->db->prepare("INSERT INTO tbl_users
+            (active, login, name, group_id, groups_id, start, end, days)
+            VALUES (1, ?, ?, ?, ?, '00:00:00', '23:59:59', '1111111')");
+        $pass = $this->db->prepare('INSERT INTO tbl_users_passwords
+            (active, user_id, password, created_at, expires_at) VALUES (1, ?, ?, ?, ?)');
+        $members = [
+            'alice' => 'sales_a', 'bob' => 'sales_a', 'carol' => 'sales_b', 'david' => 'sales_b',
+            'iris' => 'individual',
+            'eva' => 'supervisors', 'frank' => 'readonly', 'grace' => 'restricted', 'hugo' => 'sales_a',
+        ];
+        $now = date('Y-m-d H:i:s');
+        $expires = date('Y-m-d H:i:s', time() + 86400);
+        foreach ($members as $name => $group) {
+            $extra = $name === 'hugo' ? $this->groups['sales_b'] : '';
+            $user->execute(["test_$name", $name, $this->groups[$group], $extra]);
+            $this->users[$name] = (int)$this->db->lastInsertId();
+            $pass->execute([$this->users[$name], $hash, $now, $expires]);
+        }
+    }
+
+    protected function login(string $user, ?string $password = null): array
+    {
+        $credentials = ['user' => "test_$user", 'pass' => $password ?? $this->password];
+        return $this->instance->request('auth/login', $credentials);
+    }
+
+    protected function api(string $user, string $route, array $data = []): array
+    {
+        if (!isset($this->tokens[$user])) {
+            $login = $this->login($user);
+            $this->assertSame('ok', $login['status'] ?? null, "Login for $user");
+            $this->tokens[$user] = $login['token'];
+        }
+        return $this->instance->request($route, $data, $this->tokens[$user]);
+    }
+
+    protected function request(string $user, string $action, array $data = []): array
+    {
+        return $this->api($user, "app/customers/$action", $data);
+    }
+
+    protected function create_company(): int
+    {
+        // The clean installation has no issuing company.
+        $this->db->exec("INSERT INTO app_company (active, name, prefix) VALUES (1, 'Audit Company', 'AC')");
+        return (int)$this->db->lastInsertId();
+    }
+
+    protected function create_document(string $app, string $user, int $company, string $item): int
+    {
+        $insert = $this->api($user, "app/$app/insert", [
+            'company_id' => $company,
+            'customer_id' => $this->customers[$user],
+            'customer_name' => $user,
+            'customer_address' => 'Street-8352-' . $this->customers[$user],
+            'lines' => [[$item, '2', '50', '0', '21', '', '100']],
+            'taxes' => [['Tax', 'IVA', '100', '21']],
+            'totals' => [[100, 21, 0, 121]],
+        ]);
+        $this->assertSame('ok', $insert['status']);
+        return (int)$insert['created_id'];
+    }
+
+    protected function document_text(string $app, string $user, int $id): string
+    {
+        $pdf = $this->api($user, "app/$app/view/download/$id");
+        $this->assertSame('application/pdf', $pdf['type']);
+        $bytes = base64_decode($pdf['data'], true);
+        $this->assertStringStartsWith('%PDF-', $bytes);
+        // Poppler reads the generated document directly from stdin.
+        return audit_instance::command(['pdftotext', '-layout', '-', '-'], $bytes);
+    }
+
+    protected function check_document(string $text, array $expected, array $excluded): void
+    {
+        foreach ($expected as $value) {
+            $this->assertStringContainsString($value, $text);
+        }
+        foreach ($excluded as $value) {
+            $this->assertStringNotContainsString($value, $text);
+        }
+    }
+
+    protected function upload_text(int $id, string $name, string $text): array
+    {
+        $file = $this->api('alice', 'upload/addfile', [
+            'id' => bin2hex(random_bytes(16)),
+            'app' => "app/customers/edit/$id",
+            'name' => $name,
+            'type' => 'text/plain',
+            'size' => strlen($text),
+            'data' => 'data:text/plain;base64,' . base64_encode($text),
+            'error' => '',
+            'file' => '',
+            'hash' => '',
+        ]);
+        $this->assertSame('', $file['error']);
+        return $file;
+    }
+
+    protected function permission(string $name, string $perm, bool $allow, string $app = 'customers'): void
+    {
+        $type = isset($this->users[$name]) ? 'user' : 'group';
+        $id = $this->users[$name] ?? $this->groups[$name];
+        [$code, $owner] = array_pad(explode('|', $perm), 2, '');
+        $query = $this->db->prepare("INSERT INTO tbl_{$type}s_apps_perms
+            ({$type}_id, app_id, perm_id, allow, deny)
+            SELECT ?, a.id, p.id, ?, ? FROM tbl_apps a CROSS JOIN tbl_perms p
+            WHERE a.code = ? AND p.code = ? AND COALESCE(p.owner, '') = ?");
+        $query->execute([$id, (int)$allow, (int)!$allow, $app, $code, $owner]);
+        $this->assertSame(1, $query->rowCount(), "$name $app $perm");
+    }
+
+    protected function denied(array $result, string $context): void
+    {
+        $this->assertSame('Permission denied', $result['error']['text'] ?? null, $context);
+        $this->assertSame(['error'], array_keys($result), $context);
+    }
+
+    protected function visible(string $user, array $names): void
+    {
+        $list = $this->request($user, 'list/data', ['page' => 0]);
+        if (!$names) {
+            $this->denied($list, "$user list");
+        } else {
+            $this->assertEqualsCanonicalizing($names, array_column($list['data'], 'name'), "$user list");
+        }
+        foreach ($this->customers as $name => $id) {
+            $view = $this->request($user, "view/$id");
+            if (in_array($name, $names, true)) {
+                $this->assertSame($name, $view['data']['name'] ?? null, "$user view $name");
+            } else {
+                $this->denied($view, "$user view $name");
+            }
+        }
+    }
+}

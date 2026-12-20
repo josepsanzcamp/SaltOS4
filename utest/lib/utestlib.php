@@ -114,11 +114,12 @@ function test_pcov_stop($index): void
  * using GET or POST, in addition, an application/json content-type header is send when POST
  * is used.
  *
- * The token is sent using the TOKEN header to be used in the authentication process.
+ * The token is sent as a bearer token in the Authorization header.
  *
  * @rest  => The rest request, like update/customers/3
  * @data  => The data used as json in the SaltOS app
  * @token => The token used if authentication is required
+ * @lang  => The requested language
  */
 function test_web_helper($rest, $data, $token, $lang)
 {

@@ -10,7 +10,7 @@ YELLOW=\033[0;33m
 BLUE=\033[0;34m
 NONE=\033[0m
 
-.PHONY: utest docs ujest
+.PHONY: utest docs ujest audit
 
 JS_OBJ   := code/web/js/object.js
 JS_APP   := code/web/js/app.js
@@ -106,9 +106,9 @@ clean:
 
 test:
 ifeq ($(file),) # default behaviour
-	$(eval files := $(shell git ls-files -m -o --exclude-standard code/api/*.php code/api/php/*/*.php scripts/*.php utest/*.php utest/*/*.php code/apps/*/php/*.php code/apps/*/sample/*.php | sort))
+	$(eval files := $(shell git ls-files -m -o --exclude-standard code/api/*.php code/api/php/*/*.php scripts/*.php audit/*.php audit/lib/*.php utest/*.php utest/*/*.php code/apps/*/php/*.php code/apps/*/sample/*.php | sort))
 else ifeq ($(file),all) # file=all
-	$(eval files := $(shell find code/api/index.php code/api/php scripts utest code/apps/*/php code/apps/*/sample -name *.php | sort))
+	$(eval files := $(shell find code/api/index.php code/api/php scripts audit utest code/apps/*/php code/apps/*/sample -name *.php | sort))
 else # file=path
 	$(eval files := $(shell find $(file) -name *.php | sort))
 endif
@@ -244,6 +244,35 @@ checkprod:
 ################################################################################
 # UNIT TEST PART
 ################################################################################
+
+db ?= all
+comma := ,
+
+ifeq ($(file), ) # default behaviour
+AUDIT_FILES =
+else ifeq ($(file), all) # file=all
+AUDIT_FILES =
+else ifeq ($(file), perms) # file=perms
+AUDIT_FILES = audit/test_profiles.php audit/test_groups.php audit/test_policy.php audit/test_sharing.php audit/test_resources.php
+else # file=xxx,yyy,zzz
+AUDIT_FILES = $(foreach name,$(subst $(comma), ,$(file)),audit/test_$(name).php)
+endif
+
+audit: export PATH := $(PATH):$(HOME)/.config/composer/vendor/bin
+audit:
+ifneq ($(filter-out $(wildcard audit/test_*.php),$(AUDIT_FILES)), )
+	$(error Unknown audit file: $(file))
+endif
+ifeq ($(db), all)
+	$(MAKE) audit db=sqlite
+	$(MAKE) audit db=mariadb
+else ifeq ($(db), sqlite)
+	SALTOS_AUDIT_DB=sqlite phpunit -c scripts/phpunit_audit.xml $(AUDIT_FILES)
+else ifeq ($(db), mariadb)
+	SALTOS_AUDIT_DB=mariadb phpunit -c scripts/phpunit_audit.xml $(AUDIT_FILES)
+else
+	$(error Expected db=sqlite, mariadb or all)
+endif
 
 utest:
 ifeq ($(file), ) # default behaviour
