@@ -25,6 +25,64 @@ declare(strict_types=1);
  */
 
 /**
+ * Check fields helper
+ *
+ * This function validates the data received by the insert and update actions before
+ * any write, the main table never accepts the id, because the id identifies the register
+ * and is never changed by the client, and each row of the subtables never accepts the
+ * field that links it with the main register, because this link is always set by the
+ * server, the id of the rows of the subtables is only accepted by the update action,
+ * where it identifies the row to update or to delete
+ *
+ * @app    => the application involved in the action
+ * @data   => the data received by the action
+ * @extra  => the extra keys accepted in the data, like addfiles or addnotes
+ * @update => true for the update action, false for the insert action
+ *
+ * Returns an error array if the data is not valid, otherwise returns null
+ */
+function __check_fields($app, $data, $extra, $update)
+{
+    $table = app2table($app);
+    $fields = array_flip(array_column(get_fields($table), 'name'));
+    unset($fields['id']);
+    $subtables = [];
+    foreach (app2subtables($app) as $temp) {
+        if ($temp['alias'] !== '') {
+            $subtables[$temp['alias']] = $temp;
+        }
+    }
+    $error = array_diff_key($data, $fields, $subtables, $extra);
+    foreach (array_intersect_key($data, $subtables) as $alias => $rows) {
+        $temp = $subtables[$alias];
+        $fields = array_flip(array_column(get_fields($temp['subtable']), 'name'));
+        unset($fields[$temp['field']]);
+        if (!$update) {
+            unset($fields['id']);
+        }
+        if (!is_array($rows)) {
+            $error[$alias] = $rows;
+            continue;
+        }
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                $error[$alias] = $row;
+                continue;
+            }
+            $error += array_diff_key($row, $fields);
+        }
+    }
+    if (count($error)) {
+        return [
+            'status' => 'ko',
+            'text' => 'Fields mismatch: ' . implode(', ', array_keys($error)),
+            'code' => __get_code_from_trace(),
+        ];
+    }
+    return null;
+}
+
+/**
  * Insert action
  *
  * This action allow to insert registers in the database associated to
@@ -55,17 +113,12 @@ function insert($app, $data)
     }
 
     $table = app2table($app);
-    $fields = array_flip(array_column(get_fields($table), 'name'));
     $subtables = array_flip(array_diff(array_column(app2subtables($app), 'alias'), ['']));
     $files = app2files($app) ? array_flip(['addfiles']) : [];
     $notes = app2notes($app) ? array_flip(['addnotes']) : [];
-    $error = array_diff_key($data, $fields, $subtables, $files, $notes);
-    if (count($error)) {
-        return [
-            'status' => 'ko',
-            'text' => 'Fields mismatch: ' . implode(', ', array_keys($error)),
-            'code' => __get_code_from_trace(),
-        ];
+    $error = __check_fields($app, $data, $files + $notes, false);
+    if ($error) {
+        return $error;
     }
 
     // Separate the data associated to a subtables
@@ -86,17 +139,8 @@ function insert($app, $data)
         $alias = $temp['alias'];
         $subtable = $temp['subtable'];
         $field = $temp['field'];
-        $fields = array_flip(array_column(get_fields($subtable), 'name'));
         if (isset($subdata[$alias])) {
             foreach ($subdata[$alias] as $temp2) {
-                $error = array_diff_key($temp2, $fields);
-                if (count($error)) {
-                    return [
-                        'status' => 'ko',
-                        'text' => 'Fields mismatch: ' . implode(', ', array_keys($error)),
-                        'code' => __get_code_from_trace(),
-                    ];
-                }
                 $temp2[$field] = $id;
                 $query = prepare_insert_query($subtable, $temp2);
                 db_query(...$query);
@@ -180,17 +224,12 @@ function update($app, $id, $data)
     }
 
     $table = app2table($app);
-    $fields = array_flip(array_column(get_fields($table), 'name'));
     $subtables = array_flip(array_diff(array_column(app2subtables($app), 'alias'), ['']));
     $files = app2files($app) ? array_flip(['addfiles', 'delfiles']) : [];
     $notes = app2notes($app) ? array_flip(['addnotes', 'delnotes']) : [];
-    $error = array_diff_key($data, $fields, $subtables, $files, $notes);
-    if (count($error)) {
-        return [
-            'status' => 'ko',
-            'text' => 'Fields mismatch: ' . implode(', ', array_keys($error)),
-            'code' => __get_code_from_trace(),
-        ];
+    $error = __check_fields($app, $data, $files + $notes, true);
+    if ($error) {
+        return $error;
     }
 
     // Separate the data associated to a subtables
@@ -213,17 +252,8 @@ function update($app, $id, $data)
         $alias = $temp['alias'];
         $subtable = $temp['subtable'];
         $field = $temp['field'];
-        $fields = array_flip(array_column(get_fields($subtable), 'name'));
         if (isset($subdata[$alias])) {
             foreach ($subdata[$alias] as $temp2) {
-                $error = array_diff_key($temp2, $fields);
-                if (count($error)) {
-                    return [
-                        'status' => 'ko',
-                        'text' => 'Fields mismatch: ' . implode(', ', array_keys($error)),
-                        'code' => __get_code_from_trace(),
-                    ];
-                }
                 if (!isset($temp2['id'])) {
                     // Insert new subdata
                     $temp2[$field] = $id;

@@ -28,6 +28,9 @@ function send_trash_file($app, $id, $id2)
     $table = app2table($app);
     $query = "SELECT file FROM {$table}_files WHERE reg_id = ? AND id = ?";
     $file = execute_query($query, [$id, $id2]);
+    if (!is_string($file) || $file === '') {
+        return;
+    }
     $files = get_directory('dirs/filesdir') ?? getcwd_protected() . '/data/files/';
     $trash = get_directory('dirs/trashdir') ?? getcwd_protected() . '/data/trash/';
     rename($files . $app . '/' . $file, $trash . $file);
