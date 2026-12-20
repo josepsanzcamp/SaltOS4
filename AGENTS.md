@@ -30,6 +30,7 @@ These files are also the chapters, in this order, of the developer manual (`docs
 - [agents/database.md](agents/database.md) - dbschema.xml and dbstatic.xml
 - [agents/new-app.md](agents/new-app.md) - steps to add a new app
 - [agents/makefile.md](agents/makefile.md) - make targets, tests, docs and scripts
+- [agents/audit.md](agents/audit.md) - isolated HTTP audits of permissions on SQLite and MariaDB
 
 ## Other files
 

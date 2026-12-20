@@ -1,5 +1,96 @@
 # Isolated audits
 
+The `audit/` directory contains isolated HTTP integration tests written with PHPUnit. They check
+what each profile can see and change through the real REST API, on SQLite and on MariaDB, and
+compare the HTTP responses with the final state of the database and the runtime files.
+
+The suite validates the behavior that the framework provides by default. Most scenarios use
+Customers, a YAML app rendered by `default.xml`, and Quotes, Invoices and Meetings cover the
+generated PDF documents. Apps with their own XML screens or PHP actions need their own scenarios
+before their permissions can be considered verified.
+
+The lower layers keep their own tests: `utest/test_perms.php` checks the internal permission
+functions and `ujest/test_perms.js` checks the row actions of the Material table. The Jest test
+and `audit/test_profiles.php` share the expected row actions in `audit/files/customer_actions.json`.
+
+## Running the suite
+
+Run the commands from the repository root:
+
+```
+make audit                        # SQLite, then MariaDB
+make audit db=sqlite              # No Docker required
+make audit db=mariadb             # Requires the local saltos4db image
+make audit file=perms             # profiles, groups, policy, sharing and resources
+make audit file=auth,sessions     # Selected scenarios, by short name, on both engines
+```
+
+The `file` parameter takes the short names of the `audit/test_*.php` files, separated by commas,
+and stops with an error on an unknown name. The PHPUnit configuration is `scripts/phpunit_audit.xml`
+and stops on the first failure. To check for order dependencies, run
+`SALTOS_AUDIT_DB=sqlite phpunit -c scripts/phpunit_audit.xml --order-by=reverse`.
+
+Requirements:
+
+- PHP with the SQLite and MySQL PDO drivers and curl, and PHPUnit on the PATH or in the global
+  Composer directory. `make test` checks the style and static analysis of the suite.
+- MariaDB: Docker and the local `saltos4db` image, built once with `make dbbuild`.
+- Documents: `pdftotext` from Poppler.
+- Recovery: `tar` and gzip.
+- Browser: the built frontend in `code/web`, Node.js, npm, Puppeteer, Chromium at
+  `/usr/bin/chromium` and the OpenSSL command.
+
+## How it works
+
+Each engine gets one clean setup under `code/data/temp/audit-*`, with symbolic links to the
+code of the API and the apps and its own data directories. The API is served with `php -S` on a
+dynamic loopback port. MariaDB runs in one disposable container started with `docker run --rm`,
+with temporary filesystems, a dynamic loopback port and a generated password for a database-scoped
+account. Neither a running Compose service nor a development database is used.
+
+The first case creates the reference dataset in `audit/lib/permission_profiles.php`:
+
+| User | Group | Customers permissions |
+|---|---|---|
+| alice, bob | sales_a | list and view of the group, create, edit own records |
+| carol, david | sales_b | list and view of the group, create, edit own records |
+| hugo | sales_a, sales_b as secondary | same as sales_a, for both groups |
+| iris | individual | list and view of own records |
+| eva | supervisors | list, view, create, edit and delete all |
+| frank | readonly | list and view all |
+| grace | restricted | none |
+
+Alice, Bob, Carol and David own one customer each. The database and the runtime files are saved
+after the setup and restored after every case, including failed assertions. Each case starts with
+fresh HTTP sessions and keeps the state that its own scenario needs to observe.
+
+## Scenarios
+
+| File | Checks |
+|---|---|
+| `profiles` | Visibility, row actions, inserts, updates and deletes for each profile |
+| `groups` | Team visibility, including a user with a secondary group |
+| `policy` | Individual readers, denials over grants, revocation and membership changes |
+| `sharing` | Records shared with a user or a group, and the end of the sharing |
+| `resources` | Notes, attachments, history permission and the meeting PDF |
+| `api` | Customer lifecycle, partial updates, rejected writes and paginated search |
+| `auth` | Login, disabled accounts, password update and expired password renewal |
+| `sessions` | Token replacement, logout, expiration and refresh |
+| `files` | Removing one of two attachments and replacing a note |
+| `log` | Version authors, access log, list entries and attachment downloads |
+| `integrity` | Customer versions and ownership, and quotes that block a deletion |
+| `quotes`, `invoices` | Quote and proforma isolation and the text of the PDF documents |
+| `browser` | Shared browser, offline edits, discarded queue and session expiration |
+| `newapp` | The `auditcase` YAML fixture with team visibility and owner history |
+| `config` | Database driver, directories, Composer checks, session lifetime and filters |
+| `deployment` | Production packaging with `makeapps.php` and the `gc` cleanup task |
+| `diagnostics` | Event and JavaScript error reports and log rotation |
+| `dependencies` | `checklibs.txt`, Composer metadata and PHPass |
+| `recovery` | PHP restart between writes and restoration into a clean directory |
+
+The authentication tests move timestamps in the temporary database to exercise expiration without
+changing the system clock, and use the default session lifetime of `code/api/xml/config.xml`.
+
 ## Recovery and continuity
 
 Run `make audit file=recovery` with `tar` and gzip available. The restart
