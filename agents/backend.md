@@ -197,7 +197,9 @@ Supported authentication actions:
 - `auth/renew`: Replaces an expired password using the login, expired password and confirmed new password.
 
 Successful login, update and renewal issue a fresh token and revoke earlier active tokens for that user.
-The HTTP regression tests are in `audit/test_auth.php` and `audit/test_sessions.php`.
+Every attempt to login or to renew the password is stored in `tbl_users_logins` with its address, browser and status (`ok`, `ko`, `expired` or `blocked`), and is never removed. Five failures of a login from the same address, or twenty from the same address, within fifteen minutes lock it until fifteen minutes after the last failure, and the locked attempts return `Too many attempts` without checking the password (`auth/loginattempts`, `auth/loginaddrattempts` and `auth/loginwindow` in `xml/config.xml`). A successful login resets the failures of its login and address. Disabling a user closes its active tokens.
+The client address is `REMOTE_ADDR`, the `X-Real-IP` header is only used when the request comes from an address of `server/trustedproxies`.
+The HTTP regression tests are in `audit/test_auth.php`, `audit/test_sessions.php` and `audit/test_hardening.php`.
 
 Each request is handled in `api/php/action/auth.php`, which delegates to utility functions defined in `php/lib/auth.php`.
 

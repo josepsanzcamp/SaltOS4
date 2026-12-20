@@ -40,6 +40,9 @@
         <tokenlongexpires eval="true">86400*30</tokenlongexpires><!-- in seconds, around one month -->
         <passwordexpires eval="true">86400*365</passwordexpires><!-- in seconds, around one year -->
         <passwordminscore>50</passwordminscore><!-- min password strength score -->
+        <loginwindow eval="true">60*15</loginwindow><!-- in seconds, period to count the failures and to lock -->
+        <loginattempts>5</loginattempts><!-- failures of a login from the same address that lock it -->
+        <loginaddrattempts>20</loginaddrattempts><!-- failures from the same address that lock it -->
     </auth>
     <server>
         <maxmemorylimit>1G</maxmemorylimit><!-- to be used in some actions that requires more memory -->
@@ -49,6 +52,7 @@
         <percentstop>90</percentstop><!-- long actions stop when reached the 90% of max_execution_time -->
         <commandexpires>3600</commandexpires><!-- in seconds, 3600 is 1 hour -->
         <commandtimeout>60</commandtimeout><!-- in seconds, 60 is 1 minute -->
+        <trustedproxies>127.0.0.1,::1</trustedproxies><!-- addresses allowed to send the X-Real-IP header -->
     </server>
     <dirs>
         <logsdir eval="true">getcwd()."/data/logs"</logsdir>

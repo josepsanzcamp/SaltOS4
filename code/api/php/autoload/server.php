@@ -106,3 +106,21 @@ function check_ip_addr($ip)
     }
     return $ip;
 }
+
+/**
+ * Get remote address
+ *
+ * This function returns the address of the client, the X-Real-IP header is only used when
+ * the request comes from one of the trusted proxies of the server/trustedproxies setting,
+ * otherwise the client could choose the address stored in the tokens and in the logs
+ */
+function get_remote_addr()
+{
+    $remote = get_server('REMOTE_ADDR');
+    $real = get_server('HTTP_X_REAL_IP');
+    $proxies = array_map('trim', explode(',', strval(get_config('server/trustedproxies'))));
+    if ($real !== null && in_array($remote, $proxies, true)) {
+        return $real;
+    }
+    return $remote;
+}

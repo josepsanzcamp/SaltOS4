@@ -244,6 +244,25 @@ that maintain the database using as reference this file
         </table>
 
         <!--
+        This table is intended to store the attempts to login and to renew the password,
+        used to audit the accesses and to limit the failures of each login and address
+        -->
+        <table name="tbl_users_logins">
+            <fields>
+                <field name="id" type="INTEGER" pkey="true"/>
+                <field name="created_at" type="DATETIME"/>
+                <field name="login" type="VARCHAR(255)"/>
+                <field name="remote_addr" type="VARCHAR(255)"/>
+                <field name="user_agent" type="VARCHAR(255)"/>
+                <field name="status" type="VARCHAR(255)"/>
+            </fields>
+            <indexes>
+                <index fields="login,remote_addr,created_at"/>
+                <index fields="remote_addr,created_at"/>
+            </indexes>
+        </table>
+
+        <!--
         This table is intended to store the push notifications
         -->
         <table name="tbl_push">

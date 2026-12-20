@@ -1,0 +1,201 @@
+<?php
+
+/**
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
+ *
+ * SaltOS: Framework to develop Rich Internet Applications
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
+ * See the LICENSE file in the project root for full license information.
+ */
+
+declare(strict_types=1);
+
+// phpcs:disable PSR1.Classes.ClassDeclaration
+// phpcs:disable Squiz.Classes.ValidClassName
+// phpcs:disable PSR1.Methods.CamelCapsMethodName
+// phpcs:disable PSR1.Files.SideEffects
+
+require_once __DIR__ . '/lib/permission_profiles.php';
+
+/**
+ * Failed logins, client addresses, disabled accounts and anonymous reports.
+ */
+final class test_hardening extends permission_profiles
+{
+    private function configure(string $section, string $key, string $value): void
+    {
+        $path = $this->instance->configuration()['root'] . '/data/files/config.xml';
+        $local = simplexml_load_file($path);
+        $local->addChild($section)->addChild($key, $value);
+        $this->assertTrue($local->asXML($path));
+    }
+
+    private function blocked(array $response, string $context): void
+    {
+        $this->assertSame('ko', $response['status'] ?? null, $context);
+        $this->assertSame('Too many attempts', $response['text'] ?? null, $context);
+        $this->assertArrayNotHasKey('token', $response, $context);
+    }
+
+    private int $now = 0;
+
+    private function shift(string $status, array $ages): void
+    {
+        // Move the stored attempts back in time, the newest first, to simulate their spread.
+        $rows = $this->db->query("SELECT id FROM tbl_users_logins WHERE status = '$status'
+            ORDER BY id DESC")->fetchAll(PDO::FETCH_COLUMN);
+        $this->assertCount(count($ages), $rows);
+        $query = $this->db->prepare('UPDATE tbl_users_logins SET created_at = ? WHERE id = ?');
+        foreach ($rows as $key => $id) {
+            $query->execute([date('Y-m-d H:i:s', $this->now - $ages[$key]), $id]);
+        }
+    }
+
+    private function attempts(): array
+    {
+        return $this->db->query('SELECT login, remote_addr, user_agent, status FROM tbl_users_logins
+            ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function test_login_attempts(): void
+    {
+        // The setup of the reference dataset already stored its own logins.
+        $start = count($this->attempts());
+        for ($i = 0; $i < 5; $i++) {
+            $this->assertSame('Permission denied', $this->login('alice', "wrong$i")['text']);
+        }
+        // The right password is not checked while the login is blocked from this address.
+        $this->blocked($this->login('alice'), 'Login');
+        $this->blocked($this->instance->request('auth/renew', [
+            'user' => 'test_alice', 'oldpass' => 'x', 'newpass' => 'y', 'renewpass' => 'y',
+        ]), 'Renew');
+        // Other logins and other addresses keep their access.
+        $this->assertSame('ok', $this->login('bob')['status']);
+        $other = ['X-Real-IP: 198.51.100.7', 'User-Agent: Audit browser'];
+        $login = ['user' => 'test_alice', 'pass' => $this->password];
+        $this->assertSame('ok', $this->instance->request('auth/login', $login, '', $other)['status']);
+
+        // Every attempt is kept for the audit of the accesses.
+        $attempts = array_slice($this->attempts(), $start);
+        $statuses = array_column($attempts, 'status');
+        $this->assertSame(['ko', 'ko', 'ko', 'ko', 'ko', 'blocked', 'blocked', 'ok', 'ok'], $statuses);
+        $this->assertSame(['test_alice', '127.0.0.1'], [$attempts[0]['login'], $attempts[0]['remote_addr']]);
+        $last = ['login' => 'test_alice', 'remote_addr' => '198.51.100.7', 'user_agent' => 'Audit browser'];
+        $this->assertSame([...$last, 'status' => 'ok'], $attempts[8]);
+    }
+
+    public function test_login_lock_period(): void
+    {
+        for ($i = 0; $i < 5; $i++) {
+            $this->login('alice', "wrong$i");
+        }
+        // The server stores its local time, the last failure gives the current one.
+        $last = $this->db->query('SELECT MAX(created_at) FROM tbl_users_logins')->fetchColumn();
+        $this->now = strtotime($last);
+        // The logins of the reference dataset happened before the simulated failures.
+        $old = date('Y-m-d H:i:s', $this->now - 7200);
+        $this->db->exec("UPDATE tbl_users_logins SET created_at = '$old' WHERE status = 'ok'");
+        // Five failures spread over fourteen minutes, the last one now.
+        $this->shift('ko', [0, 60, 300, 600, 840]);
+        $this->blocked($this->login('alice'), 'Spread failures');
+        // The first failure leaves the window, the lock still lasts from the last one.
+        $this->shift('ko', [600, 660, 900, 1200, 1440]);
+        $this->blocked($this->login('alice'), 'First failure outside the window');
+        // The blocked attempts do not extend the lock, it ends a window after the last failure.
+        $this->shift('ko', [901, 960, 1200, 1500, 1740]);
+        $this->assertSame('ok', $this->login('alice')['status']);
+        $this->assertSame(5, $this->db->query("SELECT COUNT(*) FROM tbl_users_logins
+            WHERE status = 'ko'")->fetchColumn());
+    }
+
+    public function test_login_reset(): void
+    {
+        for ($i = 0; $i < 4; $i++) {
+            $this->login('alice', "wrong$i");
+        }
+        $this->assertSame('ok', $this->login('alice')['status']);
+        // A successful login resets the failures of its login and address.
+        for ($i = 0; $i < 4; $i++) {
+            $this->assertSame('Permission denied', $this->login('alice', "again$i")['text']);
+        }
+        $this->assertSame('ok', $this->login('alice')['status']);
+        $this->assertSame(8, $this->db->query("SELECT COUNT(*) FROM tbl_users_logins
+            WHERE status = 'ko'")->fetchColumn());
+    }
+
+    public function test_long_user_agent(): void
+    {
+        $agent = ['User-Agent: ' . str_repeat('Agent ', 60)];
+        $login = ['user' => 'test_alice', 'pass' => $this->password];
+        $this->assertSame('ok', $this->instance->request('auth/login', $login, '', $agent)['status']);
+        $wrong = ['user' => 'test_alice', 'pass' => 'wrong'];
+        $response = $this->instance->request('auth/login', $wrong, '', $agent);
+        $this->assertSame('Permission denied', $response['text']);
+    }
+
+    public function test_address_attempts(): void
+    {
+        for ($i = 0; $i < 20; $i++) {
+            $this->assertSame('Permission denied', $this->instance->request('auth/login', [
+                'user' => "unknown$i", 'pass' => 'wrong',
+            ])['text']);
+        }
+        $this->blocked($this->login('bob'), 'Address');
+        $other = ['X-Real-IP: 198.51.100.8'];
+        $login = ['user' => 'test_bob', 'pass' => $this->password];
+        $this->assertSame('ok', $this->instance->request('auth/login', $login, '', $other)['status']);
+    }
+
+    public function test_unknown_login_timing(): void
+    {
+        $time = function (string $user): float {
+            $start = microtime(true);
+            for ($i = 0; $i < 4; $i++) {
+                $this->instance->request('auth/login', ['user' => $user, 'pass' => 'wrong']);
+            }
+            return microtime(true) - $start;
+        };
+        $unknown = $time('test_nobody');
+        $known = $time('test_frank');
+        // Both paths hash a password, an unknown login is not answered immediately.
+        $this->assertGreaterThan($known * 0.75, $unknown);
+    }
+
+    public function test_client_address(): void
+    {
+        $token = function (array $headers): string {
+            $login = ['user' => 'test_alice', 'pass' => $this->password];
+            $response = $this->instance->request('auth/login', $login, '', $headers);
+            $this->assertSame('ok', $response['status']);
+            $query = $this->db->prepare('SELECT remote_addr FROM tbl_users_tokens WHERE token = ?');
+            $query->execute([$response['token']]);
+            return $query->fetchColumn();
+        };
+        // The audit server is a loopback client, a trusted proxy by default.
+        $this->assertSame('203.0.113.9', $token(['X-Real-IP: 203.0.113.9']));
+        $this->configure('server', 'trustedproxies', '192.0.2.1');
+        $this->assertSame('127.0.0.1', $token(['X-Real-IP: 203.0.113.9']));
+        $this->assertSame('127.0.0.1', $token([]));
+    }
+
+    public function test_disabled_user(): void
+    {
+        $id = $this->customers['alice'];
+        $this->assertSame('alice', $this->request('bob', "view/$id")['data']['name']);
+        $this->db->prepare('UPDATE tbl_users SET active = 0 WHERE id = ?')->execute([$this->users['bob']]);
+        $view = $this->request('bob', "view/$id");
+        $this->assertSame('Permission denied', $view['error']['text']);
+        $this->assertTrue($view['logout']);
+        $query = $this->db->prepare('SELECT COUNT(*) FROM tbl_users_tokens WHERE user_id = ? AND active = 1');
+        $query->execute([$this->users['bob']]);
+        $this->assertSame(0, $query->fetchColumn());
+        $query->closeCursor();
+        $this->assertSame('alice', $this->request('alice', "view/$id")['data']['name']);
+    }
+}

@@ -74,12 +74,14 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `sharing` | Records shared with a user or a group, and the end of the sharing |
 | `resources` | Notes, attachments, history permission and the meeting PDF |
 | `api` | Customer lifecycle, partial updates, rejected writes and paginated search |
+| `tampering` | Record ids, links of the subtable rows and unknown attachments sent by authorized users |
+| `hardening` | Failed login limits, login timing, client address, disabled users and anonymous reports |
 | `auth` | Login, disabled accounts, password update and expired password renewal |
 | `sessions` | Token replacement, logout, expiration and refresh |
 | `files` | Removing one of two attachments and replacing a note |
 | `log` | Version authors, access log, list entries and attachment downloads |
 | `integrity` | Customer versions and ownership, and quotes that block a deletion |
-| `quotes`, `invoices` | Quote and proforma isolation and the text of the PDF documents |
+| `quotes`, `invoices` | Quote and proforma isolation, the issuing company and the text of the PDF documents |
 | `browser` | Shared browser, offline edits, discarded queue and session expiration |
 | `newapp` | The `auditcase` YAML fixture with team visibility and owner history |
 | `config` | Database driver, directories, Composer checks, session lifetime and filters |

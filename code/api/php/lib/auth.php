@@ -49,8 +49,19 @@ function authtoken($user, $pass)
         }
     }
 
+    if (login_blocked($user)) {
+        login_attempt($user, 'blocked');
+        return [
+            'status' => 'ko',
+            'text' => 'Too many attempts',
+            'code' => __get_code_from_trace(),
+        ];
+    }
+
     $user_id = user_check($user);
     if (!$user_id) {
+        login_delay($pass);
+        login_attempt($user, 'ko');
         return [
             'status' => 'ko',
             'text' => 'Permission denied',
@@ -59,10 +70,12 @@ function authtoken($user, $pass)
     }
 
     if (password_check($user_id, $pass)) {
+        login_attempt($user, 'ok');
         return token_issue($user_id);
     }
 
     if (password_expired_check($user_id, $pass)) {
+        login_attempt($user, 'expired');
         return [
             'status' => 'ko',
             'text' => 'Password expired',
@@ -71,6 +84,7 @@ function authtoken($user, $pass)
         ];
     }
 
+    login_attempt($user, 'ko');
     return [
         'status' => 'ko',
         'text' => 'Permission denied',
@@ -279,8 +293,19 @@ function authrenew($user, $oldpass, $newpass, $renewpass)
         }
     }
 
+    if (login_blocked($user)) {
+        login_attempt($user, 'blocked');
+        return [
+            'status' => 'ko',
+            'text' => 'Too many attempts',
+            'code' => __get_code_from_trace(),
+        ];
+    }
+
     $user_id = user_check($user);
     if (!$user_id) {
+        login_delay($oldpass);
+        login_attempt($user, 'ko');
         return [
             'status' => 'ko',
             'text' => 'Permission denied',
@@ -290,6 +315,7 @@ function authrenew($user, $oldpass, $newpass, $renewpass)
 
     // Expired password check
     if (!password_expired_check($user_id, $oldpass)) {
+        login_attempt($user, 'ko');
         return [
             'status' => 'ko',
             'text' => 'Permission denied',
@@ -329,6 +355,7 @@ function authrenew($user, $oldpass, $newpass, $renewpass)
     newpass_insert($user_id, $newpass);
 
     // The new password is already known to be correct, no need to go through authtoken again
+    login_attempt($user, 'ok');
     return token_issue($user_id);
 }
 
@@ -464,6 +491,101 @@ function password_expired_check($user_id, $pass)
 }
 
 /**
+ * Login blocked
+ *
+ * This function checks if the attempts of the login from the remote address, or the
+ * attempts from the remote address, are locked by their failures, counting by login and
+ * address prevents that a third party can block the access of a user from its usual
+ * address, a successful login only resets the failures of its login and address
+ *
+ * @user => the login used in the request
+ */
+function login_blocked($user)
+{
+    $addr = strval(get_data('server/remote_addr'));
+    $limit = intval(get_config('auth/loginattempts'));
+    if (__login_locked('login = ? AND remote_addr = ?', [strval($user), $addr], $limit, true)) {
+        return true;
+    }
+    $limit = intval(get_config('auth/loginaddrattempts'));
+    return __login_locked('remote_addr = ?', [$addr], $limit, false);
+}
+
+/**
+ * Login locked helper
+ *
+ * This function returns true when the last failures of the scope, as many as the limit,
+ * happened inside the login window, and the window has not elapsed since the last of them,
+ * in this way the lock always lasts the whole window from the failure that reached the
+ * limit, the blocked attempts are stored but are not counted, so they do not extend it
+ *
+ * @where => the condition of the scope
+ * @args  => the arguments of the condition
+ * @limit => the number of failures that locks the scope
+ * @reset => true if a successful login of the scope resets its failures
+ */
+function __login_locked($where, $args, $limit, $reset)
+{
+    $limit = max(1, $limit);
+    $window = intval(get_config('auth/loginwindow'));
+    $since = '1970-01-01 00:00:00';
+    if ($reset) {
+        $query = "SELECT MAX(created_at) FROM tbl_users_logins WHERE $where AND status = 'ok'";
+        $since = strval(execute_query($query, $args) ?? $since);
+    }
+    $query = "SELECT created_at FROM tbl_users_logins WHERE $where AND status = 'ko'
+        AND created_at > ? ORDER BY created_at DESC, id DESC LIMIT $limit";
+    $rows = execute_query_array($query, [...$args, $since]);
+    if (count($rows) < $limit) {
+        return false;
+    }
+    $last = strtotime($rows[0]);
+    $first = strtotime($rows[$limit - 1]);
+    return $last - $first <= $window && time() < $last + $window;
+}
+
+/**
+ * Login attempt
+ *
+ * This function stores an attempt to login or to renew the password, with the status ok,
+ * ko, expired or blocked, the attempts are never removed, they are the register of the
+ * accesses that allows to audit who tried to access, when and from where
+ *
+ * @user   => the login used in the request
+ * @status => the result of the attempt
+ */
+function login_attempt($user, $status)
+{
+    $query = prepare_insert_query('tbl_users_logins', [
+        'created_at' => current_datetime(),
+        'login' => strval($user),
+        'remote_addr' => strval(get_data('server/remote_addr')),
+        'user_agent' => strval(get_data('server/user_agent')),
+        'status' => $status,
+    ]);
+    db_query(...$query);
+}
+
+/**
+ * Login delay
+ *
+ * This function checks the password of a login that does not exist against the last stored
+ * password hash, without using the result, in this way the response spends the same time
+ * that the check of an existing login and the response time does not reveal which logins
+ * exist, the stored row is never modified
+ *
+ * @pass => the password used in the request
+ */
+function login_delay($pass)
+{
+    $query = 'SELECT password FROM tbl_users_passwords ORDER BY id DESC LIMIT 1';
+    $hash = execute_query($query);
+    if (is_string($hash) && $hash !== '') {
+        password_match($hash, strval($pass));
+    }
+}
+
+/**
  * User check
  *
  * This function checks that the given login belongs to an active user
@@ -497,15 +619,12 @@ function user_check($user)
  */
 function password_row_check($row, $pass)
 {
-    if (password_verify($pass, $row['password'])) {
+    $match = password_match($row['password'], $pass);
+    if ($match === 'current') {
         return true;
     }
 
-    require_once 'php/lib/password.php';
-    if (
-        in_array($row['password'], [md5($pass), sha1($pass)], true) ||
-        password_verify_phpass($pass, $row['password'])
-    ) {
+    if ($match === 'legacy') {
         // Convert from MD5/SHA1/PHPASS to password_hash format
         $query = prepare_update_query('tbl_users_passwords', [
             'password' => password_hash($pass, PASSWORD_DEFAULT),
@@ -516,6 +635,29 @@ function password_row_check($row, $pass)
         return true;
     }
 
+    return false;
+}
+
+/**
+ * Password match
+ *
+ * This function checks the password against the hash and returns current when the hash
+ * uses the password_hash format, legacy when the hash uses the MD5/SHA1/PHPASS formats of
+ * old SaltOS3 installations, and false otherwise, all the formats are always checked when
+ * the password_hash format does not match, to spend the same time in all the failures
+ *
+ * @hash => the stored password hash
+ * @pass => the password to check
+ */
+function password_match($hash, $pass)
+{
+    if (password_verify($pass, $hash)) {
+        return 'current';
+    }
+    require_once 'php/lib/password.php';
+    if (in_array($hash, [md5($pass), sha1($pass)], true) || password_verify_phpass($pass, $hash)) {
+        return 'legacy';
+    }
     return false;
 }
 

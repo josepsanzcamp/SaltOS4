@@ -182,10 +182,10 @@ final class audit_instance
         return $this->mariadb?->connect() ?? new PDO("sqlite:$this->root/data/files/saltos.sqlite");
     }
 
-    public function request(string $route, array $data = [], string $token = ''): array
+    public function request(string $route, array $data = [], string $token = '', array $extra = []): array
     {
         $curl = curl_init("$this->url/?/$route");
-        $headers = ["Authorization: Bearer $token"];
+        $headers = ["Authorization: Bearer $token", ...$extra];
         if ($data) {
             $headers[] = 'Content-Type: application/json';
             curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($data, JSON_THROW_ON_ERROR));

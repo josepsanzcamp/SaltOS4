@@ -19,6 +19,8 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The instances created with `scripts/make_instance.sh` link the files of `code/web` one by one. Link the new `code/web/index.css` file.
 - The history of the repository was rewritten to remove the screenshots of the tests and the generated PDFs. Clone it again, or update an old clone with `git fetch` and `git reset --hard origin/master`, because `git pull` fails.
 - The `brand/width` and `brand/height` keys of `config.xml` are replaced by `brand/login` and `brand/navbar`, each one with its own `width` and `height`. Move the sizes of the own brand of an instance to the new keys.
+- Run the setup after updating to create the `tbl_users_logins` table of the login attempts, without it the logins fail. The attempts are never removed.
+- The `X-Real-IP` header is only used when the request comes from an address of the new `server/trustedproxies` setting, by default `127.0.0.1,::1`. A reverse proxy on another host or container must be added there, otherwise all the clients share the address of the proxy in the tokens, the logs and the limits of failed logins.
 
 ### Added
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
@@ -58,6 +60,13 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Bootstrap render and the bootstrap, bootstrap icons and themes libraries.
 
 ### Fixed
+- Users of one team could move a line of their own quote or invoice into a document of another team, change the id of a register or create one with a chosen id. The insert and update actions reject the id and the link fields of the subtables.
+- Deleting an attachment that does not exist moved the whole files directory of the app to the trash.
+- Logins without a limit of failed attempts. Every attempt to login or to renew the password is stored with its address, browser and result. Five failures of a login from the same address, or twenty from the same address, within fifteen minutes lock it for fifteen minutes from the last failure (`auth/loginattempts`, `auth/loginaddrattempts`, `auth/loginwindow`), and the response time no longer reveals which logins exist.
+- Any client could choose the address stored in the tokens and the logs with the `X-Real-IP` header.
+- Disabling a user did not close its open sessions.
+- Quotes and proforma invoices could be saved without an issuing company. The company is required in the form and checked by the server.
+- Saving offline in a compact screen reported a JavaScript error when the list was not loaded.
 - Reply, reply all and forward check the permissions of the original email.
 - Double click on a file of the view screen opens it again.
 - The page stops processing a response when a new version reloads it.

@@ -169,6 +169,10 @@ function crontab_users()
     // Disable passwords that have been expired
     $query = 'UPDATE tbl_users_passwords SET active = 0 WHERE active = 1 AND expires_at <= ?';
     db_query($query, [$datetime]);
+    // Disable tokens of the users that are not active
+    $query = 'UPDATE tbl_users_tokens SET active = 0 WHERE active = 1 AND user_id NOT IN (
+        SELECT id FROM tbl_users WHERE active = 1)';
+    db_query($query);
     // Disable tokens that have not an active password
     $query = 'UPDATE tbl_users_tokens SET active = 0 WHERE active = 1 AND user_id NOT IN (
         SELECT user_id FROM tbl_users_passwords WHERE active = 1)';
