@@ -177,7 +177,12 @@ saltos.driver.cancel = arg => {
  * @arg => 'params' to replace the hash instead of adding a new entry to the history
  */
 saltos.driver.search = arg => {
-    document.getElementById('page').value = '0';
+    // A listener of a previous list can be triggered when the list is not loaded
+    const page = document.getElementById('page');
+    if (!page) {
+        return;
+    }
+    page.value = '0';
     saltos.backup.restore('toolbar+list');
     const data = saltos.app.get_data(true);
     saltos.filter.update('last', data);
