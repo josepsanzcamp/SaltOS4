@@ -532,14 +532,15 @@ saltos.form.title = title => {
             // The title of the category, the render decides where it is shown
             const find = () => saltos.render.zone_title(attr.append);
             const obj = find();
+            // The title can contain names of files or emails, so it is written as text
             if (obj) {
-                obj.innerHTML = T(title.value);
+                obj.textContent = T(title.value);
                 return;
             }
             // Wait for the target, if it never appears the title is discarded
             saltos.core.wait_for(find, 10000).then(ready => {
                 if (ready) {
-                    find().innerHTML = T(title.value);
+                    find().textContent = T(title.value);
                 }
             });
             return;

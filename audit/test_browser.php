@@ -52,6 +52,28 @@ final class test_browser extends permission_profiles
         }
     }
 
+    public function test_attachment_name(): void
+    {
+        $this->permission('sales_a', 'main', true);
+        $id = $this->customers['alice'];
+        $name = '<img src=x onerror="window.__audit_xss=1">.txt';
+        $upload = $this->upload_text($id, $name, "Draft\n");
+        $update = $this->request('alice', "update/$id", ['addfiles' => [$upload]]);
+        $this->assertSame('ok', $update['status']);
+        $file = $this->request('alice', "view/$id")['data#1']['allfiles']['data'][0];
+        $this->assertSame($name, $file['name']);
+        $route = "app/customers/view/viewpdf/{$file['id']}";
+        $this->assertSame($name, $this->request('alice', "view/viewpdf/{$file['id']}")['title']['value']);
+        $result = $this->instance->browser([
+            'alice' => [
+                'user' => 'test_alice',
+                'password' => $this->password,
+                'visit' => ['route' => $route, 'text' => $name],
+            ],
+        ]);
+        $this->assertSame(['xss' => false, 'shown' => true], $result);
+    }
+
     public function test_offline_update(): void
     {
         $this->permission('sales_a', 'main', true);

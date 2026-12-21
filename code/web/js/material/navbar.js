@@ -403,7 +403,7 @@ saltos.material.navbar_title = title => {
     if (!navbar) {
         return false;
     }
-    navbar.querySelector('.md-topbar-title').innerHTML = title;
+    navbar.querySelector('.md-topbar-title').textContent = title;
     return true;
 };
 

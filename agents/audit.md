@@ -82,7 +82,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `log` | Version authors, access log, list entries and attachment downloads |
 | `integrity` | Customer versions and ownership, and quotes that block a deletion |
 | `quotes`, `invoices` | Quote and proforma isolation, lists of ids, the issuing company and the text of the PDF documents |
-| `browser` | Shared browser, offline edits, discarded queue and session expiration |
+| `browser` | Shared browser, attachment names with markup, offline edits, discarded queue and session expiration |
 | `newapp` | The `auditcase` YAML fixture with team visibility and owner history |
 | `config` | Database driver, directories, Composer checks, session lifetime and filters |
 | `deployment` | Production packaging with `makeapps.php` and the `gc` cleanup task |

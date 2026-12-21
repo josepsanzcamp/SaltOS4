@@ -196,10 +196,25 @@ async function sessionCleared(page) {
         !saltos.token.get_expires_at() && !document.querySelector('#list tbody tr'));
 }
 
+async function visit(page, origin, target) {
+    // A stored name with markup must be shown as text and must never run as script.
+    await page.goto(origin + '/#/' + target.route);
+    await page.waitForFunction(text => window.__audit_xss ||
+        document.body.innerText.includes(text), {}, target.text);
+    await new Promise(resolve => setTimeout(resolve, 500));
+    return page.evaluate(text => ({
+        xss: !!window.__audit_xss,
+        shown: document.body.innerText.includes(text),
+    }), target.text);
+}
+
 async function run(page, origin) {
     const sessions = {};
     for (const [name, profile] of Object.entries(profiles)) {
         const online = await login(page, origin, profile);
+        if (profile.visit) {
+            return visit(page, origin, profile.visit);
+        }
         if (profile.expire) {
             return expireSession(page, online);
         }
