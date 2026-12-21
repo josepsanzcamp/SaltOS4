@@ -75,6 +75,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `resources` | Notes, attachments, history permission and the meeting PDF |
 | `api` | Customer lifecycle, partial updates, rejected writes and paginated search |
 | `tampering` | Record ids, links of the subtable rows and unknown attachments sent by authorized users |
+| `certs` | Certificate nicknames with shell syntax |
 | `hardening` | Failed login limits, login timing, client address, disabled users and anonymous reports |
 | `auth` | Login, disabled accounts, password update and expired password renewal |
 | `sessions` | Token replacement, logout, expiration and refresh |

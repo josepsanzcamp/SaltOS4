@@ -72,6 +72,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Saving offline in a compact screen reported a JavaScript error when the list was not loaded.
 - A list of ids in the PDF of a quote, an invoice or an email checked only the first one, so it could include documents of another team. All of them must be allowed now.
 - The name of an attachment was shown as HTML in the title of its viewer, so a file or an email attachment with markup ran its code in the session of the reader. The titles are text now.
+- The nickname of a certificate, taken from the uploaded file, was passed to the shell without escaping, so it could run commands in the server. All the arguments of the certificate commands are escaped.
 - Reply, reply all and forward check the permissions of the original email.
 - Double click on a file of the view screen opens it again.
 - The page stops processing a response when a new version reloads it.
