@@ -115,7 +115,7 @@ function emails_accounts_test_outgoing($value)
     $mail = new PHPMailer();
     $mail->SMTPDebug = 2;
     $mail->Debugoutput = '__sendmail_debugoutput_helper';
-    $mail->SetLanguage(current_lang() ?? '');
+    $mail->SetLanguage(strtok(current_lang(), '_') ?: 'en');
     $mail->IsSMTP();
     $mail->set('Host', $host);
     if ($value('smtp_port') !== '') {

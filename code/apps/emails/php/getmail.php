@@ -145,7 +145,7 @@ function __getmail_checkperm($id)
                 email_privated = 0 OR
                 (email_privated = 1 AND e.user_id = ?)
             )
-            AND ' . check_sql('emails', 'view');
+            AND a.id IN (SELECT id FROM app_emails WHERE ' . check_sql('emails', 'view') . ')';
     return execute_query($query, [abs(intval($id)), current_user()]);
 }
 
@@ -1856,15 +1856,18 @@ function __iframe_srcdoc_helper($html)
 {
     $font = realpath('../web/lib/atkinson/atkinson.min.css');
 
-    // Generate the iframe content with styles and security policies
+    // The document is opened as a local file, where 'self' allows all the files of the
+    // server, so only the folder of the font is allowed and the images must be inlined
+    $dir = $font ? 'file://' . str_replace(' ', '%20', dirname($font)) . '/' : "'none'";
+    $link = $font ? '<link href="' . $font . '" rel="stylesheet">' : '';
     $html = '<!doctype html><html><head><meta charset="utf-8">
     <style>body { margin: 0; padding: 0; }</style>
-    <link href="' . $font . '" rel="stylesheet">
+    ' . $link . '
     <style>:root { font-family: \'Atkinson Hyperlegible Next\', sans-serif; }</style>
-    <meta http-equiv="Content-Security-Policy" content="default-src \'self\';
-        style-src \'self\' \'unsafe-inline\';
-        font-src \'self\';
-        img-src \'self\' data:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src \'none\';
+        style-src \'unsafe-inline\' ' . ($font ? $dir : '') . ';
+        font-src ' . $dir . ';
+        img-src data:;">
     </head><body>' . $html . '</body></html>';
 
     // Return the complete HTML document string

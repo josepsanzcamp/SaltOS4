@@ -73,7 +73,8 @@ function sendmail($account_id, $to, $subject, $body, $files = '', $async = true)
     $mail->AddCustomHeader('X-Originating-IP', get_server('REMOTE_ADDR'));
     $mail->SMTPDebug = 2;
     $mail->Debugoutput = '__sendmail_debugoutput_helper';
-    if (!$mail->SetLanguage(current_lang() ?? '')) {
+    // PHPMailer uses the code of the language, and English is its own language without file
+    if (!$mail->SetLanguage(strtok(current_lang(), '_') ?: 'en')) {
         return sprintf(T('Lang %s not found'), current_lang());
     }
     $mail->set('CharSet', 'UTF-8');
