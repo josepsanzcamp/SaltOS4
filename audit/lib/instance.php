@@ -205,6 +205,28 @@ final class audit_instance
         return json_decode($body, true, 512, JSON_THROW_ON_ERROR);
     }
 
+    public function headers(string $route): array
+    {
+        $curl = curl_init("$this->url/?/$route");
+        $headers = [];
+        curl_setopt_array($curl, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_PROXY => '',
+            CURLOPT_HEADERFUNCTION => function ($curl, $line) use (&$headers) {
+                $pair = explode(':', $line, 2);
+                if (count($pair) === 2) {
+                    $headers[strtolower(trim($pair[0]))] = trim($pair[1]);
+                }
+                return strlen($line);
+            },
+        ]);
+        if (curl_exec($curl) === false) {
+            throw new RuntimeException("$route: " . curl_error($curl));
+        }
+        return $headers;
+    }
+
     public function restart(): void
     {
         $this->stop_server();

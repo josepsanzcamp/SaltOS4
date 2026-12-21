@@ -64,6 +64,10 @@ function output_handler($array)
         show_php_error(['phperror' => 'output_handler requires the cache parameter']);
     }
     __output_header('X-About: ' . get_name_version_revision());
+    // The responses are never sniffed as other types or shown inside frames of other sites
+    __output_header('X-Content-Type-Options: nosniff');
+    __output_header('X-Frame-Options: DENY');
+    __output_header("Content-Security-Policy: frame-ancestors 'none'");
     $hash2 = '';
     if ($cache) {
         $hash1 = get_server('HTTP_IF_NONE_MATCH');

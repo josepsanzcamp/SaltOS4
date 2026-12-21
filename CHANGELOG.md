@@ -82,6 +82,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The remote images of an email were downloaded by the server from any address chosen by the sender, including the server itself and its network, and without a time limit. Each address and redirection is checked now, public addresses use the ports 80 and 443, and each download stops after 10 seconds.
 - The widgets painted as HTML some data received from the server: the titles and the footers of the tables, the texts of the lists, the options of the selects and the datalists, the nodes of the trees, the bodies of the modals, the toasts and the offcanvas, and the raw errors of the server. A folder of an email account, a saved filter or an option with markup ran its code in the session of the reader. All of them are painted as text, and the links of the tables only accept the http, https and mailto protocols.
 - The body of the emails is shown in a sandboxed frame without scripts, forms or navigation of the app.
+- The answers of the API and the files of the web could be sniffed as other types or shown inside frames of other sites. The API sends the headers that prevent it, and the recipes of nginx and apache send them for the files of the web (the apache recipes need the headers module).
 - Reply, reply all and forward check the permissions of the original email.
 - Double click on a file of the view screen opens it again.
 - The page stops processing a response when a new version reloads it.

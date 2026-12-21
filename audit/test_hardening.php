@@ -239,4 +239,15 @@ final class test_hardening extends permission_profiles
         $this->assertSame($before, scandir($logs));
         $this->assertSame(['status' => 'ok'], $this->api('alice', 'add/log', ['msg' => 'Signed entry']));
     }
+
+    public function test_security_headers(): void
+    {
+        // The answers, the errors and the authentication must keep the same protections
+        foreach (['about', 'app/customers', 'auth/test'] as $route) {
+            $headers = $this->instance->headers($route);
+            $this->assertSame('nosniff', $headers['x-content-type-options'] ?? null, $route);
+            $this->assertSame('DENY', $headers['x-frame-options'] ?? null, $route);
+            $this->assertSame("frame-ancestors 'none'", $headers['content-security-policy'] ?? null, $route);
+        }
+    }
 }

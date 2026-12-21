@@ -77,7 +77,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `tampering` | Record ids, links of the subtable rows and unknown attachments sent by authorized users |
 | `certs` | Certificate nicknames with shell syntax |
 | `emails` | Local files requested by the HTML of an email in its PDF, remote images of the server or its network, and sending in English |
-| `hardening` | Failed login limits, login timing, client address, disabled users and anonymous reports |
+| `hardening` | Failed login limits, login timing, client address, disabled users, anonymous reports and security headers |
 | `auth` | Login, disabled accounts, password update and expired password renewal |
 | `sessions` | Token replacement, logout, expiration and refresh |
 | `files` | Removing one of two attachments and replacing a note |

@@ -32,7 +32,10 @@ sudo systemctl restart apache2
 ```
 
 In both cases, configure the web server with the recipe of `scripts/` that
-matches it (`server.nginx.conf` or `server.apache.conf`).
+matches it (`server.nginx.conf` or `server.apache.conf`). The apache recipe
+needs the headers module (`sudo a2enmod headers`). Both recipes send the
+headers that prevent the sniffing of the contents and the frames of other
+sites, the api sends them by itself.
 
 To enable the digital signature feature in SaltOS4, install the following packages:
 

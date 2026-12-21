@@ -29,3 +29,11 @@ AddType application/pdf .pdf
 # Pass the Authorization header to php
 SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 CGIPassAuth On
+
+# The contents are never sniffed as other types or shown inside frames of
+# other sites, set replaces the same headers sent by the api
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options nosniff
+    Header set X-Frame-Options DENY
+    Header set Content-Security-Policy "frame-ancestors 'none'"
+</IfModule>
