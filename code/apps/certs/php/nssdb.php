@@ -67,8 +67,8 @@ function __nssdb_init()
     if (count($files)) {
         return ['error' => "files found in $dir"];
     }
-    $arg = escapeshellarg("sql:$dir");
-    $output = __nssdb_passthru_helper("certutil -N -d $arg --empty-password 2>&1");
+    $a = escapeshellarg("sql:$dir");
+    $output = __nssdb_passthru_helper("certutil -N -d $a --empty-password 2>&1");
     $files = glob($dir . '/*');
     foreach ($files as $file) {
         chmod_protected($file, 0666);
@@ -101,18 +101,16 @@ function __nssdb_create($outfile, $outpass, $subject = '', $name = '')
     $certfile = dirname($outfile) . '/certificate.crt';
     // phpcs:disable Generic.Files.LineLength
     // The arguments are escaped because the names and the passwords are data of the user
-    $args = array_map('escapeshellarg', [
-        'out' => $outfile,
-        'key' => $privfile,
-        'crt' => $certfile,
-        'subj' => $subject,
-        'name' => $name,
-        'in' => "pass:$privpass",
-        'pass' => "pass:$outpass",
-    ]);
-    $output1 = __nssdb_passthru_helper("openssl genpkey -algorithm RSA -out {$args['key']} -aes256 -pass {$args['in']} 2>&1");
-    $output2 = __nssdb_passthru_helper("openssl req -new -x509 -key {$args['key']} -out {$args['crt']} -days 365 -utf8 -subj {$args['subj']} -passin {$args['in']} 2>&1");
-    $output3 = __nssdb_passthru_helper("openssl pkcs12 -export -out {$args['out']} -inkey {$args['key']} -in {$args['crt']} -name {$args['name']} -passin {$args['in']} -passout {$args['pass']} 2>&1");
+    $a = escapeshellarg($outfile);
+    $b = escapeshellarg($privfile);
+    $c = escapeshellarg($certfile);
+    $d = escapeshellarg($subject);
+    $e = escapeshellarg($name);
+    $f = escapeshellarg("pass:$privpass");
+    $g = escapeshellarg("pass:$outpass");
+    $output1 = __nssdb_passthru_helper("openssl genpkey -algorithm RSA -out $b -aes256 -pass $f 2>&1");
+    $output2 = __nssdb_passthru_helper("openssl req -new -x509 -key $b -out $c -days 365 -utf8 -subj $d -passin $f 2>&1");
+    $output3 = __nssdb_passthru_helper("openssl pkcs12 -export -out $a -inkey $b -in $c -name $e -passin $f -passout $g 2>&1");
     // phpcs:enable Generic.Files.LineLength
     unlink($privfile);
     unlink($certfile);
@@ -135,8 +133,10 @@ function __nssdb_add($file, $pass)
     }
     $dir = __nssdb_dir_helper();
     file_put_contents($dir . '/pass.txt', $pass);
-    $args = array_map('escapeshellarg', [$file, "sql:$dir", "$dir/pass.txt"]);
-    $output = __nssdb_passthru_helper("pk12util -i {$args[0]} -d {$args[1]} -w {$args[2]} 2>&1");
+    $a = escapeshellarg($file);
+    $b = escapeshellarg("sql:$dir");
+    $c = escapeshellarg("$dir/pass.txt");
+    $output = __nssdb_passthru_helper("pk12util -i $a -d $b -w $c 2>&1");
     unlink($dir . '/pass.txt');
     return $output;
 }
@@ -152,7 +152,8 @@ function __nssdb_list()
         return ['error' => 'pdfsig not found'];
     }
     $dir = __nssdb_dir_helper();
-    $output = __nssdb_passthru_helper('pdfsig -nssdir ' . escapeshellarg($dir) . ' -list-nicks 2>/dev/null');
+    $a = escapeshellarg($dir);
+    $output = __nssdb_passthru_helper("pdfsig -nssdir $a -list-nicks 2>/dev/null");
     $output = array_grep($output, 'There are no certificates available.', true);
     $output = array_grep($output, 'Certificate nicknames available:', true);
     $output = array_trim($output);
@@ -173,8 +174,9 @@ function __nssdb_info($nick, $shortnames = false)
     }
     $dir = __nssdb_dir_helper();
     // The nick is the friendly name of the imported file, so it is data of the user
-    $args = array_map('escapeshellarg', ["sql:$dir", $nick]);
-    $cert = __nssdb_passthru_helper("certutil -L -d {$args[0]} -n {$args[1]} -a 2>&1");
+    $a = escapeshellarg("sql:$dir");
+    $b = escapeshellarg($nick);
+    $cert = __nssdb_passthru_helper("certutil -L -d $a -n $b -a 2>&1");
     $cert = implode("\n", $cert);
     $array = openssl_x509_parse($cert, $shortnames);
     if (!is_array($array)) {
@@ -220,14 +222,16 @@ function __nssdb_pdfsig($nick, $input, $output)
         return ['error' => 'pdfsig not found'];
     }
     $dir = __nssdb_dir_helper();
-    // phpcs:disable Generic.Files.LineLength
-    $args = array_map('escapeshellarg', [$dir, $nick, $input, $output]);
-    $output1 = __nssdb_passthru_helper("pdfsig -nssdir {$args[0]} -add-signature -nick {$args[1]} {$args[2]} {$args[3]} 2>/dev/null");
-    // phpcs:enable Generic.Files.LineLength
+    $a = escapeshellarg($dir);
+    $b = escapeshellarg($nick);
+    $c = escapeshellarg($input);
+    $d = escapeshellarg($output);
+    $output1 = __nssdb_passthru_helper("pdfsig -nssdir $a -add-signature -nick $b $c $d 2>/dev/null");
     if (file_exists($output)) {
         chmod_protected($output, 0666);
     }
-    $output2 = __nssdb_passthru_helper('pdfsig ' . escapeshellarg($output) . ' 2>/dev/null');
+    $a = escapeshellarg($output);
+    $output2 = __nssdb_passthru_helper("pdfsig $a 2>/dev/null");
     return array_merge($output1, $output2);
 }
 
@@ -244,8 +248,9 @@ function __nssdb_remove($nick)
         return ['error' => 'certutil not found'];
     }
     $dir = __nssdb_dir_helper();
-    $args = array_map('escapeshellarg', ["sql:$dir", $nick]);
-    $output = __nssdb_passthru_helper("certutil -D -d {$args[0]} -n {$args[1]} 2>&1");
+    $a = escapeshellarg("sql:$dir");
+    $b = escapeshellarg($nick);
+    $output = __nssdb_passthru_helper("certutil -D -d $a -n $b 2>&1");
     return $output;
 }
 

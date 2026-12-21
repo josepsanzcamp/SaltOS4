@@ -177,6 +177,13 @@ final class audit_instance
         return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
     }
 
+    public function conversion(array $files): array
+    {
+        $input = json_encode($files, JSON_THROW_ON_ERROR);
+        $output = self::command([PHP_BINARY, __DIR__ . '/conversion.php'], $input, $this->root);
+        return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
+    }
+
     public function connect(): PDO
     {
         return $this->mariadb?->connect() ?? new PDO("sqlite:$this->root/data/files/saltos.sqlite");

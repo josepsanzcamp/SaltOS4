@@ -142,7 +142,9 @@ function __unoconv_pdf2txt($input, $output)
     if (!check_commands('pdftotext')) {
         return;
     }
-    ob_passthru("pdftotext -nopgbrk -layout $input $output 2>&1");
+    $a = escapeshellarg($input);
+    $b = escapeshellarg($output);
+    ob_passthru("pdftotext -nopgbrk -layout $a $b 2>&1");
     if (file_exists($output)) {
         chmod_protected($output, 0666);
         $freq = count_chars(file_get_contents($output));
@@ -191,7 +193,10 @@ function __unoconv_convert($input, $output, $format)
         $input2 = $input;
     }
     $outdir = dirname($input2);
-    ob_passthru(__exec_timeout("soffice --headless --convert-to $format --outdir $outdir $input2 2>&1"));
+    $a = escapeshellarg($format);
+    $b = escapeshellarg($outdir);
+    $c = escapeshellarg($input2);
+    ob_passthru(__exec_timeout("soffice --headless --convert-to $a --outdir $b $c 2>&1"));
     if ($fix) {
         unlink($input2);
     }
@@ -219,12 +224,27 @@ function __unoconv_img2ocr($file)
     if (!check_commands(['convert', 'tesseract'])) {
         return '';
     }
+    // Each type is read only with its own decoder, so a file with other contents, as a
+    // PostScript or a SVG with the extension of an image, is never passed to other programs
+    $coders = [
+        'image/png' => 'png',
+        'image/jpeg' => 'jpeg',
+        'image/gif' => 'gif',
+        'image/bmp' => 'bmp',
+        'image/webp' => 'webp',
+        'image/x-portable-pixmap' => 'ppm',
+    ];
     $type = saltos_content_type($file);
     if ($type !== 'image/tiff') {
         $tiff = get_cache_file($file, '.tif');
         //~ if(file_exists($tiff)) unlink($tiff);
         if (!file_exists($tiff)) {
-            ob_passthru("convert $file -quality 100 $tiff 2>&1");
+            if (!isset($coders[$type])) {
+                return '';
+            }
+            $a = escapeshellarg($coders[$type] . ':' . $file);
+            $b = escapeshellarg('tiff:' . $tiff);
+            ob_passthru("convert $a -quality 100 $b 2>&1");
             if (!file_exists($tiff)) {
                 return '';
             }
@@ -245,7 +265,9 @@ function __unoconv_img2ocr($file)
     //~ if(file_exists($hocr)) unlink($hocr);
     if (!file_exists($hocr)) {
         $base = str_replace(['.hocr', '.html'], '', $hocr);
-        ob_passthru(__exec_timeout("tesseract $file $base --psm 1 hocr 2>&1"));
+        $a = escapeshellarg($file);
+        $b = escapeshellarg($base);
+        ob_passthru(__exec_timeout("tesseract $a $b --psm 1 hocr 2>&1"));
         if (file_exists($html)) {
             $hocr = $html;
         }
@@ -305,7 +327,9 @@ function __unoconv_pdf2ocr($pdf)
     $files = glob("{$root}-*");
     //~ foreach($files as $file) unlink(array_pop($files));
     if (!count($files)) {
-        ob_passthru("pdftoppm -r 300 -l 1000 $pdf $root 2>&1");
+        $a = escapeshellarg($pdf);
+        $b = escapeshellarg($root);
+        ob_passthru("pdftoppm -r 300 -l 1000 $a $b 2>&1");
     }
     // EXTRACT ALL TEXT FROM TIFF
     $files = glob("{$root}-*");
