@@ -121,6 +121,23 @@ final class test_browser extends permission_profiles
         ], $result);
     }
 
+    public function test_content_security_policy(): void
+    {
+        $this->permission('sales_a', 'main', true);
+        $result = $this->instance->browser([
+            'alice' => [
+                'user' => 'test_alice',
+                'password' => $this->password,
+                'csp' => true,
+            ],
+        ]);
+        $this->assertSame([
+            'policy' => true,
+            'during' => [],
+            'blocked' => ['connect-src', 'img-src'],
+        ], $result);
+    }
+
     public function test_offline_update(): void
     {
         $this->permission('sales_a', 'main', true);

@@ -311,6 +311,25 @@ async function widgets(page) {
     }, frame);
 }
 
+async function csp(page) {
+    // The policy must not block the app, and must block the requests and images of other origins.
+    const during = await page.evaluate(() => window.__audit_csp.slice());
+    await page.evaluate(async () => {
+        await fetch('https://127.0.0.2:9/audit').catch(() => {});
+        await new Promise(resolve => {
+            const img = new Image();
+            img.onload = img.onerror = resolve;
+            img.src = 'https://127.0.0.2:9/audit.png';
+        });
+    });
+    await new Promise(resolve => setTimeout(resolve, 500));
+    return page.evaluate(during => ({
+        policy: !!document.querySelector('meta[http-equiv="Content-Security-Policy"]'),
+        during,
+        blocked: [...new Set(window.__audit_csp.slice(during.length))].sort(),
+    }), during);
+}
+
 async function run(page, origin) {
     const sessions = {};
     for (const [name, profile] of Object.entries(profiles)) {
@@ -320,6 +339,9 @@ async function run(page, origin) {
         }
         if (profile.widgets) {
             return widgets(page);
+        }
+        if (profile.csp) {
+            return csp(page);
         }
         if (profile.expire) {
             return expireSession(page, online);
@@ -371,6 +393,12 @@ async function main() {
         await page.setViewport(compact ? {width: 800, height: 600} : {width: 1920, height: 1080});
         page.setDefaultTimeout(10000);
         page.on('pageerror', err => console.error(err.stack));
+        await page.evaluateOnNewDocument(() => {
+            window.__audit_csp = [];
+            document.addEventListener('securitypolicyviolation', event => {
+                window.__audit_csp.push(event.effectiveDirective);
+            });
+        });
         const result = await run(page, 'https://127.0.0.1:' + server.address().port);
         process.stdout.write(JSON.stringify(result));
     } finally {

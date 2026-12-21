@@ -356,6 +356,13 @@ The service worker (`js/proxy.js`) contains the following key components:
 
 These capabilities allow external scripts to manage the state and behavior of the proxy dynamically.
 
+### Storage and sessions
+
+- `html/index.html` sets a Content Security Policy that blocks plugins, other base urls and forms to other sites, and limits the requests and the images to the own origin, `blob:` and `data:`, so a script injected by an error could not send data to other sites. The scripts are not limited because `saltos.core.require()` adds each file as an inline script after checking its md5, and the styles are not limited because the widgets and the emails use inline styles.
+- The token is stored in the `localStorage` and sent in the `Authorization` header, never in the urls, and the server only accepts it from the address and the browser of the login.
+- The cached answers are stored with the id of the user in the key, so each user only receives its own answers, and they are kept after the logout on purpose: the next login of the same user starts with the data already cached. The logout only purges the queue of the user (`purge`). SaltOS expects to be used in a trusted computer, or at least in a user of the operating system that is not shared.
+- The browser isolates the `localStorage` and the cache by origin, not by path, so each instance must use its own origin (see the installation chapter).
+
 ### Debugging and Observability
 
 To aid debugging:
