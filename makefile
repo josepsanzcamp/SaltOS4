@@ -113,9 +113,11 @@ else # file=path
 	$(eval files := $(shell find $(file) -name *.php | sort))
 endif
 	@$(if $(files), \
-	phpcs --colors -p --standard=scripts/phpcs.xml ${files}; \
-	php -l ${files} 1>/dev/null 2>/dev/null || php -l ${files} | grep -v 'No syntax errors detected'; \
-	phpstan -cscripts/phpstan.neon analyse ${files}; )
+	status=0; \
+	phpcs --colors -p --standard=scripts/phpcs.xml ${files} || status=1; \
+	php -l ${files} 1>/dev/null 2>/dev/null || { php -l ${files} | grep -v 'No syntax errors detected'; status=1; }; \
+	phpstan -cscripts/phpstan.neon analyse ${files} || status=1; \
+	exit $$status; )
 
 ifeq ($(file),) # default behaviour
 	$(eval files := $(shell git ls-files -m -o --exclude-standard code/web/js/*.js code/web/js/*/*.js scripts/*.js ujest/*.js code/apps/*/js/*.js | grep -v '\.min\.js$$' | sort))
@@ -272,8 +274,10 @@ ifeq ($(db), all)
 	$(MAKE) audit db=mariadb
 else ifeq ($(db), sqlite)
 	SALTOS_AUDIT_DB=sqlite phpunit -c scripts/phpunit_audit.xml $(AUDIT_FILES)
+	$(if $(AUDIT_COMPACT),SALTOS_AUDIT_DB=sqlite SALTOS_AUDIT_COMPACT=1 phpunit -c scripts/phpunit_audit.xml $(AUDIT_COMPACT))
 else ifeq ($(db), mariadb)
 	SALTOS_AUDIT_DB=mariadb phpunit -c scripts/phpunit_audit.xml $(AUDIT_FILES)
+	$(if $(AUDIT_COMPACT),SALTOS_AUDIT_DB=mariadb SALTOS_AUDIT_COMPACT=1 phpunit -c scripts/phpunit_audit.xml $(AUDIT_COMPACT))
 else
 	$(error Expected db=sqlite, mariadb or all)
 endif

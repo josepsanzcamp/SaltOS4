@@ -297,8 +297,8 @@ The fourth case expires an active session in the temporary database after the
 customer list is visible. Reloading must trigger a failed session check, clear
 local session fields and return the user to the login form.
 
-The default viewport is 1920 × 1080. To repeat the cases at 800 × 600,
-run `SALTOS_AUDIT_COMPACT=1 make audit file=browser db=sqlite` or use `db=mariadb`.
+The default viewport is 1920 × 1080. `make audit` repeats the browser cases at 800 × 600
+when they are selected, using `SALTOS_AUDIT_COMPACT=1`.
 
 Run `make audit file=quotes,invoices` for PDF isolation checks. These require
 `pdftotext` from Poppler on PATH and check extracted text across customer

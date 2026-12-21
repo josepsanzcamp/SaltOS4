@@ -58,6 +58,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The tables of the lists use all the width of the zone, like the lists.
 - The `layout` of the groups, apps and widgets of the manifests is optional. The items without it are not shown in the dashboard, and a layout that is not valid throws an error.
 - The page of the app sets a Content Security Policy that limits the requests and the images to the own origin and blocks plugins, other base urls and forms to other sites.
+- The title of the contents that replace the list in its column, as the PDF viewer of a file in a narrow screen, is shown in the top bar instead of being discarded.
 
 ### Removed
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.

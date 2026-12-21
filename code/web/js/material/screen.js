@@ -242,8 +242,10 @@ saltos.material.zone = category => {
  * Zone title
  *
  * This function returns the element used to show the title of a category of contents, or null
- * if the category does not have a title in the current screen, as the categories shown in the
- * columns of the screen.
+ * if the category does not have a title in the current screen. The categories shown using a
+ * dialog use the title of the modal, the categories that replace the list in its column use the
+ * title of the top bar, and the categories shown in other columns, next to the list, do not
+ * have a title.
  *
  * @category => the category of contents (detail, extra, help or panel)
  */
@@ -258,11 +260,14 @@ saltos.material.zone_title = category => {
     if (!screen || !(screen.dataset.type in saltos.material.__screen_presets)) {
         return null;
     }
-    const dialog = saltos.material.__screen_presets[screen.dataset.type].dialog || [];
-    if (!dialog.includes(category)) {
-        return null;
+    const preset = saltos.material.__screen_presets[screen.dataset.type];
+    if ((preset.dialog || []).includes(category)) {
+        return saltos.material.modal('title');
     }
-    return saltos.material.modal('title');
+    if (preset.zones[category] === preset.zones.list) {
+        return document.querySelector('#navbar .md-topbar-title');
+    }
+    return null;
 };
 
 /**
