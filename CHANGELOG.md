@@ -70,6 +70,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Anonymous requests could write in the logs with `add/log` and `add/error`, both require a session now.
 - Quotes and proforma invoices could be saved without an issuing company. The company is required in the form and checked by the server.
 - Saving offline in a compact screen reported a JavaScript error when the list was not loaded.
+- A list of ids in the PDF of a quote, an invoice or an email checked only the first one, so it could include documents of another team. All of them must be allowed now.
 - Reply, reply all and forward check the permissions of the original email.
 - Double click on a file of the view screen opens it again.
 - The page stops processing a response when a new version reloads it.

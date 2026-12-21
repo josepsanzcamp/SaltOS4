@@ -49,6 +49,31 @@ final class test_quotes extends permission_profiles
         }
     }
 
+    public function test_quote_id_list(): void
+    {
+        foreach (['sales_a', 'sales_b'] as $group) {
+            foreach (['create', 'view|group'] as $perm) {
+                $this->permission($group, $perm, true, 'quotes');
+            }
+        }
+        $this->permission('supervisors', 'view|all', true, 'quotes');
+        $company = $this->create_company();
+        $own = $this->create_document('quotes', 'alice', $company, 'Installation');
+        $other = $this->create_document('quotes', 'carol', $company, 'Maintenance');
+        // A list of ids builds one PDF with all of them, so every id must be allowed.
+        foreach (['download', 'viewpdf'] as $subaction) {
+            foreach (["$own,$other", "$other,$own"] as $ids) {
+                $response = $this->api('bob', "app/quotes/view/$subaction/$ids");
+                $this->denied($response, "Bob $subaction $ids");
+            }
+        }
+        $this->check_document($this->document_text('quotes', 'bob', $own), ['Installation'], ['Maintenance']);
+        $pdf = $this->api('eva', "app/quotes/view/download/$own,$other");
+        $bytes = base64_decode($pdf['data'], true);
+        $text = audit_instance::command(['pdftotext', '-layout', '-', '-'], $bytes);
+        $this->check_document($text, ['Installation', 'Maintenance'], []);
+    }
+
     public function test_quote_revision(): void
     {
         foreach (['create', 'view|group', 'edit|user'] as $perm) {

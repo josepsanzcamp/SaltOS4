@@ -258,7 +258,7 @@ function perm_exists($perm)
  *
  * @app  => the app to check
  * @perm => the perm to check
- * @id   => the id to check, if needed, you can omit in the create case
+ * @id   => the id or the list of ids to check, if needed, you can omit in the create case
  */
 function check_app_perm_id($app, $perm, $id = null)
 {
@@ -270,13 +270,14 @@ function check_app_perm_id($app, $perm, $id = null)
     if (func_num_args() === 2) {
         return true;
     }
-    // Here all parameters are used, id can be checked
-    $table = app2table($app);
-    $sql = check_sql($app, $perm);
-    $id = intval($id);
-    $query = "SELECT id FROM $table WHERE id = ? AND $sql";
-    $exists = execute_query($query, [$id]);
-    return boolval($exists);
+    // Here all parameters are used, id can be checked, and when id is a list of ids,
+    // as in the pdf of several registers, all of them must be allowed
+    $ids1 = check_ids_array($id);
+    if (!count($ids1)) {
+        return false;
+    }
+    $ids2 = check_app_perm_ids($app, $perm, $ids1);
+    return count($ids2) === count($ids1);
 }
 
 /**
