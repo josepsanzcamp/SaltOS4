@@ -105,8 +105,8 @@ saltos.material.__button_helper = field => {
     }
     const obj = saltos.core.html(`
         <div class="md-btn-wrap ${width} ${height}">
-            <button type="button" id="${field.id}" ${disabled} ${autofocus} ${autoclose}
-                class="md-btn ${variant} ${rounded} ${field.class}"><span class="md-btn-label"></span></button>
+            <button type="button" id="${field.id}" class="md-btn ${variant} ${rounded} ${field.class}"
+                ${disabled} ${autofocus} ${autoclose}><span class="md-btn-label"></span></button>
         </div>
     `);
     const button = obj.querySelector('button');

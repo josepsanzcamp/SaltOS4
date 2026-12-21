@@ -31,8 +31,8 @@ const input = readline.createInterface({input: process.stdin})[Symbol.asyncItera
 let api;
 let profiles;
 const web = path.resolve(__dirname, '../../code/web');
-const types = {js: 'text/javascript', css: 'text/css', html: 'text/html', svg: 'image/svg+xml',
-    woff2: 'font/woff2', png: 'image/png'};
+const types = {js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', html: 'text/html',
+    svg: 'image/svg+xml', woff2: 'font/woff2', png: 'image/png'};
 let unavailable = false;
 let updates = 0;
 

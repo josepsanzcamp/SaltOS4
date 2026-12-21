@@ -125,8 +125,10 @@ else # file=path
 	$(eval files := $(shell find $(file) -name *.js | grep -v '\.'min'\.'js$$ | sort))
 endif
 	@$(if $(files), \
-	jscs --config=scripts/jscs.json ${files}; \
-	node -c ${files}; )
+	status=0; \
+	jscs --config=scripts/jscs.json ${files} || status=1; \
+	node -c ${files} || status=1; \
+	exit $$status; )
 
 ################################################################################
 # CHECKLIBS PART
@@ -257,6 +259,8 @@ AUDIT_FILES = audit/test_profiles.php audit/test_groups.php audit/test_policy.ph
 else # file=xxx,yyy,zzz
 AUDIT_FILES = $(foreach name,$(subst $(comma), ,$(file)),audit/test_$(name).php)
 endif
+# The browser cases are repeated in the compact viewport when they are selected
+AUDIT_COMPACT = $(if $(AUDIT_FILES),$(filter audit/test_browser.php,$(AUDIT_FILES)),audit/test_browser.php)
 
 audit: export PATH := $(PATH):$(HOME)/.config/composer/vendor/bin
 audit:
