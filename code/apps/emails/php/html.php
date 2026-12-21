@@ -272,15 +272,7 @@ function __inline_img_helper($src)
     if (file_exists($error)) {
         return __GIF_IMAGE__;
     }
-    // Headers added to resolve Akamai 403 forbidden errors
-    $data = __url_get_contents($src, [
-        'headers' => [
-            'User-Agent' => get_data('server/user_agent'),
-            'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-            'Accept-Language' => get_data('server/lang'),
-            'Accept-Encoding' => 'gzip, deflate, br, zstd',
-        ],
-    ]);
+    $data = __inline_img_fetch($src);
     if ($data['code'] === 200) {
         $key = array_key_search('content-type', $data['headers']);
         if (isset($data['headers'][$key])) {
@@ -309,6 +301,132 @@ function __inline_img_helper($src)
     ]));
     chmod_protected($error, 0666);
     return __GIF_IMAGE__;
+}
+
+/**
+ * Inline Image Fetch
+ *
+ * This function downloads a remote image of an email, the url is written by the sender, so
+ * each address is checked before the connection and the redirections are followed one by
+ * one, to prevent that the server is used to reach itself or the services of its network
+ *
+ * @src => Image source URL
+ *
+ * Returns the response of __url_get_contents, or a void response when it is not allowed
+ */
+function __inline_img_fetch($src)
+{
+    $void = ['body' => '', 'headers' => [], 'cookies' => [], 'code' => 0];
+    for ($hop = 0; $hop < 5; $hop++) {
+        $url = parse_url($src);
+        $scheme = strtolower($url['scheme'] ?? '');
+        $host = strtolower(trim($url['host'] ?? '', '[]'));
+        if (!in_array($scheme, ['http', 'https'], true) || $host === '') {
+            return $void;
+        }
+        $port = intval($url['port'] ?? ($scheme === 'https' ? 443 : 80));
+        $addr = __inline_img_address($host, $port);
+        if ($addr === '') {
+            return $void;
+        }
+        // Headers added to resolve Akamai 403 forbidden errors
+        $data = __url_get_contents($src, [
+            'headers' => [
+                'User-Agent' => get_data('server/user_agent'),
+                'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language' => get_data('server/lang'),
+                'Accept-Encoding' => 'gzip, deflate, br, zstd',
+            ],
+            'follow' => false,
+            'timeout' => 10,
+            'resolve' => ["$host:$port:" . (str_contains($addr, ':') ? "[$addr]" : $addr)],
+        ]);
+        if (!in_array($data['code'], [301, 302, 303, 307, 308], true)) {
+            return $data;
+        }
+        $key = array_key_search('location', $data['headers']);
+        $location = strval($data['headers'][$key] ?? '');
+        if (str_starts_with($location, '//')) {
+            $location = "$scheme:$location";
+        } elseif (str_starts_with($location, '/')) {
+            $origin = $url['host'] . (isset($url['port']) ? ":$port" : '');
+            $location = "$scheme://$origin$location";
+        }
+        $src = $location;
+    }
+    return $void;
+}
+
+/**
+ * Inline Image Address
+ *
+ * This function resolves the host of a remote image and returns the address used to
+ * connect, or an empty string when it is not allowed: the server itself and the link local
+ * addresses are never allowed, the private networks only when the host or the address is
+ * listed in emails/imageshosts, and the public addresses only in the ports 80 and 443
+ *
+ * @host => Host of the url
+ * @port => Port of the url
+ */
+function __inline_img_address($host, $port)
+{
+    if (filter_var($host, FILTER_VALIDATE_IP)) {
+        $addrs = [$host];
+    } else {
+        $addrs = gethostbynamel($host) ?: [];
+        if (!count($addrs)) {
+            $addrs = array_column(dns_get_record($host, DNS_AAAA) ?: [], 'ipv6');
+        }
+    }
+    $allowed = strtolower(strval(get_config('emails/imageshosts')));
+    $allowed = array_filter(array_map('trim', explode(',', $allowed)));
+    foreach ($addrs as $addr) {
+        // All the addresses of the host must be valid, the connection uses the first one
+        if (!filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_NO_RES_RANGE)) {
+            return '';
+        }
+        $public = filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE) &&
+            !__inline_img_network($addr, '100.64.0.0/10');
+        if ($public && !in_array($port, [80, 443], true)) {
+            return '';
+        }
+        $listed = in_array($host, $allowed, true) ||
+            count(array_filter($allowed, fn($rule) => __inline_img_network($addr, $rule)));
+        if (!$public && !$listed) {
+            return '';
+        }
+    }
+    return $addrs[0] ?? '';
+}
+
+/**
+ * Inline Image Network
+ *
+ * This function returns true if the address is the rule, or is inside the network of the
+ * rule when it is written as address/bits
+ *
+ * @addr => IPv4 or IPv6 address
+ * @rule => Address or network, as 192.168.1.20 or 192.168.1.0/24
+ */
+function __inline_img_network($addr, $rule)
+{
+    [$net, $bits] = array_pad(explode('/', $rule, 2), 2, null);
+    $addr = @inet_pton($addr);
+    $net = @inet_pton($net);
+    if ($addr === false || $net === false || strlen($addr) !== strlen($net)) {
+        return false;
+    }
+    $bits = $bits === null ? strlen($addr) * 8 : intval($bits);
+    $bytes = intdiv($bits, 8);
+    if (substr($addr, 0, $bytes) !== substr($net, 0, $bytes)) {
+        return false;
+    }
+    $rest = $bits % 8;
+    if (!$rest) {
+        return true;
+    }
+    $mask = chr((0xff << (8 - $rest)) & 0xff);
+    return ($addr[$bytes] & $mask) === ($net[$bytes] & $mask);
 }
 
 /**

@@ -25,7 +25,7 @@ require_once __DIR__ . '/lib/permission_profiles.php';
 
 final class test_emails extends permission_profiles
 {
-    public function test_email_pdf_local_files(): void
+    private function account(): int
     {
         foreach (['create', 'list|user', 'view|user'] as $perm) {
             $this->permission('alice', $perm, true, 'emails');
@@ -33,7 +33,25 @@ final class test_emails extends permission_profiles
         $query = $this->db->prepare("INSERT INTO app_emails_accounts (user_id, email_name, email_from,
             smtp_host, smtp_port) VALUES (?, 'Alice', 'alice@example.com', '127.0.0.1', '9')");
         $query->execute([$this->users['alice']]);
-        $account = (int)$this->db->lastInsertId();
+        return (int)$this->db->lastInsertId();
+    }
+
+    private function send(int $account, string $body): void
+    {
+        // The message is built in the language of the browser.
+        $token = $this->login('alice')['token'];
+        $send = $this->instance->request('app/emails/sendmail', [
+            'from' => $account,
+            'to' => 'bob@example.com',
+            'subject' => 'Audit',
+            'body' => $body,
+        ], $token, ['Accept-Language: en-US']);
+        $this->assertSame('ok', $send['status'], json_encode($send));
+    }
+
+    public function test_email_pdf_local_files(): void
+    {
+        $account = $this->account();
         $dir = sys_get_temp_dir() . '/audit-emails-' . bin2hex(random_bytes(8));
         mkdir($dir);
         $secret = 'Local secret ' . bin2hex(random_bytes(4));
@@ -43,15 +61,7 @@ final class test_emails extends permission_profiles
             . "<object data=\"file://$dir/secret.txt\" type=\"text/plain\"></object>"
             . "<embed src=\"file://$dir/secret.txt\">";
         try {
-            // The message is built in the language of the browser.
-            $token = $this->login('alice')['token'];
-            $send = $this->instance->request('app/emails/sendmail', [
-                'from' => $account,
-                'to' => 'bob@example.com',
-                'subject' => 'Audit',
-                'body' => $body,
-            ], $token, ['Accept-Language: en-US']);
-            $this->assertSame('ok', $send['status'], json_encode($send));
+            $this->send($account, $body);
             $query = $this->db->prepare('SELECT id FROM app_emails WHERE account_id = ?');
             $query->execute([$account]);
             $id = (int)$query->fetchColumn();
@@ -67,5 +77,77 @@ final class test_emails extends permission_profiles
             array_map('unlink', glob("$dir/*"));
             rmdir($dir);
         }
+    }
+
+    public function test_remote_images(): void
+    {
+        $account = $this->account();
+        $dir = sys_get_temp_dir() . '/audit-images-' . bin2hex(random_bytes(8));
+        mkdir($dir);
+        $socket = stream_socket_server('tcp://127.0.0.1:0');
+        $port = (int)substr(strrchr(stream_socket_get_name($socket, false), ':'), 1);
+        fclose($socket);
+        // A tiny server of the network that records the paths it receives.
+        file_put_contents("$dir/router.php", '<?php
+            file_put_contents(__DIR__ . "/hits.txt", $_SERVER["REQUEST_URI"] . "\n", FILE_APPEND);
+            if ($_SERVER["REQUEST_URI"] === "/redirect.png") {
+                header("Location: http://127.0.0.1:' . $port . '/secret.png", true, 302);
+                exit;
+            }
+            header("Content-Type: image/gif");
+            echo base64_decode("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7");');
+        touch("$dir/hits.txt");
+        $server = proc_open([PHP_BINARY, '-S', "0.0.0.0:$port", "$dir/router.php"], [
+            1 => ['file', '/dev/null', 'w'],
+            2 => ['file', '/dev/null', 'w'],
+        ], $pipes);
+        $private = '';
+        foreach (preg_split('/\s+/', trim(strval(shell_exec('hostname -I')))) as $addr) {
+            $valid = filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_RES_RANGE);
+            if ($valid && !filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE)) {
+                $private = $addr;
+                break;
+            }
+        }
+        try {
+            for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', $port); $i++) {
+                usleep(100000);
+            }
+            // The images of an email are urls of its sender, the server must not reach itself,
+            // the link local addresses or the private networks that are not allowed.
+            $images = [
+                "http://127.0.0.1:$port/loopback.png",
+                "http://localhost:$port/name.png",
+                "http://[::ffff:127.0.0.1]:$port/mapped.png",
+                'http://169.254.169.254/metadata.png',
+            ];
+            if ($private !== '') {
+                $images[] = "http://$private:$port/private.png";
+            }
+            $this->send($account, implode('', array_map(fn($src) => "<img src=\"$src\">", $images)));
+            $this->assertSame('', file_get_contents("$dir/hits.txt"));
+            if ($private === '') {
+                $this->markTestIncomplete('No private address to check the allowed hosts');
+            }
+            // An allowed host of the intranet is reached, but not the redirections to the server.
+            $this->configure_hosts($private);
+            $this->send($account, "<img src=\"http://$private:$port/allowed.png\">"
+                . "<img src=\"http://$private:$port/redirect.png\">");
+            $hits = file("$dir/hits.txt", FILE_IGNORE_NEW_LINES);
+            $this->assertEqualsCanonicalizing(['/allowed.png', '/redirect.png'], $hits);
+        } finally {
+            proc_terminate($server);
+            proc_close($server);
+            array_map('unlink', glob("$dir/*"));
+            rmdir($dir);
+        }
+    }
+
+    private function configure_hosts(string $hosts): void
+    {
+        $path = $this->instance->configuration()['root'] . '/data/files/config.xml';
+        $local = simplexml_load_file($path);
+        $local->addChild('emails')->addChild('imageshosts', $hosts);
+        $this->assertTrue($local->asXML($path));
     }
 }

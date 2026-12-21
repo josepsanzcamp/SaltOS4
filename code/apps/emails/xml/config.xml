@@ -22,5 +22,6 @@
     <emails>
         <imapbatch>100</imapbatch><!-- max emails downloaded by IMAP sync -->
         <imapretries>10</imapretries><!-- max retries of an IMAP queue operation -->
+        <imageshosts></imageshosts><!-- hosts or networks of the intranet allowed for the remote images of the emails, as 192.168.1.20 or 10.0.0.0/8 -->
     </emails>
 </root>

@@ -185,6 +185,10 @@ function url_get_contents($url)
  * @headers => an array with the headers to be send in the request
  * @body    => the full body used of the request, useful when you want to send a
  *             json file in the body instead of pairs of keys vals
+ * @follow  => false to return the redirections instead of following them
+ * @resolve => an array of host:port:address used instead of the DNS, to connect
+ *             to an address that has been checked before
+ * @timeout => maximum seconds of the whole request, without limit by default
  *
  * This function returns an array with four elements, body, headers, cookies and code
  */
@@ -198,8 +202,15 @@ function __url_get_contents($url, $args = [])
     ];
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $url);
-    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, $args['follow'] ?? true);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    if (isset($args['resolve'])) {
+        curl_setopt($ch, CURLOPT_RESOLVE, $args['resolve']);
+    }
+    if (isset($args['timeout'])) {
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, $args['timeout']);
+        curl_setopt($ch, CURLOPT_TIMEOUT, $args['timeout']);
+    }
     curl_setopt($ch, CURLOPT_HEADER, true);
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
     curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);

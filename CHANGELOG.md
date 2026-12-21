@@ -21,6 +21,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The `brand/width` and `brand/height` keys of `config.xml` are replaced by `brand/login` and `brand/navbar`, each one with its own `width` and `height`. Move the sizes of the own brand of an instance to the new keys.
 - Run the setup after updating to create the `tbl_users_logins` table of the login attempts, without it the logins fail. The attempts are never removed.
 - The `X-Real-IP` header is only used when the request comes from an address of the new `server/trustedproxies` setting, by default `127.0.0.1,::1`. A reverse proxy on another host or container must be added there, otherwise all the clients share the address of the proxy in the tokens, the logs and the limits of failed logins.
+- The remote images of the emails are no longer downloaded from the server itself, link local addresses or private networks. List the hosts or networks of the intranet that serve images in the new `emails/imageshosts` setting, as `192.168.1.20` or `10.0.0.0/8`.
 
 ### Added
 - Logins log app (core group) to audit the attempts to login and to renew the password, with their address, browser and result.
@@ -77,6 +78,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Users with permissions of their own or of their group could not open the PDF, the body or the attachments of an email.
 - Users with permissions of their own or of their group saw only some lines and taxes of a quote or an invoice, and saving it removed the hidden lines.
 - Emails could not be sent with the interface in English.
+- The remote images of an email were downloaded by the server from any address chosen by the sender, including the server itself and its network, and without a time limit. Each address and redirection is checked now, public addresses use the ports 80 and 443, and each download stops after 10 seconds.
 - Reply, reply all and forward check the permissions of the original email.
 - Double click on a file of the view screen opens it again.
 - The page stops processing a response when a new version reloads it.
