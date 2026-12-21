@@ -87,6 +87,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `integrity` | Customer versions and ownership, and quotes that block a deletion |
 | `quotes`, `invoices` | Quote and proforma isolation, lists of ids, lines of each document, the issuing company and the text of the PDF documents |
 | `browser` | Shared browser, attachment names and widget data with markup, sandbox of the email frames, offline edits, discarded queue and session expiration |
+| `denials` | Every action of every app, with and without a record id, for a user without permissions |
 | `newapp` | The `auditcase` YAML fixture with team visibility and owner history |
 | `config` | Database driver, directories, Composer checks, session lifetime and filters |
 | `deployment` | Production packaging with `makeapps.php` and the `gc` cleanup task |
