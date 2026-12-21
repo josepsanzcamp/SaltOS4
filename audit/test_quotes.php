@@ -117,6 +117,11 @@ final class test_quotes extends permission_profiles
         $this->check_document($second, $foreign, ['alice', 'Installation', 'Maintenance', $view['code']]);
     }
 
+    public function test_quote_lines(): void
+    {
+        $this->document_lines('quotes');
+    }
+
     public function test_quote_without_company(): void
     {
         $this->missing_company('quotes');

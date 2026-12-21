@@ -75,6 +75,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The nickname of a certificate, taken from the uploaded file, was passed to the shell without escaping, so it could run commands in the server. All the arguments of the certificate commands are escaped.
 - The PDF of an email could include files of the server with frames or objects in its HTML. It only loads the font and inline images now.
 - Users with permissions of their own or of their group could not open the PDF, the body or the attachments of an email.
+- Users with permissions of their own or of their group saw only some lines and taxes of a quote or an invoice, and saving it removed the hidden lines.
 - Emails could not be sent with the interface in English.
 - Reply, reply all and forward check the permissions of the original email.
 - Double click on a file of the view screen opens it again.

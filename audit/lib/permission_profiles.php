@@ -153,6 +153,35 @@ abstract class permission_profiles extends TestCase
         return (int)$insert['created_id'];
     }
 
+    protected function document_lines(string $app): void
+    {
+        // The rows of the subtables are checked with the permissions of their document.
+        foreach (['create', 'view|group', 'edit|user'] as $perm) {
+            $this->permission('sales_a', $perm, true, $app);
+        }
+        $company = $this->create_company();
+        $lines = [
+            ['First', '1', '10', '0', '21', '', '10'],
+            ['Second', '1', '20', '0', '21', '', '20'],
+            ['Third', '1', '30', '0', '21', '', '30'],
+        ];
+        $insert = $this->api('alice', "app/$app/insert", [
+            'company_id' => $company,
+            'customer_id' => $this->customers['alice'],
+            'customer_name' => 'alice',
+            'lines' => $lines,
+            'taxes' => [['Tax', 'IVA', '60', '12.6']],
+            'totals' => [[60, 12.6, 0, 72.6]],
+        ]);
+        $this->assertSame('ok', $insert['status']);
+        $id = (int)$insert['created_id'];
+        foreach (['bob' => "view/$id", 'alice' => "edit/$id"] as $user => $action) {
+            $data = $this->api($user, "app/$app/$action")['data'];
+            $this->assertSame(['First', 'Second', 'Third'], array_column($data['lines'], 0), "$user $action");
+            $this->assertCount(1, $data['taxes'], "$user $action taxes");
+        }
+    }
+
     protected function missing_company(string $app): void
     {
         // A clean installation has no issuing company. Documents need one.

@@ -61,6 +61,11 @@ final class test_invoices extends permission_profiles
         }
     }
 
+    public function test_invoice_lines(): void
+    {
+        $this->document_lines('invoices');
+    }
+
     public function test_proforma_without_company(): void
     {
         $this->missing_company('invoices');

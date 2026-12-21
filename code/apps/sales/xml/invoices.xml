@@ -345,13 +345,13 @@
             SELECT * FROM '.app2table(get_data('route/app')).' WHERE id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')),
             [intval(get_data('route/id'))])),
         make_taxes_data(execute_query_array('SELECT description, quantity, price, discount, tax_id, tax_value, withholding_id, withholding_value, total, product_id
-            FROM '.app2table(get_data('route/app')).'_lines WHERE invoice_id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')).' ORDER BY id ASC',
+            FROM '.app2table(get_data('route/app')).'_lines WHERE invoice_id = ? AND invoice_id IN (SELECT id FROM '.app2table(get_data('route/app')).' WHERE '.check_sql(get_data('route/app'), get_data('route/node')).') ORDER BY id ASC',
             [intval(get_data('route/id'))])),
         make_taxes_modes_data(get_document_company(execute_query('SELECT id, company_id
             FROM '.app2table(get_data('route/app')).' WHERE id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')),
             [intval(get_data('route/id'))]))),
         ['taxes' => matrix_values(execute_query_array('SELECT CASE WHEN type = ? THEN ? ELSE ? END type, tax_name, base, tax
-            FROM '.app2table(get_data('route/app')).'_taxes WHERE invoice_id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')).' ORDER BY id ASC',
+            FROM '.app2table(get_data('route/app')).'_taxes WHERE invoice_id = ? AND invoice_id IN (SELECT id FROM '.app2table(get_data('route/app')).' WHERE '.check_sql(get_data('route/app'), get_data('route/node')).') ORDER BY id ASC',
             [1, T('Withholding'), T('Tax'), intval(get_data('route/id'))]))],
         ['totals' => matrix_values(execute_query_array('SELECT subtotal, tax, withholding, total
             FROM '.app2table(get_data('route/app')).' WHERE id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')),
