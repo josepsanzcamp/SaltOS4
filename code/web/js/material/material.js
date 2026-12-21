@@ -821,7 +821,7 @@ saltos.material.__label_helper = field => {
  * their code because each case is different
  */
 saltos.material.__label_combine = (field, old) => {
-    let obj = saltos.core.html(`<div></div>`);
+    let obj = document.createElement('div');
     obj.append(saltos.material.__label_helper(field), old);
     obj = saltos.core.optimize(obj);
     return obj;

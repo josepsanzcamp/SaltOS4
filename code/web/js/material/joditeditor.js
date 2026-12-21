@@ -62,7 +62,7 @@ saltos.material.__field.joditeditor = field => {
     if (field.color !== '') {
         color = field.color;
     }
-    const obj = saltos.core.html(`<div></div>`);
+    const obj = document.createElement('div');
     obj.append(saltos.material.__label_helper(field));
     obj.append(saltos.material.__textarea_helper(saltos.core.copy_object(field)));
     const element = obj.querySelector('textarea');

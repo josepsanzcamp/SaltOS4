@@ -220,7 +220,7 @@ saltos.form.dashboard = data => {
         return;
     }
 
-    const toolbar = saltos.core.html(`<div></div>`);
+    const toolbar = document.createElement('div');
 
     // The default switch shows if the layout is the default layout, checking it restores the
     // default layout and it is unchecked and enabled when the layout changes

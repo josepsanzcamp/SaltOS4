@@ -56,7 +56,7 @@
 saltos.material.__field.text = field => {
     saltos.core.check_params(field, ['datalist'], []);
     field.type = 'text';
-    let obj = saltos.core.html(`<div></div>`);
+    let obj = document.createElement('div');
     obj.append(saltos.material.__label_helper(field));
     obj.append(saltos.material.__text_helper(field));
     if (field.datalist.length) {

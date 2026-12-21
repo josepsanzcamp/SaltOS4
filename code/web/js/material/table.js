@@ -199,7 +199,8 @@ saltos.material.__field.table = field => {
         };
         for (const key in field.data) {
             const val = field.data[key];
-            const row = saltos.core.html('tbody', `<tr class="align-middle"></tr>`);
+            const row = document.createElement('tr');
+            row.className = 'align-middle';
             const id2 = `${field.id}_${val.id}`.replaceAll('/', '_');
             row.setAttribute('id', id2);
             if (field.checkbox) {
@@ -276,7 +277,7 @@ saltos.material.__field.table = field => {
             }
             for (const key2 in iterator) {
                 let val2 = val[key2];
-                const td = saltos.core.html('tr', `<td></td>`);
+                const td = document.createElement('td');
                 if (typeof val2 === 'object' && val2 !== null) {
                     const widget = Object.keys(val2)[0];
                     if (Object.keys(val2).length === 1) {
@@ -414,7 +415,7 @@ saltos.material.__field.table = field => {
                         button.classList.add('md-menu-item');
                         // This close all dropdowns when click an option inside a dropdown
                         button.addEventListener('click', dropdown_close);
-                        const li = saltos.core.html(`<li></li>`);
+                        const li = document.createElement('li');
                         li.append(button);
                         td.querySelector('ul').append(li);
                     } else {

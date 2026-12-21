@@ -53,7 +53,7 @@
  */
 saltos.material.__field.textarea = field => {
     saltos.core.check_params(field, ['height']);
-    let obj = saltos.core.html(`<div></div>`);
+    let obj = document.createElement('div');
     obj.append(saltos.material.__label_helper(field));
     obj.append(saltos.material.__textarea_helper(field));
     const element = obj.querySelector('textarea');
