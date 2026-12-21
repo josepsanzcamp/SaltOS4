@@ -1792,7 +1792,9 @@ function getmail_pdf($ids)
         //~ }
         if (!file_exists($output)) {
             $opts = '--headless=new --no-sandbox --no-pdf-header-footer';
-            ob_passthru("chromium $opts --print-to-pdf=$output file://$input 2>&1");
+            $a = escapeshellarg($output);
+            $b = escapeshellarg($input);
+            ob_passthru("chromium $opts --print-to-pdf=$a file://$b 2>&1");
             if (!file_exists($output)) {
                 // Some thing was wrong, falling back to old style
                 require_once 'php/lib/pdf.php';
@@ -1805,9 +1807,10 @@ function getmail_pdf($ids)
 
     // Merge PDFs if multiple files are generated
     if (count($pdfs) > 1) {
-        $input = implode(' ', $pdfs);
         $output = get_cache_file([__FUNCTION__, $ids], '.pdf');
-        ob_passthru("pdfunite $input $output 2>&1");
+        $a = implode(' ', array_map('escapeshellarg', $pdfs));
+        $b = escapeshellarg($output);
+        ob_passthru("pdfunite $a $b 2>&1");
         if (!file_exists($output)) {
             // Some thing was wrong, falling back to old style
             require_once 'php/lib/pdf.php';

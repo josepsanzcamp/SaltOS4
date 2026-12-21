@@ -76,6 +76,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `api` | Customer lifecycle, partial updates, rejected writes and paginated search |
 | `tampering` | Record ids, links of the subtable rows and unknown attachments sent by authorized users |
 | `certs` | Certificate nicknames with shell syntax |
+| `cron` | Logins with shell syntax in the tasks launched for all the users |
 | `conversions` | PostScript and SVG files with the extension of an image in the conversion to text, skipped without `convert` and `tesseract` |
 | `emails` | Local files requested by the HTML of an email in its PDF, remote images of the server or its network, and sending in English |
 | `hardening` | Failed login limits, login timing, client address, disabled users, anonymous reports and security headers |

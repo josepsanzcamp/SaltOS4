@@ -100,7 +100,8 @@ function __gitversion_helper($dir)
         if (in_array($dir, [false, '', '/'], true)) {
             return 0;
         }
-        $cmd = "cd $dir; git -c safe.directory=$dir rev-list HEAD --count 2>/dev/null";
+        $a = escapeshellarg($dir);
+        $cmd = "cd $a; git -c safe.directory=$a rev-list HEAD --count 2>/dev/null";
         $expires = get_config('server/commandexpires') ?? 60;
         return intval(ob_passthru($cmd, $expires));
     }

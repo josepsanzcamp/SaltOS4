@@ -242,9 +242,9 @@ function __unoconv_img2ocr($file)
             if (!isset($coders[$type])) {
                 return '';
             }
-            $a = escapeshellarg($coders[$type] . ':' . $file);
-            $b = escapeshellarg('tiff:' . $tiff);
-            ob_passthru("convert $a -quality 100 $b 2>&1");
+            $a = escapeshellarg($file);
+            $b = escapeshellarg($tiff);
+            ob_passthru("convert {$coders[$type]}:$a -quality 100 tiff:$b 2>&1");
             if (!file_exists($tiff)) {
                 return '';
             }

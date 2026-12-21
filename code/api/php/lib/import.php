@@ -303,7 +303,9 @@ function __import_xls2array($file, $sheet)
             }
             $dir = dirname($xlsx);
             $base = basename($xlsx);
-            ob_passthru("cd $dir; xlsxio_xlsx2csv $base 2>&1");
+            $a = escapeshellarg($dir);
+            $b = escapeshellarg($base);
+            ob_passthru("cd $a; xlsxio_xlsx2csv $b 2>&1");
             if ($fix) {
                 unlink($xlsx);
             }

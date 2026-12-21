@@ -214,12 +214,14 @@ function cron_exec()
         // Launch the real commands
         foreach ($cmds as $key => $cmd) {
             $users = __cron_users($cmd['user']);
-            $cmd = $cmd['cmd'];
+            // The logins are data of the users, so they are escaped as the command
+            $a = escapeshellarg($cmd['cmd']);
             foreach ($users as $key2 => $user) {
                 if ($user) {
-                    $users[$key2] = "user=$user php index.php $cmd";
+                    $b = escapeshellarg($user);
+                    $users[$key2] = "user=$b php index.php $a";
                 } else {
-                    $users[$key2] = "php index.php $cmd";
+                    $users[$key2] = "php index.php $a";
                 }
             }
             $cmds[$key] = implode('; ', $users);
