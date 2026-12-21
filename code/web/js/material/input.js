@@ -64,7 +64,9 @@ saltos.material.__field.text = field => {
         obj.append(saltos.core.html(`<datalist id="${field.id}_datalist"></datalist>`));
         for (const key in field.datalist) {
             const val = field.datalist[key];
-            obj.querySelector('datalist').append(saltos.core.html(`<option value="${val}" />`));
+            const option = document.createElement('option');
+            option.value = val;
+            obj.querySelector('datalist').append(option);
         }
     }
     obj = saltos.core.optimize(obj);

@@ -31,7 +31,7 @@
  * @title    => title used by the toast
  * @subtitle => small text used by the toast
  * @close    => text used in the close button for aria purposes
- * @body     => the content used in the toast's body
+ * @body     => the content used in the toast's body, a string is painted as text
  * @color    => the color of the widget (primary, secondary, success, danger, warning, info, none)
  *
  * Returns a boolean that indicates if the toast can be created (see the hash note)
@@ -86,14 +86,16 @@ saltos.material.toast = args => {
             aria-live="assertive" aria-atomic="true" hash="x${hash}">
             <span class="md-snackbar-icon">${saltos.material.__symbol_html(icon)}</span>
             <div class="md-snackbar-text">
-                <span class="visually-hidden">${args.title}</span>
+                <span class="visually-hidden"></span>
                 <div class="md-snackbar-body"></div>
-                <small>${args.subtitle}</small>
+                <small></small>
             </div>
             <button type="button" class="md-icon-btn" data-md-dismiss="toast"
                 aria-label="${args.close}">${saltos.material.__icon_html('close')}</button>
         </div>
     `);
+    obj.querySelector('.visually-hidden').append(args.title);
+    obj.querySelector('small').append(args.subtitle);
     // The container is a popover to be shown over the open dialogs of the top layer
     const container = document.querySelector('.md-snackbars');
     container.append(obj);
@@ -101,11 +103,8 @@ saltos.material.toast = args => {
         container.hidePopover();
     }
     container.showPopover();
-    if (typeof args.body === 'string') {
-        if (args.body !== '') {
-            obj.querySelector('.md-snackbar-body').append(saltos.core.html(args.body));
-        }
-    } else {
+    // The strings are painted as text, the html contents must be passed as nodes
+    if (args.body !== '') {
         obj.querySelector('.md-snackbar-body').append(args.body);
     }
     // The toast is hidden by the render, that removes it from the container

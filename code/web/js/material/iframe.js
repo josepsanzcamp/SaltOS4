@@ -78,6 +78,7 @@ saltos.material.__field.iframe = field => {
         element.src = field.src;
     }
     if (field.srcdoc !== '') {
+        saltos.material.__iframe_sandbox(element, true);
         element.srcdoc = saltos.material.__iframe_srcdoc_helper(field.srcdoc);
     }
     if (field.height !== '') {
@@ -149,14 +150,18 @@ saltos.material.__field.iframe = field => {
     element.saltos.set_value = value => {
         if (typeof value === 'object') {
             if ('src' in value) {
+                saltos.material.__iframe_sandbox(element, false);
                 element.src = value.src;
             } else if ('srcdoc' in value) {
+                saltos.material.__iframe_sandbox(element, true);
                 element.srcdoc = saltos.material.__iframe_srcdoc_helper(value.srcdoc);
             }
         } else {
             if (field.src !== '') {
+                saltos.material.__iframe_sandbox(element, false);
                 element.src = value;
             } else if (field.srcdoc !== '') {
+                saltos.material.__iframe_sandbox(element, true);
                 element.srcdoc = saltos.material.__iframe_srcdoc_helper(value);
             }
         }
@@ -236,4 +241,23 @@ saltos.material.__iframe_srcdoc_helper = html => {
         font-src 'self' ${window.location.origin};
         img-src 'self' data: ${window.location.origin};">
     </head><body>${html}</body></html>`;
+};
+
+/**
+ * Iframe sandbox
+ *
+ * This function enables or disables the sandbox of the iframe, the contents passed as srcdoc,
+ * as the body of the emails, are painted without scripts, forms and navigation of the app,
+ * the same origin is allowed to load the fonts and to compute the height of the contents, and
+ * the popups are allowed to open the links in a new window
+ *
+ * @element => the iframe element
+ * @enable  => true to enable the sandbox, false to disable it
+ */
+saltos.material.__iframe_sandbox = (element, enable) => {
+    if (enable) {
+        element.setAttribute('sandbox', 'allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    } else {
+        element.removeAttribute('sandbox');
+    }
 };

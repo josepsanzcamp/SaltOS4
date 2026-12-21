@@ -160,7 +160,7 @@ saltos.material.__field.file = field => {
         // Add the row for the new file
         const row = saltos.core.html('tbody', `
             <tr id="${file.id}" class="align-middle">
-                <td class="text-break">${file.name}</td>
+                <td class="text-break"></td>
                 <td class="w-25">
                     <div class="progress" role="progressbar" aria-label="Upload percent"
                         aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
@@ -172,6 +172,7 @@ saltos.material.__field.file = field => {
                     ${saltos.material.__symbol_html('delete')}</button></td>
             </tr>
         `);
+        row.querySelector('td').append(file.name);
         // Store the data in the row
         row.data = file;
         // Program de remove button

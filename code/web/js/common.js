@@ -161,7 +161,7 @@ saltos.common.about = () => {
                 return;
             }
             const title = saltos.render.modal('title');
-            title.innerHTML = [
+            title.textContent = [
                 T('About'),
                 response.about,
             ].join(' - ');
@@ -301,7 +301,7 @@ saltos.common.filter = () => {
     }
     const filter = document.getElementById('filter');
     if (saltos.render.get_attr(filter, 'title') !== null) {
-        saltos.render.offcanvas('title').innerHTML = T(saltos.render.get_attr(filter, 'title'));
+        saltos.render.offcanvas('title').textContent = T(saltos.render.get_attr(filter, 'title'));
     }
     const items = Array.prototype.slice.call(filter.childNodes);
     const parents = [];

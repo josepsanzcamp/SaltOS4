@@ -340,31 +340,8 @@ saltos.material.__list_item = (field, val) => {
         if (val.header_color !== '') {
             color = `md-badge md-badge-${saltos.material.__check_color(val.header_color)}`;
         }
-        if (val.header_text !== '' && val.header_icon !== '') {
-            temp.append(saltos.core.html(`
-                <div class="text-nowrap ms-1">
-                    <span class="rounded-pill ${color}">
-                        ${val.header_text}
-                        ${saltos.material.__icon_html(val.header_icon)}
-                    </span>
-                </div>
-            `));
-        } else if (val.header_text !== '') {
-            temp.append(saltos.core.html(`
-                <div class="text-nowrap ms-1">
-                    <span class="rounded-pill ${color}">
-                        ${val.header_text}
-                    </span>
-                </div>
-            `));
-        } else if (val.header_icon !== '') {
-            temp.append(saltos.core.html(`
-                <div class="text-nowrap ms-1">
-                    <span class="rounded-pill ${color}">
-                        ${saltos.material.__icon_html(val.header_icon)}
-                    </span>
-                </div>
-            `));
+        if (val.header_text !== '' || val.header_icon !== '') {
+            temp.append(saltos.material.__list_badge(color, val.header_text, val.header_icon));
         }
         item.append(temp);
     }
@@ -382,31 +359,8 @@ saltos.material.__list_item = (field, val) => {
         if (val.body_color !== '') {
             color = `md-badge md-badge-${saltos.material.__check_color(val.body_color)}`;
         }
-        if (val.body_text !== '' && val.body_icon !== '') {
-            temp.append(saltos.core.html(`
-                <div class="text-nowrap ms-1">
-                    <span class="rounded-pill ${color}">
-                        ${val.body_text}
-                        ${saltos.material.__icon_html(val.body_icon)}
-                    </span>
-                </div>
-            `));
-        } else if (val.body_text !== '') {
-            temp.append(saltos.core.html(`
-                <div class="text-nowrap ms-1">
-                    <span class="rounded-pill ${color}">
-                        ${val.body_text}
-                    </span>
-                </div>
-            `));
-        } else if (val.body_icon !== '') {
-            temp.append(saltos.core.html(`
-                <div class="text-nowrap ms-1">
-                    <span class="rounded-pill ${color}">
-                        ${saltos.material.__icon_html(val.body_icon)}
-                    </span>
-                </div>
-            `));
+        if (val.body_text !== '' || val.body_icon !== '') {
+            temp.append(saltos.material.__list_badge(color, val.body_text, val.body_icon));
         }
         item.append(temp);
     }
@@ -424,31 +378,8 @@ saltos.material.__list_item = (field, val) => {
         if (val.footer_color !== '') {
             color = `md-badge md-badge-${saltos.material.__check_color(val.footer_color)}`;
         }
-        if (val.footer_text !== '' && val.footer_icon !== '') {
-            temp.append(saltos.core.html(`
-                <div class="text-nowrap ms-1">
-                    <span class="rounded-pill ${color}">
-                        ${val.footer_text}
-                        ${saltos.material.__icon_html(val.footer_icon)}
-                    </span>
-                </div>
-            `));
-        } else if (val.footer_text !== '') {
-            temp.append(saltos.core.html(`
-                <div class="text-nowrap ms-1">
-                    <span class="rounded-pill ${color}">
-                        ${val.footer_text}
-                    </span>
-                </div>
-            `));
-        } else if (val.footer_icon !== '') {
-            temp.append(saltos.core.html(`
-                <div class="text-nowrap ms-1">
-                    <span class="rounded-pill ${color}">
-                        ${saltos.material.__icon_html(val.footer_icon)}
-                    </span>
-                </div>
-            `));
+        if (val.footer_text !== '' || val.footer_icon !== '') {
+            temp.append(saltos.material.__list_badge(color, val.footer_text, val.footer_icon));
         }
         item.append(temp);
     }
@@ -465,4 +396,33 @@ saltos.material.__list_item = (field, val) => {
         }
     }
     return item;
+};
+
+/**
+ * List badge
+ *
+ * This function returns the badge used by the header, the body and the footer of the items of
+ * the list, the text is painted as text and the icon is one of the icons vocabulary
+ *
+ * @color => the classes of the color of the badge
+ * @text  => the text of the badge
+ * @icon  => the name of the icon of the badge
+ */
+saltos.material.__list_badge = (color, text, icon) => {
+    const obj = saltos.core.html(`
+        <div class="text-nowrap ms-1">
+            <span class="rounded-pill ${color}"></span>
+        </div>
+    `);
+    const span = obj.querySelector('span');
+    if (text !== '') {
+        span.append(text);
+    }
+    if (text !== '' && icon !== '') {
+        span.append(' ');
+    }
+    if (icon !== '') {
+        span.append(saltos.core.html(saltos.material.__icon_html(icon)));
+    }
+    return obj;
 };

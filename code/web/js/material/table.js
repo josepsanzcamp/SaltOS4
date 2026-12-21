@@ -139,7 +139,8 @@ saltos.material.__field.table = field => {
             const val = field.header[key];
             let th;
             if (typeof val === 'object' && val !== null) {
-                th = saltos.core.html('tr', `<th class="md-th">${val.label}</th>`);
+                th = saltos.core.html('tr', `<th class="md-th"></th>`);
+                th.append(val.label);
                 if ('align' in val) {
                     th.classList.add('text-' + val.align);
                 }
@@ -170,7 +171,8 @@ saltos.material.__field.table = field => {
                     th.style.width = val.width;
                 }
             } else {
-                th = saltos.core.html('tr', `<th class="md-th">${val}</th>`);
+                th = saltos.core.html('tr', `<th class="md-th"></th>`);
+                th.append(val);
             }
             obj.querySelector('thead tr').append(th);
         }
@@ -315,9 +317,7 @@ saltos.material.__field.table = field => {
                             break;
                         case 'link':
                             if (val2) {
-                                const temp = saltos.core.html(`<a href="${val2}">${val2}</a>`);
-                                temp.setAttribute('target', '_blank');
-                                td.append(temp);
+                                td.append(saltos.material.__table_link(val2));
                             }
                             break;
                         case 'text':
@@ -425,13 +425,15 @@ saltos.material.__field.table = field => {
         }
     } else {
         if (field.nodata === '') {
-            field.nodata = '&nbsp;';
+            field.nodata = '\u00a0';
         }
-        obj.querySelector('tbody').append(saltos.core.html('tbody', `
+        const tr = saltos.core.html('tbody', `
             <tr class="align-middle text-center">
-                <td colspan="100">${field.nodata}</td>
+                <td colspan="100"></td>
             </tr>
-        `));
+        `);
+        tr.querySelector('td').append(field.nodata);
+        obj.querySelector('tbody').append(tr);
     }
     if (Object.keys(field.footer).length) {
         obj.querySelector('table').append(saltos.core.html('table', `
@@ -458,17 +460,11 @@ saltos.material.__field.table = field => {
             for (const key in iterator) {
                 field.footer[key] = saltos.core.join_attr_value(field.footer[key]);
                 const val = field.footer[key];
-                let td;
+                const td = saltos.core.html('tr', `<td class="md-th border-0"></td>`);
                 if (typeof val === 'object' && val !== null) {
-                    td = saltos.core.html(
-                        'tr',
-                        `<td class="md-th border-0">${val.value}</td>`
-                    );
+                    td.append(val.value);
                 } else {
-                    td = saltos.core.html(
-                        'tr',
-                        `<td class="md-th border-0">${val}</td>`
-                    );
+                    td.append(val);
                 }
                 if (typeof iterator[key] === 'object' && 'align' in iterator[key]) {
                     td.classList.add('text-' + iterator[key].align);
@@ -483,10 +479,9 @@ saltos.material.__field.table = field => {
             }
         }
         if (typeof field.footer === 'string') {
-            obj.querySelector('tfoot tr').append(saltos.core.html(
-                'tr',
-                `<td colspan="100" class="text-center md-th border-0">${field.footer}</td>`
-            ));
+            const td = saltos.core.html('tr', `<td colspan="100" class="text-center md-th border-0"></td>`);
+            td.append(field.footer);
+            obj.querySelector('tfoot tr').append(td);
         }
     }
     // The follow code allow to fix a button size issue with small tables
@@ -525,5 +520,31 @@ saltos.material.__field.table = field => {
     };
     // Continue
     obj = saltos.material.__label_combine(field, obj);
+    return obj;
+};
+
+/**
+ * Table link
+ *
+ * This function returns the element used by the cells of the link type, the url is painted as
+ * text and only is used as link when it uses the http, https or mailto protocols, to prevent
+ * the execution of code using urls as javascript:
+ *
+ * @url => the url of the cell
+ */
+saltos.material.__table_link = url => {
+    let protocol = '';
+    try {
+        protocol = new URL(url, window.location.href).protocol;
+    } catch (error) {
+        return document.createTextNode(url);
+    }
+    if (!['http:', 'https:', 'mailto:'].includes(protocol)) {
+        return document.createTextNode(url);
+    }
+    const obj = document.createElement('a');
+    obj.href = url;
+    obj.target = '_blank';
+    obj.textContent = url;
     return obj;
 };

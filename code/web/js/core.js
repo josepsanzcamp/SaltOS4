@@ -644,18 +644,18 @@ saltos.core.require = (files, callback) => {
                 // Now, add the tag to load the resource (previously prefetched)
                 if (file.substr(-4) === '.css' || file.includes('.css?')) {
                     const style = document.createElement('style');
-                    style.innerHTML = data;
+                    style.textContent = data;
                     document.head.append(style);
                 }
                 if (file.substr(-3) === '.js' || file.includes('.js?')) {
                     const script = document.createElement('script');
-                    script.innerHTML = data;
+                    script.textContent = data;
                     document.head.append(script);
                 }
                 if (file.substr(-4) === '.mjs' || file.includes('.mjs?')) {
                     const script = document.createElement('script');
                     script.type = 'module';
-                    script.innerHTML = data;
+                    script.textContent = data;
                     document.head.append(script);
                 }
                 saltos.core.__require[file] = 'load';

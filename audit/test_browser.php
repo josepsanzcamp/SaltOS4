@@ -74,6 +74,43 @@ final class test_browser extends permission_profiles
         $this->assertSame(['xss' => false, 'shown' => true], $result);
     }
 
+    public function test_widgets_text(): void
+    {
+        $this->permission('sales_a', 'main', true);
+        $result = $this->instance->browser([
+            'alice' => [
+                'user' => 'test_alice',
+                'password' => $this->password,
+                'widgets' => true,
+            ],
+        ]);
+        $this->assertSame([
+            'frame' => [
+                'sandbox' => 'allow-same-origin allow-popups allow-popups-to-escape-sandbox',
+                'height' => true,
+                'target' => '_blank',
+                'focus' => true,
+                'keys' => 1,
+            ],
+            'xss' => false,
+            'images' => 0,
+            'links' => 0,
+            'shown' => [
+                'table' => 4,
+                'nodata' => 1,
+                'footer' => 1,
+                'list' => 3,
+                'select' => 2,
+                'datalist' => 1,
+                'jstree' => 2,
+                'raw' => 1,
+                'modal' => 2,
+                'offcanvas' => 2,
+                'toast' => 3,
+            ],
+        ], $result);
+    }
+
     public function test_offline_update(): void
     {
         $this->permission('sales_a', 'main', true);

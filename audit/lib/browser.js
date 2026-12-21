@@ -208,12 +208,90 @@ async function visit(page, origin, target) {
     }), target.text);
 }
 
+async function widgets(page) {
+    // The data painted by the widgets must be shown as text and must never run as script.
+    await page.evaluate(() => {
+        const mark = '<img src=x onerror="window.__audit_xss=1">';
+        const box = (id, obj) => {
+            const div = document.createElement('div');
+            div.id = 'audit_' + id;
+            div.append(obj);
+            document.body.append(div);
+        };
+        box('table', saltos.render.field('table', {
+            header: {name: {label: mark}, url: {label: 'Url', type: 'link'}},
+            data: [{id: 1, name: mark, url: 'javascript:window.__audit_xss=1'}],
+            footer: {name: mark, url: mark},
+        }));
+        box('nodata', saltos.render.field('table', {header: {name: 'Name'}, nodata: mark}));
+        box('footer', saltos.render.field('table', {data: [{name: 'Name'}], footer: mark}));
+        box('list', saltos.render.field('list', {data: [{id: 1, header: 'Header', header_text: mark,
+            body: 'Body', body_text: mark, footer: 'Footer', footer_text: mark}]}));
+        box('select', saltos.render.field('select', {rows: [{label: mark, value: '"><img src=x ' +
+            'onerror="window.__audit_xss=1">'}, mark]}));
+        box('datalist', saltos.render.field('text', {datalist: ['"><img src=x onerror="window.__audit_xss=1">']}));
+        box('jstree', saltos.render.field('jstree', {data: [{text: mark, state: {opened: true}, children: [{text: mark}]}]}));
+        box('raw', saltos.render.raw_error(mark));
+        box('iframe', saltos.render.field('iframe', {srcdoc: '<p>Text</p><a href="https://example.com">Link</a>' +
+            '<script>window.parent.__audit_xss=1</script><img src=x onerror="window.parent.__audit_xss=1">'}));
+        saltos.render.modal({title: mark, body: mark});
+        saltos.render.offcanvas({title: mark, body: mark});
+        saltos.render.toast({title: mark, subtitle: mark, body: mark});
+    });
+    await page.waitForSelector('#audit_jstree .jstree-node-text');
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    // The sandbox of the iframe must keep the height, the links and the keys of the app
+    const frame = await page.evaluate(() => {
+        saltos.render.modal('close');
+        saltos.render.offcanvas('close');
+        window.__audit_keys = 0;
+        window.addEventListener('keydown', () => window.__audit_keys++);
+        const iframe = document.querySelector('#audit_iframe iframe');
+        iframe.contentWindow.focus();
+        return {
+            sandbox: iframe.getAttribute('sandbox'),
+            height: parseInt(iframe.style.height) > 0,
+            target: iframe.contentDocument.querySelector('a').getAttribute('target'),
+            focus: document.activeElement === iframe,
+        };
+    });
+    await page.keyboard.press('Escape');
+    frame.keys = await page.evaluate(() => window.__audit_keys);
+    return page.evaluate(frame => {
+        const mark = '<img src=x onerror="window.__audit_xss=1">';
+        const count = selector => [...document.querySelectorAll(selector)]
+            .map(node => node.textContent.split(mark).length - 1).reduce((a, b) => a + b, 0);
+        return {
+            frame,
+            xss: !!window.__audit_xss,
+            images: document.querySelectorAll('img[src="x"]').length,
+            links: document.querySelectorAll('a[href^="javascript"]').length,
+            shown: {
+                table: count('#audit_table'),
+                nodata: count('#audit_nodata'),
+                footer: count('#audit_footer'),
+                list: count('#audit_list'),
+                select: count('#audit_select option'),
+                datalist: document.querySelectorAll('#audit_datalist option').length,
+                jstree: count('#audit_jstree .jstree-node-text'),
+                raw: count('#audit_raw'),
+                modal: count('.md-dialog-title') + count('.md-dialog-body'),
+                offcanvas: count('.md-sheet-title') + count('.md-sheet-body'),
+                toast: count('.md-snackbar-text'),
+            },
+        };
+    }, frame);
+}
+
 async function run(page, origin) {
     const sessions = {};
     for (const [name, profile] of Object.entries(profiles)) {
         const online = await login(page, origin, profile);
         if (profile.visit) {
             return visit(page, origin, profile.visit);
+        }
+        if (profile.widgets) {
+            return widgets(page);
         }
         if (profile.expire) {
             return expireSession(page, online);

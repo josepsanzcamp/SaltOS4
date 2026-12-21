@@ -51,7 +51,7 @@ saltos.material.__offcanvas = {};
  * @pos      => allow to specify the position of the offcanvac (start, end, top or bottom)
  * @title    => title used by the offcanvas
  * @close    => text used in the close button for aria purposes
- * @body     => the content used in the offcanvas's body
+ * @body     => the content used in the offcanvas's body, a string is painted as text
  * @static   => forces the offcanvas to be static (prevent close by clicking outside the
  *              offcanvas or by pressing the escape key)
  * @backdrop => to configure the backdrop feature (true or false)
@@ -122,19 +122,17 @@ saltos.material.offcanvas = (args, callback) => {
         <dialog class="md-sheet-dialog md-sheet-${args.pos}" id="${args.id}"
             aria-labelledby="${args.id}_label">
             <div class="md-sheet-header">
-                <h5 class="md-sheet-title" id="${args.id}_label">${args.title}</h5>
+                <h5 class="md-sheet-title" id="${args.id}_label"></h5>
                 <button type="button" class="md-icon-btn" data-md-dismiss="offcanvas"
                     aria-label="${args.close}">${saltos.material.__icon_html('close')}</button>
             </div>
             <div class="md-sheet-body"></div>
         </dialog>
     `);
+    obj.querySelector('.md-sheet-title').append(args.title);
     document.body.append(obj);
-    if (typeof args.body === 'string') {
-        if (args.body !== '') {
-            obj.querySelector('.md-sheet-body').append(saltos.core.html(args.body));
-        }
-    } else {
+    // The strings are painted as text, the html contents must be passed as nodes
+    if (args.body !== '') {
         obj.querySelector('.md-sheet-body').append(args.body);
     }
     const instance = saltos.material.__overlay(obj, locked);

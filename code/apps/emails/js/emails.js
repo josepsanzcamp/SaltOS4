@@ -338,7 +338,7 @@ saltos.emails.folders_panel = () => {
     saltos.common.__panel_open('folders', 'offcanvas');
     const panel = document.getElementById('folders_panel');
     if (saltos.render.get_attr(panel, 'title') !== null) {
-        saltos.render.offcanvas('title').innerHTML = T(saltos.render.get_attr(panel, 'title'));
+        saltos.render.offcanvas('title').textContent = T(saltos.render.get_attr(panel, 'title'));
     }
     const items = Array.prototype.slice.call(panel.childNodes);
     const parents = [];

@@ -117,19 +117,17 @@ saltos.material.__field.select = field => {
         const val = saltos.core.join_attr_value(field.rows[key]);
         if (typeof val === 'object') {
             saltos.core.check_params(val, ['label', 'value']);
-            let selected = '';
-            if (values.includes(val.value.toString())) {
-                selected = 'selected';
-            }
-            const option = saltos.core.html(`<option value="${val.value}" ${selected}></option>`);
+            const selected = values.includes(val.value.toString());
+            const option = document.createElement('option');
+            option.value = val.value;
+            option.defaultSelected = selected;
             option.append(val.label);
             element.append(option);
         } else {
-            let selected = '';
-            if (values.includes(val.toString())) {
-                selected = 'selected';
-            }
-            const option = saltos.core.html(`<option value="${val}" ${selected}></option>`);
+            const selected = values.includes(val.toString());
+            const option = document.createElement('option');
+            option.value = val;
+            option.defaultSelected = selected;
             option.append(val);
             element.append(option);
         }

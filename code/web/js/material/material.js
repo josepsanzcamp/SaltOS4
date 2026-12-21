@@ -486,12 +486,14 @@ saltos.material.get_attr = (element, key) => {
  * Raw error
  *
  * This function returns the element used to show an error that is not a JSON response, for
- * example, the raw output of a fatal error of the server, the text is painted as html.
+ * example, the raw output of a fatal error of the server, the text is painted as text.
  *
  * @text => the text of the error
  */
 saltos.material.raw_error = text => {
-    return saltos.core.html(`<pre class="m-3">${text}</pre>`);
+    const obj = saltos.core.html(`<pre class="m-3"></pre>`);
+    obj.append(text);
+    return obj;
 };
 
 /**

@@ -432,7 +432,7 @@ saltos.form.style = async data => {
         key = saltos.core.fix_key(key);
         if (key === 'inline') {
             const style = document.createElement('style');
-            style.innerHTML = val;
+            style.textContent = val;
             document.head.append(style);
         }
         if (key === 'file') {
@@ -451,7 +451,7 @@ saltos.form.style = async data => {
                 }
                 const data = await response.text();
                 const style = document.createElement('style');
-                style.innerHTML = data;
+                style.textContent = data;
                 document.head.append(style);
             } catch (error) {
                 throw new Error(`${error.name} ${error.message} loading ${val}`);
@@ -506,7 +506,7 @@ saltos.form.javascript = async data => {
                 }
                 const data = await response.text();
                 const script = document.createElement('script');
-                script.innerHTML = data;
+                script.textContent = data;
                 document.head.append(script);
             } catch (error) {
                 throw new Error(`${error.name} ${error.message} loading ${val}`);

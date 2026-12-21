@@ -406,7 +406,7 @@ saltos.material.screen_update = key => {
         document.getElementById('saltos-driver-styles').remove();
     }
     screen.append(saltos.material.__screen_styles());
-    const has_bottom = document.getElementById('bottom').innerHTML.length;
+    const has_bottom = document.getElementById('bottom').hasChildNodes();
     const cols = [...document.querySelectorAll('#one, #two, #three')];
     saltos.material.__screen_padding(cols, has_bottom);
 };

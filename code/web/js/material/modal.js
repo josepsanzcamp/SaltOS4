@@ -51,8 +51,8 @@ saltos.material.__modal = {};
  * @modal_size => the size of the modal, xl for the extra large modals, void for the default
  * @title   => title used by the modal
  * @close   => text used in the close button for aria purposes
- * @body    => the content used in the modal's body
- * @footer  => the content used in the modal's footer
+ * @body    => the content used in the modal's body, a string is painted as text
+ * @footer  => the content used in the modal's footer, a string is painted as text
  * @static  => forces the modal to be static (prevent close by clicking outside the modal or
  *             by pressing the escape key)
  * @color   => the color of the widget (primary, secondary, success, danger, warning, info, none)
@@ -116,7 +116,7 @@ saltos.material.modal = (args, callback) => {
             <div class="md-dialog-box ${size}">
                 <div class="md-dialog-content">
                     <div class="md-dialog-header">
-                        <h1 class="md-dialog-title" id="${args.id}_label">${args.title}</h1>
+                        <h1 class="md-dialog-title" id="${args.id}_label"></h1>
                         <button type="button" class="md-icon-btn" data-md-dismiss="modal"
                             aria-label="${args.close}">${saltos.material.__icon_html('close')}</button>
                     </div>
@@ -128,24 +128,18 @@ saltos.material.modal = (args, callback) => {
             </div>
         </dialog>
     `);
+    obj.querySelector('.md-dialog-title').append(args.title);
     document.body.append(obj);
-    if (typeof args.body === 'string') {
-        if (args.body !== '') {
-            obj.querySelector('.md-dialog-body').append(saltos.core.html(args.body));
-        }
-    } else if (saltos.core.is_iterable(args.body)) {
+    // The strings are painted as text, the html contents must be passed as nodes
+    if (saltos.core.is_iterable(args.body)) {
         obj.querySelector('.md-dialog-body').append(...args.body);
-    } else {
+    } else if (args.body !== '') {
         obj.querySelector('.md-dialog-body').append(args.body);
     }
-    if (typeof args.footer === 'string') {
-        if (args.footer !== '') {
-            obj.querySelector('.md-dialog-footer').append(saltos.core.html(args.footer));
-        } else {
-            obj.querySelector('.md-dialog-footer').remove();
-        }
-    } else {
+    if (args.footer !== '') {
         obj.querySelector('.md-dialog-footer').append(args.footer);
+    } else {
+        obj.querySelector('.md-dialog-footer').remove();
     }
     const instance = saltos.material.__overlay(obj, saltos.core.eval_bool(args.static));
     saltos.material.__modal.obj = obj;

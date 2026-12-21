@@ -141,6 +141,12 @@ can be replaced by each widget after the call to the helper:
   original widget, instead of this, they wrap the original features.
 - The features use the original value stored in `old_value` and never the `field.value`, because
   some widgets receive a copy of the field and `saltos.form.data` only updates the original one.
+- The templates of `saltos.core.html` only build the structure of the widget. The data is never
+  written inside them: the texts are added with `append` or `textContent`, the values with
+  `.value` and the attributes with `setAttribute`, so the data with markup is shown as text and
+  never runs as code. The strings passed as body or footer of the modals, the toasts and the
+  offcanvas are painted as text, the HTML contents must be passed as nodes, and the `html` type
+  of the tables is the only one that paints its data as HTML.
 
 ### Example
 

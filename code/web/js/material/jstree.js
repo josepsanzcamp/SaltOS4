@@ -68,7 +68,7 @@ saltos.material.__field.jstree = field => {
         const instance = new jsTree({}, element);
         element.saltos.instance = instance;
         instance.on('select', event => {
-            let val = event.node.data.text;
+            let val = event.node.data.value;
             if ('id' in event.node.data) {
                 val = event.node.data.id;
             }
@@ -104,6 +104,18 @@ saltos.material.__field.jstree = field => {
                 text: field.nodata,
             }];
         }
+        // The library paints the text as html, the text is escaped and the original is kept
+        // as value to be returned by the onclick
+        const escape = nodes => nodes.map(node => {
+            const div = document.createElement('div');
+            div.textContent = node.text;
+            const temp = {...node, text: div.innerHTML, value: node.text};
+            if (Array.isArray(node.children)) {
+                temp.children = escape(node.children);
+            }
+            return temp;
+        });
+        data = escape(data);
         // Continue
         element.saltos.instance.empty().create(data);
         if (saltos.core.eval_bool(field.open)) {
