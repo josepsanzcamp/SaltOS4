@@ -203,8 +203,11 @@ saltos.material.__field.table = field => {
             const id2 = `${field.id}_${val.id}`.replaceAll('/', '_');
             row.setAttribute('id', id2);
             if (field.checkbox) {
-                row.append(saltos.core.html('tr', `<td><input type="checkbox" value="${val.id}" /></td>`));
-                row.querySelector('input[type=checkbox]').addEventListener('change', event => {
+                const td = saltos.core.html('tr', `<td><input type="checkbox" /></td>`);
+                const checkbox = td.querySelector('input');
+                checkbox.setAttribute('value', val.id);
+                row.append(td);
+                checkbox.addEventListener('change', event => {
                     if (event.target.checked) {
                         row.setAttribute('aria-selected', 'true');
                     } else {
@@ -212,7 +215,7 @@ saltos.material.__field.table = field => {
                     }
                     dropdown_close();
                 });
-                row.querySelector('input[type=checkbox]').addEventListener('click', event => {
+                checkbox.addEventListener('click', event => {
                     // Here program the multiple selection feature using the ctrlKey
                     if (!event.altKey && !event.ctrlKey && !event.shiftKey) {
                         // First state, sets the id1

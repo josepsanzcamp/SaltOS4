@@ -76,9 +76,8 @@ saltos.material.__field.dropdown = field => {
         obj = saltos.core.html(`
             <div class="md-btn-group md-dropdown ${field.class}" id="${field.id}">
                 <button type="button" ${disabled}
-                    class="md-btn ${variant} md-dropdown-toggle" aria-expanded="false"
-                    data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}">
-                        <span class="md-btn-label">${field.label}</span>
+                    class="md-btn ${variant} md-dropdown-toggle" aria-expanded="false">
+                        <span class="md-btn-label"></span>
                         ${saltos.material.__symbol_html('arrow_drop_down')}
                 </button>
             </div>
@@ -90,9 +89,8 @@ saltos.material.__field.dropdown = field => {
         obj = saltos.core.html(`
             <div class="md-btn-group md-dropdown md-dropdown-split ${field.class}" id="${field.id}">
                 <button type="button" ${disabled}
-                    class="md-btn ${variant}"
-                    data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}">
-                        <span class="md-btn-label">${field.label}</span>
+                    class="md-btn ${variant}">
+                        <span class="md-btn-label"></span>
                 </button>
                 <button type="button" ${disabled} aria-label="Menu"
                     class="md-btn ${variant} md-btn-icon md-dropdown-toggle" aria-expanded="false">
@@ -105,6 +103,11 @@ saltos.material.__field.dropdown = field => {
             saltos.material.__tooltip_helper(obj.querySelector('button'));
         }
     }
+    // Add the texts of the main button
+    const main = obj.querySelector('button');
+    main.setAttribute('data-md-accesskey', field.accesskey);
+    main.setAttribute('data-md-title', field.tooltip);
+    main.querySelector('.md-btn-label').append(field.label);
     // Add the icon and tooltip
     if (field.icon !== '') {
         obj.querySelector('button').prepend(saltos.material.icon(field.icon));
@@ -132,10 +135,12 @@ saltos.material.__field.dropdown = field => {
             temp = saltos.core.html(`<li><hr class="md-menu-divider"></li>`);
         } else {
             temp = saltos.core.html(`
-                <li><button id="${val.id}" class="md-menu-item ${color}" ${disabled} ${active}
-                    data-md-accesskey="${val.accesskey}" data-md-title="${val.tooltip}">
-                        <span>${val.label}</span>
+                <li><button id="${val.id}" class="md-menu-item ${color}" ${disabled} ${active}>
+                        <span></span>
                 </button></li>`);
+            temp.querySelector('button').setAttribute('data-md-accesskey', val.accesskey);
+            temp.querySelector('button').setAttribute('data-md-title', val.tooltip);
+            temp.querySelector('span').append(val.label);
             if (val.icon) {
                 temp.querySelector('button').prepend(
                     saltos.material.icon(val.icon));

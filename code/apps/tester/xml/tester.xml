@@ -79,7 +79,7 @@
 
                 <textarea id="campo12" label="Campo 12 (textarea)" placeholder="Escriba aqui" tooltip="Tooltip 12 (textarea)" required="true">Texto de prueba&#13;&#13;Adios&#13;</textarea>
                 <joditeditor id="campo13" label="Campo 13 (joditeditor)" placeholder="Escriba aqui" tooltip="Tooltip 13 (joditeditor)" required="true"><![CDATA[<p>Texto de prueba</p><p>Adios</p>]]></joditeditor>
-                <codemirror id="campo14" label="Campo 14 (codemirror)" placeholder="Escriba aqui" tooltip="Tooltip 14 (codemirror)" mode="xml" required="true"><![CDATA[<xml>&#13;&#9;<tag>valor</tag>&#13;</xml>&#13;]]></codemirror>
+                <codemirror id="campo14" label="Campo 14 (codemirror)" placeholder="Escriba aqui" tooltip="Tooltip 14 (codemirror)" mode="xml" required="true">&lt;xml&gt;&#13;&#9;&lt;tag&gt;valor&lt;/tag&gt;&#13;&lt;/xml&gt;&#13;</codemirror>
                 <multiselect id="campo15" label="Campo 15 (multiselect)" tooltip="Tooltip 15 (multiselect)" value="2; 3; 5" size="5" separator=";" required="true">
                     <rows eval="true">[
                         ["label"=>"Uno","value"=>1],

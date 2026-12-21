@@ -691,9 +691,10 @@ saltos.material.__field.label = field => {
     saltos.core.check_params(field, ['id', 'type', 'label', 'tooltip', 'required']);
     const type = saltos.material.__widget_class('label', field.type);
     const obj = saltos.core.html(`
-        <label for="${field.id}" class="md-label ${type}"
-            data-md-title="${field.tooltip}">${field.label}</label>
+        <label for="${field.id}" class="md-label ${type}"></label>
     `);
+    obj.setAttribute('data-md-title', field.tooltip);
+    obj.append(field.label);
     if (saltos.core.eval_bool(field.required)) {
         obj.append(saltos.core.html('<span class="md-required">*</span>'));
     }

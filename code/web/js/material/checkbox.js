@@ -81,13 +81,16 @@ saltos.material.__field.checkbox = field => {
     const obj = saltos.core.html(`
         <div class="md-check ${field.class}">
             <input class="md-check-input ${border} ${color}" type="checkbox" id="${field.id}"
-                value="${value}" ${disabled} ${readonly} ${required} ${checked}
-                data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}" />
-            <label class="md-check-label" for="${field.id}"
-                data-md-title="${field.tooltip}">${field.label}</label>
+                ${disabled} ${readonly} ${required} ${checked} />
+            <label class="md-check-label" for="${field.id}"></label>
         </div>
     `);
     const element = obj.querySelector('input');
+    element.setAttribute('value', value);
+    element.setAttribute('data-md-accesskey', field.accesskey);
+    element.setAttribute('data-md-title', field.tooltip);
+    obj.querySelector('label').setAttribute('data-md-title', field.tooltip);
+    obj.querySelector('label').append(field.label);
     element.saltos = saltos.material.__saltos_helper(element, field);
     if (field.tooltip !== '') {
         obj.querySelectorAll('input, label').forEach(item => {

@@ -168,15 +168,17 @@ saltos.material.__field.rating = field => {
     }
     const obj = saltos.core.html(`
         <div>
-            <input type="hidden" id="${field.id}" value="${field.value}" />
+            <input type="hidden" id="${field.id}" />
             <div>
-                <div class="rating d-inline-flex px-2 rounded"
-                    data-md-title="${field.tooltip}"></div>
+                <div class="rating d-inline-flex px-2 rounded"></div>
             </div>
         </div>
     `);
     const input = obj.querySelector('input');
     const stars = obj.querySelector('.rating');
+    // The data is added after the template, as attributes, never inside it
+    input.setAttribute('value', field.value);
+    stars.setAttribute('data-md-title', field.tooltip);
     // The hidden input is the data input field, and it receives the default features
     input.saltos = saltos.material.__saltos_helper(input, field);
     for (let i = 1; i <= 5; i++) {

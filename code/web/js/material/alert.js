@@ -58,13 +58,17 @@ saltos.material.__field.alert = field => {
             role="alert" id="${field.id}"></div>
     `);
     if (field.title !== '') {
-        obj.append(saltos.core.html(`<h4>${field.title}</h4>`));
+        const title = document.createElement('h4');
+        title.append(field.title);
+        obj.append(title);
         if (field.text + field.body === '') {
             obj.querySelector('h4').classList.add('mb-0');
         }
     }
     if (field.text !== '') {
-        obj.append(saltos.core.html(`<p>${field.text}</p>`));
+        const text = document.createElement('p');
+        text.append(field.text);
+        obj.append(text);
         if (field.body === '') {
             obj.querySelector('p').classList.add('mb-0');
         }

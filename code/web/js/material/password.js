@@ -103,18 +103,21 @@ saltos.material.__field.password = field => {
         <div>
             <div class="md-field-group md-field-box ${shadow}">
                 <input type="password" class="md-field ${rounded_start} ${border} ${field.class}"
-                    id="${field.id}" placeholder="${field.placeholder}" value="${field.value}"
-                    ${disabled} ${readonly} ${required} ${autofocus} ${autocomplete}
-                    aria-label="${field.placeholder}" aria-describedby="${field.id}_button"
-                    data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}" />
-                <button class="md-field-trailing ${rounded_end}" type="button"
-                    id="${field.id}_button" data-md-title="${field.tooltip}">
+                    id="${field.id}" ${disabled} ${readonly} ${required} ${autofocus} ${autocomplete}
+                    aria-describedby="${field.id}_button" />
+                <button class="md-field-trailing ${rounded_end}" type="button" id="${field.id}_button">
                     ${saltos.material.__symbol_html('visibility_off')}</button>
             </div>
         </div>
     `);
     // Continue
     const input = obj.querySelector('input');
+    input.setAttribute('placeholder', field.placeholder);
+    input.setAttribute('value', field.value);
+    input.setAttribute('aria-label', field.placeholder);
+    input.setAttribute('data-md-accesskey', field.accesskey);
+    input.setAttribute('data-md-title', field.tooltip);
+    obj.querySelector('button').setAttribute('data-md-title', field.tooltip);
     input.saltos = saltos.material.__saltos_helper(input, field);
     const button = obj.querySelector('button');
     if (field.tooltip !== '') {

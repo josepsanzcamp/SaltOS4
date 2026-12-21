@@ -94,11 +94,12 @@ saltos.material.__field.select = field => {
     let obj = saltos.core.html(`
         <div class="md-field-box ${shadow} ${width}">
             <select class="md-select ${rounded} ${border} ${height} ${field.class}" id="${field.id}"
-                ${disabled} ${required} ${autofocus} ${multiple} ${size}
-                data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}"></select>
+                ${disabled} ${required} ${autofocus} ${multiple} ${size}></select>
         </div>
     `);
     const element = obj.querySelector('select');
+    element.setAttribute('data-md-accesskey', field.accesskey);
+    element.setAttribute('data-md-title', field.tooltip);
     element.saltos = saltos.material.__saltos_helper(element, field);
     if (field.onchange !== '') {
         saltos.material.__onchange_helper(element, field.onchange);

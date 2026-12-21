@@ -86,8 +86,7 @@ saltos.material.__field.file = field => {
         <div>
             <div class="md-field-box ${shadow}">
                 <input type="file" class="md-field md-file ${border1} ${field.class}" id="${field.id}"
-                    ${disabled} ${required} ${autofocus} ${multiple}
-                    data-md-accesskey="${field.accesskey}" data-md-title="${field.tooltip}" />
+                    ${disabled} ${required} ${autofocus} ${multiple} />
             </div>
             <div class="md-field md-table-box p-0 ${shadow} mt-3 d-none">
                 <table class="md-table md-table-hover mb-0">
@@ -98,6 +97,8 @@ saltos.material.__field.file = field => {
         </div>
     `);
     const element = obj.querySelector('input');
+    element.setAttribute('data-md-accesskey', field.accesskey);
+    element.setAttribute('data-md-title', field.tooltip);
     element.saltos = saltos.material.__saltos_helper(element, field);
     if (field.tooltip !== '') {
         saltos.material.__tooltip_helper(element);

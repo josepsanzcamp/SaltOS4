@@ -417,10 +417,12 @@ saltos.material.__text_helper = field => {
     }
     const obj = saltos.core.html(`
         <input type="${field.type}" class="md-field ${rounded} ${border} ${field.class}"
-            placeholder="${field.placeholder}" data-md-accesskey="${field.accesskey}"
-            ${disabled} ${readonly} ${required} ${autofocus} ${autosave}
-            id="${field.id}" data-md-title="${field.tooltip}" value="${field.value}" />
+            ${disabled} ${readonly} ${required} ${autofocus} ${autosave} id="${field.id}" />
     `);
+    obj.setAttribute('placeholder', field.placeholder);
+    obj.setAttribute('data-md-accesskey', field.accesskey);
+    obj.setAttribute('data-md-title', field.tooltip);
+    obj.setAttribute('value', field.value);
     obj.saltos = saltos.material.__saltos_helper(obj, field);
     if (field.tooltip !== '') {
         saltos.material.__tooltip_helper(obj);

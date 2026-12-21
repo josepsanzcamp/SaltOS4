@@ -220,7 +220,8 @@ async function widgets(page) {
         };
         box('table', saltos.render.field('table', {
             header: {name: {label: mark}, url: {label: 'Url', type: 'link'}},
-            data: [{id: 1, name: mark, url: 'javascript:window.__audit_xss=1'}],
+            data: [{id: mark, name: mark, url: 'javascript:window.__audit_xss=1'}],
+            checkbox: true,
             footer: {name: mark, url: mark},
         }));
         box('nodata', saltos.render.field('table', {header: {name: 'Name'}, nodata: mark}));
@@ -232,6 +233,19 @@ async function widgets(page) {
         box('datalist', saltos.render.field('text', {datalist: ['"><img src=x onerror="window.__audit_xss=1">']}));
         box('jstree', saltos.render.field('jstree', {data: [{text: mark, state: {opened: true}, children: [{text: mark}]}]}));
         box('raw', saltos.render.raw_error(mark));
+        const texts = {label: mark, tooltip: mark, placeholder: mark, accesskey: mark};
+        box('button', saltos.render.field('button', {...texts}));
+        box('checkbox', saltos.render.field('checkbox', {...texts}));
+        box('input', saltos.render.field('text', {...texts, value: mark}));
+        box('textarea', saltos.render.field('textarea', {...texts, value: mark}));
+        box('password', saltos.render.field('password', {...texts, value: mark}));
+        box('alert', saltos.render.field('alert', {title: mark, text: mark}));
+        box('dropdown', saltos.render.field('dropdown', {...texts, menu: [{label: mark, tooltip: mark}]}));
+        box('image', saltos.render.field('image', {alt: mark, tooltip: mark}));
+        box('drawer', saltos.render.menu({type: 'left', menu: [{label: mark, menu: [{label: mark,
+            disabled: true}, {label: mark, onclick: () => {}}]}, {label: mark, onclick: () => {}}]}));
+        box('topbar', saltos.render.menu({type: 'right', menu: [{label: mark, menu: [{label: mark,
+            onclick: () => {}}]}]}));
         box('iframe', saltos.render.field('iframe', {srcdoc: '<p>Text</p><a href="https://example.com">Link</a>' +
             '<script>window.parent.__audit_xss=1</script><img src=x onerror="window.parent.__audit_xss=1">'}));
         saltos.render.modal({title: mark, body: mark});
@@ -261,13 +275,17 @@ async function widgets(page) {
         const mark = '<img src=x onerror="window.__audit_xss=1">';
         const count = selector => [...document.querySelectorAll(selector)]
             .map(node => node.textContent.split(mark).length - 1).reduce((a, b) => a + b, 0);
+        const attrs = selector => [...document.querySelectorAll(selector + ', ' + selector + ' *')]
+            .map(node => [...node.attributes].filter(attr => attr.value === mark).length)
+            .reduce((a, b) => a + b, 0);
+        const both = selector => [count(selector), attrs(selector)];
         return {
             frame,
             xss: !!window.__audit_xss,
             images: document.querySelectorAll('img[src="x"]').length,
             links: document.querySelectorAll('a[href^="javascript"]').length,
             shown: {
-                table: count('#audit_table'),
+                table: both('#audit_table'),
                 nodata: count('#audit_nodata'),
                 footer: count('#audit_footer'),
                 list: count('#audit_list'),
@@ -278,6 +296,16 @@ async function widgets(page) {
                 modal: count('.md-dialog-title') + count('.md-dialog-body'),
                 offcanvas: count('.md-sheet-title') + count('.md-sheet-body'),
                 toast: count('.md-snackbar-text'),
+                button: both('#audit_button'),
+                checkbox: both('#audit_checkbox'),
+                input: both('#audit_input'),
+                textarea: both('#audit_textarea'),
+                password: both('#audit_password'),
+                alert: both('#audit_alert'),
+                dropdown: both('#audit_dropdown'),
+                image: both('#audit_image'),
+                drawer: both('#audit_drawer'),
+                topbar: both('#audit_topbar'),
             },
         };
     }, frame);

@@ -170,7 +170,7 @@ saltos.material.__field.iframe = field => {
     if (saltos.core.eval_bool(field.invert)) {
         saltos.core.check_params(field, ['label']);
         if (field.label === '') {
-            field.label = '&nbsp;';
+            field.label = '\u00a0';
         }
     }
     // Continue

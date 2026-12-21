@@ -79,7 +79,9 @@ saltos.material.navbar = args => {
         }
     }
     if (args.brand.label !== '') {
-        brand.append(saltos.core.html(`<span>${args.brand.label}</span>`));
+        const span = document.createElement('span');
+        span.append(args.brand.label);
+        brand.append(span);
     }
     const drawer = obj.querySelector('.md-drawer');
     const actions = obj.querySelector('.md-topbar-actions');
@@ -244,18 +246,20 @@ saltos.material.__nav_item = item => {
     }
     const obj = saltos.core.html(`
         <button type="button" id="${item.id}" class="md-nav-item" ${disabled}>
-            <span class="md-nav-label">${item.label}</span>
+            <span class="md-nav-label"></span>
         </button>
     `);
+    obj.querySelector('.md-nav-label').append(item.label);
     if (active) {
         obj.setAttribute('aria-current', 'page');
     }
     // The badge contains the icon of the item or its initials, using the color of the item
-    let content = saltos.material.__initials(item.label);
+    const badge = saltos.core.html(`<span class="md-nav-initials" aria-hidden="true"></span>`);
     if (item.icon) {
-        content = saltos.material.__icon_html(item.icon);
+        badge.append(saltos.core.html(saltos.material.__icon_html(item.icon)));
+    } else {
+        badge.append(saltos.material.__initials(item.label));
     }
-    const badge = saltos.core.html(`<span class="md-nav-initials" aria-hidden="true">${content}</span>`);
     // The color of the app uses the same variants than the buttons of the dashboard
     if (item.color !== '') {
         const color = saltos.material.__check_color(item.color);
@@ -294,17 +298,20 @@ saltos.material.__drawer_menu = menu => {
         }
         // The label of the dropdown is replaced by a divider, the subheaders name the groups
         const section = saltos.core.html(`
-            <div class="md-nav-section" role="group" aria-label="${val.label}">
+            <div class="md-nav-section" role="group">
                 <hr class="md-nav-divider"/>
             </div>
         `);
+        section.setAttribute('aria-label', val.label);
         for (const key2 in val.menu) {
             const val2 = val.menu[key2];
             saltos.core.check_params(val2, ['label', 'onclick', 'disabled', 'divider']);
             if (saltos.core.eval_bool(val2.divider)) {
                 section.append(saltos.core.html(`<hr class="md-nav-divider"/>`));
             } else if (saltos.core.eval_bool(val2.disabled) && val2.onclick === '') {
-                section.append(saltos.core.html(`<div class="md-nav-subheader">${val2.label}</div>`));
+                const subheader = saltos.core.html(`<div class="md-nav-subheader"></div>`);
+                subheader.append(val2.label);
+                section.append(subheader);
             } else {
                 section.append(saltos.material.__nav_item(val2));
             }
@@ -375,8 +382,9 @@ saltos.material.__topbar_menu = menu => {
             const temp2 = saltos.core.html(`
                 <li><button type="button" id="${val2.id}"
                     class="md-menu-item" ${disabled2} ${active2}>
-                    <span>${val2.label}</span>
+                    <span></span>
                 </button></li>`);
+            temp2.querySelector('span').append(val2.label);
             if (val2.icon) {
                 temp2.querySelector('button').prepend(saltos.material.icon(val2.icon));
             }

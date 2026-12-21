@@ -65,11 +65,14 @@ saltos.material.__field.image = field => {
     }
     let obj = saltos.core.html(`
         <div class="md-field ${rounded} p-0 ${shadow} ${border}">
-            <img id="${field.id}" src="${field.value}" alt="${field.alt}" class="${rounded} ${_class}"
-                width="${field.width}" height="${field.height}" data-md-title="${field.tooltip}" />
+            <img id="${field.id}" class="${rounded} ${_class}"
+                width="${field.width}" height="${field.height}" />
         </div>
     `);
     const element = obj.querySelector('img');
+    element.setAttribute('src', field.value);
+    element.setAttribute('alt', field.alt);
+    element.setAttribute('data-md-title', field.tooltip);
     if (field.type === 'login') {
         saltos.material.__brand_image(element, field.mask, field.dimensions);
     }
@@ -84,7 +87,7 @@ saltos.material.__field.image = field => {
     if (saltos.core.eval_bool(field.invert)) {
         saltos.core.check_params(field, ['label']);
         if (field.label === '') {
-            field.label = '&nbsp;';
+            field.label = '\u00a0';
         }
     }
     // Continue

@@ -130,10 +130,12 @@ saltos.material.__textarea_helper = field => {
     }
     const obj = saltos.core.html(`
         <textarea class="md-field ${rounded} ${border} ${field.class}"
-            placeholder="${field.placeholder}" data-md-accesskey="${field.accesskey}"
-            ${disabled} ${readonly} ${required} ${autofocus} ${autosave}
-            id="${field.id}" data-md-title="${field.tooltip}">${field.value}</textarea>
+            ${disabled} ${readonly} ${required} ${autofocus} ${autosave} id="${field.id}"></textarea>
     `);
+    obj.setAttribute('placeholder', field.placeholder);
+    obj.setAttribute('data-md-accesskey', field.accesskey);
+    obj.setAttribute('data-md-title', field.tooltip);
+    obj.textContent = field.value;
     obj.saltos = saltos.material.__saltos_helper(obj, field);
     // Program the get_data feature
     obj.saltos.get_data = () => {

@@ -96,7 +96,7 @@ final class test_browser extends permission_profiles
             'images' => 0,
             'links' => 0,
             'shown' => [
-                'table' => 4,
+                'table' => [4, 1],
                 'nodata' => 1,
                 'footer' => 1,
                 'list' => 3,
@@ -107,6 +107,16 @@ final class test_browser extends permission_profiles
                 'modal' => 2,
                 'offcanvas' => 2,
                 'toast' => 3,
+                'button' => [1, 2],
+                'checkbox' => [1, 3],
+                'input' => [1, 5],
+                'textarea' => [2, 4],
+                'password' => [1, 7],
+                'alert' => [2, 0],
+                'dropdown' => [2, 3],
+                'image' => [0, 2],
+                'drawer' => [3, 3],
+                'topbar' => [2, 0],
             ],
         ], $result);
     }

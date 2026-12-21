@@ -512,12 +512,13 @@ saltos.material.__screen_placeholder = arg => {
                 <span class="md-empty-dot"></span>
                 <span class="md-empty-dot"></span>
             </div>
-            <div class="md-empty-title">${T('Nothing selected yet')}</div>
-            <div class="md-empty-text">
-                ${T('Choose an item from the list to see it here. Double click opens it directly.')}
-            </div>
+            <div class="md-empty-title"></div>
+            <div class="md-empty-text"></div>
         </div>
     `);
+    obj.querySelector('.md-empty-title').append(T('Nothing selected yet'));
+    obj.querySelector('.md-empty-text').append(
+        T('Choose an item from the list to see it here. Double click opens it directly.'));
     saltos.core.destroy(document.getElementById(arg.id));
     document.getElementById(arg.id).replaceChildren(obj);
 };

@@ -106,12 +106,13 @@ saltos.material.__button_helper = field => {
     const obj = saltos.core.html(`
         <div class="md-btn-wrap ${width} ${height}">
             <button type="button" id="${field.id}" ${disabled} ${autofocus} ${autoclose}
-                class="md-btn ${variant} ${rounded} ${field.class}"
-                data-md-accesskey="${field.accesskey}"
-                data-md-title="${field.tooltip}"><span class="md-btn-label">${field.label}</span></button>
+                class="md-btn ${variant} ${rounded} ${field.class}"><span class="md-btn-label"></span></button>
         </div>
     `);
     const button = obj.querySelector('button');
+    button.setAttribute('data-md-accesskey', field.accesskey);
+    button.setAttribute('data-md-title', field.tooltip);
+    button.querySelector('.md-btn-label').append(field.label);
     if (field.label === '') {
         button.querySelector('.md-btn-label').remove();
         button.classList.add('md-btn-icon');
