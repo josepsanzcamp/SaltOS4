@@ -61,6 +61,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The tables of the lists use all the width of the zone, like the lists.
 - The `layout` of the groups, apps and widgets of the manifests is optional. The items without it are not shown in the dashboard, and a layout that is not valid throws an error.
 - The page of the app sets a Content Security Policy that limits the requests and the images to the own origin and blocks plugins, other base urls and forms to other sites.
+- The Content Security Policy only allows the scripts of the files of the own origin and the hash of the inline script of the dark mode (`script-src`), and only the inline event handler `return false` used by jspreadsheet, without `eval`: `saltos.core.require()` loads the libraries and the files of the apps with `script` and `link` tags instead of inline code, and the files use their sha384 hash (`?sha384-...`) both as cache busting querystring and as `integrity`, instead of the md5 (`scripts/md5sum.php` is merged into `scripts/sha384.php`, and the new `scripts/csphash.php` adds the hash of the inline script to the policy).
 - The title of the contents that replace the list in its column, as the PDF viewer of a file in a narrow screen, is shown in the top bar instead of being discarded.
 
 ### Removed

@@ -163,8 +163,9 @@ final class test_browser extends permission_profiles
     /**
      * Content security policy
      *
-     * Checks that the app runs without violations of its policy and that the requests and
-     * the images to other origins are blocked.
+     * Checks that the app and the widgets that load libraries run without violations of its
+     * policy, and that the requests and the images to other origins, the injected scripts and
+     * the injected event handlers are blocked.
      */
     public function test_content_security_policy(): void
     {
@@ -179,8 +180,11 @@ final class test_browser extends permission_profiles
         $this->assertSame([
             'policy' => true,
             'during' => [],
-            'blocked' => ['connect-src', 'img-src'],
-        ], $result);
+            'blocked' => ['connect-src', 'img-src', 'script-src-attr', 'script-src-elem'],
+            'executed' => false,
+        ], array_diff_key($result, ['loaded' => true]));
+        // The widgets loaded their libraries as files
+        $this->assertGreaterThan(15, $result['loaded']);
     }
 
     /**

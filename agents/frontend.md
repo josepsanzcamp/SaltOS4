@@ -358,7 +358,8 @@ These capabilities allow external scripts to manage the state and behavior of th
 
 ### Storage and sessions
 
-- `html/index.html` sets a Content Security Policy that blocks plugins, other base urls and forms to other sites, and limits the requests and the images to the own origin, `blob:` and `data:`, so a script injected by an error could not send data to other sites. The scripts are not limited because `saltos.core.require()` adds each file as an inline script after checking its md5, and the styles are not limited because the widgets and the emails use inline styles.
+- `html/index.html` sets a Content Security Policy that blocks plugins, other base urls and forms to other sites, and limits the requests and the images to the own origin, `blob:` and `data:`, so a script injected by an error could not send data to other sites. The scripts are limited to the files of the own origin (`script-src 'self'`) plus the hash of the inline script that selects the dark mode before the first paint, added by `scripts/csphash.php`, so an injected script or event handler is never executed, and `eval` is not allowed. The only inline event handler allowed is `return false`, by its hash with `'unsafe-hashes'`, used by jspreadsheet in the corner of its selection, harmless because it does nothing more. The styles are not limited because the widgets and the emails use inline styles.
+- `saltos.core.require()` loads the libraries and the files of the apps with tags (`script` with `src`, `script type="module"` or `link`), never with inline code. The files carry their sha384 hash as querystring in the format of the integrity attribute (`file.js?sha384-...`): the same value forces the browser to download the new versions and is used as `integrity` of the tag, so the browser checks the contents. The hashes are added by `scripts/sha384.php` to the `lib/` files named in the code and to the files of `index.html`, and by `file_with_hash()` to the files of the apps. When a file with hash fails, the client checks the version of the server and reloads the page if it was updated.
 - The token is stored in the `localStorage` and sent in the `Authorization` header, never in the urls, and the server only accepts it from the address and the browser of the login.
 - The cached answers are stored with the id of the user in the key, so each user only receives its own answers, and they are kept after the logout on purpose: the next login of the same user starts with the data already cached. The logout only purges the queue of the user (`purge`). SaltOS expects to be used in a trusted computer, or at least in a user of the operating system that is not shared.
 - The browser isolates the `localStorage` and the cache by origin, not by path, so each instance must use its own origin (see the installation chapter).
@@ -415,8 +416,8 @@ The build process must be executed from the project root using the Makefile. In 
 
 - **Production Mode (`make web`)**:
   - Combines and minifies all JavaScript into `index.js` and the CSS of the render into `index.css`.
-  - Combines the service worker proxy and MD5 loader into `proxy.js`.
-  - Generates a minified `index.html` with `integrity` hashes and MD5-based cache busting.
+  - Combines the service worker proxy and the md5 library into `proxy.js`.
+  - Generates a minified `index.html` whose files use the sha384 hash as `integrity` and as cache busting querystring, and whose policy contains the hash of its inline script.
   - Generates `web/apps/` with links to the public files of the apps only.
   - Loads minimal assets, optimized for performance and security.
 
@@ -430,7 +431,7 @@ The build process must be executed from the project root using the Makefile. In 
 ### Build Process with Makefile
 
 - `make web`:
-  - Uses scripts such as `fixpath.php`, `md5sum.php`, `uglifyjs`, `sha384.php`.
+  - Uses scripts such as `fixpath.php`, `sha384.php`, `uglifyjs`, `csphash.php`.
   - Populates `index.html` based on the template `web/html/index.html`, inserting hashes and integrity attributes.
   - Uses `makeapps.php` to create `web/apps/` with one link for each js, mjs, js.map, css and html file of the apps (a js file is skipped when its min.js exists, and the composer `vendor` directories are skipped too) and one link for each file of the `files` directory of the tester app.
 
@@ -464,7 +465,7 @@ Both modes use the HTML loader template `web/html/index.html`, which is dynamica
 | Proxy | Minified `proxy.js` | Lightweight `importScripts(...)` loader |
 | HTML Loader | Minified `index.html` with `integrity` | Expanded `index.html` with raw script tags |
 | Integrity Check | Enabled (SRI hashes) | Disabled (empty `integrity` attributes) |
-| Cache Busting | Enabled (MD5 hashes) | Disabled |
+| Cache Busting | Enabled (sha384 hashes) | Disabled |
 | Sourcemaps | Included for debugging | Uses original sources directly |
 | Apps directory | Links to the public files only | Symlink to the full `apps/` |
 | Goal | Efficiency and security | Debugging and development flexibility |

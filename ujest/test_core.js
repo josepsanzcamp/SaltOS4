@@ -835,52 +835,54 @@ describe('saltos.core.require', () => {
     });
 
     /**
+     * Settle helper
+     *
+     * Waits the pending promises, then dispatches the event of the tag that loads the file, as
+     * the browser does when the file is loaded or fails.
+     *
+     * @selector => the selector of the tag in the head
+     * @type     => the type of the event, load or error
+     */
+    const settle = async (selector, type) => {
+        for (let i = 0; i < 20; i++) {
+            await Promise.resolve();
+        }
+        const tag = document.head.querySelector(selector);
+        expect(tag).not.toBeNull();
+        tag.dispatchEvent(new Event(type));
+        return tag;
+    };
+
+    /**
      * Test JavaScript file loading
      *
-     * Verifies proper loading and injection of JavaScript files
+     * Verifies that the JavaScript files are loaded with a script tag with src, without
+     * inline code, and that the callback is executed after the load
      */
     test('loads a JavaScript file successfully', async () => {
         const mockCallback = jest.fn();
-        const mockResponse = {
-            ok: true,
-            text: jest.fn().mockResolvedValue('console.log("Loaded JS");'),
-        };
-
-        global.fetch.mockResolvedValue(mockResponse);
-
-        await new Promise(resolve => {
-            saltos.core.require(['/test.js'], () => {
-                resolve();
-            });
-        });
-
-        expect(fetch).toHaveBeenCalledWith('/test.js', expect.any(Object));
-        expect(document.head.innerHTML).toContain('<script');
-        expect(mockCallback).not.toHaveBeenCalled(); // Execute only after everything has loaded
+        const promise = saltos.core.require(['/test.js'], mockCallback);
+        const tag = await settle('script[src="/test.js"]', 'load');
+        await promise;
+        expect(tag.textContent).toBe('');
+        expect(tag.getAttribute('integrity')).toBeNull();
+        expect(fetch).not.toHaveBeenCalled();
+        expect(mockCallback).toHaveBeenCalled();
+        expect(saltos.core.__require['/test.js']).toBe('load');
     });
 
     /**
      * Test CSS file loading
      *
-     * Verifies proper loading and injection of CSS files
+     * Verifies that the CSS files are loaded with a link tag
      */
     test('loads a CSS file successfully', async () => {
         const mockCallback = jest.fn();
-        const mockResponse = {
-            ok: true,
-            text: jest.fn().mockResolvedValue('body { background: red; }'),
-        };
-
-        global.fetch.mockResolvedValue(mockResponse);
-
-        await new Promise(resolve => {
-            saltos.core.require(['/test.css'], () => {
-                resolve();
-            });
-        });
-
-        expect(fetch).toHaveBeenCalledWith('/test.css', expect.any(Object));
-        expect(document.head.innerHTML).toContain('<style');
+        const promise = saltos.core.require(['/test.css'], mockCallback);
+        await settle('link[rel="stylesheet"][href="/test.css"]', 'load');
+        await promise;
+        expect(document.head.innerHTML).not.toContain('<style');
+        expect(mockCallback).toHaveBeenCalled();
     });
 
     /**
@@ -889,7 +891,6 @@ describe('saltos.core.require', () => {
      * Verifies that already loaded resources are not reloaded
      */
     test('does not reload already loaded files', async () => {
-        const mockCallback = jest.fn();
         saltos.core.__require['/alreadyLoaded.js'] = 'load';
 
         await new Promise(resolve => {
@@ -899,6 +900,7 @@ describe('saltos.core.require', () => {
         });
 
         expect(fetch).not.toHaveBeenCalled();
+        expect(document.head.querySelector('script[src="/alreadyLoaded.js"]')).toBeNull();
     });
 
     /**
@@ -910,82 +912,57 @@ describe('saltos.core.require', () => {
         saltos.core.__require['/test.js'] = 'loading';
         const promise = saltos.core.require(['/test.js'], jest.fn());
         jest.advanceTimersByTime(1);
-        await promise;
         expect(saltos.core.__require['/test.js']).toBe('loading');
+        promise.catch(() => {});
     });
 
     /**
      * Test module file loading
      *
-     * Verifies proper handling of JavaScript module files
+     * Verifies that the JavaScript modules are loaded with a script tag of type module
      */
     test('loads a JavaScript module file successfully', async () => {
         const mockCallback = jest.fn();
-        const mockResponse = {
-            ok: true,
-            text: jest.fn().mockResolvedValue('console.log("Loaded Module");'),
-        };
-
-        global.fetch.mockResolvedValue(mockResponse);
-
-        await new Promise(resolve => {
-            saltos.core.require(['/test.mjs'], () => {
-                resolve();
-            });
-        });
-
-        expect(fetch).toHaveBeenCalledWith('/test.mjs', expect.any(Object));
-        expect(document.head.innerHTML).toContain('<script');
-        expect(mockCallback).not.toHaveBeenCalled(); // Execute only after everything has loaded
+        const promise = saltos.core.require(['/test.mjs'], mockCallback);
+        await settle('script[type="module"][src="/test.mjs"]', 'load');
+        await promise;
+        expect(mockCallback).toHaveBeenCalled();
     });
 
     /**
      * Test hashed resource loading
      *
-     * Verifies proper handling of resources with cache-busting hashes
+     * Verifies that the sha384 hash of the querystring is used as integrity of the tag
      */
     test('loads a CSS file with hash successfully', async () => {
-        const mockCallback = jest.fn();
-        const mockResponse = {
-            ok: true,
-            text: jest.fn().mockResolvedValue('body { background: red; }'),
-        };
-        const hash = md5('body { background: red; }');
-
-        global.fetch.mockResolvedValue(mockResponse);
-
-        await new Promise(resolve => {
-            saltos.core.require(['/test.css?' + hash], () => {
-                resolve();
-            });
-        });
-
-        expect(fetch).toHaveBeenCalledWith('/test.css?' + hash, expect.any(Object));
-        expect(document.head.innerHTML).toContain('<style');
+        const file = '/test.css?sha384-abc';
+        const promise = saltos.core.require([file], jest.fn());
+        const tag = await settle(`link[href="${file}"]`, 'load');
+        await promise;
+        expect(tag.getAttribute('integrity')).toBe('sha384-abc');
+        expect(saltos.core.__require[file]).toBe('load');
     });
 
     /**
      * Test outdated resource handling
      *
-     * Verifies that a different hash reloads the page when the about of the API changed,
-     * instead of loading the resource
+     * Verifies that a failed load of a file with hash reloads the page when the about of the
+     * API changed, and that the load remains pending until the reload
      */
-    test('reloads the page when the hash and the about are different', async () => {
+    test('reloads the page when the load fails and the about is different', async () => {
         // jsdom does not implement the reload and reports it as an error
         jest.spyOn(console, 'error').mockImplementation(() => {});
         saltos.core.about = 'SaltOS v4.2 r1';
         const mockCallback = jest.fn();
-        global.fetch.mockImplementation(url => Promise.resolve(url.startsWith('api/') ? {
+        global.fetch.mockResolvedValue({
             ok: true,
             headers: new Map([['x-about', 'SaltOS v4.2 r2']]),
-        } : {
-            ok: true,
-            text: jest.fn().mockResolvedValue('body { background: blue; }'),
-        }));
+        });
         document.head.innerHTML = '';
 
-        const file = '/outdated.css?' + md5('old contents');
+        const file = '/outdated.css?sha384-old';
         saltos.core.require([file], mockCallback);
+        const tag = await settle(`link[href="${file}"]`, 'error');
         for (let i = 0; i < 20; i++) {
             await Promise.resolve();
         }
@@ -993,8 +970,38 @@ describe('saltos.core.require', () => {
         expect(fetch).toHaveBeenCalledWith('api/?/auth/check', expect.any(Object));
         expect(saltos.core.__require[file]).toBe('loading');
         expect(mockCallback).not.toHaveBeenCalled();
-        expect(document.head.innerHTML).not.toContain('<style');
+        expect(tag.isConnected).toBe(false);
         delete saltos.core.about;
+    });
+
+    /**
+     * Test failed resource handling
+     *
+     * Verifies that a failed load without a new version of the server throws the error and
+     * allows a new try
+     */
+    test('throws the error when the load fails and the about is the same', async () => {
+        saltos.core.about = 'SaltOS v4.2 r1';
+        global.fetch.mockResolvedValue({
+            ok: true,
+            headers: new Map([['x-about', 'SaltOS v4.2 r1']]),
+        });
+        const file = '/broken.js?sha384-bad';
+        const promise = saltos.core.require([file], jest.fn());
+        await settle(`script[src="${file}"]`, 'error');
+        await expect(promise).rejects.toThrow(`Error loading ${file}`);
+        expect(file in saltos.core.__require).toBe(false);
+        delete saltos.core.about;
+    });
+
+    /**
+     * Test unknown resource handling
+     *
+     * Verifies that the files of unknown type are rejected
+     */
+    test('rejects the files of unknown type', async () => {
+        const promise = saltos.core.require(['/test.txt'], jest.fn());
+        await expect(promise).rejects.toThrow('Unknown type loading /test.txt');
     });
 });
 

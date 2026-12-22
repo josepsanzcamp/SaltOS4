@@ -153,7 +153,9 @@ final class test_file extends TestCase
 
         $file = get_temp_file();
         file_put_contents($file, '');
-        $this->assertSame(strlen($file) + 1 + 32, strlen(file_with_hash($file)));
+        // The sha384 of the empty file, as the integrity attribute
+        $sha384 = 'sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb';
+        $this->assertSame("$file?$sha384", file_with_hash($file));
         $this->assertSame($file, file_with_min($file));
         unlink($file);
 

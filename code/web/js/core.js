@@ -593,12 +593,16 @@ saltos.core.__require = {};
  *
  * Notes:
  *
- * This function is intended to load styles (css files) or javacript code (js files), in each
- * case, they uses a different technique, for css the load is asynchronous and for javascript
- * the load will be synchronous.
+ * This function loads styles (css files), javascript code (js files) and javascript modules
+ * (mjs files) using tags with src or href, never with inline code, to be compatible with the
+ * content security policy of the page. When the file contains the sha384 hash as querystring
+ * argument (file.js?sha384-...), the same value is used as integrity of the tag, in this way
+ * the hash allows to the browser to detect the new versions of the files and to check their
+ * contents. The files are loaded in order and the callback is executed after all of them, too
+ * returns the promise of the load to be awaited.
  */
 saltos.core.require = (files, callback) => {
-    files.reduce((promiseChain, file) => {
+    return files.reduce((promiseChain, file) => {
         return promiseChain.then(async () => {
             // To prevent duplicates
             if (file in saltos.core.__require) {
@@ -611,62 +615,71 @@ saltos.core.require = (files, callback) => {
             saltos.core.__require[file] = 'loading';
             // Continue
             try {
-                const response = await fetch(file, {
-                    credentials: 'omit',
-                    referrerPolicy: 'no-referrer',
-                    mode: 'same-origin',
-                });
-                if (!response.ok) {
-                    throw new Error(`${response.status} ${response.statusText} loading ${file}`);
-                }
-                const data = await response.text();
-                // Hash check if exists
-                const pos = file.indexOf('?');
-                if (pos !== -1) {
-                    const hash = file.substr(pos + 1);
-                    if (md5(data) !== hash) {
-                        // A different hash can be an outdated client, the about of the API
-                        // says if the server was updated, then the page is reloaded and the
-                        // load remains pending until the reload, otherwise the file of the
-                        // server does not match the hash and the error is thrown
-                        const check = await fetch('api/?/auth/check', {
-                            headers: {'X-Proxy-Order': 'network'},
-                            credentials: 'omit',
-                            referrerPolicy: 'no-referrer',
-                            mode: 'same-origin',
-                        });
-                        if (saltos.core.check_about(check)) {
-                            return new Promise(() => {});
-                        }
-                        throw new Error(`Hash error loading ${file}`);
-                    }
-                }
-                // Now, add the tag to load the resource (previously prefetched)
-                if (file.substr(-4) === '.css' || file.includes('.css?')) {
-                    const style = document.createElement('style');
-                    style.textContent = data;
-                    document.head.append(style);
-                }
-                if (file.substr(-3) === '.js' || file.includes('.js?')) {
-                    const script = document.createElement('script');
-                    script.textContent = data;
-                    document.head.append(script);
-                }
-                if (file.substr(-4) === '.mjs' || file.includes('.mjs?')) {
-                    const script = document.createElement('script');
-                    script.type = 'module';
-                    script.textContent = data;
-                    document.head.append(script);
-                }
+                await saltos.core.__require_tag(file);
                 saltos.core.__require[file] = 'load';
             } catch (error) {
+                // A wrong integrity can be an outdated client, the about of the API says if the
+                // server was updated, then the page is reloaded and the load remains pending
+                // until the reload, otherwise the error is thrown
+                if (file.includes('?sha384-')) {
+                    const check = await fetch('api/?/auth/check', {
+                        headers: {'X-Proxy-Order': 'network'},
+                        credentials: 'omit',
+                        referrerPolicy: 'no-referrer',
+                        mode: 'same-origin',
+                    });
+                    if (saltos.core.check_about(check)) {
+                        return new Promise(() => {});
+                    }
+                }
                 // Allow a new try and release the waiters of this file
                 delete saltos.core.__require[file];
-                throw new Error(`${error.name} ${error.message} loading ${file}`);
+                throw new Error(`${error.name} ${error.message}`);
             }
         });
     }, Promise.resolve()).then(() => {
         callback();
+    });
+};
+
+/**
+ * Require tag helper
+ *
+ * This function adds the tag that loads the file, a link for the css files and a script for
+ * the js and mjs files, and returns a promise resolved when the browser loads the file, the
+ * sha384 hash of the querystring is used as integrity of the tag.
+ *
+ * @file => the file desired to be loaded
+ */
+saltos.core.__require_tag = file => {
+    const pos = file.indexOf('?');
+    const path = pos === -1 ? file : file.substr(0, pos);
+    const hash = pos === -1 ? '' : file.substr(pos + 1);
+    let tag;
+    if (path.endsWith('.css')) {
+        tag = document.createElement('link');
+        tag.rel = 'stylesheet';
+        tag.href = file;
+    } else if (path.endsWith('.js') || path.endsWith('.mjs')) {
+        tag = document.createElement('script');
+        if (path.endsWith('.mjs')) {
+            tag.type = 'module';
+        }
+        tag.src = file;
+    } else {
+        return Promise.reject(new Error(`Unknown type loading ${file}`));
+    }
+    if (hash.startsWith('sha384-')) {
+        tag.setAttribute('integrity', hash);
+    }
+    tag.referrerPolicy = 'no-referrer';
+    return new Promise((resolve, reject) => {
+        tag.addEventListener('load', () => resolve());
+        tag.addEventListener('error', () => {
+            tag.remove();
+            reject(new Error(`Error loading ${file}`));
+        });
+        document.head.append(tag);
     });
 };
 

@@ -8,7 +8,7 @@ SaltOS4 includes several `make` targets to manage the build process for both pro
 
 - `make web`: Builds and minifies production assets:
   - Combines and compresses the CSS and JS in `index.css`, `index.js` and `index.html`
-  - Uses `fixpath.php`, `md5sum.php`, `uglifyjs`, `minify`, `sha384.php`
+  - Uses `fixpath.php`, `sha384.php`, `uglifyjs`, `minify`, `csphash.php`
   - Handles app-specific JS from `apps/*/js/*.js`
   - Generates the `proxy.js` script with source maps
   - Generates `web/apps/` with `makeapps.php`
@@ -296,8 +296,8 @@ This section describes the purpose of each file in the `scripts/` directory, gro
 
 - `debug.php`: Generates a development-mode frontend loader that references unminified JavaScript sources.
 - `fixpath.php`: Adjusts file paths in generated HTML/JS/CSS files to match the deployment structure.
-- `md5sum.php`: Generates MD5 checksums for one or more files, typically used for cache-busting mechanisms.
-- `sha384.php`: Calculates SHA-384 hashes for files to be used in Subresource Integrity (SRI) attributes in generated HTML.
+- `sha384.php`: Adds the sha384 hash as querystring (`?sha384-...`) to the files of the generated HTML, filling too their Subresource Integrity (SRI) attribute, and to the `lib/` files named in the JavaScript code, used by `saltos.core.require()` as cache busting and as integrity of the tag.
+- `csphash.php`: Adds the sha384 hash of each inline script of the generated HTML to the `script-src` directive of its content security policy, used after the minify because the hash depends on the exact contents.
 - `maket2t.php`: Scans a source directory and extracts `/** ... */` documentation comments from each file to generate a `.t2t` documentation file.
 - `makehtml.php`: Converts a help `.t2t` file into an HTML page using `txt2tags`, with the svg diagrams embedded as svg code.
 - `makepdf.php`: Converts a `.t2t` documentation file into a `.pdf` using LaTeX, the `.svg` diagrams are converted to vectorial `.pdf` files using `rsvg-convert`.

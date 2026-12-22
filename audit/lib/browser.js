@@ -429,13 +429,45 @@ async function widgets(page) {
 /**
  * CSP
  *
- * Checks that the page has a content security policy, that the app runs without violations,
- * and that a request and an image to another origin are blocked.
+ * Checks that the page has a content security policy, that the app and the widgets that load
+ * libraries run without violations, and that a request and an image to another origin, an
+ * injected script and an injected event handler are blocked.
  *
  * @page => the page of puppeteer
  */
 async function csp(page) {
-    // The policy must not block the app, and must block the requests and images of other origins.
+    // The widgets load their libraries with the require of the core, that must use files
+    await page.evaluate(async () => {
+        const div = document.createElement('div');
+        div.id = 'audit_csp';
+        document.body.append(div);
+        const fields = [
+            ['integer', {}],
+            ['textarea', {}],
+            ['codemirror', {mode: 'xml', value: '<a/>', indent: true}],
+            ['joditeditor', {value: '<p>Audit</p>'}],
+            ['pdfjs', {src: 'apps/tester/files/philips-pm5544.pdf'}],
+            ['jspreadsheet', {data: [[1, 2], [3, 4]]}],
+            ['echarts', {data: {
+                xAxis: {type: 'category', data: ['A', 'B']},
+                yAxis: {type: 'value'},
+                series: [{type: 'bar', data: [1, 2]}],
+            }}],
+            ['jstree', {data: [{id: '1', text: 'One'}]}],
+            ['tags', {value: 'a;b', separator: ';'}],
+            ['onetag', {value: 'a', datalist: ['a', 'b']}],
+        ];
+        for (const [type, field] of fields) {
+            div.append(saltos.render.field(type, {id: 'audit_csp_' + type, ...field}));
+        }
+        await saltos.core.wait_for(() => {
+            const states = Object.values(saltos.core.__require);
+            return states.length && !states.includes('loading');
+        }, 30000);
+    });
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    // The policy must not block the app, and must block the requests and images of other origins
+    // and the scripts injected as markup
     const during = await page.evaluate(() => window.__audit_csp.slice());
     await page.evaluate(async () => {
         await fetch('https://127.0.0.2:9/audit').catch(() => {});
@@ -444,12 +476,20 @@ async function csp(page) {
             img.onload = img.onerror = resolve;
             img.src = 'https://127.0.0.2:9/audit.png';
         });
+        const script = document.createElement('script');
+        script.textContent = 'window.__audit_xss = 1;';
+        document.body.append(script);
+        const div = document.createElement('div');
+        div.innerHTML = '<img src="data:," onerror="window.__audit_xss = 1">';
+        document.body.append(div);
     });
     await new Promise(resolve => setTimeout(resolve, 500));
     return page.evaluate(during => ({
         policy: !!document.querySelector('meta[http-equiv="Content-Security-Policy"]'),
         during,
-        blocked: [...new Set(window.__audit_csp.slice(during.length))].sort(),
+        blocked: [...new Set(window.__audit_csp.slice(during.length).map(item => item.split(' ')[0]))].sort(),
+        executed: !!window.__audit_xss,
+        loaded: Object.entries(saltos.core.__require).filter(item => item[1] === 'load').length,
     }), during);
 }
 
@@ -534,7 +574,9 @@ async function main() {
         await page.evaluateOnNewDocument(() => {
             window.__audit_csp = [];
             document.addEventListener('securitypolicyviolation', event => {
-                window.__audit_csp.push(event.effectiveDirective);
+                // The directive and the file that caused the violation, without origin and hash
+                const source = String(event.sourceFile || '').replace(/^\w+:\/\/[^/]+\/|\?.*$/g, '');
+                window.__audit_csp.push(`${event.effectiveDirective} ${source}`.trim());
             });
         });
         const result = await run(page, 'https://127.0.0.1:' + server.address().port);

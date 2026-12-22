@@ -415,13 +415,6 @@ saltos.form.__widget_helper = field => {
 };
 
 /**
- * Style helper array
- *
- * This array allow to the require feature to control the loaded libraries
- */
-saltos.form.__style = {};
-
-/**
  * Form style helper
  *
  * This function allow to specify styles, you can use the inline of file key to specify
@@ -439,37 +432,10 @@ saltos.form.style = async data => {
             document.head.append(style);
         }
         if (key === 'file') {
-            if (val in saltos.form.__style) {
-                continue;
-            }
-            saltos.form.__style[val] = 'loading';
-            try {
-                const response = await fetch(val, {
-                    credentials: 'omit',
-                    referrerPolicy: 'no-referrer',
-                    mode: 'same-origin',
-                });
-                if (!response.ok) {
-                    throw new Error(`${response.status} ${response.statusText} loading ${val}`);
-                }
-                const data = await response.text();
-                const style = document.createElement('style');
-                style.textContent = data;
-                document.head.append(style);
-            } catch (error) {
-                throw new Error(`${error.name} ${error.message} loading ${val}`);
-            }
-            saltos.form.__style[val] = 'load';
+            await saltos.core.require([val], () => {});
         }
     }
 };
-
-/**
- * Javascript helper array
- *
- * This array allow to the require feature to control the loaded libraries
- */
-saltos.form.__javascript = {};
 
 /**
  * Form javascript helper
@@ -494,27 +460,7 @@ saltos.form.javascript = async data => {
             }
         }
         if (key === 'file') {
-            if (val in saltos.form.__javascript) {
-                continue;
-            }
-            saltos.form.__javascript[val] = 'loading';
-            try {
-                const response = await fetch(val, {
-                    credentials: 'omit',
-                    referrerPolicy: 'no-referrer',
-                    mode: 'same-origin',
-                });
-                if (!response.ok) {
-                    throw new Error(`${response.status} ${response.statusText} loading ${val}`);
-                }
-                const data = await response.text();
-                const script = document.createElement('script');
-                script.textContent = data;
-                document.head.append(script);
-            } catch (error) {
-                throw new Error(`${error.name} ${error.message} loading ${val}`);
-            }
-            saltos.form.__javascript[val] = 'load';
+            await saltos.core.require([val], () => {});
         }
     }
 };
@@ -685,7 +631,8 @@ saltos.form.navbar = navbar => {
                 if (saltos.core.is_attr_value(val)) {
                     val = val.value;
                 }
-                const obj = saltos.core.html(`<form onsubmit='return false'></form>`);
+                const obj = document.createElement('form');
+                obj.addEventListener('submit', event => event.preventDefault());
                 for (const key2 in val) {
                     const val2 = val[key2];
                     obj.append(saltos.gettext.render.field(saltos.core.fix_key(key2), val2['#attr']));

@@ -463,15 +463,16 @@ function fsockopen_protected($hostname, $port, &$errno = 0, &$errstr = '', $time
 /**
  * File with hash
  *
- * This function returns the name of the file adding as argument the hash
- * of the file for the http/https requests, this allow to helps the browser
- * to know when the file has changed
+ * This function returns the name of the file adding as argument the sha384 hash
+ * of the file for the http/https requests, using the format of the integrity
+ * attribute (sha384-base64), this allow to helps the browser to know when the
+ * file has changed and to check its contents
  *
  * @file => the file that you want to add the hash querystring argument
  */
 function file_with_hash($file)
 {
-    return $file . '?' . md5_file($file);
+    return $file . '?sha384-' . base64_encode(hash_file('sha384', $file, true));
 }
 
 /**

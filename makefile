@@ -48,11 +48,11 @@ web: clean
 	mkdir -p code/web/js/.js
 	@for i in $(JS_OBJ) $(JS_APP) $(JS_ROOT); do \
 		f=$${i##*/}; \
-		cat $$i | php scripts/md5sum.php > code/web/js/.js/$$f; \
+		cat $$i | php scripts/sha384.php > code/web/js/.js/$$f || exit 1; \
 	done
 	@for i in $(JS_REND); do \
 		f=$${i##*/}; \
-		cat $$i | php scripts/md5sum.php > code/web/js/.js/material.$$f; \
+		cat $$i | php scripts/sha384.php > code/web/js/.js/material.$$f || exit 1; \
 	done
 	uglifyjs \
 		$(patsubst code/web/js/%.js,code/web/js/.js/%.js,$(JS_OBJ)) \
@@ -64,7 +64,7 @@ web: clean
 		--source-map filename=code/web/index.js.map,url=index.js.map
 	rm -f code/web/js/.js/*.js
 	rmdir code/web/js/.js
-	cat code/web/html/index.html | php scripts/sha384.php | minify --html > code/web/index.html
+	cat code/web/html/index.html | php scripts/sha384.php | minify --html | php scripts/csphash.php > code/web/index.html
 
 	@for i in code/apps/*/js/*.js; do \
 	j=$${i%.*};  # file with path without extension    \
@@ -86,8 +86,8 @@ devel: clean
 		$(patsubst code/web/js/%.js,js/%.js,$(JS_OBJ)) \
 		$(patsubst code/web/js/%.js,js/%.js,$(JS_ROOT)) \
 		$(patsubst code/web/js/%.js,js/%.js,$(JS_REND)) \
-		$(patsubst code/web/js/%.js,js/%.js,$(JS_APP)) \
-	> code/web/index.html
+		$(patsubst code/web/js/%.js,js/%.js,$(JS_APP)) | \
+	php scripts/csphash.php > code/web/index.html
 
 	echo "importScripts('lib/md5/md5.min.js','js/proxy.js');" > code/web/proxy.js
 
