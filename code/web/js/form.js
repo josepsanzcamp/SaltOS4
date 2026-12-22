@@ -177,9 +177,12 @@ saltos.form.layout = (layout, return_as_array) => {
             arr.push(obj);
         } else {
             if (typeof value === 'object') {
+                // The repeated nodes (as actions#1 when the first actions is removed by its
+                // ifeval) are named without suffix before resolving their actions
                 for (const key2 in value) {
-                    if (!(key2 in attr)) {
-                        attr[key2] = value[key2];
+                    const key3 = saltos.core.fix_key(key2);
+                    if (!(key3 in attr)) {
+                        attr[key3] = value[key2];
                     }
                 }
             } else if (!('value' in attr)) {

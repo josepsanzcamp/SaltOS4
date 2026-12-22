@@ -110,6 +110,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The items with color of the menus of the Material render paint the icon with the color of the text, as the red icon of the delete actions.
 - The files of a view screen can not be deleted.
 - The tables of the PDF manuals wrap the long cells instead of overflowing the page.
+- The actions of the repeated nodes of the fields, as the second `actions` of the files table that only remains in the edit screen, were not resolved, so the files table of the edit screen failed with the error Table onclick not found when the register had files.
 
 ## [4.2] - 2026-11-13
 

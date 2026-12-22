@@ -72,6 +72,15 @@ final class test_browser extends permission_profiles
             ],
         ]);
         $this->assertSame(['xss' => false, 'shown' => true], $result);
+        // The edit screen paints the files with their own actions, as the delete button
+        $result = $this->instance->browser([
+            'alice' => [
+                'user' => 'test_alice',
+                'password' => $this->password,
+                'visit' => ['route' => "app/customers/edit/$id", 'text' => $name],
+            ],
+        ]);
+        $this->assertSame(['xss' => false, 'shown' => true], $result);
     }
 
     public function test_widgets_text(): void
