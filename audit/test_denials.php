@@ -58,13 +58,12 @@ final class test_denials extends permission_profiles
                 }
             }
         }
-        // Only the apps with allow: 1 in their manifest answer to every user: the dashboard, the
-        // profile of the own user and the demo screen of the tester, without data of other apps
+        // Only the apps with allow: 1 in their manifest answer to every user: the dashboard and
+        // the profile of the own user, without data of other apps
         sort($allowed);
         $this->assertSame([
             'app/dashboard/config',
             'app/dashboard/main',
-            'app/tester/main',
             'app/widgets/profile',
             'app/widgets/widget/profile',
         ], $allowed);

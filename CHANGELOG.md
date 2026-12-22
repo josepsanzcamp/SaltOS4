@@ -38,6 +38,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 
 ### Changed
 - The dashboard core block gains a row: the Emails button moves there from the CRM block and the DB stats button from the HR block, together with Tester, and the sales widgets move one row down.
+- The Tester app is no longer open to every user (`allow: 0`): a new installation grants it to the admin user and group, the existing installations must grant its `main` and `menu` permissions to the users or groups that need it.
 - The incoming and SMTP servers of the email accounts validate the certificate, unless the Insecure option of the account is enabled.
 - Updated libraries: tcpdf, tc-lib-pdf, joditeditor, md5, gridstack, phpspreadsheet, interactjs, symfony/yaml, mroonga, phpmailer, fpdi, jsuites, semver.
 - The web client reads and builds the hash with `saltos.hash.decode` and `saltos.hash.encode` instead of positions; unknown hashes throw an error.

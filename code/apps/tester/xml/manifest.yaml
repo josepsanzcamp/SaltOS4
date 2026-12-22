@@ -17,7 +17,7 @@ apps:
       name: Tester
       description: Tester app
       perms: main,menu
-      allow: 1
+      allow: 0
       deny: 0
       group: core
       position: 2
