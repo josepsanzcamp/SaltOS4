@@ -62,7 +62,21 @@ final class test_html extends TestCase
         $this->assertSame(remove_meta_tag('<meta nada>'), '');
         $this->assertSame(remove_link_tag('<link nada>'), '');
 
-        $src = 'http://127.0.0.1:8080/img/logo_red.svg';
+        // The remote images can not reach the server itself, the test server is reached by the
+        // private address of the machine, allowed as a host of the intranet
+        $private = '';
+        foreach (preg_split('/\s+/', trim(strval(shell_exec('hostname -I')))) as $addr) {
+            $valid = filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_RES_RANGE);
+            if ($valid && !filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE)) {
+                $private = $addr;
+                break;
+            }
+        }
+        $this->assertNotSame('', $private, 'No private address to reach the test server');
+        $old = get_config('emails/imageshosts');
+        set_config('emails/imageshosts', $private);
+
+        $src = "http://$private:8080/img/logo_red.svg";
         $cache = get_cache_file($src, '.b64');
         if (file_exists($cache)) {
             unlink($cache);
@@ -135,6 +149,8 @@ final class test_html extends TestCase
             'data file/b64 base64',
             inline_img_background("<table background=\"$src\">")
         ));
+
+        set_config('emails/imageshosts', $old);
 
         $src = 'http://127.0.0.1:8080/nada';
         $this->assertTrue(words_exists(
