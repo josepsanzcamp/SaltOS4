@@ -3,6 +3,6 @@
         "tecnickcom/tc-lib-pdf": "*"
     },
     "require": {
-        "tecnickcom/tcpdf": "^7.0"
+        "tecnickcom/tcpdf": "^7.1"
     }
 }

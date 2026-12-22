@@ -2,36 +2,36 @@
     "packages": [
         {
             "name": "tecnickcom/tcpdf",
-            "version": "7.0.34",
-            "version_normalized": "7.0.34.0",
+            "version": "7.1.1",
+            "version_normalized": "7.1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/TCPDF.git",
-                "reference": "e31fb6cb1f53af21ae7ad9f2d06f74e5fe3eb5b0"
+                "reference": "ba6c76752e396b0532ed97be3f48631778f876ff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/TCPDF/zipball/e31fb6cb1f53af21ae7ad9f2d06f74e5fe3eb5b0",
-                "reference": "e31fb6cb1f53af21ae7ad9f2d06f74e5fe3eb5b0",
+                "url": "https://api.github.com/repos/tecnickcom/TCPDF/zipball/ba6c76752e396b0532ed97be3f48631778f876ff",
+                "reference": "ba6c76752e396b0532ed97be3f48631778f876ff",
                 "shasum": ""
             },
             "require": {
                 "ext-curl": "*",
-                "php": ">=8.2",
-                "tecnickcom/tc-lib-pdf": "~8.93.3"
+                "php": ">=8.3",
+                "tecnickcom/tc-lib-pdf": "~8.95.1"
             },
             "require-dev": {
-                "carthage-software/mago": "1.67.0",
+                "carthage-software/mago": "1.68.0",
                 "pdepend/pdepend": "~3.1.0",
-                "phpunit/phpunit": "~11.5.58 || ~12.5.50 || ~13.5.4"
+                "phpunit/phpunit": "~12.5.50 || ~13.5.4"
             },
             "suggest": {
                 "ext-gd": "Enables additional image handling in some workflows.",
                 "ext-imagick": "Enables additional image format support when available.",
                 "ext-zlib": "Recommended for compressed streams and related features."
             },
-            "time": "2026-12-19T10:57:29+00:00",
-            "published-time": "2026-12-19T11:02:09+00:00",
+            "time": "2026-12-22T18:26:56+00:00",
+            "published-time": "2026-12-22T18:29:01+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
