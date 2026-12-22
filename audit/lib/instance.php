@@ -46,6 +46,7 @@ final class audit_instance
     private $server;
     private string $url;
     private ?audit_mariadb $mariadb = null;
+    private string $proxy = '';
 
     /**
      * The http status of the last answer of the request function
@@ -302,7 +303,7 @@ final class audit_instance
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => 30,
-            CURLOPT_PROXY => '',
+            CURLOPT_PROXY => $this->proxy,
         ]);
         $body = curl_exec($curl);
         if ($body === false) {
@@ -325,6 +326,29 @@ final class audit_instance
     }
 
     /**
+     * Site
+     *
+     * Returns the address of the server of the installation.
+     */
+    public function site(): string
+    {
+        return $this->url;
+    }
+
+    /**
+     * Set proxy
+     *
+     * Sends the next requests to the API through the given proxy, as the proxy of ZAP, an
+     * empty proxy sends them directly.
+     *
+     * @proxy => the address of the proxy
+     */
+    public function set_proxy(string $proxy): void
+    {
+        $this->proxy = $proxy;
+    }
+
+    /**
      * Headers
      *
      * Sends a request to the API of the installation and returns the headers of the answer,
@@ -341,7 +365,7 @@ final class audit_instance
             CURLOPT_CUSTOMREQUEST => $verb,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => 30,
-            CURLOPT_PROXY => '',
+            CURLOPT_PROXY => $this->proxy,
             CURLOPT_HEADERFUNCTION => function ($curl, $line) use (&$headers) {
                 $pair = explode(':', $line, 2);
                 if (count($pair) === 2) {

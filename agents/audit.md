@@ -23,6 +23,7 @@ make audit db=sqlite              # No Docker required
 make audit db=mariadb             # Requires the local saltos4db image
 make audit file=perms             # profiles, groups, policy, sharing and resources
 make audit file=auth,sessions     # Selected scenarios, by short name, on both engines
+make audit file=zap               # OWASP ZAP scan, excluded from the default run
 ```
 
 The `file` parameter takes the short names of the `audit/test_*.php` files, separated by commas,
@@ -39,6 +40,8 @@ Requirements:
 - Recovery: `tar` and gzip.
 - Browser: the built frontend in `code/web`, Node.js, npm, Puppeteer, Chromium at
   `/usr/bin/chromium` and the OpenSSL command.
+- ZAP: Docker and the official `ghcr.io/zaproxy/zaproxy:stable` image, downloaded once with
+  `docker pull ghcr.io/zaproxy/zaproxy:stable`.
 
 ## How it works
 
@@ -94,6 +97,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `diagnostics` | Event and JavaScript error reports and log rotation |
 | `dependencies` | `checklibs.txt`, Composer metadata and PHPass |
 | `recovery` | PHP restart between writes and restoration into a clean directory |
+| `zap` | Passive scan of OWASP ZAP of the requests to every route of every app, only with `file=zap` |
 
 The authentication tests move timestamps in the temporary database to exercise expiration without
 changing the system clock, and use the default session lifetime of `code/api/xml/config.xml`.
@@ -262,6 +266,31 @@ name, version and path. Keep separate entries for different installed copies.
    range, decision and rationale, responsible maintainer and next review.
    Store the review privately. After a change, verify the shipped version
    and repeat the relevant app tests on both engines before closing the item.
+
+## OWASP ZAP
+
+`make audit file=zap` checks the API with OWASP ZAP, an independent security scanner. It is
+excluded from the default run in `scripts/phpunit_audit.xml` because it needs the image of ZAP
+and takes about twenty minutes for each engine: a few minutes the passive scan and the rest the
+active scan. The active scan writes its progress in `code/data/temp/zap-active-ENGINE.progress`,
+and each scan leaves its report and the log of ZAP in `code/data/temp/zap-MODE-ENGINE.html` and
+`.log`, outside of the temporary installation, to be reviewed.
+
+The test starts one ZAP daemon of the official image with `docker run --rm --network host`, its
+API listens only on the loopback interface with a random key. The requests of the audit pass
+through ZAP as a proxy: a visitor without session, a user without permissions and a user with
+the permissions of the admin request every route of every app, with and without a record id, and
+a sales user lists, views, edits and creates customers. ZAP records the requests and analyzes
+their answers with its passive rules, as the security headers, the cookies, the errors and the
+information disclosed. The active scan repeats the recorded requests with the attacks of its
+active rules, as SQL injection, cross site scripting, command injection or path traversal.
+
+Both scans fail with any alert, except the ones listed with their reason, risk and urls in the
+`ACCEPTED` constant of `audit/test_zap.php`: the names of the routes of the tokens log and the
+passwords contain the words token and pass, ZAP identifies the login request and its token, the
+answers change with other user agents because the token is bound to the browser of the login,
+and the data stored with a script is returned as is in the JSON of the lists, with low risk,
+because the client paints it as text.
 
 ## Browser and documents
 

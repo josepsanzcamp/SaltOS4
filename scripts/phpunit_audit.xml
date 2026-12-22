@@ -3,6 +3,8 @@
     <testsuites>
         <testsuite name="audit">
             <directory prefix="test_" suffix=".php">../audit</directory>
+            <!-- Needs the image of OWASP ZAP and takes minutes, use make audit file=zap -->
+            <exclude>../audit/test_zap.php</exclude>
         </testsuite>
     </testsuites>
 </phpunit>
