@@ -35,6 +35,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The widgets support a readonly mode (`readonly`, `set_readonly` and `saltos.app.form_readonly`): the fields can be read, selected and copied but not modified.
 - A visible keyboard focus ring in checkboxes, switches, links and menu items, and stronger borders and texts when the system asks for more contrast.
 - `make audit file=zap` sends the requests of the audit to every route of every app through OWASP ZAP, repeats them with the attacks of its active rules and fails with any alert except the accepted ones, excluded from the default run.
+- The browser audit checks that the markup stored by a visitor without session in the login and the browser of a failed attempt, and by a user in the name of a customer, is shown as text in the screens of the logins log and of the customers.
 - `make advisories` checks the published advisories of the versions of the dependencies in the OSV database, with `scripts/checkadvisories.php` and `scripts/checkadvisories.txt`, for the same dependencies than `make libs`.
 - `make docs file=audit` generates the documentation of the audit tests (`docs/audit.t2t` and `docs/audit.pdf`) from the comments of `audit/`, and `make docs` includes it.
 

@@ -108,6 +108,47 @@ final class test_browser extends permission_profiles
     }
 
     /**
+     * Stored markup
+     *
+     * Checks that the markup stored by a visitor without session in the login and the browser
+     * of a failed attempt, and by a user in the name of a customer, is shown as text in the
+     * screens of the logins log and of the customers.
+     */
+    public function test_stored_markup(): void
+    {
+        $mark = '<img src=x onerror="window.__audit_xss=1">';
+        $credentials = ['user' => "$mark login", 'pass' => 'wrong'];
+        $this->instance->request('auth/login', $credentials, '', ["User-Agent: $mark agent"]);
+        $query = 'SELECT id, login, user_agent FROM tbl_users_logins ORDER BY id DESC';
+        $attempt = $this->db->query($query)->fetch(PDO::FETCH_ASSOC);
+        $this->assertSame(["$mark login", "$mark agent"], [$attempt['login'], $attempt['user_agent']]);
+        // The browser case logs in by the list of customers, the same user checks both apps
+        foreach (['main', 'list|all', 'view|all'] as $perm) {
+            $this->permission('sales_a', $perm, true, 'loginslog');
+        }
+        $this->permission('sales_a', 'main', true);
+        $id = $this->customers['alice'];
+        $this->assertSame('ok', $this->request('alice', "update/$id", ['name' => "$mark name"])['status']);
+        $visits = [
+            ['alice', 'app/loginslog', "$mark login"],
+            ['alice', "app/loginslog/view/{$attempt['id']}", "$mark agent"],
+            ['alice', 'app/customers', "$mark name"],
+            ['alice', "app/customers/view/$id", "$mark name"],
+            ['alice', "app/customers/edit/$id", "$mark name"],
+        ];
+        foreach ($visits as [$user, $route, $text]) {
+            $result = $this->instance->browser([
+                $user => [
+                    'user' => "test_$user",
+                    'password' => $this->password,
+                    'visit' => ['route' => $route, 'text' => $text],
+                ],
+            ]);
+            $this->assertSame(['xss' => false, 'shown' => true], $result, $route);
+        }
+    }
+
+    /**
      * Widgets text
      *
      * Checks that the widgets paint as text the data that contains markup, and that the

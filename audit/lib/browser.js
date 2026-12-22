@@ -282,15 +282,17 @@ async function sessionCleared(page) {
  * @target => the route and the text
  */
 async function visit(page, origin, target) {
-    // A stored name with markup must be shown as text and must never run as script.
+    // A stored text with markup must be shown as text, or as the value of a field, and must
+    // never run as script.
+    const shown = text => document.body.innerText.includes(text) ||
+        [...document.querySelectorAll('input, textarea')].some(field => field.value.includes(text));
     await page.goto(origin + '/#/' + target.route);
-    await page.waitForFunction(text => window.__audit_xss ||
-        document.body.innerText.includes(text), {}, target.text);
+    await page.waitForFunction(`window.__audit_xss || (${shown})(${JSON.stringify(target.text)})`);
     await new Promise(resolve => setTimeout(resolve, 500));
-    return page.evaluate(text => ({
+    return page.evaluate(`({
         xss: !!window.__audit_xss,
-        shown: document.body.innerText.includes(text),
-    }), target.text);
+        shown: (${shown})(${JSON.stringify(target.text)}),
+    })`);
 }
 
 /**
