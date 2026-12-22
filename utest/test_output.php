@@ -87,7 +87,7 @@ final class test_output extends TestCase
         $data1 = json_colorize($data1);
 
         test_pcov_start();
-        $data2 = ob_passthru('unbuffer -p php index.php');
+        $data2 = ob_passthru('unbuffer php index.php');
         test_pcov_stop(1);
         $data2 = str_replace("\r\n", "\n", $data2);
 

@@ -70,6 +70,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Bootstrap render and the bootstrap, bootstrap icons and themes libraries.
 
 ### Fixed
+- The unit tests of the add action log in before adding the messages, and the colorize test of the output no longer depends on the standard input of the run (`unbuffer` without `-p`).
 - The Help item of the Tester app was denied: its manifest declares the `help` permission now.
 - The Tester app restores the panel of the url after a reload, as the other apps, initializing its screen with the `init` action.
 - Users of one team could move a line of their own quote or invoice into a document of another team, change the id of a register or create one with a chosen id. The insert and update actions reject the id and the link fields of the subtables.

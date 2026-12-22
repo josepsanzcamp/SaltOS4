@@ -47,6 +47,26 @@ require_once 'lib/utestlib.php';
  */
 final class test_add extends TestCase
 {
+    #[testdox('authtoken action')]
+    /**
+     * Authtoken
+     *
+     * This function execute the authtoken rest request, and must to get the
+     * json with the valid token to continue in the nexts unit tests, the add
+     * actions require a session
+     */
+    public function test_authtoken(): array
+    {
+        $json = test_web_helper('auth/login', [
+            'user' => 'admin',
+            'pass' => 'admin',
+        ], '', '');
+        $this->assertSame($json['status'], 'ok');
+        $this->assertArrayHasKey('token', $json);
+        return $json;
+    }
+
+    #[Depends('test_authtoken')]
     #[testdox('addlog functions')]
     /**
      * addlog test
@@ -54,18 +74,23 @@ final class test_add extends TestCase
      * This test performs some tests to validate the correctness
      * of the addlog functions
      */
-    public function test_addlog(): void
+    public function test_addlog(array $json): void
     {
+        $token = $json['token'];
         $file = 'data/logs/saltos.log';
         $this->assertFileDoesNotExist($file);
 
-        $json = test_web_helper('add/log', [], '', '');
+        $json = test_web_helper('add/log', ['msg' => 'hola mundo'], '', '');
+        $this->assertSame($json['error']['text'], 'Permission denied');
+        $this->assertFileDoesNotExist($file);
+
+        $json = test_web_helper('add/log', [], $token, '');
         $this->assertArrayHasKey('error', $json);
         $this->assertFileDoesNotExist($file);
 
         $json = test_web_helper('add/log', [
             'msg' => 'hola mundo',
-        ], '', '');
+        ], $token, '');
         $this->assertArrayHasKey('status', $json);
         $this->assertSame($json['status'], 'ok');
         $this->assertSame(count($json), 1);
@@ -75,13 +100,14 @@ final class test_add extends TestCase
 
         $file = 'data/logs/phperror.log';
         $this->assertFileDoesNotExist($file);
-        $json = test_web_helper('add/nada', [], '', '');
+        $json = test_web_helper('add/nada', [], $token, '');
         $this->assertArrayHasKey('error', $json);
         $this->assertFileExists($file);
         $this->assertTrue(words_exists('unknown action nada', file_get_contents($file)));
         unlink($file);
     }
 
+    #[Depends('test_authtoken')]
     #[testdox('adderror functions')]
     /**
      * adderror test
@@ -89,12 +115,13 @@ final class test_add extends TestCase
      * This test performs some tests to validate the correctness
      * of the adderror functions
      */
-    public function test_adderror(): void
+    public function test_adderror(array $json): void
     {
+        $token = $json['token'];
         $file = 'data/logs/jserror.log';
         $this->assertFileDoesNotExist($file);
 
-        $json = test_web_helper('add/error', [], '', '');
+        $json = test_web_helper('add/error', [], $token, '');
         $this->assertArrayHasKey('error', $json);
         $this->assertFileDoesNotExist($file);
 
@@ -102,7 +129,7 @@ final class test_add extends TestCase
             'jserror' => 'hi jserror',
             'details' => 'hi details',
             'backtrace' => 'hi backtrace',
-        ], '', '');
+        ], $token, '');
         $this->assertArrayHasKey('status', $json);
         $this->assertSame($json['status'], 'ok');
         $this->assertSame(count($json), 1);
@@ -112,7 +139,7 @@ final class test_add extends TestCase
 
         $file = 'data/logs/phperror.log';
         $this->assertFileDoesNotExist($file);
-        $json = test_web_helper('add/nada', [], '', '');
+        $json = test_web_helper('add/nada', [], $token, '');
         $this->assertArrayHasKey('error', $json);
         $this->assertFileExists($file);
         $this->assertTrue(words_exists('unknown action nada', file_get_contents($file)));
