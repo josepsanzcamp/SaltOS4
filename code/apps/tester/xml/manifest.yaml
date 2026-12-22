@@ -16,7 +16,7 @@ apps:
       code: tester
       name: Tester
       description: Tester app
-      perms: main,menu
+      perms: main,menu,help
       allow: 0
       deny: 0
       group: core

@@ -9,6 +9,6 @@ apps:
       has_control: 1
       has_version: 1
       has_log: 1
-      perms: main,create,list*,view*,edit*,delete*
+      perms: main,help,create,list*,view*,edit*,delete*
       group: core
       folder: auditcase

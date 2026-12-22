@@ -68,4 +68,32 @@ final class test_denials extends permission_profiles
             'app/widgets/widget/profile',
         ], $allowed);
     }
+
+    /**
+     * Help of every app
+     *
+     * Gives to a user the permissions that the setup gives to the admin of a new installation,
+     * and requests the help of every app with a screen, the apps that show the Help item of the
+     * navbar must declare the help permission in their manifest.
+     */
+    public function test_help_of_every_app(): void
+    {
+        $this->db->prepare('INSERT INTO tbl_users_apps_perms (user_id, app_id, perm_id, allow, deny)
+            SELECT ?, app_id, perm_id, 1, 0 FROM tbl_apps_perms WHERE allow = 0 AND deny = 0')
+            ->execute([$this->users['iris']]);
+        // The login and the widgets have no navbar with the Help item
+        $apps = $this->db->query("SELECT DISTINCT a.code FROM tbl_apps a
+            JOIN tbl_apps_perms ap ON ap.app_id = a.id JOIN tbl_perms p ON p.id = ap.perm_id
+            WHERE a.active = 1 AND p.code = 'main' AND a.code NOT IN ('login', 'widgets')
+            ORDER BY a.code")->fetchAll(PDO::FETCH_COLUMN);
+        $this->assertContains('tester', $apps);
+        $denied = [];
+        foreach ($apps as $app) {
+            $result = $this->api('iris', "app/widgets/help/$app");
+            if (!isset($result['layout'])) {
+                $denied[] = $app . ': ' . ($result['error']['text'] ?? 'no layout');
+            }
+        }
+        $this->assertSame([], $denied);
+    }
 }

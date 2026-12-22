@@ -70,6 +70,8 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Bootstrap render and the bootstrap, bootstrap icons and themes libraries.
 
 ### Fixed
+- The Help item of the Tester app was denied: its manifest declares the `help` permission now.
+- The Tester app restores the panel of the url after a reload, as the other apps, initializing its screen with the `init` action.
 - Users of one team could move a line of their own quote or invoice into a document of another team, change the id of a register or create one with a chosen id. The insert and update actions reject the id and the link fields of the subtables.
 - Deleting an attachment that does not exist moved the whole files directory of the app to the trash.
 - Logins without a limit of failed attempts. Every attempt to login or to renew the password is stored with its address, browser and result. Five failures of a login from the same address, or twenty from the same address, within fifteen minutes lock it for fifteen minutes from the last failure (`auth/loginattempts`, `auth/loginaddrattempts`, `auth/loginwindow`), and the response time no longer reveals which logins exist.

@@ -41,9 +41,11 @@ apps:
       has_control: 1
       has_version: 1
       has_log: 1
-      perms: main,menu,create,list*,view*,edit*,delete*
+      perms: main,menu,help,create,list*,view*,edit*,delete*
       folder: myapp
 ```
+
+Declare the `help` permission in every app with a screen: the navbar shows the Help item, and without the permission the help is denied (`make audit file=denials` checks it).
 
 ## Define the Database Schema
 

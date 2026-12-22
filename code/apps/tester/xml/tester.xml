@@ -54,6 +54,7 @@
 
         <javascript>
             <file eval="true">file_with_hash(file_with_min('apps/tester/js/tester.js'))</file>
+            <action arg="main">init</action>
         </javascript>
 
         <layout append="main">
