@@ -272,9 +272,9 @@ name, version and path. Keep separate entries for different installed copies.
 `make audit file=zap` checks the API with OWASP ZAP, an independent security scanner. It is
 excluded from the default run in `scripts/phpunit_audit.xml` because it needs the image of ZAP
 and takes about twenty minutes for each engine: a few minutes the passive scan and the rest the
-active scan. The active scan writes its progress in `code/data/temp/zap-active-ENGINE.progress`,
-and each scan leaves its report and the log of ZAP in `code/data/temp/zap-MODE-ENGINE.html` and
-`.log`, outside of the temporary installation, to be reviewed.
+active scan. The active scan writes its progress in `audit/reports/zap-active-ENGINE.progress`,
+and each scan leaves its report and the log of ZAP in `audit/reports/zap-MODE-ENGINE.html` and
+`.log`, ignored by git and out of the reach of the gc, to be reviewed.
 
 The test starts one ZAP daemon of the official image with `docker run --rm --network host`, its
 API listens only on the loopback interface with a random key. The requests of the audit pass

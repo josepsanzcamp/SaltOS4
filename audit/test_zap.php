@@ -84,14 +84,19 @@ final class test_zap extends permission_profiles
      */
     public function test_active_scan(): void
     {
-        $this->check_alerts($this->scan('active'));
+        $alerts = $this->scan('active');
+        foreach (['iris', 'alice'] as $user) {
+            $status = $this->api($user, 'auth/check')['status'] ?? null;
+            $this->assertSame('ok', $status, "Session of $user");
+        }
+        $this->check_alerts($alerts);
     }
 
     /**
      * Scan
      *
      * Starts ZAP, sends the traffic through it, runs the scan and returns its alerts, the
-     * report and the log of ZAP are kept outside of the temporary installation, to be
+     * report and the log of ZAP are kept in audit/reports, out of the reach of the gc, to be
      * reviewed.
      *
      * @mode => passive or active
@@ -99,12 +104,12 @@ final class test_zap extends permission_profiles
     private function scan(string $mode): array
     {
         $zap = new audit_zap();
-        $zap->start();
         try {
+            $zap->start();
             $this->instance->set_proxy($zap->proxy());
             $this->traffic();
             $engine = getenv('SALTOS_AUDIT_DB') ?: 'sqlite';
-            $report = dirname(__DIR__) . "/code/data/temp/zap-$mode-$engine.html";
+            $report = __DIR__ . "/reports/zap-$mode-$engine.html";
             $alerts = $mode === 'active'
                 ? $zap->active($this->instance->site(), str_replace('.html', '.progress', $report))
                 : $zap->passive($this->instance->site());
