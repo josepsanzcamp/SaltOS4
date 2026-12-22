@@ -21,10 +21,27 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit sessions
+ *
+ * This test checks the replacement of the tokens, the logout, the expiration and the refresh
+ * of the sessions.
+ */
 require_once __DIR__ . '/lib/auth_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the helpers of the authentication profiles.
+ */
 final class test_sessions extends auth_profiles
 {
+    /**
+     * Replacement and logout
+     *
+     * Checks that a new token replaces the previous one and that the logout closes the
+     * session.
+     */
     public function test_replacement_and_logout(): void
     {
         $first = $this->session('alice', $this->login('alice'));
@@ -44,6 +61,12 @@ final class test_sessions extends auth_profiles
         $this->customer($other, 'carol');
     }
 
+    /**
+     * Session expiration
+     *
+     * Checks that an expired session is rejected and closed, while the other sessions
+     * continue and a new login works.
+     */
     public function test_session_expiration(): void
     {
         $token = $this->session('alice', $this->login('alice'));
@@ -57,6 +80,12 @@ final class test_sessions extends auth_profiles
         $this->customer($this->session('alice', $this->login('alice')), 'alice');
     }
 
+    /**
+     * Session refresh
+     *
+     * Checks that the activity refreshes the session within its absolute lifetime of 30
+     * days.
+     */
     public function test_session_refresh(): void
     {
         $token = $this->session('alice', $this->login('alice'));

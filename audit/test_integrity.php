@@ -21,10 +21,29 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit integrity
+ *
+ * This test checks the versions of the customers, their ownership and the quotes that block
+ * a deletion.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_integrity extends permission_profiles
 {
+    /**
+     * Rows
+     *
+     * Returns the rows of the query for the id.
+     *
+     * @sql => the query
+     * @id  => the id used by the query
+     */
     private function rows(string $sql, int $id): array
     {
         $query = $this->db->prepare($sql);
@@ -32,6 +51,11 @@ final class test_integrity extends permission_profiles
         return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Customer versions
+     *
+     * Checks the versions, the hash chain and the owner of a customer after its changes.
+     */
     public function test_customer_versions(): void
     {
         $this->permission('sales_a', 'info', true);
@@ -80,6 +104,12 @@ final class test_integrity extends permission_profiles
         $this->assertSame($fields['city'][2], $view['data']['city']);
     }
 
+    /**
+     * Customer dependencies
+     *
+     * Checks that a customer with quotes can not be deleted and keeps its notes and
+     * attachments.
+     */
     public function test_customer_dependencies(): void
     {
         $this->permission('supervisors', 'create', true, 'quotes');

@@ -21,10 +21,26 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit files
+ *
+ * This test checks the attachments and the notes of a customer.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_files extends permission_profiles
 {
+    /**
+     * Customer attachments and notes
+     *
+     * Removes one of two attachments and replaces a note, and checks the stored files and
+     * notes.
+     */
     public function test_customer_attachments_and_notes(): void
     {
         $id = $this->customers['alice'];

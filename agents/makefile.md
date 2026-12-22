@@ -37,6 +37,7 @@ Supported sections:
 - `apps`: generates the applications doc `docs/apps.t2t` from `code/apps/*/php` and `code/apps/*/js`
 - `utest`: generates the php unit test doc `docs/utest.t2t` from `utest/`
 - `ujest`: generates the javascript unit test `docs/ujest.t2t` from `ujest/`
+- `audit`: generates the audit test doc `docs/audit.t2t` from `audit/`, without the fixtures of `audit/files/`
 - `devel`: generates the developer manual `docs/devel.t2t` from the `agents/*.md` files, in the order of the documentation index of `AGENTS.md`, and regenerates its PDF
 - `locale`: regenerates all localized HTML help pages via `scripts/makelocale.php`
 - `user`: regenerates the per-language user manuals (`docs/user_*.t2t`) via

@@ -21,10 +21,26 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit policy
+ *
+ * This test checks the individual readers, the denials over the grants, the revocation and
+ * the changes of membership.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_policy extends permission_profiles
 {
+    /**
+     * Individual reader
+     *
+     * Checks that a reader only sees its own records, not the records of its group.
+     */
     public function test_individual_reader(): void
     {
         // Assign one existing record without giving the reader permission to create.
@@ -43,6 +59,12 @@ final class test_policy extends permission_profiles
         $this->visible('iris', ['alice']);
     }
 
+    /**
+     * Conflicts and revocation
+     *
+     * Checks that a denial of a user or a group wins over a grant, and that removing the
+     * denials restores the access, using the same open sessions.
+     */
     public function test_conflicts_and_revocation(): void
     {
         // Reuse the same HTTP sessions throughout the permission changes.
@@ -64,6 +86,12 @@ final class test_policy extends permission_profiles
         $this->visible('alice', ['alice', 'bob']);
     }
 
+    /**
+     * Membership changes
+     *
+     * Checks that the changes of the groups of a user, from the user or from the group,
+     * apply to the open sessions.
+     */
     public function test_membership_changes(): void
     {
         $this->visible('hugo', ['alice', 'bob', 'carol', 'david']);

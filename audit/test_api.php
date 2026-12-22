@@ -21,10 +21,28 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit API
+ *
+ * This test checks the lifecycle of a customer through the HTTP API, the writes that must be
+ * rejected and the search with pagination of the list.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_api extends permission_profiles
 {
+    /**
+     * Stored customer
+     *
+     * Returns the row of the customer stored in the database.
+     *
+     * @id => the id of the customer
+     */
     private function stored_customer(int $id): array
     {
         $query = $this->db->prepare('SELECT * FROM app_customers WHERE id = ?');
@@ -32,6 +50,14 @@ final class test_api extends permission_profiles
         return $query->fetch(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Check customer
+     *
+     * Checks that the stored customer contains the given values.
+     *
+     * @id     => the id of the customer
+     * @fields => the expected values of the fields
+     */
     private function check_customer(int $id, array $fields): void
     {
         $view = $this->request('bob', "view/$id");
@@ -43,6 +69,12 @@ final class test_api extends permission_profiles
         }
     }
 
+    /**
+     * Customer lifecycle
+     *
+     * Creates, reads, updates partially and deletes a customer, the partial update must
+     * leave the other fields intact.
+     */
     public function test_customer_lifecycle(): void
     {
         $data = [
@@ -76,6 +108,12 @@ final class test_api extends permission_profiles
         $this->visible('alice', ['alice', 'bob']);
     }
 
+    /**
+     * Rejected writes
+     *
+     * Checks that the writes with unknown fields or without permission are rejected
+     * entirely, without changing the stored data.
+     */
     public function test_rejected_writes(): void
     {
         $id = $this->customers['alice'];
@@ -98,6 +136,12 @@ final class test_api extends permission_profiles
         }
     }
 
+    /**
+     * Search and pagination
+     *
+     * Checks that the search and the pages of the list only return the visible customers, in
+     * a stable order.
+     */
     public function test_search_and_pagination(): void
     {
         // The default list returns 25 rows. Both groups have matching customers.

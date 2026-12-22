@@ -21,10 +21,28 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit log
+ *
+ * This test checks the authors of the versions, the access log, the entries of the lists and
+ * the downloads of the attachments.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_log extends permission_profiles
 {
+    /**
+     * Events
+     *
+     * Returns the entries of the access log of the customer.
+     *
+     * @id => the id of the customer
+     */
     private function events(int $id): array
     {
         $query = $this->db->prepare('SELECT user_id, log, datetime, extra_id
@@ -33,6 +51,12 @@ final class test_log extends permission_profiles
         return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Customer history
+     *
+     * Checks the authors of the versions of a customer, that remain available after its
+     * deletion.
+     */
     public function test_customer_history(): void
     {
         $insert = $this->request('alice', 'insert', ['name' => 'Trace', 'code' => 'TRACE']);
@@ -56,6 +80,11 @@ final class test_log extends permission_profiles
         }
     }
 
+    /**
+     * Customer access log
+     *
+     * Checks the entries of the access log for the list, the views and the changes.
+     */
     public function test_customer_access_log(): void
     {
         $id = $this->customers['alice'];
@@ -86,6 +115,11 @@ final class test_log extends permission_profiles
         $this->assertSame($this->users['bob'], (int)$events[2]['user_id']);
     }
 
+    /**
+     * Attachment download
+     *
+     * Checks the entry of the access log of the download of an attachment.
+     */
     public function test_attachment_download(): void
     {
         $id = $this->customers['alice'];

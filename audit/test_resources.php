@@ -21,10 +21,27 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit resources
+ *
+ * This test checks the notes, the attachments, the permission of the history and the PDF of
+ * the meetings.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_resources extends permission_profiles
 {
+    /**
+     * Customer resources
+     *
+     * Checks the notes and the attachments of a customer, the history needs the visibility
+     * of the record and its own permission.
+     */
     public function test_customer_resources(): void
     {
         $id = $this->customers['alice'];
@@ -58,6 +75,11 @@ final class test_resources extends permission_profiles
         $this->denied($this->request('carol', $route), 'Other group history');
     }
 
+    /**
+     * Meeting PDF
+     *
+     * Checks the PDF of a meeting with the standard PDF action of the CRM.
+     */
     public function test_meeting_pdf(): void
     {
         // Customers has no PDF template. Meetings uses the standard CRM PDF action.

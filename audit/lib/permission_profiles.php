@@ -21,11 +21,20 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Permission profiles
+ *
+ * This file contains the base class of the tests of the permissions, with the reference
+ * dataset of groups, users and customers, and the helpers used to send requests as each user
+ * and to check the answers.
+ */
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/instance.php';
 
 /**
+ * Main class of the permission profiles
+ *
  * Create the reference dataset once. Each test starts with fresh HTTP sessions.
  */
 abstract class permission_profiles extends TestCase
@@ -39,6 +48,12 @@ abstract class permission_profiles extends TestCase
     protected array $groups = [];
     protected array $customers = [];
 
+    /**
+     * Set up
+     *
+     * Creates the reference dataset the first time and saves it as the baseline, the next
+     * tests reuse it.
+     */
     protected function setUp(): void
     {
         $this->instance = audit_instance::get();
@@ -61,6 +76,12 @@ abstract class permission_profiles extends TestCase
         [$this->password, $this->users, $this->groups, $this->customers] = self::$baseline;
     }
 
+    /**
+     * Tear down
+     *
+     * Closes the connection and restores the baseline, so each test starts with the same
+     * data.
+     */
     protected function tearDown(): void
     {
         $this->db = null;
@@ -69,6 +90,13 @@ abstract class permission_profiles extends TestCase
         }
     }
 
+    /**
+     * Create profiles
+     *
+     * Creates the groups with their permissions on the customers app (sales_a, sales_b,
+     * supervisors, readonly, individual and restricted) and their users, hugo also belongs
+     * to sales_b as a secondary group.
+     */
     private function create_profiles(): void
     {
         $sales = ['list|group', 'view|group', 'create', 'edit|user'];
@@ -110,12 +138,29 @@ abstract class permission_profiles extends TestCase
         }
     }
 
+    /**
+     * Login
+     *
+     * Sends the login of the user and returns the answer.
+     *
+     * @user     => the name of the profile
+     * @password => the password, the password of the dataset by default
+     */
     protected function login(string $user, ?string $password = null): array
     {
         $credentials = ['user' => "test_$user", 'pass' => $password ?? $this->password];
         return $this->instance->request('auth/login', $credentials);
     }
 
+    /**
+     * API
+     *
+     * Sends a request with the session of the user, the login is done the first time.
+     *
+     * @user  => the name of the profile
+     * @route => the route of the request
+     * @data  => the data of the request
+     */
     protected function api(string $user, string $route, array $data = []): array
     {
         if (!isset($this->tokens[$user])) {
@@ -126,11 +171,25 @@ abstract class permission_profiles extends TestCase
         return $this->instance->request($route, $data, $this->tokens[$user]);
     }
 
+    /**
+     * Request
+     *
+     * Sends a request to an action of the customers app with the session of the user.
+     *
+     * @user   => the name of the profile
+     * @action => the action and its arguments, as view/1
+     * @data   => the data of the request
+     */
     protected function request(string $user, string $action, array $data = []): array
     {
         return $this->api($user, "app/customers/$action", $data);
     }
 
+    /**
+     * Create company
+     *
+     * Creates the issuing company of the documents, the clean installation has none.
+     */
     protected function create_company(): int
     {
         // The clean installation has no issuing company.
@@ -138,6 +197,17 @@ abstract class permission_profiles extends TestCase
         return (int)$this->db->lastInsertId();
     }
 
+    /**
+     * Create document
+     *
+     * Creates a quote or an invoice of the customer of the user with one line and returns
+     * its id.
+     *
+     * @app     => the app of the document
+     * @user    => the name of the profile
+     * @company => the id of the issuing company
+     * @item    => the description of the line
+     */
     protected function create_document(string $app, string $user, int $company, string $item): int
     {
         $insert = $this->api($user, "app/$app/insert", [
@@ -153,6 +223,14 @@ abstract class permission_profiles extends TestCase
         return (int)$insert['created_id'];
     }
 
+    /**
+     * Document lines
+     *
+     * Checks that the lines and the taxes of a document are shown to the users that can view
+     * or edit the document.
+     *
+     * @app => the app of the document
+     */
     protected function document_lines(string $app): void
     {
         // The rows of the subtables are checked with the permissions of their document.
@@ -182,6 +260,14 @@ abstract class permission_profiles extends TestCase
         }
     }
 
+    /**
+     * Missing company
+     *
+     * Checks that a document without issuing company, or with an unknown one, is rejected
+     * without writing anything.
+     *
+     * @app => the app of the document
+     */
     protected function missing_company(string $app): void
     {
         // A clean installation has no issuing company. Documents need one.
@@ -205,6 +291,16 @@ abstract class permission_profiles extends TestCase
         }
     }
 
+    /**
+     * Document text
+     *
+     * Downloads the PDF of a document with the session of the user and returns its text,
+     * extracted by pdftotext.
+     *
+     * @app  => the app of the document
+     * @user => the name of the profile
+     * @id   => the id of the document
+     */
     protected function document_text(string $app, string $user, int $id): string
     {
         $pdf = $this->api($user, "app/$app/view/download/$id");
@@ -215,6 +311,16 @@ abstract class permission_profiles extends TestCase
         return audit_instance::command(['pdftotext', '-layout', '-', '-'], $bytes);
     }
 
+    /**
+     * Check document
+     *
+     * Checks that the text contains the expected values and does not contain the excluded
+     * values.
+     *
+     * @text     => the text of the document
+     * @expected => the values that must be found
+     * @excluded => the values that must not be found
+     */
     protected function check_document(string $text, array $expected, array $excluded): void
     {
         foreach ($expected as $value) {
@@ -225,6 +331,16 @@ abstract class permission_profiles extends TestCase
         }
     }
 
+    /**
+     * Upload text
+     *
+     * Uploads a text file as alice for the customer and returns the upload, used as an
+     * attachment.
+     *
+     * @id   => the id of the customer
+     * @name => the name of the file
+     * @text => the contents of the file
+     */
     protected function upload_text(int $id, string $name, string $text): array
     {
         $file = $this->api('alice', 'upload/addfile', [
@@ -242,6 +358,16 @@ abstract class permission_profiles extends TestCase
         return $file;
     }
 
+    /**
+     * Permission
+     *
+     * Grants or denies a permission of an app to a user or a group of the dataset.
+     *
+     * @name  => the name of the user or the group
+     * @perm  => the code of the permission, with the owner after a bar, as view|group
+     * @allow => true to grant, false to deny
+     * @app   => the code of the app
+     */
     protected function permission(string $name, string $perm, bool $allow, string $app = 'customers'): void
     {
         $type = isset($this->users[$name]) ? 'user' : 'group';
@@ -255,12 +381,28 @@ abstract class permission_profiles extends TestCase
         $this->assertSame(1, $query->rowCount(), "$name $app $perm");
     }
 
+    /**
+     * Denied
+     *
+     * Checks that the answer is a permission denied error without other data.
+     *
+     * @result  => the answer of the request
+     * @context => the text shown when the check fails
+     */
     protected function denied(array $result, string $context): void
     {
         $this->assertSame('Permission denied', $result['error']['text'] ?? null, $context);
         $this->assertSame(['error'], array_keys($result), $context);
     }
 
+    /**
+     * Visible
+     *
+     * Checks that the user lists and views only the given customers, the others are denied.
+     *
+     * @user  => the name of the profile
+     * @names => the names of the visible customers
+     */
     protected function visible(string $user, array $names): void
     {
         $list = $this->request($user, 'list/data', ['page' => 0]);

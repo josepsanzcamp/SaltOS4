@@ -21,13 +21,29 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Authentication profiles
+ *
+ * This file contains the base class of the tests of the authentication and the sessions.
+ */
 require_once __DIR__ . '/permission_profiles.php';
 
 /**
+ * Main class of the authentication profiles
+ *
  * Follow the same session through the HTTP API, without the per-user token cache.
  */
 abstract class auth_profiles extends permission_profiles
 {
+    /**
+     * Session
+     *
+     * Checks that the answer of a login is a valid session of the user and that the token is
+     * accepted by the check action, returns the token.
+     *
+     * @user     => the name of the profile
+     * @response => the answer of the login
+     */
     protected function session(string $user, array $response): string
     {
         $this->assertSame('ok', $response['status']);
@@ -44,12 +60,26 @@ abstract class auth_profiles extends permission_profiles
         return $token;
     }
 
+    /**
+     * Rejected
+     *
+     * Checks that the answer is a rejected authentication without token.
+     *
+     * @response => the answer of the authentication action
+     */
     protected function rejected(array $response): void
     {
         $this->assertSame('ko', $response['status']);
         $this->assertArrayNotHasKey('token', $response);
     }
 
+    /**
+     * Closed
+     *
+     * Checks that the token is rejected by the API and that it is inactive in the database.
+     *
+     * @token => the token of the session
+     */
     protected function closed(string $token): void
     {
         $this->rejected($this->instance->request('auth/check', [], $token));
@@ -58,6 +88,14 @@ abstract class auth_profiles extends permission_profiles
         $this->assertSame(0, $query->fetchColumn());
     }
 
+    /**
+     * Customer
+     *
+     * Checks that the session can view the customer of the owner.
+     *
+     * @token => the token of the session
+     * @owner => the name of the profile that owns the customer
+     */
     protected function customer(string $token, string $owner): void
     {
         $id = $this->customers[$owner];

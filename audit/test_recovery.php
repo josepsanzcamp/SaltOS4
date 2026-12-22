@@ -21,10 +21,29 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit recovery
+ *
+ * This test checks a PHP restart between writes and the restoration of a backup into a clean
+ * directory.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_recovery extends permission_profiles
 {
+    /**
+     * History
+     *
+     * Returns the versions of the customer stored in the database.
+     *
+     * @db => the connection to the database
+     * @id => the id of the customer
+     */
     private function history(PDO $db, int $id): array
     {
         $rows = [];
@@ -38,6 +57,14 @@ final class test_recovery extends permission_profiles
         return $rows;
     }
 
+    /**
+     * Sign in
+     *
+     * Logs in the user in the given instance and returns the token.
+     *
+     * @target => the instance
+     * @user   => the name of the profile
+     */
     private function sign_in(audit_instance $target, string $user): string
     {
         $login = $target->request('auth/login', ['user' => "test_$user", 'pass' => $this->password]);
@@ -45,6 +72,12 @@ final class test_recovery extends permission_profiles
         return $login['token'];
     }
 
+    /**
+     * HTTP restart
+     *
+     * Checks that the sessions, the permissions and the versions continue after a restart of
+     * PHP between two writes.
+     */
     public function test_http_restart(): void
     {
         $id = $this->customers['alice'];
@@ -66,6 +99,12 @@ final class test_recovery extends permission_profiles
         $this->assertSame([1, 2, 3], array_map('intval', $query->fetchAll(PDO::FETCH_COLUMN)));
     }
 
+    /**
+     * Customer recovery
+     *
+     * Restores a backup in a clean directory and checks the customer, its versions and its
+     * attachment.
+     */
     public function test_customer_recovery(): void
     {
         $id = $this->customers['alice'];

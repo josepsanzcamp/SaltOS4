@@ -21,10 +21,26 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit denials
+ *
+ * This test checks that every action of every app denies a user without permissions.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_denials extends permission_profiles
 {
+    /**
+     * Actions without permissions
+     *
+     * Requests every route of every app, with and without the id of a record, as a user of a
+     * group without permissions, only the apps open to every user can answer.
+     */
     public function test_actions_without_permissions(): void
     {
         $apps = $this->db->query('SELECT code FROM tbl_apps WHERE active = 1 ORDER BY code')

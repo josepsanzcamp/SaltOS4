@@ -21,10 +21,26 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit emails
+ *
+ * This test checks the local files requested by the HTML of an email in its PDF and the
+ * remote images of the emails.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_emails extends permission_profiles
 {
+    /**
+     * Account
+     *
+     * Creates an email account for alice and returns its id.
+     */
     private function account(): int
     {
         foreach (['create', 'list|user', 'view|user'] as $perm) {
@@ -36,6 +52,14 @@ final class test_emails extends permission_profiles
         return (int)$this->db->lastInsertId();
     }
 
+    /**
+     * Send
+     *
+     * Stores an email with the given HTML body in the account.
+     *
+     * @account => the id of the account
+     * @body    => the HTML body
+     */
     private function send(int $account, string $body): void
     {
         // The message is built in the language of the browser.
@@ -49,6 +73,12 @@ final class test_emails extends permission_profiles
         $this->assertSame('ok', $send['status'], json_encode($send));
     }
 
+    /**
+     * Email PDF local files
+     *
+     * Checks that the PDF of an email does not include the local files of the server
+     * requested by its HTML.
+     */
     public function test_email_pdf_local_files(): void
     {
         $account = $this->account();
@@ -79,6 +109,13 @@ final class test_emails extends permission_profiles
         }
     }
 
+    /**
+     * Remote images
+     *
+     * Checks that the remote images never reach the server, the link local addresses or the
+     * private networks that are not allowed, and that an allowed host of the intranet is
+     * reached without following redirections to the server.
+     */
     public function test_remote_images(): void
     {
         $account = $this->account();
@@ -143,6 +180,13 @@ final class test_emails extends permission_profiles
         }
     }
 
+    /**
+     * Configure hosts
+     *
+     * Sets the hosts allowed for the remote images in the private configuration.
+     *
+     * @hosts => the allowed hosts
+     */
     private function configure_hosts(string $hosts): void
     {
         $path = $this->instance->configuration()['root'] . '/data/files/config.xml';

@@ -18,6 +18,13 @@ declare(strict_types=1);
 
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit conversion
+ *
+ * This script runs in the temporary installation, receives a JSON list of files in the
+ * standard input and prints as JSON the text of each file, converted with the same functions
+ * that the indexing uses, and whether each file was decoded as an image.
+ */
 // Convert to text the files received in the standard input, as the indexing of the files does,
 // and report if each one was decoded as an image, that leaves its tiff in the cache.
 foreach (glob('php/autoload/*.php') as $file) {

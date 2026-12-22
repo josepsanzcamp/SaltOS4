@@ -36,7 +36,8 @@ $files = array_flip($files);
 $open = "/**\n";
 $close = " */\n";
 foreach ($files as $file => $temp) {
-    $excludes = ['.htaccess', '.min.', 'utest/files/', 'utest/php/', 'ujest/snaps/', 'ujest/diagrams/'];
+    $excludes = ['.htaccess', '.min.', 'utest/files/', 'utest/php/', 'ujest/snaps/', 'ujest/diagrams/',
+        'audit/files/'];
     $found = false;
     foreach ($excludes as $exclude) {
         if (strpos($file, $exclude) !== false) {
@@ -120,6 +121,7 @@ $map = [
     'web' => 'web client',
     'utest' => 'phpunit test',
     'ujest' => 'jest test',
+    'audit' => 'audit test',
 ];
 if (isset($map[$title])) {
     $title = $map[$title];
@@ -142,6 +144,8 @@ $map = [
     'utest code' => 'phpunit code',
     'ujest lib' => 'jest libraries',
     'ujest code' => 'jest code',
+    'audit lib' => 'audit libraries',
+    'audit code' => 'audit code',
 ];
 foreach ($files as $file => $contents) {
     if (substr($file, 0, 13) === 'code/api/php/') {
@@ -158,6 +162,10 @@ foreach ($files as $file => $contents) {
         $path2 = 'ujest lib';
     } elseif (substr($file, 0, 6) === 'ujest/') {
         $path2 = 'ujest code';
+    } elseif (substr($file, 0, 10) === 'audit/lib/') {
+        $path2 = 'audit lib';
+    } elseif (substr($file, 0, 6) === 'audit/') {
+        $path2 = 'audit code';
     } else {
         ob_clean();
         echo "Internal error processing $file\n";

@@ -19,6 +19,14 @@
 // One isolated HTTPS origin for the built web app and the temporary PHP API.
 // The SaltOS service worker is registered only on HTTPS.
 
+/**
+ * Audit browser
+ *
+ * This file contains the browser cases of the audit, it receives the address of the API and
+ * the profiles in the standard input, serves the web files and the API of the temporary
+ * installation over HTTPS with a private certificate, drives Chromium with puppeteer and
+ * prints the result of the case as JSON.
+ */
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -36,6 +44,16 @@ const types = {js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', h
 let unavailable = false;
 let updates = 0;
 
+/**
+ * Serve
+ *
+ * Serves the allowed web files and forwards the requests of the API to the HTTP server of
+ * the installation, the API can be marked as unavailable and the updates of the customers
+ * are counted.
+ *
+ * @req => the request
+ * @res => the response
+ */
 function serve(req, res) {
     const url = new URL(req.url, 'https://localhost');
     if (url.pathname === '/api/') {
@@ -72,6 +90,17 @@ function serve(req, res) {
     });
 }
 
+/**
+ * List
+ *
+ * Waits for the data of the customers list from the given source (network or cache) after
+ * the navigation, and returns the names of the data, the visible rows and the permissions
+ * and buttons of each row.
+ *
+ * @page     => the page of puppeteer
+ * @source   => the expected value of the x-proxy-type header
+ * @navigate => the function that loads the list
+ */
 async function list(page, source, navigate) {
     const [response] = await Promise.all([
         page.waitForResponse(r => r.url().includes('?/app/customers/list/data') &&
@@ -102,6 +131,14 @@ async function list(page, source, navigate) {
 }
 
 // Chromium runs the service worker in a separate network context.
+/**
+ * Disconnect
+ *
+ * Puts the page and its service worker offline, Chromium runs the service worker in a
+ * separate network context, and returns the function that reconnects them.
+ *
+ * @page => the page of puppeteer
+ */
 async function disconnect(page) {
     const target = await page.browser().waitForTarget(t => t.type() === 'service_worker' &&
         t.url() === new URL('/proxy.js', page.url()).href);
@@ -119,6 +156,16 @@ async function disconnect(page) {
     };
 }
 
+/**
+ * Login
+ *
+ * Opens the customers app without clearing the storage of the previous user, logs in with
+ * the profile and returns the list loaded from the network.
+ *
+ * @page    => the page of puppeteer
+ * @origin  => the address of the web server
+ * @profile => the user and the password
+ */
 async function login(page, origin, profile) {
     // Start a new navigation without clearing the previous user's browser storage.
     await page.goto('about:blank');
@@ -133,6 +180,17 @@ async function login(page, origin, profile) {
         page.$$eval('button', buttons => buttons[1].click()));
 }
 
+/**
+ * Edit offline
+ *
+ * Edits the city of a customer offline and logs out with the change pending, discarding it
+ * or keeping it, and returns the pending changes before and after the logout and the updates
+ * received by the API.
+ *
+ * @page   => the page of puppeteer
+ * @origin => the address of the web server
+ * @edit   => the id, the city and the discard option
+ */
 async function editOffline(page, origin, edit) {
     await page.goto(origin + '/#/app/customers/edit/' + edit.id);
     await page.waitForSelector('#city');
@@ -176,6 +234,15 @@ async function editOffline(page, origin, edit) {
     return {source, pending, retained, user, before, after: updates};
 }
 
+/**
+ * Expire session
+ *
+ * Asks PHPUnit to expire the session after the list is visible and checks that the reload
+ * clears the session and returns to the login form.
+ *
+ * @page   => the page of puppeteer
+ * @online => the list loaded at the login
+ */
 async function expireSession(page, online) {
     // Ask PHPUnit to expire this session after the list is visible, without sending the token.
     process.stdout.write('ready\n');
@@ -191,11 +258,29 @@ async function expireSession(page, online) {
     return {online, status: (await check.json()).status, cleared};
 }
 
+/**
+ * Session cleared
+ *
+ * Returns true if the token and the user of the session are removed and the list is not
+ * shown.
+ *
+ * @page => the page of puppeteer
+ */
 async function sessionCleared(page) {
     return page.evaluate(() => !saltos.token.get() && !saltos.token.get_user_id() &&
         !saltos.token.get_expires_at() && !document.querySelector('#list tbody tr'));
 }
 
+/**
+ * Visit
+ *
+ * Opens a route and waits for a text, returns whether the text is shown and whether a script
+ * injected in the text has run.
+ *
+ * @page   => the page of puppeteer
+ * @origin => the address of the web server
+ * @target => the route and the text
+ */
 async function visit(page, origin, target) {
     // A stored name with markup must be shown as text and must never run as script.
     await page.goto(origin + '/#/' + target.route);
@@ -208,6 +293,15 @@ async function visit(page, origin, target) {
     }), target.text);
 }
 
+/**
+ * Widgets
+ *
+ * Paints the widgets with data that contains markup and returns how many times the markup is
+ * shown as text or kept as an attribute in each widget, whether any script has run, and the
+ * sandbox of the email frames.
+ *
+ * @page => the page of puppeteer
+ */
 async function widgets(page) {
     // The data painted by the widgets must be shown as text and must never run as script.
     await page.evaluate(() => {
@@ -226,12 +320,23 @@ async function widgets(page) {
         }));
         box('nodata', saltos.render.field('table', {header: {name: 'Name'}, nodata: mark}));
         box('footer', saltos.render.field('table', {data: [{name: 'Name'}], footer: mark}));
-        box('list', saltos.render.field('list', {data: [{id: 1, header: 'Header', header_text: mark,
-            body: 'Body', body_text: mark, footer: 'Footer', footer_text: mark}]}));
-        box('select', saltos.render.field('select', {rows: [{label: mark, value: '"><img src=x ' +
-            'onerror="window.__audit_xss=1">'}, mark]}));
-        box('datalist', saltos.render.field('text', {datalist: ['"><img src=x onerror="window.__audit_xss=1">']}));
-        box('jstree', saltos.render.field('jstree', {data: [{text: mark, state: {opened: true}, children: [{text: mark}]}]}));
+        const quote = '"><img src=x onerror="window.__audit_xss=1">';
+        box('list', saltos.render.field('list', {
+            data: [{
+                id: 1,
+                header: 'Header',
+                header_text: mark,
+                body: 'Body',
+                body_text: mark,
+                footer: 'Footer',
+                footer_text: mark,
+            }],
+        }));
+        box('select', saltos.render.field('select', {rows: [{label: mark, value: quote}, mark]}));
+        box('datalist', saltos.render.field('text', {datalist: [quote]}));
+        box('jstree', saltos.render.field('jstree', {
+            data: [{text: mark, state: {opened: true}, children: [{text: mark}]}],
+        }));
         box('raw', saltos.render.raw_error(mark));
         const texts = {label: mark, tooltip: mark, placeholder: mark, accesskey: mark};
         box('button', saltos.render.field('button', {...texts}));
@@ -242,12 +347,22 @@ async function widgets(page) {
         box('alert', saltos.render.field('alert', {title: mark, text: mark}));
         box('dropdown', saltos.render.field('dropdown', {...texts, menu: [{label: mark, tooltip: mark}]}));
         box('image', saltos.render.field('image', {alt: mark, tooltip: mark}));
-        box('drawer', saltos.render.menu({type: 'left', menu: [{label: mark, menu: [{label: mark,
-            disabled: true}, {label: mark, onclick: () => {}}]}, {label: mark, onclick: () => {}}]}));
-        box('topbar', saltos.render.menu({type: 'right', menu: [{label: mark, menu: [{label: mark,
-            onclick: () => {}}]}]}));
-        box('iframe', saltos.render.field('iframe', {srcdoc: '<p>Text</p><a href="https://example.com">Link</a>' +
-            '<script>window.parent.__audit_xss=1</script><img src=x onerror="window.parent.__audit_xss=1">'}));
+        box('drawer', saltos.render.menu({
+            type: 'left',
+            menu: [
+                {label: mark, menu: [{label: mark, disabled: true}, {label: mark, onclick: () => {}}]},
+                {label: mark, onclick: () => {}},
+            ],
+        }));
+        box('topbar', saltos.render.menu({
+            type: 'right',
+            menu: [{label: mark, menu: [{label: mark, onclick: () => {}}]}],
+        }));
+        box('iframe', saltos.render.field('iframe', {
+            srcdoc: '<p>Text</p><a href="https://example.com">Link</a>' +
+                '<script>window.parent.__audit_xss=1</script>' +
+                '<img src=x onerror="window.parent.__audit_xss=1">',
+        }));
         saltos.render.modal({title: mark, body: mark});
         saltos.render.offcanvas({title: mark, body: mark});
         saltos.render.toast({title: mark, subtitle: mark, body: mark});
@@ -311,6 +426,14 @@ async function widgets(page) {
     }, frame);
 }
 
+/**
+ * CSP
+ *
+ * Checks that the page has a content security policy, that the app runs without violations,
+ * and that a request and an image to another origin are blocked.
+ *
+ * @page => the page of puppeteer
+ */
 async function csp(page) {
     // The policy must not block the app, and must block the requests and images of other origins.
     const during = await page.evaluate(() => window.__audit_csp.slice());
@@ -330,6 +453,15 @@ async function csp(page) {
     }), during);
 }
 
+/**
+ * Run
+ *
+ * Runs the case selected by the profiles, by default each profile logs in and checks its
+ * list online, with the API unavailable, offline and after the logout.
+ *
+ * @page   => the page of puppeteer
+ * @origin => the address of the web server
+ */
 async function run(page, origin) {
     const sessions = {};
     for (const [name, profile] of Object.entries(profiles)) {
@@ -371,6 +503,12 @@ async function run(page, origin) {
     return sessions;
 }
 
+/**
+ * Main
+ *
+ * Reads the input, creates the private certificate, starts the web server and Chromium, runs
+ * the case and prints its result.
+ */
 async function main() {
     ({api, profiles} = JSON.parse((await input.next()).value));
     // The certificate and browser are private to this test.

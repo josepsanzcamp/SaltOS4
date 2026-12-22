@@ -21,10 +21,26 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit quotes
+ *
+ * This test checks the isolation of the quotes, the lists of ids, the revisions, the lines
+ * and the issuing company.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_quotes extends permission_profiles
 {
+    /**
+     * Quote visibility
+     *
+     * Checks that each team only reads its own quotes and their PDF.
+     */
     public function test_quote_visibility(): void
     {
         foreach (['sales_a', 'sales_b'] as $group) {
@@ -49,6 +65,11 @@ final class test_quotes extends permission_profiles
         }
     }
 
+    /**
+     * Quote id list
+     *
+     * Checks that a PDF of a list of ids is denied when any id is not allowed.
+     */
     public function test_quote_id_list(): void
     {
         foreach (['sales_a', 'sales_b'] as $group) {
@@ -74,6 +95,11 @@ final class test_quotes extends permission_profiles
         $this->check_document($text, ['Installation', 'Maintenance'], []);
     }
 
+    /**
+     * Quote revision
+     *
+     * Checks that the revisions of a quote keep the isolation of the original.
+     */
     public function test_quote_revision(): void
     {
         foreach (['create', 'view|group', 'edit|user'] as $perm) {
@@ -117,11 +143,21 @@ final class test_quotes extends permission_profiles
         $this->check_document($second, $foreign, ['alice', 'Installation', 'Maintenance', $view['code']]);
     }
 
+    /**
+     * Quote lines
+     *
+     * Checks the lines of the quotes with the permissions of their document.
+     */
     public function test_quote_lines(): void
     {
         $this->document_lines('quotes');
     }
 
+    /**
+     * Quote without company
+     *
+     * Checks that a quote without issuing company is rejected.
+     */
     public function test_quote_without_company(): void
     {
         $this->missing_company('quotes');

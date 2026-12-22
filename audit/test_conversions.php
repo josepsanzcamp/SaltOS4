@@ -21,12 +21,30 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit conversions
+ *
+ * This test checks the conversion to text of the images used by the search of the files and
+ * the attachments of the emails.
+ */
 require_once __DIR__ . '/lib/instance.php';
 
 use PHPUnit\Framework\TestCase;
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the audit instance without the reference dataset.
+ */
 final class test_conversions extends TestCase
 {
+    /**
+     * Image decoders
+     *
+     * Converts a real image and PostScript and SVG files with the extension of an image,
+     * only the real image must be decoded and read, the test is skipped without convert and
+     * tesseract.
+     */
     public function test_image_decoders(): void
     {
         foreach (['convert', 'tesseract'] as $command) {

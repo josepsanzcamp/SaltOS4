@@ -21,10 +21,27 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit profiles
+ *
+ * This test checks the visibility, the row actions, the inserts, the updates and the deletes
+ * of each profile.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_profiles extends permission_profiles
 {
+    /**
+     * Profile permissions
+     *
+     * Checks the rows and the actions of each profile, the same rows are used by the Jest
+     * tests of the tables.
+     */
     public function test_profile_permissions(): void
     {
         $this->visible('eva', ['alice', 'bob', 'carol', 'david']);

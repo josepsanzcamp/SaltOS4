@@ -21,10 +21,28 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit browser
+ *
+ * This test drives a real browser against the temporary installation, it checks the shared
+ * browser between users, the names and the data with markup shown as text, the content
+ * security policy, the offline edits and the expiration of the session.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_browser extends permission_profiles
 {
+    /**
+     * Shared browser
+     *
+     * Logs in several users in the same browser and checks that each one only sees its own
+     * customers and buttons online, with the API unavailable, offline and after the logout.
+     */
     public function test_shared_browser(): void
     {
         $this->permission('sales_a', 'main', true);
@@ -52,6 +70,12 @@ final class test_browser extends permission_profiles
         }
     }
 
+    /**
+     * Attachment name
+     *
+     * Checks that the name of an attachment with markup is shown as text in its viewer and
+     * in the files table of the edit screen.
+     */
     public function test_attachment_name(): void
     {
         $this->permission('sales_a', 'main', true);
@@ -83,6 +107,12 @@ final class test_browser extends permission_profiles
         $this->assertSame(['xss' => false, 'shown' => true], $result);
     }
 
+    /**
+     * Widgets text
+     *
+     * Checks that the widgets paint as text the data that contains markup, and that the
+     * frames of the emails are sandboxed.
+     */
     public function test_widgets_text(): void
     {
         $this->permission('sales_a', 'main', true);
@@ -130,6 +160,12 @@ final class test_browser extends permission_profiles
         ], $result);
     }
 
+    /**
+     * Content security policy
+     *
+     * Checks that the app runs without violations of its policy and that the requests and
+     * the images to other origins are blocked.
+     */
     public function test_content_security_policy(): void
     {
         $this->permission('sales_a', 'main', true);
@@ -147,6 +183,12 @@ final class test_browser extends permission_profiles
         ], $result);
     }
 
+    /**
+     * Offline update
+     *
+     * Edits a customer offline and checks that the change is sent when the browser is online
+     * again.
+     */
     public function test_offline_update(): void
     {
         $this->permission('sales_a', 'main', true);
@@ -173,6 +215,12 @@ final class test_browser extends permission_profiles
         $this->assertSame(1, $result['pending'], 'Only the customer edit should be queued');
     }
 
+    /**
+     * Discard offline update
+     *
+     * Edits a customer offline, discards the change at the logout and checks that it never
+     * reaches the API, even when another user logs in.
+     */
     public function test_discard_offline_update(): void
     {
         $this->permission('sales_a', 'main', true);
@@ -201,6 +249,12 @@ final class test_browser extends permission_profiles
         $this->assertSame($before, $query->fetch(PDO::FETCH_ASSOC));
     }
 
+    /**
+     * Session expiration
+     *
+     * Expires the session in the database and checks that the reload clears the session in
+     * the browser.
+     */
     public function test_session_expiration(): void
     {
         $this->permission('sales_a', 'main', true);

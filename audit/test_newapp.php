@@ -21,10 +21,27 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit new app
+ *
+ * This test checks the auditcase YAML fixture, a new app with team visibility and owner
+ * history.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_newapp extends permission_profiles
 {
+    /**
+     * Create cases
+     *
+     * Grants the permissions of the fixture to the teams and creates one case for alice and
+     * one for carol, returns their ids.
+     */
     private function create_cases(): array
     {
         $ids = [];
@@ -42,6 +59,11 @@ final class test_newapp extends permission_profiles
         return $ids;
     }
 
+    /**
+     * Team visibility
+     *
+     * Checks that each team only sees its own cases.
+     */
     public function test_team_visibility(): void
     {
         $ids = $this->create_cases();
@@ -61,6 +83,11 @@ final class test_newapp extends permission_profiles
         }
     }
 
+    /**
+     * Owner history
+     *
+     * Checks the owner and the history of the cases.
+     */
     public function test_owner_history(): void
     {
         $id = $this->create_cases()['alice'];

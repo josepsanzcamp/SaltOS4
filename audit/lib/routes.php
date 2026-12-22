@@ -18,6 +18,13 @@ declare(strict_types=1);
 
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit routes
+ *
+ * This script runs in the temporary installation, receives a JSON list of apps in the
+ * standard input and prints as JSON the routes of all their actions, including the routes of
+ * the nodes with id requested by the id alone.
+ */
 // List the routes of the actions of the apps received in the standard input, using the same
 // files and names that the app action uses to find the node that answers each request.
 foreach (glob('php/autoload/*.php') as $file) {

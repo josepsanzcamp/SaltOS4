@@ -21,10 +21,27 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit deployment
+ *
+ * This test checks the production packaging of the web with makeapps.php and the gc cleanup
+ * task of the temporary files and the attachments.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_deployment extends permission_profiles
 {
+    /**
+     * Deployment
+     *
+     * Returns the configuration and checks that the runtime directories are inside the
+     * private root.
+     */
     private function deployment(): array
     {
         $config = $this->instance->configuration();
@@ -34,6 +51,12 @@ final class test_deployment extends permission_profiles
         return $config;
     }
 
+    /**
+     * Web package
+     *
+     * Builds the production tree twice from a development link and checks that only the
+     * published files are copied.
+     */
     public function test_web_package(): void
     {
         $base = $this->deployment()['dirs']['tempdir'] . '/audit-package';
@@ -76,6 +99,13 @@ final class test_deployment extends permission_profiles
         }
     }
 
+    /**
+     * Collect files
+     *
+     * Returns the files of a tree, relative to its root.
+     *
+     * @root => the root of the tree
+     */
     private function collect_files(string $root): array
     {
         $output = audit_instance::command([PHP_BINARY, 'index.php', 'gc'], '', $root);
@@ -83,6 +113,12 @@ final class test_deployment extends permission_profiles
         return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
     }
 
+    /**
+     * Temporary files
+     *
+     * Creates files of several ages in the runtime directories and checks that gc only
+     * removes the expired ones of each directory.
+     */
     public function test_temporary_files(): void
     {
         $config = $this->deployment();
@@ -116,6 +152,12 @@ final class test_deployment extends permission_profiles
         }
     }
 
+    /**
+     * Attachment cleanup
+     *
+     * Checks that gc removes the old attachments of the trash and keeps the recent ones and
+     * the files in use.
+     */
     public function test_attachment_cleanup(): void
     {
         $config = $this->deployment();

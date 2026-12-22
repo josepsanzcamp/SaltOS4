@@ -149,7 +149,7 @@ endif
 
 docs:
 ifeq ($(file),)
-	$(MAKE) docs file=api,web,apps,utest,ujest,devel,locale,user
+	$(MAKE) docs file=api,web,apps,utest,ujest,audit,devel,locale,user
 else
 ifneq (,$(findstring api,$(file)))
 	php scripts/maket2t.php docs/api.t2t code/api/php
@@ -177,6 +177,11 @@ ifneq (,$(findstring ujest,$(file)))
 	php scripts/maket2t.php docs/ujest.t2t ujest/
 	php scripts/makepdf.php docs/ujest.t2t
 #~ 	php scripts/makehtml.php docs/ujest.t2t
+endif
+ifneq (,$(findstring audit,$(file)))
+	php scripts/maket2t.php docs/audit.t2t audit/
+	php scripts/makepdf.php docs/audit.t2t
+#~ 	php scripts/makehtml.php docs/audit.t2t
 endif
 ifneq (,$(findstring devel,$(file)))
 	php scripts/makedevel.php docs/devel.t2t

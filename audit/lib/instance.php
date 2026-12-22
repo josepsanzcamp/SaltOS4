@@ -21,13 +21,23 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit instance
+ *
+ * This file contains the temporary installation of SaltOS used by all the audit tests, with
+ * its own data directory, its own database (SQLite or a MariaDB container) and its own
+ * loopback HTTP server, so the tests never use the data of the development installation.
+ */
 use Symfony\Component\Yaml\Yaml;
 
 require_once __DIR__ . '/mariadb.php';
 require_once __DIR__ . '/../../code/api/lib/yaml/vendor/autoload.php';
 
 /**
- * One installation and one loopback HTTP server for the whole PHPUnit process.
+ * Main class of the audit instance
+ *
+ * One installation and one loopback HTTP server for the whole PHPUnit process, created by
+ * the first test that requests it and removed when the process ends.
  */
 final class audit_instance
 {
@@ -37,6 +47,12 @@ final class audit_instance
     private string $url;
     private ?audit_mariadb $mariadb = null;
 
+    /**
+     * Get instance
+     *
+     * Returns the shared instance, starting the installation and its HTTP server the first
+     * time.
+     */
     public static function get(): self
     {
         if (!isset(self::$instance)) {
@@ -47,6 +63,19 @@ final class audit_instance
         return self::$instance;
     }
 
+    /**
+     * Run command
+     *
+     * Runs a command without a shell, writes the input to its standard input and returns its
+     * standard output, an error is thrown if the command fails or does not read all the
+     * input. The optional callback is called when the command writes the readiness line, and
+     * the command continues when it ends.
+     *
+     * @command => the command and its arguments
+     * @input   => the text written to the standard input
+     * @cwd     => the working directory of the command
+     * @onReady => the callback called when the command is ready
+     */
     public static function command(
         array $command,
         string $input = '',
@@ -82,6 +111,13 @@ final class audit_instance
         return $output;
     }
 
+    /**
+     * Start installation
+     *
+     * Creates the temporary directory with links to the code of the API and the apps, adds
+     * the auditcase fixture as an app, prepares the data directories and the database, and
+     * runs the setup of SaltOS before starting the HTTP server.
+     */
     private function start(): void
     {
         $api = dirname(__DIR__, 2) . '/code/api';
@@ -139,6 +175,12 @@ final class audit_instance
         $this->start_server();
     }
 
+    /**
+     * Start server
+     *
+     * Starts the development server of PHP on an ephemeral port of the loopback interface
+     * and waits for its readiness line, a restart only reads the new lines of the log.
+     */
     private function start_server(): void
     {
         $root = $this->root;
@@ -163,6 +205,15 @@ final class audit_instance
         throw new RuntimeException("Audit HTTP server failed to start: $log");
     }
 
+    /**
+     * Browser
+     *
+     * Runs the browser cases of browser.js with the given profiles against this installation
+     * and returns their results.
+     *
+     * @profiles => the users and the mode of each browser case
+     * @expire   => the callback used to expire the session when the browser is ready
+     */
     public function browser(array $profiles, ?callable $expire = null): array
     {
         $command = ['node', __DIR__ . '/browser.js'];
@@ -171,12 +222,27 @@ final class audit_instance
         return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
     }
 
+    /**
+     * Configuration
+     *
+     * Returns the effective configuration of the installation, as the database driver, the
+     * directories and the session lifetime, read by configuration.php.
+     */
     public function configuration(): array
     {
         $output = self::command([PHP_BINARY, __DIR__ . '/configuration.php'], '', $this->root);
         return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
     }
 
+    /**
+     * Conversion
+     *
+     * Converts to text the given files with the functions of the indexing, using
+     * conversion.php, and returns the text of each file and whether it was decoded as an
+     * image.
+     *
+     * @files => the absolute paths of the files
+     */
     public function conversion(array $files): array
     {
         $input = json_encode($files, JSON_THROW_ON_ERROR);
@@ -184,6 +250,13 @@ final class audit_instance
         return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
     }
 
+    /**
+     * Routes
+     *
+     * Returns the routes of all the actions of the given apps, using routes.php.
+     *
+     * @apps => the codes of the apps
+     */
     public function routes(array $apps): array
     {
         $input = json_encode($apps, JSON_THROW_ON_ERROR);
@@ -191,11 +264,27 @@ final class audit_instance
         return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
     }
 
+    /**
+     * Connect
+     *
+     * Returns a PDO connection to the database of the installation.
+     */
     public function connect(): PDO
     {
         return $this->mariadb?->connect() ?? new PDO("sqlite:$this->root/data/files/saltos.sqlite");
     }
 
+    /**
+     * Request
+     *
+     * Sends a request to the API of the installation and returns the decoded JSON answer,
+     * the data is sent as JSON when it is not empty.
+     *
+     * @route => the route of the request, as app/customers/list
+     * @data  => the data sent as JSON
+     * @token => the token of the session
+     * @extra => additional headers of the request
+     */
     public function request(string $route, array $data = [], string $token = '', array $extra = []): array
     {
         $curl = curl_init("$this->url/?/$route");
@@ -219,6 +308,14 @@ final class audit_instance
         return json_decode($body, true, 512, JSON_THROW_ON_ERROR);
     }
 
+    /**
+     * Headers
+     *
+     * Sends a request to the API of the installation and returns the headers of the answer,
+     * with the names in lowercase.
+     *
+     * @route => the route of the request
+     */
     public function headers(string $route): array
     {
         $curl = curl_init("$this->url/?/$route");
@@ -241,12 +338,23 @@ final class audit_instance
         return $headers;
     }
 
+    /**
+     * Restart
+     *
+     * Restarts the HTTP server of the installation, as a PHP restart between two requests.
+     */
     public function restart(): void
     {
         $this->stop_server();
         $this->start_server();
     }
 
+    /**
+     * Backup
+     *
+     * Stops the HTTP server and saves the data directories, and the dump of MariaDB, in a
+     * compressed file, as a real backup of an installation.
+     */
     public function backup(): void
     {
         // All test PDO handles must be closed before copying the SQLite files.
@@ -269,6 +377,14 @@ final class audit_instance
         }
     }
 
+    /**
+     * With recovery
+     *
+     * Restores the last backup in a clean directory with its own database and HTTP server,
+     * calls the verify callback with the recovered instance and removes it at the end.
+     *
+     * @verify => the callback that receives the recovered instance
+     */
     public function with_recovery(callable $verify): void
     {
         $target = new self();
@@ -299,12 +415,23 @@ final class audit_instance
         }
     }
 
+    /**
+     * Snapshot
+     *
+     * Saves the data directory and the database, used as the baseline that each test
+     * restores.
+     */
     public function snapshot(): void
     {
         $this->mariadb?->snapshot();
         self::command(['cp', '-a', 'data', 'baseline'], '', $this->root);
     }
 
+    /**
+     * Restore
+     *
+     * Restores the data directory and the database saved by the snapshot.
+     */
     public function restore(): void
     {
         $this->mariadb?->restore();
@@ -312,6 +439,13 @@ final class audit_instance
         self::command(['cp', '-a', 'baseline', 'data'], '', $this->root);
     }
 
+    /**
+     * Remove tree
+     *
+     * Removes a directory and all its contents, without following the links.
+     *
+     * @dir => the directory to remove
+     */
     private function remove_tree(string $dir): void
     {
         $files = new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS);
@@ -325,6 +459,11 @@ final class audit_instance
         rmdir($dir);
     }
 
+    /**
+     * Stop server
+     *
+     * Stops the HTTP server of the installation if it is running.
+     */
     private function stop_server(): void
     {
         if (is_resource($this->server)) {
@@ -333,6 +472,12 @@ final class audit_instance
         }
     }
 
+    /**
+     * Stop
+     *
+     * Stops the HTTP server and the database container, and removes the temporary
+     * installation.
+     */
     public function stop(): void
     {
         $this->stop_server();

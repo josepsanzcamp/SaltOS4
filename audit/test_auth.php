@@ -21,10 +21,26 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit authentication
+ *
+ * This test checks the login, the disabled accounts, the update of the password and the
+ * renewal of an expired password.
+ */
 require_once __DIR__ . '/lib/auth_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the helpers of the authentication profiles.
+ */
 final class test_auth extends auth_profiles
 {
+    /**
+     * Login and disabled account
+     *
+     * Checks that a valid login opens a session and that a disabled account can not log in.
+     */
     public function test_login_and_disabled_account(): void
     {
         $this->rejected($this->instance->request('auth/login', ['user' => 'test_alice']));
@@ -35,6 +51,12 @@ final class test_auth extends auth_profiles
         $this->customer($this->session('alice', $this->login('alice')), 'alice');
     }
 
+    /**
+     * Password update
+     *
+     * Checks that the password can be changed with the current one and that the old password
+     * stops working.
+     */
     public function test_password_update(): void
     {
         $token = $this->session('alice', $this->login('alice'));
@@ -63,6 +85,11 @@ final class test_auth extends auth_profiles
         $this->customer($this->session('alice', $this->login('alice', $new)), 'alice');
     }
 
+    /**
+     * Expired password renewal
+     *
+     * Checks that an expired password forces its renewal before giving access.
+     */
     public function test_expired_password_renewal(): void
     {
         $token = $this->session('alice', $this->login('alice'));

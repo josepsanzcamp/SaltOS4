@@ -21,13 +21,30 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit tampering
+ *
+ * This test checks the record ids, the links of the rows of the subtables and the unknown
+ * attachments sent by authorized users.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
 /**
- * Tampered requests of authorized users must not change other records or identities.
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
  */
 final class test_tampering extends permission_profiles
 {
+    /**
+     * Mismatch
+     *
+     * Checks that the request is rejected because a field does not match its record.
+     *
+     * @result  => the answer of the request
+     * @field   => the field that does not match
+     * @context => the text shown when the check fails
+     */
     private function mismatch(array $result, string $field, string $context): void
     {
         $this->assertSame('ko', $result['status'] ?? null, $context);
@@ -35,6 +52,11 @@ final class test_tampering extends permission_profiles
         $this->assertStringContainsString($field, $result['text'], $context);
     }
 
+    /**
+     * Record identity
+     *
+     * Checks that the id of a record sent in the data can not change another record.
+     */
     public function test_record_identity(): void
     {
         $id = $this->customers['alice'];
@@ -57,6 +79,11 @@ final class test_tampering extends permission_profiles
         $this->assertSame('alice', $this->request('alice', "view/$id")['data']['name']);
     }
 
+    /**
+     * Subtable link
+     *
+     * Checks that a row of a subtable can not be moved to the document of another team.
+     */
     public function test_subtable_link(): void
     {
         foreach (['sales_a', 'sales_b'] as $group) {
@@ -90,6 +117,11 @@ final class test_tampering extends permission_profiles
         $this->check_document($text, ['CarolLine'], ['Injected', 'AliceLine']);
     }
 
+    /**
+     * Unknown attachment
+     *
+     * Checks that an attachment of another record or a missing one is ignored.
+     */
     public function test_unknown_attachment(): void
     {
         $id = $this->customers['alice'];

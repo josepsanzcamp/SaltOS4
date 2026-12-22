@@ -1,0 +1,2280 @@
+Audit Test Documentation
+SaltOS 4.2 r2961
+December 2026
+
+
+
++Audit Libraries+
+
+++Authentication profiles++
+
+```
+lib/auth_profiles.php
+```
+
+This file contains the base class of the tests of the authentication and the sessions.
+
+
++++Main class of the authentication profiles+++
+
+```
+abstract class auth_profiles extends permission_profiles
+```
+
+Follow the same session through the HTTP API, without the per-user token cache.
+
+
++++Session+++
+
+```
+protected function session(string $user, array $response): string
+```
+
+Checks that the answer of a login is a valid session of the user and that the token is
+accepted by the check action, returns the token.
+
+- @user     => the name of the profile
+- @response => the answer of the login
+
+
++++Rejected+++
+
+```
+protected function rejected(array $response): void
+```
+
+Checks that the answer is a rejected authentication without token.
+
+- @response => the answer of the authentication action
+
+
++++Closed+++
+
+```
+protected function closed(string $token): void
+```
+
+Checks that the token is rejected by the API and that it is inactive in the database.
+
+- @token => the token of the session
+
+
++++Customer+++
+
+```
+protected function customer(string $token, string $owner): void
+```
+
+Checks that the session can view the customer of the owner.
+
+- @token => the token of the session
+- @owner => the name of the profile that owns the customer
+
+
+++Audit browser++
+
+```
+lib/browser.js
+```
+
+This file contains the browser cases of the audit, it receives the address of the API and
+the profiles in the standard input, serves the web files and the API of the temporary
+installation over HTTPS with a private certificate, drives Chromium with puppeteer and
+prints the result of the case as JSON.
+
+
++++Serve+++
+
+```
+function serve(req, res) {
+```
+
+Serves the allowed web files and forwards the requests of the API to the HTTP server of
+the installation, the API can be marked as unavailable and the updates of the customers
+are counted.
+
+- @req => the request
+- @res => the response
+
+
++++List+++
+
+```
+async function list(page, source, navigate) {
+```
+
+Waits for the data of the customers list from the given source (network or cache) after
+the navigation, and returns the names of the data, the visible rows and the permissions
+and buttons of each row.
+
+- @page     => the page of puppeteer
+- @source   => the expected value of the x-proxy-type header
+- @navigate => the function that loads the list
+
+
++++Disconnect+++
+
+```
+async function disconnect(page) {
+```
+
+Puts the page and its service worker offline, Chromium runs the service worker in a
+separate network context, and returns the function that reconnects them.
+
+- @page => the page of puppeteer
+
+
++++Login+++
+
+```
+async function login(page, origin, profile) {
+```
+
+Opens the customers app without clearing the storage of the previous user, logs in with
+the profile and returns the list loaded from the network.
+
+- @page    => the page of puppeteer
+- @origin  => the address of the web server
+- @profile => the user and the password
+
+
++++Edit offline+++
+
+```
+async function editOffline(page, origin, edit) {
+```
+
+Edits the city of a customer offline and logs out with the change pending, discarding it
+or keeping it, and returns the pending changes before and after the logout and the updates
+received by the API.
+
+- @page   => the page of puppeteer
+- @origin => the address of the web server
+- @edit   => the id, the city and the discard option
+
+
++++Expire session+++
+
+```
+async function expireSession(page, online) {
+```
+
+Asks PHPUnit to expire the session after the list is visible and checks that the reload
+clears the session and returns to the login form.
+
+- @page   => the page of puppeteer
+- @online => the list loaded at the login
+
+
++++Session cleared+++
+
+```
+async function sessionCleared(page) {
+```
+
+Returns true if the token and the user of the session are removed and the list is not
+shown.
+
+- @page => the page of puppeteer
+
+
++++Visit+++
+
+```
+async function visit(page, origin, target) {
+```
+
+Opens a route and waits for a text, returns whether the text is shown and whether a script
+injected in the text has run.
+
+- @page   => the page of puppeteer
+- @origin => the address of the web server
+- @target => the route and the text
+
+
++++Widgets+++
+
+```
+async function widgets(page) {
+```
+
+Paints the widgets with data that contains markup and returns how many times the markup is
+shown as text or kept as an attribute in each widget, whether any script has run, and the
+sandbox of the email frames.
+
+- @page => the page of puppeteer
+
+
++++CSP+++
+
+```
+async function csp(page) {
+```
+
+Checks that the page has a content security policy, that the app runs without violations,
+and that a request and an image to another origin are blocked.
+
+- @page => the page of puppeteer
+
+
++++Run+++
+
+```
+async function run(page, origin) {
+```
+
+Runs the case selected by the profiles, by default each profile logs in and checks its
+list online, with the API unavailable, offline and after the logout.
+
+- @page   => the page of puppeteer
+- @origin => the address of the web server
+
+
++++Main+++
+
+```
+async function main() {
+```
+
+Reads the input, creates the private certificate, starts the web server and Chromium, runs
+the case and prints its result.
+
+
+++Audit configuration++
+
+```
+lib/configuration.php
+```
+
+This script runs in the temporary installation and prints as JSON its effective
+configuration: the database driver, the directories and their checks, the checks of
+Composer and the session lifetime, and the result of the checks with a missing upload
+directory, changed only in the memory of this process.
+
+
+++Audit conversion++
+
+```
+lib/conversion.php
+```
+
+This script runs in the temporary installation, receives a JSON list of files in the
+standard input and prints as JSON the text of each file, converted with the same functions
+that the indexing uses, and whether each file was decoded as an image.
+
+
+++Audit instance++
+
+```
+lib/instance.php
+```
+
+This file contains the temporary installation of SaltOS used by all the audit tests, with
+its own data directory, its own database (SQLite or a MariaDB container) and its own
+loopback HTTP server, so the tests never use the data of the development installation.
+
+
++++Main class of the audit instance+++
+
+```
+final class audit_instance
+```
+
+One installation and one loopback HTTP server for the whole PHPUnit process, created by
+the first test that requests it and removed when the process ends.
+
+
++++Get instance+++
+
+```
+public static function get(): self
+```
+
+Returns the shared instance, starting the installation and its HTTP server the first
+time.
+
+
++++Run command+++
+
+```
+public static function command(
+```
+
+Runs a command without a shell, writes the input to its standard input and returns its
+standard output, an error is thrown if the command fails or does not read all the
+input. The optional callback is called when the command writes the readiness line, and
+the command continues when it ends.
+
+- @command => the command and its arguments
+- @input   => the text written to the standard input
+- @cwd     => the working directory of the command
+- @onReady => the callback called when the command is ready
+
+
++++Start installation+++
+
+```
+private function start(): void
+```
+
+Creates the temporary directory with links to the code of the API and the apps, adds
+the auditcase fixture as an app, prepares the data directories and the database, and
+runs the setup of SaltOS before starting the HTTP server.
+
+
++++Start server+++
+
+```
+private function start_server(): void
+```
+
+Starts the development server of PHP on an ephemeral port of the loopback interface
+and waits for its readiness line, a restart only reads the new lines of the log.
+
+
++++Browser+++
+
+```
+public function browser(array $profiles, ?callable $expire = null): array
+```
+
+Runs the browser cases of browser.js with the given profiles against this installation
+and returns their results.
+
+- @profiles => the users and the mode of each browser case
+- @expire   => the callback used to expire the session when the browser is ready
+
+
++++Configuration+++
+
+```
+public function configuration(): array
+```
+
+Returns the effective configuration of the installation, as the database driver, the
+directories and the session lifetime, read by configuration.php.
+
+
++++Conversion+++
+
+```
+public function conversion(array $files): array
+```
+
+Converts to text the given files with the functions of the indexing, using
+conversion.php, and returns the text of each file and whether it was decoded as an
+image.
+
+- @files => the absolute paths of the files
+
+
++++Routes+++
+
+```
+public function routes(array $apps): array
+```
+
+Returns the routes of all the actions of the given apps, using routes.php.
+
+- @apps => the codes of the apps
+
+
++++Connect+++
+
+```
+public function connect(): PDO
+```
+
+Returns a PDO connection to the database of the installation.
+
+
++++Request+++
+
+```
+public function request(string $route, array $data = [], string $token = '', array $extra = []): array
+```
+
+Sends a request to the API of the installation and returns the decoded JSON answer,
+the data is sent as JSON when it is not empty.
+
+- @route => the route of the request, as app/customers/list
+- @data  => the data sent as JSON
+- @token => the token of the session
+- @extra => additional headers of the request
+
+
++++Headers+++
+
+```
+public function headers(string $route): array
+```
+
+Sends a request to the API of the installation and returns the headers of the answer,
+with the names in lowercase.
+
+- @route => the route of the request
+
+
++++Restart+++
+
+```
+public function restart(): void
+```
+
+Restarts the HTTP server of the installation, as a PHP restart between two requests.
+
+
++++Backup+++
+
+```
+public function backup(): void
+```
+
+Stops the HTTP server and saves the data directories, and the dump of MariaDB, in a
+compressed file, as a real backup of an installation.
+
+
++++With recovery+++
+
+```
+public function with_recovery(callable $verify): void
+```
+
+Restores the last backup in a clean directory with its own database and HTTP server,
+calls the verify callback with the recovered instance and removes it at the end.
+
+- @verify => the callback that receives the recovered instance
+
+
++++Snapshot+++
+
+```
+public function snapshot(): void
+```
+
+Saves the data directory and the database, used as the baseline that each test
+restores.
+
+
++++Restore+++
+
+```
+public function restore(): void
+```
+
+Restores the data directory and the database saved by the snapshot.
+
+
++++Remove tree+++
+
+```
+private function remove_tree(string $dir): void
+```
+
+Removes a directory and all its contents, without following the links.
+
+- @dir => the directory to remove
+
+
++++Stop server+++
+
+```
+private function stop_server(): void
+```
+
+Stops the HTTP server of the installation if it is running.
+
+
++++Stop+++
+
+```
+public function stop(): void
+```
+
+Stops the HTTP server and the database container, and removes the temporary
+installation.
+
+
+++Audit MariaDB++
+
+```
+lib/mariadb.php
+```
+
+One ephemeral server per audit run. Only the container ID returned by docker run is used
+for administration. The API gets a separate, database-scoped account.
+
+
++++Start+++
+
+```
+public function start(): string
+```
+
+Starts a container of the saltos4db image with the data in memory, waits for the final
+service and the Mroonga plugin, creates the database and the account of the API, and
+returns the database node of the config.xml file.
+
+
++++SQL+++
+
+```
+private function sql(string $sql): void
+```
+
+Runs the SQL statements with the administration account of the container.
+
+- @sql => the statements to run
+
+
++++Connect+++
+
+```
+public function connect(): PDO
+```
+
+Returns a PDO connection to the database with the account of the API.
+
+
++++Dump+++
+
+```
+public function dump(): string
+```
+
+Returns the dump of the database, used by the backups.
+
+
++++Recover+++
+
+```
+public function recover(string $dump, string $config): self
+```
+
+Creates a separate database and account in the same container, imports the dump and
+updates the config.xml file of the recovered installation.
+
+- @dump   => the dump to import
+- @config => the config.xml file of the recovered installation
+
+
++++Snapshot+++
+
+```
+public function snapshot(): void
+```
+
+Saves the data of all the tables, the HTTP server uses its own connections and some
+tables are not transactional, so the data is saved once and the schema is reused
+between the tests.
+
+
++++Restore+++
+
+```
+public function restore(): void
+```
+
+Restores the data saved by the snapshot.
+
+
++++Stop+++
+
+```
+public function stop(): void
+```
+
+Stops the container, that removes it and its data.
+
+
+++Permission profiles++
+
+```
+lib/permission_profiles.php
+```
+
+This file contains the base class of the tests of the permissions, with the reference
+dataset of groups, users and customers, and the helpers used to send requests as each user
+and to check the answers.
+
+
++++Main class of the permission profiles+++
+
+```
+abstract class permission_profiles extends TestCase
+```
+
+Create the reference dataset once. Each test starts with fresh HTTP sessions.
+
+
++++Set up+++
+
+```
+protected function setUp(): void
+```
+
+Creates the reference dataset the first time and saves it as the baseline, the next
+tests reuse it.
+
+
++++Tear down+++
+
+```
+protected function tearDown(): void
+```
+
+Closes the connection and restores the baseline, so each test starts with the same
+data.
+
+
++++Create profiles+++
+
+```
+private function create_profiles(): void
+```
+
+Creates the groups with their permissions on the customers app (sales_a, sales_b,
+supervisors, readonly, individual and restricted) and their users, hugo also belongs
+to sales_b as a secondary group.
+
+
++++Login+++
+
+```
+protected function login(string $user, ?string $password = null): array
+```
+
+Sends the login of the user and returns the answer.
+
+- @user     => the name of the profile
+- @password => the password, the password of the dataset by default
+
+
++++API+++
+
+```
+protected function api(string $user, string $route, array $data = []): array
+```
+
+Sends a request with the session of the user, the login is done the first time.
+
+- @user  => the name of the profile
+- @route => the route of the request
+- @data  => the data of the request
+
+
++++Request+++
+
+```
+protected function request(string $user, string $action, array $data = []): array
+```
+
+Sends a request to an action of the customers app with the session of the user.
+
+- @user   => the name of the profile
+- @action => the action and its arguments, as view/1
+- @data   => the data of the request
+
+
++++Create company+++
+
+```
+protected function create_company(): int
+```
+
+Creates the issuing company of the documents, the clean installation has none.
+
+
++++Create document+++
+
+```
+protected function create_document(string $app, string $user, int $company, string $item): int
+```
+
+Creates a quote or an invoice of the customer of the user with one line and returns
+its id.
+
+- @app     => the app of the document
+- @user    => the name of the profile
+- @company => the id of the issuing company
+- @item    => the description of the line
+
+
++++Document lines+++
+
+```
+protected function document_lines(string $app): void
+```
+
+Checks that the lines and the taxes of a document are shown to the users that can view
+or edit the document.
+
+- @app => the app of the document
+
+
++++Missing company+++
+
+```
+protected function missing_company(string $app): void
+```
+
+Checks that a document without issuing company, or with an unknown one, is rejected
+without writing anything.
+
+- @app => the app of the document
+
+
++++Document text+++
+
+```
+protected function document_text(string $app, string $user, int $id): string
+```
+
+Downloads the PDF of a document with the session of the user and returns its text,
+extracted by pdftotext.
+
+- @app  => the app of the document
+- @user => the name of the profile
+- @id   => the id of the document
+
+
++++Check document+++
+
+```
+protected function check_document(string $text, array $expected, array $excluded): void
+```
+
+Checks that the text contains the expected values and does not contain the excluded
+values.
+
+- @text     => the text of the document
+- @expected => the values that must be found
+- @excluded => the values that must not be found
+
+
++++Upload text+++
+
+```
+protected function upload_text(int $id, string $name, string $text): array
+```
+
+Uploads a text file as alice for the customer and returns the upload, used as an
+attachment.
+
+- @id   => the id of the customer
+- @name => the name of the file
+- @text => the contents of the file
+
+
++++Permission+++
+
+```
+protected function permission(string $name, string $perm, bool $allow, string $app = 'customers'): void
+```
+
+Grants or denies a permission of an app to a user or a group of the dataset.
+
+- @name  => the name of the user or the group
+- @perm  => the code of the permission, with the owner after a bar, as view|group
+- @allow => true to grant, false to deny
+- @app   => the code of the app
+
+
++++Denied+++
+
+```
+protected function denied(array $result, string $context): void
+```
+
+Checks that the answer is a permission denied error without other data.
+
+- @result  => the answer of the request
+- @context => the text shown when the check fails
+
+
++++Visible+++
+
+```
+protected function visible(string $user, array $names): void
+```
+
+Checks that the user lists and views only the given customers, the others are denied.
+
+- @user  => the name of the profile
+- @names => the names of the visible customers
+
+
+++Audit routes++
+
+```
+lib/routes.php
+```
+
+This script runs in the temporary installation, receives a JSON list of apps in the
+standard input and prints as JSON the routes of all their actions, including the routes of
+the nodes with id requested by the id alone.
+
+
++Audit Code+
+
+++Audit API++
+
+```
+test_api.php
+```
+
+This test checks the lifecycle of a customer through the HTTP API, the writes that must be
+rejected and the search with pagination of the list.
+
+
++++Main class of this audit test+++
+
+```
+final class test_api extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Stored customer+++
+
+```
+private function stored_customer(int $id): array
+```
+
+Returns the row of the customer stored in the database.
+
+- @id => the id of the customer
+
+
++++Check customer+++
+
+```
+private function check_customer(int $id, array $fields): void
+```
+
+Checks that the stored customer contains the given values.
+
+- @id     => the id of the customer
+- @fields => the expected values of the fields
+
+
++++Customer lifecycle+++
+
+```
+public function test_customer_lifecycle(): void
+```
+
+Creates, reads, updates partially and deletes a customer, the partial update must
+leave the other fields intact.
+
+
++++Rejected writes+++
+
+```
+public function test_rejected_writes(): void
+```
+
+Checks that the writes with unknown fields or without permission are rejected
+entirely, without changing the stored data.
+
+
++++Search and pagination+++
+
+```
+public function test_search_and_pagination(): void
+```
+
+Checks that the search and the pages of the list only return the visible customers, in
+a stable order.
+
+
+++Audit authentication++
+
+```
+test_auth.php
+```
+
+This test checks the login, the disabled accounts, the update of the password and the
+renewal of an expired password.
+
+
++++Main class of this audit test+++
+
+```
+final class test_auth extends auth_profiles
+```
+
+The class uses the helpers of the authentication profiles.
+
+
++++Login and disabled account+++
+
+```
+public function test_login_and_disabled_account(): void
+```
+
+Checks that a valid login opens a session and that a disabled account can not log in.
+
+
++++Password update+++
+
+```
+public function test_password_update(): void
+```
+
+Checks that the password can be changed with the current one and that the old password
+stops working.
+
+
++++Expired password renewal+++
+
+```
+public function test_expired_password_renewal(): void
+```
+
+Checks that an expired password forces its renewal before giving access.
+
+
+++Audit browser++
+
+```
+test_browser.php
+```
+
+This test drives a real browser against the temporary installation, it checks the shared
+browser between users, the names and the data with markup shown as text, the content
+security policy, the offline edits and the expiration of the session.
+
+
++++Main class of this audit test+++
+
+```
+final class test_browser extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Shared browser+++
+
+```
+public function test_shared_browser(): void
+```
+
+Logs in several users in the same browser and checks that each one only sees its own
+customers and buttons online, with the API unavailable, offline and after the logout.
+
+
++++Attachment name+++
+
+```
+public function test_attachment_name(): void
+```
+
+Checks that the name of an attachment with markup is shown as text in its viewer and
+in the files table of the edit screen.
+
+
++++Widgets text+++
+
+```
+public function test_widgets_text(): void
+```
+
+Checks that the widgets paint as text the data that contains markup, and that the
+frames of the emails are sandboxed.
+
+
++++Content security policy+++
+
+```
+public function test_content_security_policy(): void
+```
+
+Checks that the app runs without violations of its policy and that the requests and
+the images to other origins are blocked.
+
+
++++Offline update+++
+
+```
+public function test_offline_update(): void
+```
+
+Edits a customer offline and checks that the change is sent when the browser is online
+again.
+
+
++++Discard offline update+++
+
+```
+public function test_discard_offline_update(): void
+```
+
+Edits a customer offline, discards the change at the logout and checks that it never
+reaches the API, even when another user logs in.
+
+
++++Session expiration+++
+
+```
+public function test_session_expiration(): void
+```
+
+Expires the session in the database and checks that the reload clears the session in
+the browser.
+
+
+++Audit certificates++
+
+```
+test_certs.php
+```
+
+This test checks the certificates app with nicknames that contain shell syntax.
+
+
++++Main class of this audit test+++
+
+```
+final class test_certs extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Certificate nickname+++
+
+```
+public function test_certificate_nickname(): void
+```
+
+Imports a certificate whose friendly name contains shell syntax and checks that it is
+never run as a command.
+
+
+++Audit configuration++
+
+```
+test_config.php
+```
+
+This test checks the configuration of the installation: the database driver, the
+directories, the checks of Composer, the lifetime of the sessions, the directories of the
+attachments and the personal filters.
+
+
++++Main class of this audit test+++
+
+```
+final class test_config extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Installation+++
+
+```
+public function test_installation(): void
+```
+
+Checks the database driver, the runtime directories inside the private root and their
+checks.
+
+
++++Session lifetime+++
+
+```
+private function session_lifetime(string $user, int $expected): void
+```
+
+Logs in the user and checks the lifetime of its session.
+
+- @user     => the name of the profile
+- @expected => the expected lifetime in seconds
+
+
++++Session policy+++
+
+```
+public function test_session_policy(): void
+```
+
+Checks the default lifetime of the sessions and a short lifetime set in the
+configuration.
+
+
++++Attachment directories+++
+
+```
+public function test_attachment_directories(): void
+```
+
+Follows an attachment from the upload directory to the files directory and to the
+trash when its customer is deleted.
+
+
++++Personal filters+++
+
+```
+public function test_personal_filters(): void
+```
+
+Checks that the saved filters of the list belong to each user.
+
+
+++Audit conversions++
+
+```
+test_conversions.php
+```
+
+This test checks the conversion to text of the images used by the search of the files and
+the attachments of the emails.
+
+
++++Main class of this audit test+++
+
+```
+final class test_conversions extends TestCase
+```
+
+The class uses the audit instance without the reference dataset.
+
+
++++Image decoders+++
+
+```
+public function test_image_decoders(): void
+```
+
+Converts a real image and PostScript and SVG files with the extension of an image,
+only the real image must be decoded and read, the test is skipped without convert and
+tesseract.
+
+
+++Audit cron++
+
+```
+test_cron.php
+```
+
+This test checks the cron tasks launched for all the users.
+
+
++++Main class of this audit test+++
+
+```
+final class test_cron extends TestCase
+```
+
+The class uses the audit instance without the reference dataset.
+
+
++++Logins with shell syntax+++
+
+```
+public function test_logins_with_shell_syntax(): void
+```
+
+Runs a task of every minute for all the users with a login that contains shell syntax
+and checks that the syntax is never run, while the task runs for that user.
+
+
+++Audit denials++
+
+```
+test_denials.php
+```
+
+This test checks that every action of every app denies a user without permissions.
+
+
++++Main class of this audit test+++
+
+```
+final class test_denials extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Actions without permissions+++
+
+```
+public function test_actions_without_permissions(): void
+```
+
+Requests every route of every app, with and without the id of a record, as a user of a
+group without permissions, only the apps open to every user can answer.
+
+
+++Audit dependencies++
+
+```
+test_dependencies.php
+```
+
+This test checks the inventory of the libraries in checklibs.txt, the metadata of the
+Composer packages and the standalone PHPass library.
+
+
++++Main class of this audit test+++
+
+```
+final class test_dependencies extends TestCase
+```
+
+The class does not need the audit instance.
+
+
++++Checklibs+++
+
+```
+public function test_checklibs(): void
+```
+
+Checks that every bundled library is listed in checklibs.txt with its source.
+
+
++++Manifest+++
+
+```
+private function manifest(string $file): array
+```
+
+Returns the decoded composer.json file.
+
+- @file => the path of the file
+
+
++++Versions+++
+
+```
+private function versions(array $packages): array
+```
+
+Returns the versions of the installed packages by name.
+
+- @packages => the packages of the lock or installed file
+
+
++++Composer packages+++
+
+```
+public function test_composer_packages(): void
+```
+
+Checks that the installed Composer packages match their manifests.
+
+
++++Standalone PHPass+++
+
+```
+public function test_standalone_phpass(): void
+```
+
+Checks that the bundled PHPass library has its manifest, its code and its version.
+
+
+++Audit deployment++
+
+```
+test_deployment.php
+```
+
+This test checks the production packaging of the web with makeapps.php and the gc cleanup
+task of the temporary files and the attachments.
+
+
++++Main class of this audit test+++
+
+```
+final class test_deployment extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Deployment+++
+
+```
+private function deployment(): array
+```
+
+Returns the configuration and checks that the runtime directories are inside the
+private root.
+
+
++++Web package+++
+
+```
+public function test_web_package(): void
+```
+
+Builds the production tree twice from a development link and checks that only the
+published files are copied.
+
+
++++Collect files+++
+
+```
+private function collect_files(string $root): array
+```
+
+Returns the files of a tree, relative to its root.
+
+- @root => the root of the tree
+
+
++++Temporary files+++
+
+```
+public function test_temporary_files(): void
+```
+
+Creates files of several ages in the runtime directories and checks that gc only
+removes the expired ones of each directory.
+
+
++++Attachment cleanup+++
+
+```
+public function test_attachment_cleanup(): void
+```
+
+Checks that gc removes the old attachments of the trash and keeps the recent ones and
+the files in use.
+
+
+++Audit diagnostics++
+
+```
+test_diagnostics.php
+```
+
+This test checks the reports of events and JavaScript errors and the rotation of the logs.
+
+
++++Main class of this audit test+++
+
+```
+final class test_diagnostics extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Configure logs+++
+
+```
+private function configure_logs(): string
+```
+
+Sets a small size for the logs in the private configuration and returns the directory
+of the logs.
+
+
++++Error reports+++
+
+```
+public function test_error_reports(): void
+```
+
+Checks that the reports of events and errors are stored with their user.
+
+
++++Log rotation+++
+
+```
+public function test_log_rotation(): void
+```
+
+Checks that the logs are rotated when they exceed their size.
+
+
+++Audit emails++
+
+```
+test_emails.php
+```
+
+This test checks the local files requested by the HTML of an email in its PDF and the
+remote images of the emails.
+
+
++++Main class of this audit test+++
+
+```
+final class test_emails extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Account+++
+
+```
+private function account(): int
+```
+
+Creates an email account for alice and returns its id.
+
+
++++Send+++
+
+```
+private function send(int $account, string $body): void
+```
+
+Stores an email with the given HTML body in the account.
+
+- @account => the id of the account
+- @body    => the HTML body
+
+
++++Email PDF local files+++
+
+```
+public function test_email_pdf_local_files(): void
+```
+
+Checks that the PDF of an email does not include the local files of the server
+requested by its HTML.
+
+
++++Remote images+++
+
+```
+public function test_remote_images(): void
+```
+
+Checks that the remote images never reach the server, the link local addresses or the
+private networks that are not allowed, and that an allowed host of the intranet is
+reached without following redirections to the server.
+
+
++++Configure hosts+++
+
+```
+private function configure_hosts(string $hosts): void
+```
+
+Sets the hosts allowed for the remote images in the private configuration.
+
+- @hosts => the allowed hosts
+
+
+++Audit files++
+
+```
+test_files.php
+```
+
+This test checks the attachments and the notes of a customer.
+
+
++++Main class of this audit test+++
+
+```
+final class test_files extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Customer attachments and notes+++
+
+```
+public function test_customer_attachments_and_notes(): void
+```
+
+Removes one of two attachments and replaces a note, and checks the stored files and
+notes.
+
+
+++Audit groups++
+
+```
+test_groups.php
+```
+
+This test checks the visibility of the customers of the teams, including a user with a
+secondary group.
+
+
++++Main class of this audit test+++
+
+```
+final class test_groups extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Group visibility+++
+
+```
+public function test_group_visibility(): void
+```
+
+Checks that each user sees the customers of its groups.
+
+
+++Audit hardening++
+
+```
+test_hardening.php
+```
+
+This test checks the limits of the failed logins, the timing of the logins, the address of
+the client, the disabled users, the anonymous reports and the security headers.
+
+
++++Main class of this audit test+++
+
+```
+final class test_hardening extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Configure+++
+
+```
+private function configure(string $section, string $key, string $value): void
+```
+
+Sets a value of the private configuration.
+
+- @section => the section of the configuration
+- @key     => the key of the value
+- @value   => the value
+
+
++++Blocked+++
+
+```
+private function blocked(array $response, string $context): void
+```
+
+Checks that the login is rejected because it is blocked.
+
+- @response => the answer of the login
+- @context  => the text shown when the check fails
+
+
++++Shift+++
+
+```
+private function shift(string $status, array $ages): void
+```
+
+Moves the stored attempts of a status back in time, the newest first, to simulate
+their spread.
+
+- @status => the status of the attempts
+- @ages   => the ages in seconds
+
+
++++Attempts+++
+
+```
+private function attempts(): array
+```
+
+Returns the stored login attempts.
+
+
++++Login attempts+++
+
+```
+public function test_login_attempts(): void
+```
+
+Checks that the failed logins block the login from the same address, that other logins
+and addresses keep their access, and that every attempt is kept.
+
+
++++Login lock period+++
+
+```
+public function test_login_lock_period(): void
+```
+
+Checks that the lock lasts a window after the last failure and that the blocked
+attempts do not extend it.
+
+
++++Login reset+++
+
+```
+public function test_login_reset(): void
+```
+
+Checks that a successful login resets the failures of its login and address.
+
+
++++Long user agent+++
+
+```
+public function test_long_user_agent(): void
+```
+
+Checks that a very long user agent does not break the login nor the record of a failed
+attempt.
+
+
++++Logins log+++
+
+```
+public function test_logins_log(): void
+```
+
+Checks that the attempts can only be read with permission and can not be changed by
+anyone.
+
+
++++Address attempts+++
+
+```
+public function test_address_attempts(): void
+```
+
+Checks that the failures of many unknown logins from the same address block that
+address, and that another address keeps its access.
+
+
++++Unknown login timing+++
+
+```
+public function test_unknown_login_timing(): void
+```
+
+Checks that an unknown login is not answered faster than a known one.
+
+
++++Client address+++
+
+```
+public function test_client_address(): void
+```
+
+Checks that the address of the session comes from X-Real-IP only when the request
+comes from a trusted proxy.
+
+
++++Disabled user+++
+
+```
+public function test_disabled_user(): void
+```
+
+Checks that the sessions of a disabled user are closed in its next request, while the
+other users keep their access.
+
+
++++Anonymous reports+++
+
+```
+public function test_anonymous_reports(): void
+```
+
+Checks that the reports of events and errors without a session are denied and not
+written, while a user with session can write them.
+
+
++++Security headers+++
+
+```
+public function test_security_headers(): void
+```
+
+Checks that the answers, the errors and the authentication send the headers that
+prevent sniffing and framing.
+
+
+++Audit integrity++
+
+```
+test_integrity.php
+```
+
+This test checks the versions of the customers, their ownership and the quotes that block
+a deletion.
+
+
++++Main class of this audit test+++
+
+```
+final class test_integrity extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Rows+++
+
+```
+private function rows(string $sql, int $id): array
+```
+
+Returns the rows of the query for the id.
+
+- @sql => the query
+- @id  => the id used by the query
+
+
++++Customer versions+++
+
+```
+public function test_customer_versions(): void
+```
+
+Checks the versions, the hash chain and the owner of a customer after its changes.
+
+
++++Customer dependencies+++
+
+```
+public function test_customer_dependencies(): void
+```
+
+Checks that a customer with quotes can not be deleted and keeps its notes and
+attachments.
+
+
+++Audit invoices++
+
+```
+test_invoices.php
+```
+
+This test checks the isolation of the proformas, the lines of the invoices and the issuing
+company.
+
+
++++Main class of this audit test+++
+
+```
+final class test_invoices extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Proforma isolation+++
+
+```
+public function test_proforma_isolation(): void
+```
+
+Checks that each team only reads its own proformas and that each download only
+contains one document.
+
+
++++Invoice lines+++
+
+```
+public function test_invoice_lines(): void
+```
+
+Checks the lines of the invoices with the permissions of their document.
+
+
++++Proforma without company+++
+
+```
+public function test_proforma_without_company(): void
+```
+
+Checks that a proforma without issuing company is rejected.
+
+
+++Audit log++
+
+```
+test_log.php
+```
+
+This test checks the authors of the versions, the access log, the entries of the lists and
+the downloads of the attachments.
+
+
++++Main class of this audit test+++
+
+```
+final class test_log extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Events+++
+
+```
+private function events(int $id): array
+```
+
+Returns the entries of the access log of the customer.
+
+- @id => the id of the customer
+
+
++++Customer history+++
+
+```
+public function test_customer_history(): void
+```
+
+Checks the authors of the versions of a customer, that remain available after its
+deletion.
+
+
++++Customer access log+++
+
+```
+public function test_customer_access_log(): void
+```
+
+Checks the entries of the access log for the list, the views and the changes.
+
+
++++Attachment download+++
+
+```
+public function test_attachment_download(): void
+```
+
+Checks the entry of the access log of the download of an attachment.
+
+
+++Audit new app++
+
+```
+test_newapp.php
+```
+
+This test checks the auditcase YAML fixture, a new app with team visibility and owner
+history.
+
+
++++Main class of this audit test+++
+
+```
+final class test_newapp extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Create cases+++
+
+```
+private function create_cases(): array
+```
+
+Grants the permissions of the fixture to the teams and creates one case for alice and
+one for carol, returns their ids.
+
+
++++Team visibility+++
+
+```
+public function test_team_visibility(): void
+```
+
+Checks that each team only sees its own cases.
+
+
++++Owner history+++
+
+```
+public function test_owner_history(): void
+```
+
+Checks the owner and the history of the cases.
+
+
+++Audit policy++
+
+```
+test_policy.php
+```
+
+This test checks the individual readers, the denials over the grants, the revocation and
+the changes of membership.
+
+
++++Main class of this audit test+++
+
+```
+final class test_policy extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Individual reader+++
+
+```
+public function test_individual_reader(): void
+```
+
+Checks that a reader only sees its own records, not the records of its group.
+
+
++++Conflicts and revocation+++
+
+```
+public function test_conflicts_and_revocation(): void
+```
+
+Checks that a denial of a user or a group wins over a grant, and that removing the
+denials restores the access, using the same open sessions.
+
+
++++Membership changes+++
+
+```
+public function test_membership_changes(): void
+```
+
+Checks that the changes of the groups of a user, from the user or from the group,
+apply to the open sessions.
+
+
+++Audit profiles++
+
+```
+test_profiles.php
+```
+
+This test checks the visibility, the row actions, the inserts, the updates and the deletes
+of each profile.
+
+
++++Main class of this audit test+++
+
+```
+final class test_profiles extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Profile permissions+++
+
+```
+public function test_profile_permissions(): void
+```
+
+Checks the rows and the actions of each profile, the same rows are used by the Jest
+tests of the tables.
+
+
+++Audit quotes++
+
+```
+test_quotes.php
+```
+
+This test checks the isolation of the quotes, the lists of ids, the revisions, the lines
+and the issuing company.
+
+
++++Main class of this audit test+++
+
+```
+final class test_quotes extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Quote visibility+++
+
+```
+public function test_quote_visibility(): void
+```
+
+Checks that each team only reads its own quotes and their PDF.
+
+
++++Quote id list+++
+
+```
+public function test_quote_id_list(): void
+```
+
+Checks that a PDF of a list of ids is denied when any id is not allowed.
+
+
++++Quote revision+++
+
+```
+public function test_quote_revision(): void
+```
+
+Checks that the revisions of a quote keep the isolation of the original.
+
+
++++Quote lines+++
+
+```
+public function test_quote_lines(): void
+```
+
+Checks the lines of the quotes with the permissions of their document.
+
+
++++Quote without company+++
+
+```
+public function test_quote_without_company(): void
+```
+
+Checks that a quote without issuing company is rejected.
+
+
+++Audit recovery++
+
+```
+test_recovery.php
+```
+
+This test checks a PHP restart between writes and the restoration of a backup into a clean
+directory.
+
+
++++Main class of this audit test+++
+
+```
+final class test_recovery extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++History+++
+
+```
+private function history(PDO $db, int $id): array
+```
+
+Returns the versions of the customer stored in the database.
+
+- @db => the connection to the database
+- @id => the id of the customer
+
+
++++Sign in+++
+
+```
+private function sign_in(audit_instance $target, string $user): string
+```
+
+Logs in the user in the given instance and returns the token.
+
+- @target => the instance
+- @user   => the name of the profile
+
+
++++HTTP restart+++
+
+```
+public function test_http_restart(): void
+```
+
+Checks that the sessions, the permissions and the versions continue after a restart of
+PHP between two writes.
+
+
++++Customer recovery+++
+
+```
+public function test_customer_recovery(): void
+```
+
+Restores a backup in a clean directory and checks the customer, its versions and its
+attachment.
+
+
+++Audit resources++
+
+```
+test_resources.php
+```
+
+This test checks the notes, the attachments, the permission of the history and the PDF of
+the meetings.
+
+
++++Main class of this audit test+++
+
+```
+final class test_resources extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Customer resources+++
+
+```
+public function test_customer_resources(): void
+```
+
+Checks the notes and the attachments of a customer, the history needs the visibility
+of the record and its own permission.
+
+
++++Meeting PDF+++
+
+```
+public function test_meeting_pdf(): void
+```
+
+Checks the PDF of a meeting with the standard PDF action of the CRM.
+
+
+++Audit sessions++
+
+```
+test_sessions.php
+```
+
+This test checks the replacement of the tokens, the logout, the expiration and the refresh
+of the sessions.
+
+
++++Main class of this audit test+++
+
+```
+final class test_sessions extends auth_profiles
+```
+
+The class uses the helpers of the authentication profiles.
+
+
++++Replacement and logout+++
+
+```
+public function test_replacement_and_logout(): void
+```
+
+Checks that a new token replaces the previous one and that the logout closes the
+session.
+
+
++++Session expiration+++
+
+```
+public function test_session_expiration(): void
+```
+
+Checks that an expired session is rejected and closed, while the other sessions
+continue and a new login works.
+
+
++++Session refresh+++
+
+```
+public function test_session_refresh(): void
+```
+
+Checks that the activity refreshes the session within its absolute lifetime of 30
+days.
+
+
+++Audit sharing++
+
+```
+test_sharing.php
+```
+
+This test checks the records shared with a user or a group and the end of the sharing.
+
+
++++Main class of this audit test+++
+
+```
+final class test_sharing extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Customer sharing+++
+
+```
+public function test_customer_sharing(): void
+```
+
+Shares the customer of carol with alice and the customer of david with the group of
+alice, checks who sees them, and checks that they are hidden again when the sharing
+ends.
+
+
+++Audit tampering++
+
+```
+test_tampering.php
+```
+
+This test checks the record ids, the links of the rows of the subtables and the unknown
+attachments sent by authorized users.
+
+
++++Main class of this audit test+++
+
+```
+final class test_tampering extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Mismatch+++
+
+```
+private function mismatch(array $result, string $field, string $context): void
+```
+
+Checks that the request is rejected because a field does not match its record.
+
+- @result  => the answer of the request
+- @field   => the field that does not match
+- @context => the text shown when the check fails
+
+
++++Record identity+++
+
+```
+public function test_record_identity(): void
+```
+
+Checks that the id of a record sent in the data can not change another record.
+
+
++++Subtable link+++
+
+```
+public function test_subtable_link(): void
+```
+
+Checks that a row of a subtable can not be moved to the document of another team.
+
+
++++Unknown attachment+++
+
+```
+public function test_unknown_attachment(): void
+```
+
+Checks that an attachment of another record or a missing one is ignored.
+
+

@@ -18,6 +18,14 @@ declare(strict_types=1);
 
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit configuration
+ *
+ * This script runs in the temporary installation and prints as JSON its effective
+ * configuration: the database driver, the directories and their checks, the checks of
+ * Composer and the session lifetime, and the result of the checks with a missing upload
+ * directory, changed only in the memory of this process.
+ */
 // Read the effective configuration in the temporary installation without dispatching a request.
 foreach (glob('php/autoload/*.php') as $file) {
     if (basename($file) !== 'zindex.php') {

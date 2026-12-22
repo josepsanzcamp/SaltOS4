@@ -21,12 +21,28 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit cron
+ *
+ * This test checks the cron tasks launched for all the users.
+ */
 require_once __DIR__ . '/lib/instance.php';
 
 use PHPUnit\Framework\TestCase;
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the audit instance without the reference dataset.
+ */
 final class test_cron extends TestCase
 {
+    /**
+     * Logins with shell syntax
+     *
+     * Runs a task of every minute for all the users with a login that contains shell syntax
+     * and checks that the syntax is never run, while the task runs for that user.
+     */
     public function test_logins_with_shell_syntax(): void
     {
         $instance = audit_instance::get();

@@ -21,10 +21,27 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit invoices
+ *
+ * This test checks the isolation of the proformas, the lines of the invoices and the issuing
+ * company.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_invoices extends permission_profiles
 {
+    /**
+     * Proforma isolation
+     *
+     * Checks that each team only reads its own proformas and that each download only
+     * contains one document.
+     */
     public function test_proforma_isolation(): void
     {
         foreach (['sales_a', 'sales_b'] as $group) {
@@ -61,11 +78,21 @@ final class test_invoices extends permission_profiles
         }
     }
 
+    /**
+     * Invoice lines
+     *
+     * Checks the lines of the invoices with the permissions of their document.
+     */
     public function test_invoice_lines(): void
     {
         $this->document_lines('invoices');
     }
 
+    /**
+     * Proforma without company
+     *
+     * Checks that a proforma without issuing company is rejected.
+     */
     public function test_proforma_without_company(): void
     {
         $this->missing_company('invoices');

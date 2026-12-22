@@ -22,8 +22,10 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Files.SideEffects
 
 /**
- * One ephemeral server per audit run. Only the container ID returned by docker run
- * is used for administration. The API gets a separate, database-scoped account.
+ * Audit MariaDB
+ *
+ * One ephemeral server per audit run. Only the container ID returned by docker run is used
+ * for administration. The API gets a separate, database-scoped account.
  */
 final class audit_mariadb
 {
@@ -33,6 +35,13 @@ final class audit_mariadb
     private string $snapshot;
     private string $database = 'audit';
 
+    /**
+     * Start
+     *
+     * Starts a container of the saltos4db image with the data in memory, waits for the final
+     * service and the Mroonga plugin, creates the database and the account of the API, and
+     * returns the database node of the config.xml file.
+     */
     public function start(): string
     {
         $this->container = trim(audit_instance::command([
@@ -66,17 +75,34 @@ final class audit_mariadb
             '" name="audit" user="audit" pass="' . $this->password . '"/>';
     }
 
+    /**
+     * SQL
+     *
+     * Runs the SQL statements with the administration account of the container.
+     *
+     * @sql => the statements to run
+     */
     private function sql(string $sql): void
     {
         audit_instance::command(['docker', 'exec', '-i', $this->container, 'mariadb'], $sql);
     }
 
+    /**
+     * Connect
+     *
+     * Returns a PDO connection to the database with the account of the API.
+     */
     public function connect(): PDO
     {
         $dsn = "mysql:host=127.0.0.1;port=$this->port;dbname=$this->database;charset=utf8mb4";
         return new PDO($dsn, $this->database, $this->password);
     }
 
+    /**
+     * Dump
+     *
+     * Returns the dump of the database, used by the backups.
+     */
     public function dump(): string
     {
         return audit_instance::command([
@@ -84,6 +110,15 @@ final class audit_mariadb
         ]);
     }
 
+    /**
+     * Recover
+     *
+     * Creates a separate database and account in the same container, imports the dump and
+     * updates the config.xml file of the recovered installation.
+     *
+     * @dump   => the dump to import
+     * @config => the config.xml file of the recovered installation
+     */
     public function recover(string $dump, string $config): self
     {
         // A separate schema and account in the same disposable container.
@@ -106,6 +141,13 @@ final class audit_mariadb
         return $target;
     }
 
+    /**
+     * Snapshot
+     *
+     * Saves the data of all the tables, the HTTP server uses its own connections and some
+     * tables are not transactional, so the data is saved once and the schema is reused
+     * between the tests.
+     */
     public function snapshot(): void
     {
         // HTTP uses separate connections and some tables are non-transactional.
@@ -121,11 +163,21 @@ final class audit_mariadb
         ]);
     }
 
+    /**
+     * Restore
+     *
+     * Restores the data saved by the snapshot.
+     */
     public function restore(): void
     {
         $this->sql($this->snapshot);
     }
 
+    /**
+     * Stop
+     *
+     * Stops the container, that removes it and its data.
+     */
     public function stop(): void
     {
         if (isset($this->container)) {

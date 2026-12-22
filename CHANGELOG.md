@@ -33,6 +33,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - `scripts/benchmark.sh` measures the API with the cli, fcgi and curl clients for each PHP version, using its own private php-fpm and nginx, and reports the app time measured by php-fpm. `scripts/saltos_client.c` can send an Accept-Encoding with `SALTOS_ENCODING`.
 - The widgets support a readonly mode (`readonly`, `set_readonly` and `saltos.app.form_readonly`): the fields can be read, selected and copied but not modified.
 - A visible keyboard focus ring in checkboxes, switches, links and menu items, and stronger borders and texts when the system asks for more contrast.
+- `make docs file=audit` generates the documentation of the audit tests (`docs/audit.t2t` and `docs/audit.pdf`) from the comments of `audit/`, and `make docs` includes it.
 
 ### Changed
 - The dashboard core block gains a row: the Emails button moves there from the CRM block and the DB stats button from the HR block, together with Tester, and the sales widgets move one row down.

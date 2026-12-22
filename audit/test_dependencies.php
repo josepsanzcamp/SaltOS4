@@ -21,6 +21,12 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit dependencies
+ *
+ * This test checks the inventory of the libraries in checklibs.txt, the metadata of the
+ * Composer packages and the standalone PHPass library.
+ */
 use PHPUnit\Framework\TestCase;
 use Composer\Semver\Semver;
 use Symfony\Component\Yaml\Yaml;
@@ -28,8 +34,18 @@ use Symfony\Component\Yaml\Yaml;
 require_once __DIR__ . '/../code/api/lib/semver/vendor/autoload.php';
 require_once __DIR__ . '/../code/api/lib/yaml/vendor/autoload.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class does not need the audit instance.
+ */
 final class test_dependencies extends TestCase
 {
+    /**
+     * Checklibs
+     *
+     * Checks that every bundled library is listed in checklibs.txt with its source.
+     */
     public function test_checklibs(): void
     {
         $root = dirname(__DIR__);
@@ -69,12 +85,26 @@ final class test_dependencies extends TestCase
         }
     }
 
+    /**
+     * Manifest
+     *
+     * Returns the decoded composer.json file.
+     *
+     * @file => the path of the file
+     */
     private function manifest(string $file): array
     {
         $this->assertFileExists($file);
         return json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
     }
 
+    /**
+     * Versions
+     *
+     * Returns the versions of the installed packages by name.
+     *
+     * @packages => the packages of the lock or installed file
+     */
     private function versions(array $packages): array
     {
         $versions = [];
@@ -90,6 +120,11 @@ final class test_dependencies extends TestCase
         return $versions;
     }
 
+    /**
+     * Composer packages
+     *
+     * Checks that the installed Composer packages match their manifests.
+     */
     public function test_composer_packages(): void
     {
         $code = __DIR__ . '/../code';
@@ -124,6 +159,11 @@ final class test_dependencies extends TestCase
         }
     }
 
+    /**
+     * Standalone PHPass
+     *
+     * Checks that the bundled PHPass library has its manifest, its code and its version.
+     */
     public function test_standalone_phpass(): void
     {
         $dir = __DIR__ . '/../code/api/lib/phpass';

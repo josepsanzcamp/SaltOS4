@@ -21,10 +21,26 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit diagnostics
+ *
+ * This test checks the reports of events and JavaScript errors and the rotation of the logs.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_diagnostics extends permission_profiles
 {
+    /**
+     * Configure logs
+     *
+     * Sets a small size for the logs in the private configuration and returns the directory
+     * of the logs.
+     */
     private function configure_logs(): string
     {
         $config = $this->instance->configuration();
@@ -38,6 +54,11 @@ final class test_diagnostics extends permission_profiles
         return $config['dirs']['logsdir'];
     }
 
+    /**
+     * Error reports
+     *
+     * Checks that the reports of events and errors are stored with their user.
+     */
     public function test_error_reports(): void
     {
         $dir = $this->configure_logs();
@@ -65,6 +86,11 @@ final class test_diagnostics extends permission_profiles
         }
     }
 
+    /**
+     * Log rotation
+     *
+     * Checks that the logs are rotated when they exceed their size.
+     */
     public function test_log_rotation(): void
     {
         $dir = $this->configure_logs();

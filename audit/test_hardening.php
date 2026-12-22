@@ -21,13 +21,30 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit hardening
+ *
+ * This test checks the limits of the failed logins, the timing of the logins, the address of
+ * the client, the disabled users, the anonymous reports and the security headers.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
 /**
- * Failed logins, client addresses, disabled accounts and anonymous reports.
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
  */
 final class test_hardening extends permission_profiles
 {
+    /**
+     * Configure
+     *
+     * Sets a value of the private configuration.
+     *
+     * @section => the section of the configuration
+     * @key     => the key of the value
+     * @value   => the value
+     */
     private function configure(string $section, string $key, string $value): void
     {
         $path = $this->instance->configuration()['root'] . '/data/files/config.xml';
@@ -36,6 +53,14 @@ final class test_hardening extends permission_profiles
         $this->assertTrue($local->asXML($path));
     }
 
+    /**
+     * Blocked
+     *
+     * Checks that the login is rejected because it is blocked.
+     *
+     * @response => the answer of the login
+     * @context  => the text shown when the check fails
+     */
     private function blocked(array $response, string $context): void
     {
         $this->assertSame('ko', $response['status'] ?? null, $context);
@@ -45,6 +70,15 @@ final class test_hardening extends permission_profiles
 
     private int $now = 0;
 
+    /**
+     * Shift
+     *
+     * Moves the stored attempts of a status back in time, the newest first, to simulate
+     * their spread.
+     *
+     * @status => the status of the attempts
+     * @ages   => the ages in seconds
+     */
     private function shift(string $status, array $ages): void
     {
         // Move the stored attempts back in time, the newest first, to simulate their spread.
@@ -57,12 +91,23 @@ final class test_hardening extends permission_profiles
         }
     }
 
+    /**
+     * Attempts
+     *
+     * Returns the stored login attempts.
+     */
     private function attempts(): array
     {
         return $this->db->query('SELECT login, remote_addr, user_agent, status FROM tbl_users_logins
             ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Login attempts
+     *
+     * Checks that the failed logins block the login from the same address, that other logins
+     * and addresses keep their access, and that every attempt is kept.
+     */
     public function test_login_attempts(): void
     {
         // The setup of the reference dataset already stored its own logins.
@@ -90,6 +135,12 @@ final class test_hardening extends permission_profiles
         $this->assertSame([...$last, 'status' => 'ok'], $attempts[8]);
     }
 
+    /**
+     * Login lock period
+     *
+     * Checks that the lock lasts a window after the last failure and that the blocked
+     * attempts do not extend it.
+     */
     public function test_login_lock_period(): void
     {
         for ($i = 0; $i < 5; $i++) {
@@ -114,6 +165,11 @@ final class test_hardening extends permission_profiles
             WHERE status = 'ko'")->fetchColumn());
     }
 
+    /**
+     * Login reset
+     *
+     * Checks that a successful login resets the failures of its login and address.
+     */
     public function test_login_reset(): void
     {
         for ($i = 0; $i < 4; $i++) {
@@ -129,6 +185,12 @@ final class test_hardening extends permission_profiles
             WHERE status = 'ko'")->fetchColumn());
     }
 
+    /**
+     * Long user agent
+     *
+     * Checks that a very long user agent does not break the login nor the record of a failed
+     * attempt.
+     */
     public function test_long_user_agent(): void
     {
         $agent = ['User-Agent: ' . str_repeat('Agent ', 60)];
@@ -139,6 +201,12 @@ final class test_hardening extends permission_profiles
         $this->assertSame('Permission denied', $response['text']);
     }
 
+    /**
+     * Logins log
+     *
+     * Checks that the attempts can only be read with permission and can not be changed by
+     * anyone.
+     */
     public function test_logins_log(): void
     {
         $this->login('alice', 'wrong');
@@ -166,6 +234,12 @@ final class test_hardening extends permission_profiles
         $query->closeCursor();
     }
 
+    /**
+     * Address attempts
+     *
+     * Checks that the failures of many unknown logins from the same address block that
+     * address, and that another address keeps its access.
+     */
     public function test_address_attempts(): void
     {
         for ($i = 0; $i < 20; $i++) {
@@ -179,6 +253,11 @@ final class test_hardening extends permission_profiles
         $this->assertSame('ok', $this->instance->request('auth/login', $login, '', $other)['status']);
     }
 
+    /**
+     * Unknown login timing
+     *
+     * Checks that an unknown login is not answered faster than a known one.
+     */
     public function test_unknown_login_timing(): void
     {
         $time = function (string $user): float {
@@ -194,6 +273,12 @@ final class test_hardening extends permission_profiles
         $this->assertGreaterThan($known * 0.75, $unknown);
     }
 
+    /**
+     * Client address
+     *
+     * Checks that the address of the session comes from X-Real-IP only when the request
+     * comes from a trusted proxy.
+     */
     public function test_client_address(): void
     {
         $token = function (array $headers): string {
@@ -211,6 +296,12 @@ final class test_hardening extends permission_profiles
         $this->assertSame('127.0.0.1', $token([]));
     }
 
+    /**
+     * Disabled user
+     *
+     * Checks that the sessions of a disabled user are closed in its next request, while the
+     * other users keep their access.
+     */
     public function test_disabled_user(): void
     {
         $id = $this->customers['alice'];
@@ -226,6 +317,12 @@ final class test_hardening extends permission_profiles
         $this->assertSame('alice', $this->request('alice', "view/$id")['data']['name']);
     }
 
+    /**
+     * Anonymous reports
+     *
+     * Checks that the reports of events and errors without a session are denied and not
+     * written, while a user with session can write them.
+     */
     public function test_anonymous_reports(): void
     {
         $logs = $this->instance->configuration()['dirs']['logsdir'];
@@ -240,6 +337,12 @@ final class test_hardening extends permission_profiles
         $this->assertSame(['status' => 'ok'], $this->api('alice', 'add/log', ['msg' => 'Signed entry']));
     }
 
+    /**
+     * Security headers
+     *
+     * Checks that the answers, the errors and the authentication send the headers that
+     * prevent sniffing and framing.
+     */
     public function test_security_headers(): void
     {
         // The answers, the errors and the authentication must keep the same protections

@@ -21,10 +21,26 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit certificates
+ *
+ * This test checks the certificates app with nicknames that contain shell syntax.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_certs extends permission_profiles
 {
+    /**
+     * Certificate nickname
+     *
+     * Imports a certificate whose friendly name contains shell syntax and checks that it is
+     * never run as a command.
+     */
     public function test_certificate_nickname(): void
     {
         foreach (['create', 'list|all', 'view|all', 'delete|all'] as $perm) {

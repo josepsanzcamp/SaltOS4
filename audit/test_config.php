@@ -21,10 +21,28 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Methods.CamelCapsMethodName
 // phpcs:disable PSR1.Files.SideEffects
 
+/**
+ * Audit configuration
+ *
+ * This test checks the configuration of the installation: the database driver, the
+ * directories, the checks of Composer, the lifetime of the sessions, the directories of the
+ * attachments and the personal filters.
+ */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
+/**
+ * Main class of this audit test
+ *
+ * The class uses the reference dataset of the permission profiles.
+ */
 final class test_config extends permission_profiles
 {
+    /**
+     * Installation
+     *
+     * Checks the database driver, the runtime directories inside the private root and their
+     * checks.
+     */
     public function test_installation(): void
     {
         $config = $this->instance->configuration();
@@ -45,6 +63,14 @@ final class test_config extends permission_profiles
         }
     }
 
+    /**
+     * Session lifetime
+     *
+     * Logs in the user and checks the lifetime of its session.
+     *
+     * @user     => the name of the profile
+     * @expected => the expected lifetime in seconds
+     */
     private function session_lifetime(string $user, int $expected): void
     {
         $login = $this->login($user);
@@ -56,6 +82,12 @@ final class test_config extends permission_profiles
         $this->assertEqualsWithDelta($expected, $seconds, 1);
     }
 
+    /**
+     * Session policy
+     *
+     * Checks the default lifetime of the sessions and a short lifetime set in the
+     * configuration.
+     */
     public function test_session_policy(): void
     {
         $config = $this->instance->configuration();
@@ -74,6 +106,12 @@ final class test_config extends permission_profiles
         $this->session_lifetime('bob', 1800);
     }
 
+    /**
+     * Attachment directories
+     *
+     * Follows an attachment from the upload directory to the files directory and to the
+     * trash when its customer is deleted.
+     */
     public function test_attachment_directories(): void
     {
         $dirs = $this->instance->configuration()['dirs'];
@@ -105,6 +143,11 @@ final class test_config extends permission_profiles
         $this->assertSame($text, file_get_contents($trash));
     }
 
+    /**
+     * Personal filters
+     *
+     * Checks that the saved filters of the list belong to each user.
+     */
     public function test_personal_filters(): void
     {
         $key = 'app/customers/filter/region';
