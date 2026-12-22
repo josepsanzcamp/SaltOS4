@@ -249,7 +249,8 @@ release or dependency change, record the revision and the actual package
 name, version and path. Keep separate entries for different installed copies.
 
 1. Run the local dependency tests. Reconcile any metadata mismatch before
-   selecting the version to review. Use `checklibs` for release tracking.
+   selecting the version to review. Use `make libs` for release tracking and
+   `make advisories` for the published advisories of the versions in use.
 2. For each Composer project, review published notices for its production
    lock file, including indirect packages. The [Composer audit documentation](https://getcomposer.org/doc/03-cli.md#audit)
    describes the locked, production-only and JSON report options.

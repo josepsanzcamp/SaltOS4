@@ -143,6 +143,13 @@ else # libs=lib[,lib,lib]
 	php scripts/checklibs.php scripts/checklibs.txt $(shell echo ${libs} | tr ',' ' ')
 endif
 
+advisories:
+ifeq ($(advisories),) # default behaviour
+	php scripts/checkadvisories.php scripts/checkadvisories.txt
+else # advisories=lib[,lib,lib]
+	php scripts/checkadvisories.php scripts/checkadvisories.txt $(shell echo ${advisories} | tr ',' ' ')
+endif
+
 ################################################################################
 # DOCS PART
 ################################################################################

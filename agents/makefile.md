@@ -129,6 +129,14 @@ This tells `checklibs.php` to:
 
 This system is useful for tracking updates manually without relying on automatic dependency managers.
 
+## Checkadvisories
+
+`make advisories` executes `scripts/checkadvisories.php`, which checks the published advisories of the versions used by SaltOS, for the same dependencies than `make libs`, both the libraries of the product and the tools of the development. Use `make advisories advisories=phpmailer,pdfjs` to check only some of them.
+
+Each line of `scripts/checkadvisories.txt` contains the id of `checklibs.txt`, the registry as `npm/name` or `Packagist/vendor/name`, the version used by SaltOS and the advisories found in the last execution, encoded in base64. The dependencies without registry are kept as comments starting with `#`. All the versions are requested to the public OSV database (`api.osv.dev`) in one batch query, that only sends the names and the versions of the packages. Each dependency is shown as `OK` without advisories or `KO` with their ids, and `changed` marks the results that differ from the last execution, that are saved in the file.
+
+The version is updated by hand when a dependency is updated. `make audit file=dependencies` checks that the version of each bundled library is the version of its `VERSION` file.
+
 ## Code Statistics
 
 `make cloc` uses `cloc` to count lines of code excluding minified and ignored files, you can see an example here:

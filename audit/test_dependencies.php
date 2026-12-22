@@ -86,6 +86,49 @@ final class test_dependencies extends TestCase
     }
 
     /**
+     * Check advisories
+     *
+     * Checks that scripts/checkadvisories.txt contains the same dependencies than
+     * scripts/checklibs.txt, active or commented when they have no advisories source, and that
+     * the version of each bundled library is the version of its VERSION file.
+     */
+    public function test_checkadvisories(): void
+    {
+        $root = dirname(__DIR__);
+        $ids = function (string $file) use ($root): array {
+            $result = [];
+            foreach (file("$root/scripts/$file", FILE_IGNORE_NEW_LINES) as $line) {
+                if (trim($line) !== '') {
+                    $result[] = ltrim(explode('|', $line)[0], '#');
+                }
+            }
+            sort($result);
+            return $result;
+        };
+        $this->assertSame($ids('checklibs.txt'), $ids('checkadvisories.txt'));
+        $errors = [];
+        foreach (file("$root/scripts/checkadvisories.txt", FILE_IGNORE_NEW_LINES) as $index => $line) {
+            if (trim($line) === '' || str_starts_with($line, '#')) {
+                continue;
+            }
+            $fields = explode('|', $line);
+            if (
+                count($fields) !== 4 || !preg_match('~^(npm|Packagist)/\S+$~', $fields[1]) ||
+                trim($fields[2]) === '' || base64_decode($fields[3], true) === false
+            ) {
+                $errors[] = 'Invalid entry on line ' . ($index + 1);
+                continue;
+            }
+            foreach (glob("$root/code/{api,web,apps/*}/lib/{$fields[0]}/VERSION", GLOB_BRACE) as $file) {
+                if (trim(file_get_contents($file)) !== $fields[2]) {
+                    $errors[] = "Version of {$fields[0]} differs from $file";
+                }
+            }
+        }
+        $this->assertSame([], $errors, 'scripts/checkadvisories.txt');
+    }
+
+    /**
      * Manifest
      *
      * Returns the decoded composer.json file.
