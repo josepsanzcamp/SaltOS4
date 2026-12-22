@@ -56,10 +56,11 @@ final class test_zap extends permission_profiles
         // ZAP repeats the requests with other user agents and the answers change, because the
         // token is bound to the user agent of the login and is rejected from other browsers
         10104 => ['Informational', '~/\?/~'],
-        // The API returns the stored data as is, the escape depends on where it is painted, the
-        // JSON is never sniffed as HTML, and the client paints the data as text with a policy
-        // that blocks the inline scripts
-        40014 => ['Low', '~/\?/app/[^/]+/(list/data|_data)$~'],
+        // The API returns the stored data as is in the lists, the data and the screens of every
+        // app, the escape depends on where it is painted, the JSON is never sniffed as HTML, and
+        // the client paints the data as text with a policy that blocks the inline scripts, as
+        // the widgets text and the stored markup cases of test_browser.php check
+        40014 => ['Low', '~/\?/app/~'],
     ];
 
     /**
@@ -106,6 +107,11 @@ final class test_zap extends permission_profiles
         $zap = new audit_zap();
         try {
             $zap->start();
+            // The valid logins do not pass through ZAP, the rules that repeat a recorded login
+            // would issue a new token and revoke the session used by the recorded requests
+            foreach (['iris', 'grace', 'alice'] as $user) {
+                $this->api($user, 'auth/check');
+            }
             $this->instance->set_proxy($zap->proxy());
             $this->traffic();
             $engine = getenv('SALTOS_AUDIT_DB') ?: 'sqlite';

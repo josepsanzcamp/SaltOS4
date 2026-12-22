@@ -289,8 +289,8 @@ Both scans fail with any alert, except the ones listed with their reason, risk a
 `ACCEPTED` constant of `audit/test_zap.php`: the names of the routes of the tokens log and the
 passwords contain the words token and pass, ZAP identifies the login request and its token, the
 answers change with other user agents because the token is bound to the browser of the login,
-and the data stored with a script is returned as is in the JSON of the lists, with low risk,
-because the client paints it as text.
+and the data stored with a script is returned as is in the JSON of the apps, with low risk,
+because the client paints it as text, as the browser test checks.
 
 ## Browser and documents
 
