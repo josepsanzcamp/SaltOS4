@@ -44,8 +44,9 @@ function check_server($url)
         return $result;
     }
 
+    // The API answers the empty route with a 404 and its X-About header
     $first = array_key_first($response['headers']);
-    if (!words_exists('http 200 ok', $first)) {
+    if ($response['code'] !== 404) {
         $result[] = [
             'error' => $first,
             'details' => "Check that $url is a valid access to the API",
@@ -100,7 +101,8 @@ function check_server($url)
     // published instead of only the web directory, they must return 404 or
     // 403 if they are protected by the web server, the ../api/index.php url
     // only can be checked when the web directory is not the root of the
-    // server, otherwise it is the same url that the public api
+    // server, otherwise it is the same url that the public api, that answers
+    // the empty route with a 404
     $web = dirname($url);
     $root = trim(strval(parse_url($web, PHP_URL_PATH)), '/') === '';
     $items = [
@@ -136,7 +138,7 @@ function check_server($url)
         ["$web/js/", [403, 404]],
         ["$web/lib/", [403, 404]],
         ["$web/lib/pdfjs/pdf.worker.min.mjs", 200, 'javascript'],
-        ["$web/../api/index.php", $root ? 200 : [403, 404]],
+        ["$web/../api/index.php", $root ? 404 : [403, 404]],
         ["$web/../api/xml/config.xml", [403, 404]],
         ["$web/../apps/common/xml/manifest.yaml", [403, 404]],
         ["$web/../data/files/config.xml", [403, 404]],

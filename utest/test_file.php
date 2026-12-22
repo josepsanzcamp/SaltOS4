@@ -232,7 +232,8 @@ final class test_file extends TestCase
         $buffer = __url_get_contents('http://127.0.0.1:8080/api/?/auth/check', [
             'method' => 'head',
         ]);
-        $this->assertSame($buffer['code'], 200);
+        // The API only accepts GET and POST, the HEAD gets a 405 without body
+        $this->assertSame($buffer['code'], 405);
         $this->assertSame($buffer['body'], '');
         $this->assertSame(count($buffer['headers']) > 0, true);
 
@@ -247,7 +248,8 @@ final class test_file extends TestCase
             ],
             'body' => 'nada',
         ]);
-        $this->assertSame($buffer['code'], 200);
+        // The API rejects a GET with body with a 400 and the JSON of the error
+        $this->assertSame($buffer['code'], 400);
         $this->assertSame(is_array($buffer), true);
         $this->assertSame(strlen($buffer['body']) > 0, true);
 

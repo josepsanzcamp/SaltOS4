@@ -104,19 +104,20 @@ final class test_system extends TestCase
         $this->assertCount(1, $result);
         $this->assertArrayHasKey('error', $result[0]);
 
-        // Cover the "X-About header not found" error branch of
-        // check_server(), by pointing it at the static web root
-        // instead of the API endpoint
+        // Cover the "non 404" error branch of check_server(), by pointing
+        // it at the static web root, that answers a 200 instead of the 404
+        // of the empty route of the API
         $result = check_server('http://127.0.0.1:8080');
         $this->assertCount(1, $result);
-        $this->assertSame('X-About header not found', $result[0]['error']);
+        $this->assertStringContainsString('200', $result[0]['error']);
 
-        // Cover the "non 200 OK" error branch of check_server(), by
-        // pointing it at a directory that does not exist, which 404s
-        // under the built-in PHP web server too thanks to scripts/router.php
+        // Cover the "X-About header not found" error branch of
+        // check_server(), by pointing it at a directory that does not
+        // exist, which 404s without the X-About header of the API under
+        // the built-in PHP web server too thanks to scripts/router.php
         $result = check_server('http://127.0.0.1:8080/zzz_not_found');
         $this->assertCount(1, $result);
-        $this->assertStringContainsString('404', $result[0]['error']);
+        $this->assertSame('X-About header not found', $result[0]['error']);
 
         // Cover the "Authorization Bearer header not found" error
         // branch of check_server(): a url that already carries a
@@ -133,8 +134,9 @@ final class test_system extends TestCase
         // explicitly, so drop a throwaway directory into the
         // already-running docroot that acts as an unprotected
         // api directory: its index.php sets both headers and mimics
-        // enough of the real API to pass the earlier checks (X-About
-        // header, echoing back the Bearer token). Apache and nginx
+        // enough of the real API to pass the earlier checks (the 404 and
+        // the X-About header of the empty route, echoing back the Bearer
+        // token). Apache and nginx
         // replace the Server header of the script by their own, so the
         // expected Server warning depends on the header really received.
         // The directory too publishes an xml directory with a config.xml
@@ -150,6 +152,7 @@ final class test_system extends TestCase
                 $auth = $_SERVER['HTTP_AUTHORIZATION'] ?? getallheaders()['Authorization'] ?? '';
                 echo json_encode(['token' => trim(str_ireplace('Bearer', '', $auth))]);
             } else {
+                http_response_code(404);
                 header('X-Powered-By: PHP/test');
                 header('Server: Apache/2.4.66 (Debian)');
             }
