@@ -170,8 +170,8 @@
     <create id="insert">
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
-        <check eval="true" message="Code used by other group">!execute_query('SELECT id FROM tbl_groups WHERE code = ?', [get_data('json/code')])</check>
-        <check eval="true" message="Name used by other group">!execute_query('SELECT id FROM tbl_groups WHERE name = ?', [get_data('json/name')])</check>
+        <check eval="true" status="409" message="Code used by other group">!execute_query('SELECT id FROM tbl_groups WHERE code = ?', [get_data('json/code')])</check>
+        <check eval="true" status="409" message="Name used by other group">!execute_query('SELECT id FROM tbl_groups WHERE name = ?', [get_data('json/name')])</check>
         <perms require="apps/users/php/matrix.php" eval="true">set_data('json/perms',unmake_matrix_data(
             execute_query_array('SELECT id FROM tbl_perms WHERE active = 1 ORDER BY id ASC'),
             execute_query_array('SELECT id FROM tbl_apps WHERE active = 1 ORDER BY id ASC'),
@@ -260,8 +260,8 @@
     <edit id="update">
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'), get_data('route/id'))</check>
-        <check eval="true" message="Code used by other group">!execute_query('SELECT id FROM tbl_groups WHERE code = ?', [get_data('json/code')])</check>
-        <check eval="true" message="Name used by other group">!execute_query('SELECT id FROM tbl_groups WHERE name = ?', [get_data('json/name')])</check>
+        <check eval="true" status="409" message="Code used by other group">!execute_query('SELECT id FROM tbl_groups WHERE code = ?', [get_data('json/code')])</check>
+        <check eval="true" status="409" message="Name used by other group">!execute_query('SELECT id FROM tbl_groups WHERE name = ?', [get_data('json/name')])</check>
         <perms require="apps/users/php/matrix.php" eval="true">set_data('json/perms',unmake_matrix_data(
             execute_query_array('SELECT id FROM tbl_perms WHERE active = 1 ORDER BY id ASC'),
             execute_query_array('SELECT id FROM tbl_apps WHERE active = 1 ORDER BY id ASC'),

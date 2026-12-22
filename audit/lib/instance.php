@@ -48,6 +48,11 @@ final class audit_instance
     private ?audit_mariadb $mariadb = null;
 
     /**
+     * The http status of the last answer of the request function
+     */
+    private int $status = 0;
+
+    /**
      * Get instance
      *
      * Returns the shared instance, starting the installation and its HTTP server the first
@@ -305,22 +310,35 @@ final class audit_instance
             $this->stop_server();
             throw new RuntimeException("$route: " . curl_error($curl));
         }
+        $this->status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         return json_decode($body, true, 512, JSON_THROW_ON_ERROR);
+    }
+
+    /**
+     * Status
+     *
+     * Returns the http status of the last answer of the request function.
+     */
+    public function status(): int
+    {
+        return $this->status;
     }
 
     /**
      * Headers
      *
      * Sends a request to the API of the installation and returns the headers of the answer,
-     * with the names in lowercase.
+     * with the names in lowercase, and the http status in the :status key.
      *
      * @route => the route of the request
+     * @verb  => the method of the request, as GET or POST
      */
-    public function headers(string $route): array
+    public function headers(string $route, string $verb = 'GET'): array
     {
         $curl = curl_init("$this->url/?/$route");
         $headers = [];
         curl_setopt_array($curl, [
+            CURLOPT_CUSTOMREQUEST => $verb,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => 30,
             CURLOPT_PROXY => '',
@@ -335,6 +353,7 @@ final class audit_instance
         if (curl_exec($curl) === false) {
             throw new RuntimeException("$route: " . curl_error($curl));
         }
+        $headers[':status'] = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         return $headers;
     }
 

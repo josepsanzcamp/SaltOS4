@@ -56,7 +56,8 @@ final class test_hardening extends permission_profiles
     /**
      * Blocked
      *
-     * Checks that the login is rejected because it is blocked.
+     * Checks that the login is rejected because it is blocked, with the 429 status and
+     * without the internal key of the status inside the JSON.
      *
      * @response => the answer of the login
      * @context  => the text shown when the check fails
@@ -65,6 +66,8 @@ final class test_hardening extends permission_profiles
     {
         $this->assertSame('ko', $response['status'] ?? null, $context);
         $this->assertSame('Too many attempts', $response['text'] ?? null, $context);
+        $this->assertSame(429, $this->instance->status(), $context);
+        $this->assertArrayNotHasKey('http_status', $response, $context);
         $this->assertArrayNotHasKey('token', $response, $context);
     }
 
@@ -352,5 +355,120 @@ final class test_hardening extends permission_profiles
             $this->assertSame('DENY', $headers['x-frame-options'] ?? null, $route);
             $this->assertSame("frame-ancestors 'none'", $headers['content-security-policy'] ?? null, $route);
         }
+    }
+
+    /**
+     * Unknown requests
+     *
+     * Checks that the unknown requests, apps, actions and routes answer 404 with the JSON of
+     * the error and the security headers, and that the known routes without permissions keep
+     * the 200 with the error inside the JSON.
+     */
+    public function test_unknown_requests(): void
+    {
+        $routes = [
+            '' => 'Unknown request',
+            'nonexistent' => 'Unknown request',
+            'app' => 'App not found',
+            'app/nonexistent' => 'App nonexistent not found',
+            'app/customers/nonexistent' => 'Action nonexistent not found',
+        ];
+        foreach ($routes as $route => $text) {
+            $headers = $this->instance->headers($route);
+            $this->assertSame(404, $headers[':status'], $route);
+            $this->assertSame('nosniff', $headers['x-content-type-options'] ?? null, $route);
+            $this->assertSame($text, $this->instance->request($route)['error']['text'] ?? null, $route);
+        }
+    }
+
+    /**
+     * Malformed requests
+     *
+     * Checks that the methods other than GET and POST answer 405 with the allowed methods,
+     * that the GET with contents and the POST without JSON answer 400, that the requests
+     * without the required fields answer 400, and that a file that does not exist answers 403,
+     * as the files of other users, to not reveal which files exist.
+     */
+    public function test_malformed_requests(): void
+    {
+        foreach (['PUT', 'DELETE', 'PATCH'] as $method) {
+            $headers = $this->instance->headers('about', $method);
+            $this->assertSame(405, $headers[':status'], $method);
+            $this->assertSame('GET, POST', $headers['allow'] ?? null, $method);
+        }
+        $this->instance->request('about', [], '', ['Content-Type: text/plain']);
+        $this->assertSame(400, $this->instance->status(), 'GET with contents');
+        $json = $this->api('alice', 'image/qrcode', ['format' => 'gif', 'msg' => 'x']);
+        $this->assertSame(400, $this->instance->status(), 'Unknown format');
+        $this->assertSame('Unknown format gif', $json['error']['text'] ?? null);
+        $this->assertSame(400, $this->instance->headers('about', 'POST')[':status'], 'POST without JSON');
+        // The required fields
+        $this->permission('sales_a', 'main', true);
+        $routes = [
+            'add/log' => 'msg not found',
+            'image/qrcode' => 'msg not found',
+            'image/score' => 'pass not found',
+            'upload/addfile' => 'Missing id, app, name, size, type, data, error, file, hash',
+        ];
+        foreach ($routes as $route => $text) {
+            $json = $this->api('alice', $route, ['format' => 'json']);
+            $this->assertSame(400, $this->instance->status(), $route);
+            $this->assertSame($text, $json['error']['text'] ?? null, $route);
+        }
+        // A file that does not exist is rejected by the check, as the files of other users
+        $json = $this->request('alice', 'view/viewpdf/999999');
+        $this->assertSame(403, $this->instance->status());
+        $this->assertSame('Permission denied', $json['error']['text'] ?? null);
+    }
+
+    /**
+     * Internal errors
+     *
+     * Checks that the actions only allowed from the command line answer 403 from the web,
+     * and that an internal error answers 500, both with the JSON of the error.
+     */
+    public function test_internal_errors(): void
+    {
+        foreach (['setup', 'cron', 'gc', 'integrity', 'indexing'] as $route) {
+            $json = $this->instance->request($route);
+            $this->assertSame(403, $this->instance->status(), $route);
+            $this->assertArrayHasKey('error', $json, $route);
+        }
+        // The push action fails with a timestamp that is not a number
+        $json = $this->api('alice', 'push/get/abc');
+        $this->assertSame(500, $this->instance->status());
+        $this->assertArrayHasKey('error', $json);
+    }
+
+    /**
+     * Permission statuses
+     *
+     * Checks that the requests without session answer 401, that the requests of a user
+     * without the permission answer 403, that the validations of the data answer 409, and
+     * that all of them contain the JSON with the text of the error.
+     */
+    public function test_permission_statuses(): void
+    {
+        // Without session, the routes of the apps also ask for the logout
+        foreach (['app/customers/list', 'add/error', 'upload/addfile', 'push/get/1'] as $route) {
+            $json = $this->instance->request($route);
+            $this->assertSame(401, $this->instance->status(), $route);
+            $this->assertSame('Permission denied', $json['error']['text'] ?? null, $route);
+        }
+        // A user without permissions
+        $json = $this->api('grace', 'app/customers/list');
+        $this->assertSame(403, $this->instance->status());
+        $this->assertSame('Permission denied', $json['error']['text'] ?? null);
+        // A user with the permissions of the admin that repeats the login of other user
+        $this->db->prepare('INSERT INTO tbl_users_apps_perms (user_id, app_id, perm_id, allow, deny)
+            SELECT ?, app_id, perm_id, 1, 0 FROM tbl_apps_perms WHERE allow = 0 AND deny = 0')
+            ->execute([$this->users['iris']]);
+        $json = $this->api('iris', 'app/users/insert', ['login' => 'test_alice', 'name' => 'Other']);
+        $this->assertSame(409, $this->instance->status());
+        $this->assertSame('Code used by other user', $json['error']['text'] ?? null);
+        // The question about the session is not an error
+        $json = $this->instance->request('auth/check');
+        $this->assertSame(200, $this->instance->status());
+        $this->assertSame('ko', $json['status'] ?? null);
     }
 }

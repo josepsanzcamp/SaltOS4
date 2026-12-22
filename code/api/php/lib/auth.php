@@ -35,61 +35,66 @@ declare(strict_types=1);
  * to the user will be revoked when a new token is assigned, as the result of this action
  * is a flag that indicates the validity of the token, this action returns a json with the
  * status of te token instead of returns a json with an error in case of non validity
+ *
+ * Returns an array with the answer and the extra options of output_handler_json, as the
+ * 429 status of the blocked logins
  */
 function authtoken($user, $pass)
 {
     // Zero check
     foreach (['user', 'pass'] as $key) {
         if ($$key === null) {
-            return [
+            return [[
                 'status' => 'ko',
                 'text' => "$key not found",
                 'code' => __get_code_from_trace(),
-            ];
+            ], [], ];
         }
     }
 
     if (login_blocked($user)) {
         login_attempt($user, 'blocked');
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'Too many attempts',
             'code' => __get_code_from_trace(),
-        ];
+        ], [
+            'status' => 429,
+        ], ];
     }
 
     $user_id = user_check($user);
     if (!$user_id) {
         login_delay($pass);
         login_attempt($user, 'ko');
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'Permission denied',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     if (password_check($user_id, $pass)) {
         login_attempt($user, 'ok');
-        return token_issue($user_id);
+        return [token_issue($user_id), []];
     }
 
     if (password_expired_check($user_id, $pass)) {
         login_attempt($user, 'expired');
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'Password expired',
             'code' => __get_code_from_trace(),
             'expired' => true,
-        ];
+        ], [], ];
     }
 
     login_attempt($user, 'ko');
-    return [
+    return [[
         'status' => 'ko',
         'text' => 'Permission denied',
         'code' => __get_code_from_trace(),
-    ];
+    ], [], ];
 }
 
 /**
@@ -100,16 +105,19 @@ function authtoken($user, $pass)
  * be performed by the same actor that execute the login action
  *
  * The unique requirement to execute this action is to have a valid token
+ *
+ * Returns an array with the answer and the extra options of output_handler_json, as the
+ * 429 status of the blocked logins
  */
 function deauthtoken()
 {
     $token_id = current_token();
     if (!$token_id) {
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'Permission denied',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     $query = prepare_update_query('tbl_users_tokens', [
@@ -119,9 +127,9 @@ function deauthtoken()
     ]);
     db_query(...$query);
 
-    return [
+    return [[
         'status' => 'ok',
-    ];
+    ], [], ];
 }
 
 /**
@@ -134,16 +142,19 @@ function deauthtoken()
  * result of this action is a flag that indicates the validity of the token, this action
  * returns a json with the status of te token instead of returns a json with an error in
  * case of non validity
+ *
+ * Returns an array with the answer and the extra options of output_handler_json, as the
+ * 429 status of the blocked logins
  */
 function checktoken()
 {
     $token_id = current_token();
     if (!$token_id) {
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'Permission denied',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     $query = 'SELECT * FROM tbl_users_tokens WHERE id = ?';
@@ -161,14 +172,14 @@ function checktoken()
     ]);
     db_query(...$query);
 
-    return [
+    return [[
         'status' => 'ok',
         'token' => $row['token'],
         'user_id' => $row['user_id'],
         'created_at' => $row['created_at'],
         'updated_at' => $updated_at,
         'expires_at' => min($short_expires, $long_expires),
-    ];
+    ], [], ];
 }
 
 /**
@@ -192,62 +203,65 @@ function checktoken()
  * (via token_issue), exactly as the authrenew function does, so that changing the password
  * always ends in the same atomic, self-explanatory outcome: a fresh session issued for the
  * new password, replacing the token used to authorize the update
+ *
+ * Returns an array with the answer and the extra options of output_handler_json, as the
+ * 429 status of the blocked logins
  */
 function authupdate($oldpass, $newpass, $renewpass)
 {
     $user_id = current_user();
     if (!$user_id) {
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'Authentication update error',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     // Zero check
     foreach (['oldpass', 'newpass', 'renewpass'] as $key) {
         if ($$key === null) {
-            return [
+            return [[
                 'status' => 'ko',
                 'text' => "$key not found",
                 'code' => __get_code_from_trace(),
-            ];
+            ], [], ];
         }
     }
 
     // Password checks
     if ($newpass !== $renewpass) {
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'New password differs',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     if (!oldpass_check($user_id, $oldpass)) {
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'Old password authentication error',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     // Score check
     if (!score_check($newpass)) {
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'New password strength error',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     // Old passwords check
     if (!newpass_check($user_id, $newpass)) {
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'New password used previously',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     // Continue
@@ -255,7 +269,7 @@ function authupdate($oldpass, $newpass, $renewpass)
     newpass_insert($user_id, $newpass);
 
     // The new password is already known to be correct, no need to go through authtoken again
-    return token_issue($user_id);
+    return [token_issue($user_id), []];
 }
 
 /**
@@ -279,75 +293,80 @@ function authupdate($oldpass, $newpass, $renewpass)
  *
  * On success, this function returns the same response shape as a successful authtoken call
  * (via token_issue), to allow a seamless login using the new password
+ *
+ * Returns an array with the answer and the extra options of output_handler_json, as the
+ * 429 status of the blocked logins
  */
 function authrenew($user, $oldpass, $newpass, $renewpass)
 {
     // Zero check
     foreach (['user', 'oldpass', 'newpass', 'renewpass'] as $key) {
         if ($$key === null) {
-            return [
+            return [[
                 'status' => 'ko',
                 'text' => "$key not found",
                 'code' => __get_code_from_trace(),
-            ];
+            ], [], ];
         }
     }
 
     if (login_blocked($user)) {
         login_attempt($user, 'blocked');
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'Too many attempts',
             'code' => __get_code_from_trace(),
-        ];
+        ], [
+            'status' => 429,
+        ], ];
     }
 
     $user_id = user_check($user);
     if (!$user_id) {
         login_delay($oldpass);
         login_attempt($user, 'ko');
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'Permission denied',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     // Expired password check
     if (!password_expired_check($user_id, $oldpass)) {
         login_attempt($user, 'ko');
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'Permission denied',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     // Password checks
     if ($newpass !== $renewpass) {
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'New password differs',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     // Score check
     if (!score_check($newpass)) {
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'New password strength error',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     // Old passwords check
     if (!newpass_check($user_id, $newpass)) {
-        return [
+        return [[
             'status' => 'ko',
             'text' => 'New password used previously',
             'code' => __get_code_from_trace(),
-        ];
+        ], [], ];
     }
 
     // Continue
@@ -356,7 +375,7 @@ function authrenew($user, $oldpass, $newpass, $renewpass)
 
     // The new password is already known to be correct, no need to go through authtoken again
     login_attempt($user, 'ok');
-    return token_issue($user_id);
+    return [token_issue($user_id), []];
 }
 
 /**

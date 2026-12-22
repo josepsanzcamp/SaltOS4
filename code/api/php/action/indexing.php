@@ -24,7 +24,7 @@ declare(strict_types=1);
  */
 
 if (!get_data('server/cli')) {
-    show_php_error(['phperror' => 'Permission denied']);
+    show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
 }
 
 if (!semaphore_acquire('indexing')) {

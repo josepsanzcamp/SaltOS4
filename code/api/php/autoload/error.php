@@ -43,7 +43,9 @@ declare(strict_types=1);
  * 5) Try to categorize the error and log the text in the specific log file, this part
  * is optimized to prevent the addition of repeated errors using a hash as a trick
  *
- * 6) Send a json to the stdout using the output handler.
+ * 6) Send a json to the stdout using the output handler, with the 500 http status by
+ * default, or with the status of the extra options, as the 403 of the permission errors
+ * that are logged as the attempts to do something not allowed.
  *
  * THs input @array can contain pairs of key val:
  *
@@ -62,6 +64,10 @@ declare(strict_types=1);
  * @backtrace  => The text used in the Backtrace section
  * @debug      => The text used in the Debug section
  *
+ * The optional @extra array can contain these options:
+ *
+ * @status => the http status of the answer, 500 by default
+ *
  * Notes:
  *
  * The unset for the pid and the time keys of the debug array is justificate
@@ -69,7 +75,7 @@ declare(strict_types=1);
  * optimization of the hash with the checklog to prevent repetitions in the
  * log file
  */
-function show_php_error($array)
+function show_php_error($array, $extra = [])
 {
     // Trick for exhausted memory error
     $words = 'allowed memory size bytes exhausted tried allocate';
@@ -130,10 +136,14 @@ function show_php_error($array)
     while (ob_get_level()) {
         ob_end_clean();
     }
-    // Prepare the final report
+    // Prepare the final report, the errors are internal errors by default
+    $output = ['status' => 500];
+    if (isset($extra['status'])) {
+        $output['status'] = $extra['status'];
+    }
     output_handler_json([
         'error' => $msg_json,
-    ]);
+    ], $output);
 }
 
 /**
@@ -397,10 +407,14 @@ function __get_code_from_trace()
  * do it, we have this function that can be called with a simple message and the code
  * is created automatically to help the backtrace of the issues
  *
- * @msg    => this contains a simple text that is used in the json output
- * @logout => this allow to send the logout flag to force to show the login screen
+ * @msg   => this contains a simple text that is used in the json output
+ * @extra => an optional array with these options:
+ *           logout => true to send the logout flag to force to show the login screen
+ *           status => the http status of the answer, as 401 without session, 403 without
+ *                     permission or 404 for the unknown requests, the json is the same
+ *                     with any status, the output_handler uses the 200 by default
  */
-function show_json_error($msg, $logout = false)
+function show_json_error($msg, $extra = [])
 {
     $array = [
         'error' => [
@@ -408,10 +422,14 @@ function show_json_error($msg, $logout = false)
             'code' => __get_code_from_trace(1),
         ],
     ];
-    if ($logout) {
-        $array['logout'] = true;
+    if (isset($extra['logout'])) {
+        $array['logout'] = $extra['logout'];
     }
-    output_handler_json($array);
+    $output = [];
+    if (isset($extra['status'])) {
+        $output['status'] = $extra['status'];
+    }
+    output_handler_json($array, $output);
 }
 
 /**

@@ -17,7 +17,7 @@ Inside the XML, `get_data('route/app')`, `get_data('route/node')` and `get_data(
 
 The children of the node are processed in order, and the result is returned as JSON:
 
-- `<check>`: must be the first child, a node without it can not be requested and answers "Permission denied". Its value must be true, otherwise the request fails with the `message` attribute (by default "Permission denied"), and with `logout="true"` the user is sent to the login. The checks are not returned.
+- `<check>`: must be the first child, a node without it can not be requested and answers "Permission denied". Its value must be true, otherwise the request fails with the `message` attribute (by default "Permission denied"), and with `logout="true"` the user is sent to the login. The HTTP status of the failure is 403 by default, 401 with `logout="true"`, and the `status` attribute overrides both, as `status="409"` for the validations of the data like a name used by other user. The checks are not returned.
 - `<temp>`: is evaluated, for its side effects, and is not returned.
 - `<output>`: its value is the whole answer, and the rest of the children are ignored.
 - Any other child is returned as a key of the answer.

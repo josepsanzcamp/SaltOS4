@@ -665,7 +665,7 @@ function decode_route($rest)
     $count = count($rest);
     $path = implode('/', $rest);
     if (($rest[0] ?? '') !== 'app' || ($rest[1] ?? '') === '') {
-        show_json_error("Route $path not found");
+        show_json_error("Route $path not found", ['status' => 404]);
     }
     $route = [
         'app' => $rest[1],
@@ -778,7 +778,7 @@ function decode_route($rest)
             }
             break;
     }
-    show_json_error("Route $path not found");
+    show_json_error("Route $path not found", ['status' => 404]);
 }
 
 /**

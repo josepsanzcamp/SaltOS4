@@ -47,12 +47,12 @@ declare(strict_types=1);
 db_connect();
 $user_id = current_user();
 if (!$user_id) {
-    show_json_error('Permission denied');
+    show_json_error('Permission denied', ['status' => 401]);
 }
 
 $file = get_data('json');
 if (!count($file)) {
-    show_json_error('file not found');
+    show_json_error('file not found', ['status' => 400]);
 }
 
 require_once 'php/lib/upload.php';
@@ -64,10 +64,10 @@ foreach ($array as $key => $val) {
     }
 }
 if (count($array)) {
-    show_json_error('Missing ' . implode(', ', $array));
+    show_json_error('Missing ' . implode(', ', $array), ['status' => 400]);
 }
 if ($file['error'] !== '') {
-    show_json_error($file['error']);
+    show_json_error($file['error'], ['status' => 400]);
 }
 
 // Do the action

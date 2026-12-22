@@ -383,7 +383,7 @@ function sendmail_prepare($action, $email_id)
 
     // Check the permissions of the original email
     if (in_array($action, ['reply', 'replyall', 'forward'], true) && !__getmail_checkperm($email_id)) {
-        show_php_error(['phperror' => 'Permission denied']);
+        show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
     }
 
     // Retrieve the default email account
@@ -603,7 +603,7 @@ function sendmail_action($json, $action, $email_id)
 
     // Check the permissions of the original email
     if (in_array($action, ['reply', 'replyall', 'forward'], true) && !__getmail_checkperm($email_id)) {
-        show_php_error(['phperror' => 'Permission denied']);
+        show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
     }
 
     // Extract data from input JSON
@@ -623,7 +623,7 @@ function sendmail_action($json, $action, $email_id)
         FROM app_emails_accounts WHERE user_id = ? AND id = ?";
     $from = execute_query($query, [current_user(), $account_id]);
     if (!$from) {
-        show_php_error(['phperror' => 'From not found']);
+        show_json_error('From not found', ['status' => 400]);
     }
 
     // Remove signature tags from the email body
@@ -931,7 +931,7 @@ function sendmail_files($action, $email_id)
 
         // Check permissions for accessing the email
         if (!__getmail_checkperm($email_id)) {
-            show_php_error(['phperror' => 'Permission denied']);
+            show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
         }
 
         // Decode the email message

@@ -30,13 +30,14 @@ declare(strict_types=1);
  * This function is intended to send data to the output channel, and can have
  * the follow arguments:
  *
- * @array => array with the follow pairs of key val
- * @file  => file that contains the contents that you want to send
- * @data  => contents that you want to send to the output channel
- * @type  => content type header used
- * @cache => boolean to enable the cache usage, includes the etag algorithm
- * @name  => the filename used in the content disposition attachment header
- * @extra => headers that you can add to the transfer
+ * @array  => array with the follow pairs of key val
+ * @file   => file that contains the contents that you want to send
+ * @data   => contents that you want to send to the output channel
+ * @type   => content type header used
+ * @cache  => boolean to enable the cache usage, includes the etag algorithm
+ * @name   => the filename used in the content disposition attachment header
+ * @extra  => headers that you can add to the transfer
+ * @status => the http status of the answer, 200 by default
  */
 function output_handler($array)
 {
@@ -46,6 +47,7 @@ function output_handler($array)
     $cache = isset($array['cache']) ? $array['cache'] : '';
     $name = isset($array['name']) ? $array['name'] : '';
     $extra = isset($array['extra']) ? $array['extra'] : [];
+    $status = isset($array['status']) ? $array['status'] : 200;
     if ($file !== '') {
         if (!file_exists($file) || !is_file($file)) {
             show_php_error(['phperror' => "file $file not found"]);
@@ -63,6 +65,7 @@ function output_handler($array)
     if ($cache === '') {
         show_php_error(['phperror' => 'output_handler requires the cache parameter']);
     }
+    __output_status($status);
     __output_header('X-About: ' . get_name_version_revision());
     // The responses are never sniffed as other types or shown inside frames of other sites
     __output_header('X-Content-Type-Options: nosniff');
@@ -77,7 +80,7 @@ function output_handler($array)
             $hash2 = md5($data);
         }
         if ($hash1 === $hash2) {
-            __output_header('HTTP/1.1 304 Not Modified');
+            __output_status(304);
             pcov_stop();
             // @codeCoverageIgnoreStart
             die();
@@ -145,6 +148,26 @@ function output_handler($array)
 }
 
 /**
+ * Output status helper
+ *
+ * This function sends the http status of the answer, and is a filter to ignore it when CLI
+ * SAPI is detected, the last status sent is the one of the answer, and the 405 also sends
+ * the allowed methods, because the API only allows GET and POST
+ *
+ * @status => The http status of the answer
+ */
+function __output_status($status)
+{
+    if (get_data('server/request_method') === 'CLI') {
+        return;
+    }
+    http_response_code($status);
+    if ($status === 405) {
+        __output_header('Allow: GET, POST');
+    }
+}
+
+/**
  * Output header helper
  *
  * This function is a filter to ignore the headers when CLI SAPI is detected
@@ -167,6 +190,9 @@ function __output_header($header, $replace = true)
  * requires is the data that you want to send
  *
  * @array => content to convert to json and send to the output channel
+ * @extra => an optional array with these options:
+ *           status => the http status of the answer, only sent when it is present, the
+ *                     output_handler uses the 200 by default
  *
  * Notes:
  *
@@ -174,7 +200,7 @@ function __output_header($header, $replace = true)
  * a terminal, intended to be used by humans, in other cases, the output will be
  * minified.
  */
-function output_handler_json($array)
+function output_handler_json($array, $extra = [])
 {
     $options = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
     if (function_exists('posix_isatty') && defined('STDOUT') && posix_isatty(STDOUT)) {
@@ -183,9 +209,13 @@ function output_handler_json($array)
     } else {
         $data = json_encode($array, $options);
     }
-    output_handler([
+    $output = [
         'data' => $data,
         'type' => 'application/json',
         'cache' => false,
-    ]);
+    ];
+    if (isset($extra['status'])) {
+        $output['status'] = $extra['status'];
+    }
+    output_handler($output);
 }

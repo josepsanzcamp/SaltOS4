@@ -17,6 +17,7 @@
 <root>
     <help>
         <check eval="true" logout="true">current_user()</check>
+        <check eval="true" status="404" message="App not found">app_exists(get_data('route/id'))</check>
         <check eval="true">check_app_perm_id(get_data('route/id'), get_data('route/action'))</check>
         <gettext eval="true">T()</gettext>
         <title append="help">Help</title>

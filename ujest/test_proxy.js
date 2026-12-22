@@ -254,6 +254,33 @@ describe('proxy', () => {
         expect(result.type).toBe('cache');
     });
 
+    test('should return the JSON errors of the server instead of the cache', async () => {
+        const json = JSON.stringify({error: {text: 'Unknown request', code: 'zindex:178'}});
+        fetch.mockResolvedValue(new Response(json, {
+            status: 404,
+            headers: {'content-type': 'application/json'},
+        }));
+
+        const request = new Request('https://example.com', {method: 'GET', headers: new Headers({})});
+        const result = await proxy(request);
+
+        expect(result.type).toBe('network');
+        expect(result.response.status).toBe(404);
+        await expect(result.response.json()).resolves.toHaveProperty('error.text', 'Unknown request');
+    });
+
+    test('should return cached response if the server fails without JSON', async () => {
+        fetch.mockResolvedValue(new Response('Service Unavailable', {
+            status: 503,
+            headers: {'content-type': 'text/html'},
+        }));
+
+        const request = new Request('https://example.com', {method: 'GET', headers: new Headers({})});
+        const result = await proxy(request);
+
+        expect(result.type).toBe('cache');
+    });
+
     test('should return an error response if network and cache fail', async () => {
         fetch.mockRejectedValue(new Error('Network Error'));
 

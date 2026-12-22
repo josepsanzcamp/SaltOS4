@@ -23,6 +23,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The `X-Real-IP` header is only used when the request comes from an address of the new `server/trustedproxies` setting, by default `127.0.0.1,::1`. A reverse proxy on another host or container must be added there, otherwise all the clients share the address of the proxy in the tokens, the logs and the limits of failed logins.
 - The remote images of the emails are no longer downloaded from the server itself, link local addresses or private networks. List the hosts or networks of the intranet that serve images in the new `emails/imageshosts` setting, as `192.168.1.20` or `10.0.0.0/8`.
 - The bodies and the footers of the modals, the toasts and the offcanvas, the titles of the tables, the lists and the trees, and the labels, tooltips, placeholders, titles and texts of all the widgets are painted as text. The own apps that pass HTML as a string must pass nodes instead, and the cells with HTML must use the `html` type of the table.
+- The API answers its errors with an HTTP status other than 200, with the same JSON (see the HTTP status codes section of the developer docs). The own clients of the API must read the JSON of the answers with any status. The own code that calls `show_json_error($msg, true)` must use `show_json_error($msg, ['logout' => true])`.
 
 ### Added
 - Logins log app (core group) to audit the attempts to login and to renew the password, with their address, browser and result.
@@ -37,6 +38,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - `make docs file=audit` generates the documentation of the audit tests (`docs/audit.t2t` and `docs/audit.pdf`) from the comments of `audit/`, and `make docs` includes it.
 
 ### Changed
+- The API answers its errors with HTTP status codes and the same JSON: 400 for the malformed requests and the missing fields, 401 without session, 403 without permission and for the actions of the command line requested from the web, 404 for the unknown requests, apps, actions and routes, 405 with `Allow` for the other methods, 409 for the validations of the users and groups, 429 for the blocked logins and 500 for the internal errors. The `<check>` nodes accept a `status` attribute, and `show_json_error`, `show_php_error` and `output_handler_json` receive the status in an array of extra options. The client and the service worker process the errors with JSON as the other answers, never replace them with the cached copy and discard them from the offline queue.
 - The dashboard core block gains a row: the Emails button moves there from the CRM block and the DB stats button from the HR block, together with Tester, and the sales widgets move one row down.
 - The Tester app is no longer open to every user (`allow: 0`): a new installation grants it to the admin user and group, the existing installations must grant its `main` and `menu` permissions to the users or groups that need it.
 - The incoming and SMTP servers of the email accounts validate the certificate, unless the Insecure option of the account is enabled.
@@ -70,6 +72,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Bootstrap render and the bootstrap, bootstrap icons and themes libraries.
 
 ### Fixed
+- Some requests of the client answered an internal error: the PDF of the apps without PDF and the help of an unknown app answer 404, and the certificate insert without files, the email without a sender account of the user and the test of an account without server answer 400.
 - The unit tests of the add action log in before adding the messages, and the colorize test of the output no longer depends on the standard input of the run (`unbuffer` without `-p`).
 - The Help item of the Tester app was denied: its manifest declares the `help` permission now.
 - The Tester app restores the panel of the url after a reload, as the other apps, initializing its screen with the `init` action.

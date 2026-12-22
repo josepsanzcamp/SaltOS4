@@ -107,13 +107,13 @@ function files_cid($app, $id, $cid)
     // check that app folder exists
     $files = get_directory('dirs/filesdir') ?? getcwd_protected() . '/data/files/';
     if (!file_exists($files . $app)) {
-        show_json_error('file not found');
+        show_json_error('file not found', ['status' => 404]);
     }
     // Prepare the output
     $result = execute_query("SELECT * FROM {$table}_files WHERE id = ? AND reg_id = ?", [$cid, $id]);
     if (!is_array($result)) {
         //~ show_php_error(['phperror' => 'file not found']);
-        show_json_error('file not found');
+        show_json_error('file not found', ['status' => 404]);
     }
     return [
         'name' => $result['name'],

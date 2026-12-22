@@ -32,13 +32,13 @@ declare(strict_types=1);
 // Check for rest/1, that is the name of the app to load
 set_data('rest/1', encode_bad_chars(strval(get_data('rest/1'))));
 if (get_data('rest/1') === '') {
-    show_json_error('App not found');
+    show_json_error('App not found', ['status' => 404]);
 }
 
 $file = detect_app_file(get_data('rest/1'));
 if (!file_exists($file)) {
     $app = get_data('rest/1');
-    show_json_error("App $app not found");
+    show_json_error("App $app not found", ['status' => 404]);
 }
 
 // Load the app xml file
@@ -78,7 +78,7 @@ if (!$found && get_data('rest/2') === '') {
 }
 
 if (get_data('rest/2') === '') {
-    show_json_error('Action not found');
+    show_json_error('Action not found', ['status' => 404]);
 }
 
 // Trick to allow requests like widget/table2 that is <widget id="table2">
@@ -146,7 +146,7 @@ if (!$found) {
 
 if (!isset($array[get_data('rest/2')])) {
     $action = get_data('rest/2');
-    show_json_error("Action $action not found");
+    show_json_error("Action $action not found", ['status' => 404]);
 }
 
 // Get only the action part
@@ -186,7 +186,7 @@ foreach ($array as $key => $val) {
     // Control that the first node is a check node
     if ($first) {
         if (fix_key($key) !== 'check') {
-            show_json_error('Permission denied');
+            show_json_error('Permission denied', ['status' => 403]);
         }
         $first = false;
     }
@@ -195,6 +195,7 @@ foreach ($array as $key => $val) {
     if (fix_key($key) === 'check') {
         // If the node is a check, can contains a message
         $message = 'Permission denied';
+        $status = 403;
         $logout = false;
         if (is_attr_value($val)) {
             if (isset($val['#attr']['message'])) {
@@ -202,12 +203,23 @@ foreach ($array as $key => $val) {
             }
             if (isset($val['#attr']['logout'])) {
                 $logout = eval_bool($val['#attr']['logout']);
+                if ($logout) {
+                    $status = 401;
+                }
+            }
+            // The explicit status wins, as the 409 of the validations of the data
+            if (isset($val['#attr']['status'])) {
+                $status = intval($val['#attr']['status']);
             }
             $val = $val['value'];
         }
         // And now, we must check the returned value
         if (!$val) {
-            show_json_error($message, $logout);
+            $extra = ['status' => $status];
+            if ($logout) {
+                $extra['logout'] = true;
+            }
+            show_json_error($message, $extra);
         }
         // As note: all checks are removed from the array
         unset($array[$key]);

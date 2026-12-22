@@ -79,7 +79,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `cron` | Logins with shell syntax in the tasks launched for all the users |
 | `conversions` | PostScript and SVG files with the extension of an image in the conversion to text, skipped without `convert` and `tesseract` |
 | `emails` | Local files requested by the HTML of an email in its PDF, remote images of the server or its network, and sending in English |
-| `hardening` | Failed login limits, login timing, client address, disabled users, anonymous reports and security headers |
+| `hardening` | Failed login limits, login timing, client address, disabled users, anonymous reports, security headers, and the HTTP status of the unknown, malformed and denied requests and of the internal errors |
 | `auth` | Login, disabled accounts, password update and expired password renewal |
 | `sessions` | Token replacement, logout, expiration and refresh |
 | `files` | Removing one of two attachments and replacing a note |

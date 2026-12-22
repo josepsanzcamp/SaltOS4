@@ -30,7 +30,7 @@ $rows = [];
 switch (get_data('rest/1')) {
     case 'get':
         if (!current_user()) {
-            show_json_error('Permission denied', true);
+            show_json_error('Permission denied', ['logout' => true, 'status' => 401]);
         }
         $timestamp = floatval(get_data('rest/2'));
         if (!$timestamp) {
@@ -40,7 +40,7 @@ switch (get_data('rest/1')) {
         break;
     case 'set':
         if (!get_data('server/cli') || !current_user()) {
-            show_php_error(['phperror' => 'Permission denied']);
+            show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
         }
         $timestamp = microtime(true) - 1e-3;
         push_insert(get_data('rest/2'), get_data('rest/3'));

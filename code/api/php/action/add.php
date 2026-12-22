@@ -38,20 +38,20 @@ declare(strict_types=1);
 
 db_connect();
 if (!current_user()) {
-    show_json_error('Permission denied');
+    show_json_error('Permission denied', ['status' => 401]);
 }
 
 switch (get_data('rest/1')) {
     case 'log':
         if (get_data('json/msg') === null) {
-            show_json_error('msg not found');
+            show_json_error('msg not found', ['status' => 400]);
         }
         addlog(get_data('json/msg'));
         break;
     case 'error':
         foreach (['jserror', 'details', 'backtrace'] as $key) {
             if (get_data("json/$key") === null) {
-                show_json_error("$key not found");
+                show_json_error("$key not found", ['status' => 400]);
             }
         }
         addtrace([

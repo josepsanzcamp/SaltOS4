@@ -396,7 +396,11 @@ saltos.core.ajax = args => {
     const start = Date.now();
     return fetch(args.url, options).then(async response => {
         const end = Date.now();
-        if (!response.ok) {
+        let type = response.headers.get('content-type');
+        type = saltos.core.toString(type).toUpperCase();
+        // The errors of the API, as the 404 of the unknown requests, contain the JSON with
+        // the text of the error, and are processed as the other answers
+        if (!response.ok && !type.includes('JSON')) {
             args.error(response);
             return;
         }
@@ -406,8 +410,6 @@ saltos.core.ajax = args => {
         }
         // Process response
         let data;
-        let type = response.headers.get('content-type');
-        type = saltos.core.toString(type).toUpperCase();
         if (type.includes('JSON')) {
             data = await response.json();
         } else if (type.includes('XML')) {

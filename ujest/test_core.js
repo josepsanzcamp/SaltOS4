@@ -556,6 +556,31 @@ describe('saltos.core.ajax', () => {
     });
 
     /**
+     * Test JSON error response handling
+     *
+     * Verifies that the errors of the API, as the 404 of the unknown requests, that contain
+     * the JSON with the text of the error, are processed as the other answers
+     */
+    test('handles non-200 JSON responses as the other answers', async () => {
+        const mockSuccess = jest.fn();
+        const mockError = jest.fn();
+        const json = {error: {text: 'Unknown request', code: 'zindex:178'}};
+        const mockResponse = {
+            ok: false,
+            status: 404,
+            headers: new Map([['content-type', 'application/json']]),
+            json: jest.fn().mockResolvedValue(json),
+        };
+
+        global.fetch.mockResolvedValue(mockResponse);
+
+        await saltos.core.ajax({url: '/test', method: 'GET', success: mockSuccess, error: mockError});
+
+        expect(mockError).not.toHaveBeenCalled();
+        expect(mockSuccess).toHaveBeenCalledWith(json, mockResponse);
+    });
+
+    /**
      * Test POST request handling
      *
      * Verifies proper construction of POST requests with body content

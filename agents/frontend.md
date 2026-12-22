@@ -330,6 +330,7 @@ SaltOS4 includes a service worker defined in `js/proxy.js` that transparently en
 - Integrates seamlessly with the core AJAX layer (`core.js`), requiring no changes in application logic.
 - Logs operations (network, cache, queue, error) using visual debug tools.
 - Handles smart caching and fallback strategies depending on the request type.
+- The errors of the API arrive with their HTTP status and the JSON of the error (see the backend chapter): `saltos.core.ajax()` processes them as the other answers, the service worker returns them instead of the cached copy, so a user who loses a permission does not see old data, and the sync of the queue discards them and notifies the user instead of retrying them. Only the answers without JSON, as an error page of a proxy, are treated as network failures, and then the cache is used.
 
 ### Internal Structure
 

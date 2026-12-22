@@ -168,7 +168,7 @@ these values in XML `eval="true"` attributes and PHP action code, e.g.
   - `@rest/3` = 2
 
 - Route of the app requests:
-  - `decode_route()` maps the request to `@route/app`, `@route/action`, `@route/subaction`, `@route/id` and `@route/sub_id`; unknown requests return an error
+  - `decode_route()` maps the request to `@route/app`, `@route/action`, `@route/subaction`, `@route/id` and `@route/sub_id`; unknown requests return a 404 error
   - The XML files use `@route/id` instead of the position, so `app/invoices/view/2` and `app/invoices/update/2` both give `@route/id` = 2
   - Another example: `app/invoices/view/viewpdf/2/7` gives `@route/subaction` = viewpdf, `@route/id` = 2 and `@route/sub_id` = 7
   - `@route/node` is the node that answers the request, used by the permissions, so `app/invoices/update/2` gives `@route/action` = update and `@route/node` = edit
@@ -177,6 +177,32 @@ these values in XML `eval="true"` attributes and PHP action code, e.g.
   - An example request: `https://host/api/?/app/invoices/insert`
   - Use `Content-Type: application/json`
   - Body parsed into `@json/...`
+
+### HTTP status codes
+
+The answers of the API keep the same JSON with any status, the errors contain `error` with its `text` and `code`, and the HTTP status tells the kind of the answer:
+
+| Status | Situation |
+|---|---|
+| 200 | The normal answers, `auth/check` and the `status: ko` answers of the forms and the login, as a wrong password |
+| 400 | A malformed request, as a GET with contents, a POST without JSON or a missing field |
+| 401 | A request without session or with an invalid token, the routes of the apps also send `logout: true` |
+| 403 | A user without the permission, or an action only allowed from the command line requested from the web |
+| 404 | An unknown request, app, action or route |
+| 405 | A method other than GET and POST, with the `Allow: GET, POST` header |
+| 409 | A validation of the data, as a name used by other user, with `status="409"` in its `<check>` |
+| 429 | A blocked login, after too many failures |
+| 500 | An internal error of PHP, the database or the XML files |
+
+The status is sent from one place, the `status` option of `output_handler()`, 200 by default, that uses `__output_status()`, a filter that ignores it in the CLI and adds the `Allow` header to the 405. The helpers pass it with an `$extra` array of options, and only when they receive it:
+
+- `show_json_error($msg, $extra)`: the controlled errors, with the `logout` and `status` options.
+- `show_php_error($array, $extra)`: the internal errors, logged in the files of `data/logs/`, 500 by default, the permission errors that must be logged as attempts use `['status' => 403]`.
+- `output_handler_json($array, $extra)`: the JSON answers, with the `status` option.
+- The `<check>` nodes of the XML files answer 403 by default, 401 with `logout="true"`, and their `status` attribute overrides both (see the XML apps chapter).
+- The functions of `php/lib/auth.php` return the answer and the extra options of `output_handler_json()`, as `[$array, ['status' => 429]]` for the blocked logins.
+
+The frontend and the service worker process the errors with JSON as the other answers (see the frontend chapter).
 
 ### Command-line access (CLI)
 

@@ -170,7 +170,10 @@ const proxy = async request => {
                     const timer = setTimeout(() => controller.abort(), timeout);
                     const response = await fetch(request.clone(), {signal: controller.signal});
                     clearTimeout(timer);
-                    if (!response.ok) {
+                    // The errors of the API contain JSON and are answers of the server, as the
+                    // 404 of the unknown requests, so they replace the cache instead of using it
+                    const json = String(response.headers.get('content-type')).includes('json');
+                    if (!response.ok && !json) {
                         status = response.status;
                         statusText = response.statusText;
                         continue;
@@ -677,7 +680,8 @@ self.addEventListener('message', async event => {
                 let json = null;
                 try {
                     response = await fetch(request);
-                    if (!response.ok) {
+                    // The errors of the API contain JSON and are processed as the other answers
+                    if (!response.ok && !String(response.headers.get('content-type')).includes('json')) {
                         type = 'error';
                     }
                     headers = JSON.stringify(Object.fromEntries([...response.headers]));

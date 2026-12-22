@@ -39,28 +39,29 @@ crontab_users();
 
 require_once 'php/lib/auth.php';
 $array = [];
+$extra = [];
 switch (get_data('rest/1')) {
     case 'login':
-        $array = authtoken(
+        [$array, $extra] = authtoken(
             get_data('json/user'),
             get_data('json/pass')
         );
         break;
     case 'logout':
-        $array = deauthtoken();
+        [$array, $extra] = deauthtoken();
         break;
     case 'check':
-        $array = checktoken();
+        [$array, $extra] = checktoken();
         break;
     case 'update':
-        $array = authupdate(
+        [$array, $extra] = authupdate(
             get_data('json/oldpass'),
             get_data('json/newpass'),
             get_data('json/renewpass')
         );
         break;
     case 'renew':
-        $array = authrenew(
+        [$array, $extra] = authrenew(
             get_data('json/user'),
             get_data('json/oldpass'),
             get_data('json/newpass'),
@@ -72,4 +73,7 @@ switch (get_data('rest/1')) {
 }
 
 semaphore_release('auth');
-output_handler_json($array);
+
+// The functions return the answer and the extra options of output_handler_json, as the 429
+// status of the blocked logins
+output_handler_json($array, $extra);

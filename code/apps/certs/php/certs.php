@@ -95,6 +95,9 @@ function __certs_insert($json)
     require_once 'apps/certs/php/nssdb.php';
     __nssdb_init();
 
+    if (!isset($json['certfile']) || !is_array($json['certfile'])) {
+        show_json_error('certfile not found', ['status' => 400]);
+    }
     $upload = get_directory('dirs/uploaddir') ?? getcwd_protected() . '/data/upload/';
     $certs = 0;
     foreach ($json['certfile'] as $file) {

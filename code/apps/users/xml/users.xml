@@ -209,8 +209,8 @@
     <create id="insert">
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
-        <check eval="true" message="Code used by other user">!execute_query('SELECT id FROM tbl_users WHERE login = ?', [get_data('json/login')])</check>
-        <check eval="true" message="Name used by other user">!execute_query('SELECT id FROM tbl_users WHERE name = ?', [get_data('json/name')])</check>
+        <check eval="true" status="409" message="Code used by other user">!execute_query('SELECT id FROM tbl_users WHERE login = ?', [get_data('json/login')])</check>
+        <check eval="true" status="409" message="Name used by other user">!execute_query('SELECT id FROM tbl_users WHERE name = ?', [get_data('json/name')])</check>
         <days require="apps/users/php/days.php" eval="true">set_data('json/days',days2bin(get_data('json/days')))</days>
         <perms require="apps/users/php/matrix.php" eval="true">set_data('json/perms',unmake_matrix_data(
             execute_query_array('SELECT id FROM tbl_perms WHERE active = 1 ORDER BY id ASC'),
@@ -301,8 +301,8 @@
     <edit id="update">
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'), get_data('route/id'))</check>
-        <check eval="true" message="Login used by other user">!execute_query('SELECT id FROM tbl_users WHERE login = ?', [get_data('json/login')])</check>
-        <check eval="true" message="Name used by other user">!execute_query('SELECT id FROM tbl_users WHERE name = ?', [get_data('json/name')])</check>
+        <check eval="true" status="409" message="Login used by other user">!execute_query('SELECT id FROM tbl_users WHERE login = ?', [get_data('json/login')])</check>
+        <check eval="true" status="409" message="Name used by other user">!execute_query('SELECT id FROM tbl_users WHERE name = ?', [get_data('json/name')])</check>
         <days require="apps/users/php/days.php" eval="true">set_data('json/days',days2bin(get_data('json/days')))</days>
         <perms require="apps/users/php/matrix.php" eval="true">set_data('json/perms',unmake_matrix_data(
             execute_query_array('SELECT id FROM tbl_perms WHERE active = 1 ORDER BY id ASC'),

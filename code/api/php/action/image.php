@@ -84,7 +84,7 @@ declare(strict_types=1);
 db_connect();
 $user_id = current_user();
 if (!$user_id) {
-    show_json_error('Permission denied');
+    show_json_error('Permission denied', ['status' => 401]);
 }
 
 //~ set_data('json/format', 'png');
@@ -95,7 +95,7 @@ if (!$user_id) {
 // Check parameters
 $format = get_data('json/format');
 if (!in_array($format, ['png', 'json'], true)) {
-    show_json_error("Unknown format $format");
+    show_json_error("Unknown format $format", ['status' => 400]);
 }
 
 $output = [];
@@ -105,7 +105,7 @@ switch (get_data('rest/1')) {
         // Check parameters
         $msg = get_data('json/msg');
         if ($msg === null) {
-            show_json_error('msg not found');
+            show_json_error('msg not found', ['status' => 400]);
         }
         // Prepare parameters
         $w = get_data('json/w') ? get_data('json/w') : 1;
@@ -129,7 +129,7 @@ switch (get_data('rest/1')) {
         // Check parameters
         $msg = get_data('json/msg');
         if ($msg === null) {
-            show_json_error('msg not found');
+            show_json_error('msg not found', ['status' => 400]);
         }
         // Prepare parameters
         $s = get_data('json/s') ? get_data('json/s') : 6;
@@ -151,7 +151,7 @@ switch (get_data('rest/1')) {
         // Check parameters
         $type = get_data('json/type');
         if (!in_array($type, ['number', 'math'], true)) {
-            show_json_error("Unknown type $type");
+            show_json_error("Unknown type $type", ['status' => 400]);
         }
         // Prepare parameters
         $length = get_data('json/length') ? get_data('json/length') : 5;
@@ -186,7 +186,7 @@ switch (get_data('rest/1')) {
         // Check parameters
         $pass = get_data('json/pass');
         if ($pass === null) {
-            show_json_error('pass not found');
+            show_json_error('pass not found', ['status' => 400]);
         }
         // Prepare parameters
         $width = get_data('json/width') ? get_data('json/width') : 60;

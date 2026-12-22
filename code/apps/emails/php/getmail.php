@@ -1051,7 +1051,7 @@ function gzfilesize($filename)
 function getmail_body($id, $images = false)
 {
     if (!__getmail_checkperm($id)) {
-        show_php_error(['phperror' => 'Permission denied']);
+        show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
     }
     $decoded = __getmail_getmime($id);
     if (!$decoded) {
@@ -1319,7 +1319,7 @@ function __getmail_body_helper($decoded, $images = false)
 function getmail_source($id)
 {
     if (!__getmail_checkperm($id)) {
-        show_php_error(['phperror' => 'Permission denied']);
+        show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
     }
     $source = __getmail_getsource($id);
     $source = getutf8($source);
@@ -1344,7 +1344,7 @@ function getmail_source($id)
 function getmail_files($id)
 {
     if (!__getmail_checkperm($id)) {
-        show_php_error(['phperror' => 'Permission denied']);
+        show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
     }
     $decoded = __getmail_getmime($id);
     if (!$decoded) {
@@ -1374,7 +1374,7 @@ function getmail_files($id)
 function getmail_cid($id, $cid)
 {
     if (!__getmail_checkperm($id)) {
-        show_php_error(['phperror' => 'Permission denied']);
+        show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
     }
     $decoded = __getmail_getmime($id);
     if (!$decoded) {
@@ -1405,7 +1405,7 @@ function getmail_cid($id, $cid)
 function getmail_field($field, $id)
 {
     if (!__getmail_checkperm($id)) {
-        show_php_error(['phperror' => 'Permission denied']);
+        show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
     }
     $query = "SELECT $field FROM app_emails WHERE id = ?";
     return execute_query($query, [$id]);
@@ -1748,7 +1748,7 @@ function getmail_pdf($ids)
     foreach ($ids as $id) {
         // Validate user permissions for accessing the email
         if (!__getmail_checkperm($id)) {
-            show_php_error(['phperror' => 'Permission denied']);
+            show_php_error(['phperror' => 'Permission denied'], ['status' => 403]);
         }
     }
 
