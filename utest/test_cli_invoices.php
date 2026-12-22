@@ -146,9 +146,8 @@ final class test_cli_invoices extends TestCase
         $this->assertArrayHasKey('status', $json3);
         $this->assertSame($json3['status'], 'ko');
 
-        $id = execute_query('SELECT MAX(id) FROM app_invoices');
-        $query = "DELETE FROM app_invoices WHERE id=$id";
-        db_query($query);
+        // The insert with a wrong line is rejected before creating the invoice
+        $this->assertEquals($json2['created_id'], execute_query('SELECT MAX(id) FROM app_invoices'));
 
         return [
             'token' => $json['token'],
