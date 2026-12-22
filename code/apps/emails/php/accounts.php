@@ -48,7 +48,7 @@ function emails_accounts_test($json)
     if ($value('server') === 'outgoing') {
         return emails_accounts_test_outgoing($value);
     }
-    show_json_error('Unknown server ' . $value('server'), ['status' => 400]);
+    show_php_error(['phperror' => 'Unknown server ' . $value('server')], ['status' => 400]);
 }
 
 /**

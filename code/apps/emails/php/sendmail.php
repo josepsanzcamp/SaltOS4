@@ -623,7 +623,7 @@ function sendmail_action($json, $action, $email_id)
         FROM app_emails_accounts WHERE user_id = ? AND id = ?";
     $from = execute_query($query, [current_user(), $account_id]);
     if (!$from) {
-        show_json_error('From not found', ['status' => 400]);
+        show_php_error(['phperror' => 'From not found'], ['status' => 400]);
     }
 
     // Remove signature tags from the email body
