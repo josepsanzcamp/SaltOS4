@@ -45,8 +45,8 @@ minify|npm/minify|15.3.1|
 #pcov|no advisories source
 #php|no advisories source, system package checked by make libs and the system (debsecan)
 phpcs|Packagist/squizlabs/php_codesniffer|3.13.6|
-phpstan|Packagist/phpstan/phpstan|2.4.0|
-phpunit|Packagist/phpunit/phpunit|13.5.4|
+phpstan|Packagist/phpstan/phpstan|2.4.1|
+phpunit|Packagist/phpunit/phpunit|13.5.5|
 uglifyjs|npm/uglify-js|3.19.3|
 #wpcs|no advisories source, not installed in the development environment
 semver|Packagist/composer/semver|3.6.2|
