@@ -54,13 +54,19 @@ final class test_zap extends permission_profiles
         10111 => ['Informational', '~/\?/(auth/login|app/users/_passwords(/1)?)$~'],
         10112 => ['Informational', '~/\?/(auth/login|app/tokenslog/.*)$~'],
         // ZAP repeats the requests with other user agents and the answers change, because the
-        // token is bound to the user agent of the login and is rejected from other browsers
-        10104 => ['Informational', '~/\?/~'],
+        // token is bound to the user agent of the login and is rejected from other browsers,
+        // and nginx redirects the directory of the API to its slash with the port 80 of the
+        // container instead of the port published for the tests
+        10104 => ['Informational', '~(/\?/|/api$)~'],
         // The API returns the stored data as is in the lists, the data and the screens of every
         // app, the escape depends on where it is painted, the JSON is never sniffed as HTML, and
         // the client paints the data as text with a policy that blocks the inline scripts, as
         // the widgets text and the stored markup cases of test_browser.php check
         40014 => ['Low', '~/\?/app/~'],
+        // The logins log and the tokens log show the address of each access to the admins, the
+        // tests reach the server through the private gateway of its container, as the clients
+        // of an intranet do with their private addresses
+        2 => ['Low', '~/\?/app/(loginslog|tokenslog)/~'],
     ];
 
     /**

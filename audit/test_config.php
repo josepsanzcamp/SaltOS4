@@ -57,7 +57,8 @@ final class test_config extends permission_profiles
         $this->assertSame(0, fileperms($root) & 0077);
         foreach (['logs', 'files', 'cache', 'temp', 'upload', 'trash', 'cron'] as $name) {
             $dir = $config['dirs'][$name . 'dir'];
-            $this->assertSame("$root/data/$name", $dir);
+            // The data directory of the API is a link to the data of the installation
+            $this->assertSame(realpath("$root/data/$name"), $dir);
             $this->assertDirectoryIsWritable($dir);
             $this->assertSame(0, fileperms($dir) & 0077, $name);
         }

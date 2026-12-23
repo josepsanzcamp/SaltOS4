@@ -46,7 +46,8 @@ final class test_deployment extends permission_profiles
     {
         $config = $this->instance->configuration();
         foreach (['cache', 'temp', 'upload', 'trash', 'logs', 'files'] as $name) {
-            $this->assertSame($config['root'] . "/data/$name", $config['dirs'][$name . 'dir']);
+            // The data directory of the API is a link to the data of the installation
+            $this->assertSame(realpath($config['root'] . "/data/$name"), $config['dirs'][$name . 'dir']);
         }
         return $config;
     }
@@ -102,15 +103,20 @@ final class test_deployment extends permission_profiles
     /**
      * Collect files
      *
-     * Returns the files of a tree, relative to its root.
-     *
-     * @root => the root of the tree
+     * Runs the gc of the installation in its container and returns its answer, with the
+     * real paths of the host, the gc reaches the data directory by the link of the API.
      */
-    private function collect_files(string $root): array
+    private function collect_files(): array
     {
-        $output = audit_instance::command([PHP_BINARY, 'index.php', 'gc'], '', $root);
+        $output = $this->instance->php(['index.php', 'gc']);
         clearstatcache(true);
-        return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
+        $result = $this->instance->host_path(json_decode($output, true, 512, JSON_THROW_ON_ERROR));
+        array_walk_recursive($result, function (&$path) {
+            if (is_string($path) && is_dir(dirname($path))) {
+                $path = realpath(dirname($path)) . '/' . basename($path);
+            }
+        });
+        return $result;
     }
 
     /**
@@ -142,7 +148,7 @@ final class test_deployment extends permission_profiles
                 }
             }
         }
-        $result = $this->collect_files($config['root']);
+        $result = $this->collect_files();
         foreach ($expired as $path) {
             $this->assertContains($path, $result['gc_exec']['deleted']);
             $this->assertFileDoesNotExist($path);
@@ -186,7 +192,7 @@ final class test_deployment extends permission_profiles
             $query->execute([date('Y-m-d H:i:s', time() - 86400 * $days), $files[0]['file']]);
             $this->assertSame(1, $query->rowCount());
         }
-        $result = $this->collect_files($config['root']);
+        $result = $this->collect_files();
         foreach ($cases as [$table, $dir, $files, , $contents]) {
             $base = $config['dirs'][$dir . 'dir'];
             $old = "$base/" . $files[0]['file'];

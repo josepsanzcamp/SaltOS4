@@ -130,7 +130,7 @@ final class test_recovery extends permission_profiles
         $this->instance->with_recovery(function (audit_instance $target) use ($id, $source, $history, $text) {
             $config = $target->configuration();
             $this->assertNotSame($source, $config['root']);
-            $this->assertSame($config['root'] . '/data/files', $config['dirs']['filesdir']);
+            $this->assertSame(realpath($config['root'] . '/data/files'), $config['dirs']['filesdir']);
             $db = $target->connect();
             $this->assertSame($history, $this->history($db, $id));
             $bob = $this->sign_in($target, 'bob');

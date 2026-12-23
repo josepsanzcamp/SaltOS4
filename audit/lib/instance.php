@@ -25,8 +25,9 @@ declare(strict_types=1);
  * Audit instance
  *
  * This file contains the temporary installation of SaltOS used by all the audit tests, with
- * its own data directory, its own database (SQLite or a MariaDB container) and its own
- * loopback HTTP server, so the tests never use the data of the development installation.
+ * its own data directory and database, served by a container of the saltos4server image as
+ * in production: nginx with the recipe of the image, php-fpm and, with MariaDB, the database
+ * with Mroonga of the image. The tests never use the data of the development installation.
  */
 use Symfony\Component\Yaml\Yaml;
 
@@ -36,15 +37,23 @@ require_once __DIR__ . '/../../code/api/lib/yaml/vendor/autoload.php';
 /**
  * Main class of the audit instance
  *
- * One installation and one loopback HTTP server for the whole PHPUnit process, created by
- * the first test that requests it and removed when the process ends.
+ * One installation and one container for the whole PHPUnit process, created by the first
+ * test that requests it and removed when the process ends. The installation is built by
+ * make_instance.sh in a temporary directory of the host, mounted in the container at the
+ * path of the production instance, with the code of the repository mounted read only.
  */
 final class audit_instance
 {
+    /**
+     * The path of the installation in the container
+     */
+    private const PATH = '/opt/saltos4/instance';
+
     private static self $instance;
     private string $root;
-    private $server;
+    private string $container = '';
     private string $url;
+    private string $client;
     private ?audit_mariadb $mariadb = null;
     private string $proxy = '';
 
@@ -120,14 +129,27 @@ final class audit_instance
     /**
      * Start installation
      *
-     * Creates the temporary directory with links to the code of the API and the apps, adds
-     * the auditcase fixture as an app, prepares the data directories and the database, and
-     * runs the setup of SaltOS before starting the HTTP server.
+     * Creates the temporary directory, starts its container with the installation built by
+     * make_instance.sh and the auditcase fixture as an app, prepares the database and runs
+     * the setup of SaltOS before starting the HTTP server.
      */
     private function start(): void
     {
-        $api = dirname(__DIR__, 2) . '/code/api';
-        $root = dirname($api) . '/data/temp/audit-' . bin2hex(random_bytes(10));
+        $repo = dirname(__DIR__, 2);
+        $fixture = "$repo/audit/files/auditcase";
+        $sample = Yaml::parseFile("$fixture/xml/manifest.yaml")['apps'][0];
+        $identity = array_intersect_key($sample, array_flip(['id', 'code', 'table']));
+        foreach (glob("$repo/code/apps/*/xml/manifest.yaml") as $manifest) {
+            foreach (Yaml::parseFile($manifest)['apps'] ?? [] as $app) {
+                if (array_intersect_assoc($app, $identity)) {
+                    throw new RuntimeException("Audit fixture conflicts with $manifest");
+                }
+            }
+        }
+        if (file_exists("$repo/code/apps/auditcase")) {
+            throw new RuntimeException('The auditcase fixture conflicts with an installed app');
+        }
+        $root = "$repo/code/data/temp/audit-" . bin2hex(random_bytes(10));
         if (!mkdir($root, 0700)) {
             throw new RuntimeException('Cannot create audit directory');
         }
@@ -141,40 +163,20 @@ final class audit_instance
                 });
             }
         }
-        foreach (['img', 'lib', 'locale', 'php', 'xml'] as $dir) {
-            symlink(realpath("$api/$dir"), "$root/$dir");
-        }
-        // Register the sample app during normal setup without writing to code/apps.
-        mkdir("$root/apps", 0700);
-        foreach (glob("$api/apps/*", GLOB_ONLYDIR) as $app) {
-            symlink(realpath($app), "$root/apps/" . basename($app));
-        }
-        $fixture = dirname(__DIR__) . '/files/auditcase';
-        $sample = Yaml::parseFile("$fixture/xml/manifest.yaml")['apps'][0];
-        $identity = array_intersect_key($sample, array_flip(['id', 'code', 'table']));
-        foreach (glob("$root/apps/*/xml/manifest.yaml") as $manifest) {
-            foreach (Yaml::parseFile($manifest)['apps'] ?? [] as $app) {
-                if (array_intersect_assoc($app, $identity)) {
-                    throw new RuntimeException("Audit fixture conflicts with $manifest");
-                }
-            }
-        }
-        if (file_exists("$root/apps/auditcase")) {
-            throw new RuntimeException('The auditcase fixture conflicts with an installed app');
-        }
-        symlink($fixture, "$root/apps/auditcase");
-        copy("$api/index.php", "$root/index.php");
-        foreach (['cache', 'cron', 'files', 'inbox', 'logs', 'outbox', 'temp', 'trash', 'upload'] as $dir) {
-            mkdir("$root/data/$dir", 0700, true);
-        }
         $engine = getenv('SALTOS_AUDIT_DB') ?: 'sqlite';
-        $config = match ($engine) {
-            'sqlite' => '<type>pdo_sqlite</type>',
-            'mariadb' => ($this->mariadb = new audit_mariadb())->start(),
-            default => throw new InvalidArgumentException("Invalid audit engine: $engine"),
-        };
-        file_put_contents("$root/data/files/config.xml", "<root><db>$config</db></root>");
-        $output = self::command([PHP_BINARY, 'index.php', 'setup'], '', $root);
+        if (!in_array($engine, ['sqlite', 'mariadb'], true)) {
+            throw new InvalidArgumentException("Invalid audit engine: $engine");
+        }
+        $this->launch($engine === 'mariadb');
+        $config = '<type>pdo_sqlite</type>';
+        if ($engine === 'mariadb') {
+            $config = ($this->mariadb = new audit_mariadb($this->container))->start();
+        }
+        // The host reaches nginx through the gateway of the container, as the proxy of the
+        // installation, so the API trusts the X-Real-IP header of the requests of the tests
+        $server = "<server><trustedproxies>$this->client</trustedproxies></server>";
+        file_put_contents("$root/data/files/config.xml", "<root><db>$config</db>$server</root>");
+        $output = $this->php(['index.php', 'setup']);
         if (!isset(json_decode($output, true)['setup'])) {
             throw new RuntimeException("SaltOS setup failed for $engine: " . substr($output, -300));
         }
@@ -182,33 +184,167 @@ final class audit_instance
     }
 
     /**
+     * Launch
+     *
+     * Starts the container of the installation without the entrypoint of the image, so no
+     * service runs until it is started, gives the uid of the current user to www-data, so the
+     * tests can change the files that php-fpm writes, and builds the installation with
+     * make_instance.sh and the auditcase fixture.
+     *
+     * @mariadb => true to publish the port and the memory storage of MariaDB
+     */
+    private function launch(bool $mariadb): void
+    {
+        $repo = dirname(__DIR__, 2);
+        $database = $mariadb ? [
+            '--publish', '127.0.0.1::3306', '--tmpfs', '/var/lib/mysql', '--tmpfs', '/run/mysqld',
+        ] : [];
+        $this->container = trim(self::command([
+            'docker', 'run', '--rm', '--detach', '--pull=never', '--label', 'saltos.audit',
+            '--publish', '127.0.0.1::80', ...$database, '--env', 'TZ=Europe/Madrid',
+            '--volume', "$this->root:" . self::PATH,
+            '--volume', "$repo/code:/opt/saltos4/code:ro",
+            '--volume', "$repo/scripts:/opt/saltos4/scripts:ro",
+            '--volume', "$repo/audit:/opt/saltos4/audit:ro",
+            '--entrypoint', '/usr/bin/tini', 'saltos4server', '--', 'tail', '-f', '/dev/null',
+        ]));
+        $uid = posix_getuid();
+        $gid = posix_getgid();
+        $user = "groupmod -o -g $gid www-data && usermod -o -u $uid -g $gid www-data";
+        self::command(['docker', 'exec', $this->container, 'sh', '-ec', $user]);
+        $build = ['bash', '/opt/saltos4/scripts/make_instance.sh'];
+        self::command(['docker', 'exec', '-u', 'www-data', '-w', self::PATH, $this->container, ...$build]);
+        // The fixture is registered during the normal setup without writing to code/apps
+        symlink('../../audit/files/auditcase', "$this->root/apps/auditcase");
+        // make_instance.sh opens the data directories to any user of the web server, the
+        // installation keeps them private to www-data, that has the uid of the current user
+        $dirs = ["$this->root/api", "$this->root/data", ...glob("$this->root/data/*", GLOB_ONLYDIR)];
+        foreach ($dirs as $dir) {
+            chmod($dir, 0700);
+        }
+        $address = trim(self::command(['docker', 'port', $this->container, '80/tcp']));
+        if (!preg_match('/^127\.0\.0\.1:(\d+)$/', $address, $match)) {
+            throw new RuntimeException("Unexpected audit server binding: $address");
+        }
+        $this->url = "http://127.0.0.1:$match[1]";
+        $format = '{{range .NetworkSettings.Networks}}{{.Gateway}}{{end}}';
+        $this->client = trim(self::command(['docker', 'inspect', '-f', $format, $this->container]));
+        if (!filter_var($this->client, FILTER_VALIDATE_IP)) {
+            throw new RuntimeException("Unexpected audit gateway: $this->client");
+        }
+    }
+
+    /**
+     * Client
+     *
+     * Returns the address of the tests as seen by the server of the installation, the
+     * gateway of its container.
+     */
+    public function client(): string
+    {
+        return $this->client;
+    }
+
+    /**
+     * PHP
+     *
+     * Runs PHP in the container as www-data from the API of the installation, as the CLI of
+     * production, and returns its standard output.
+     *
+     * @args  => the arguments of PHP
+     * @input => the text written to the standard input
+     */
+    public function php(array $args, string $input = ''): string
+    {
+        $options = ['-i', '-u', 'www-data', '-w', self::PATH . '/api'];
+        return self::command(['docker', 'exec', ...$options, $this->container, 'php', ...$args], $input);
+    }
+
+    /**
+     * Exec
+     *
+     * Runs a command in the container as www-data and returns its standard output, or starts
+     * it in the background.
+     *
+     * @command => the command and its arguments
+     * @detach  => true to start the command in the background
+     */
+    public function exec(array $command, bool $detach = false): string
+    {
+        $options = $detach ? ['--detach', '-u', 'www-data'] : ['-u', 'www-data'];
+        return self::command(['docker', 'exec', ...$options, $this->container, ...$command]);
+    }
+
+    /**
+     * Running
+     *
+     * Returns whether a process of the container is running, as the commands launched by
+     * the cron in the background.
+     *
+     * @pid => the process id in the container
+     */
+    public function running(int $pid): bool
+    {
+        try {
+            $this->exec(['kill', '-0', strval($pid)]);
+            return true;
+        } catch (RuntimeException) {
+            return false;
+        }
+    }
+
+    /**
+     * Container path
+     *
+     * Translates a path of the host inside the installation to its path in the container.
+     *
+     * @path => the path of the host
+     */
+    public function container_path(string $path): string
+    {
+        if (!str_starts_with($path, $this->root)) {
+            throw new InvalidArgumentException("Path outside of the installation: $path");
+        }
+        return self::PATH . substr($path, strlen($this->root));
+    }
+
+    /**
+     * Host path
+     *
+     * Translates the paths of the container to the paths of the host in a string or in all
+     * the strings of an array.
+     *
+     * @value => the string or the array
+     */
+    public function host_path(mixed $value): mixed
+    {
+        if (is_array($value)) {
+            return array_map([$this, 'host_path'], $value);
+        }
+        if (is_string($value) && str_starts_with($value, self::PATH)) {
+            return $this->root . substr($value, strlen(self::PATH));
+        }
+        return $value;
+    }
+
+    /**
      * Start server
      *
-     * Starts the development server of PHP on an ephemeral port of the loopback interface
-     * and waits for its readiness line, a restart only reads the new lines of the log.
+     * Starts php-fpm and nginx in the container and waits until the API answers.
      */
     private function start_server(): void
     {
-        $root = $this->root;
-        // A restart gets a new ephemeral port. Only read the new readiness line.
-        clearstatcache(true, "$root/server.log");
-        $offset = is_file("$root/server.log") ? filesize("$root/server.log") : 0;
-        $log = ['file', "$root/server.log", 'a'];
-        $this->server = proc_open(
-            [PHP_BINARY, '-S', '127.0.0.1:0', 'index.php'],
-            [1 => $log, 2 => $log],
-            $pipes,
-            $root
-        );
+        $start = '/etc/init.d/php*-fpm start > /dev/null && service nginx start > /dev/null';
+        self::command(['docker', 'exec', $this->container, 'sh', '-ec', $start]);
         for ($i = 0; $i < 100; $i++) {
-            $log = file_get_contents("$root/server.log", false, null, $offset);
-            if (preg_match('~Development Server \((http://127\.0\.0\.1:\d+)\) started~', $log, $match)) {
-                $this->url = $match[1];
+            $curl = curl_init("$this->url/api/?/about");
+            curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5]);
+            if (curl_exec($curl) !== false && curl_getinfo($curl, CURLINFO_RESPONSE_CODE) > 0) {
                 return;
             }
-            usleep(20000);
+            usleep(50000);
         }
-        throw new RuntimeException("Audit HTTP server failed to start: $log");
+        throw new RuntimeException('Audit HTTP server failed to start');
     }
 
     /**
@@ -223,7 +359,8 @@ final class audit_instance
     public function browser(array $profiles, ?callable $expire = null): array
     {
         $command = ['node', __DIR__ . '/browser.js'];
-        $input = json_encode(['api' => $this->url, 'profiles' => $profiles], JSON_THROW_ON_ERROR) . "\n";
+        $input = json_encode(['api' => "$this->url/api", 'profiles' => $profiles], JSON_THROW_ON_ERROR);
+        $input .= "\n";
         $output = self::command($command, $input, $this->root, $expire);
         return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
     }
@@ -232,12 +369,13 @@ final class audit_instance
      * Configuration
      *
      * Returns the effective configuration of the installation, as the database driver, the
-     * directories and the session lifetime, read by configuration.php.
+     * directories and the session lifetime, read by configuration.php in the container, with
+     * the paths of the host.
      */
     public function configuration(): array
     {
-        $output = self::command([PHP_BINARY, __DIR__ . '/configuration.php'], '', $this->root);
-        return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
+        $output = $this->php(['/opt/saltos4/audit/lib/configuration.php']);
+        return $this->host_path(json_decode($output, true, 512, JSON_THROW_ON_ERROR));
     }
 
     /**
@@ -247,12 +385,13 @@ final class audit_instance
      * conversion.php, and returns the text of each file and whether it was decoded as an
      * image.
      *
-     * @files => the absolute paths of the files
+     * @files => the absolute paths of the files in the host, inside the installation
      */
     public function conversion(array $files): array
     {
+        $files = array_map([$this, 'container_path'], $files);
         $input = json_encode($files, JSON_THROW_ON_ERROR);
-        $output = self::command([PHP_BINARY, __DIR__ . '/conversion.php'], $input, $this->root);
+        $output = $this->php(['/opt/saltos4/audit/lib/conversion.php'], $input);
         return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
     }
 
@@ -266,7 +405,7 @@ final class audit_instance
     public function routes(array $apps): array
     {
         $input = json_encode($apps, JSON_THROW_ON_ERROR);
-        $output = self::command([PHP_BINARY, __DIR__ . '/routes.php'], $input, $this->root);
+        $output = $this->php(['/opt/saltos4/audit/lib/routes.php'], $input);
         return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
     }
 
@@ -293,7 +432,7 @@ final class audit_instance
      */
     public function request(string $route, array $data = [], string $token = '', array $extra = []): array
     {
-        $curl = curl_init("$this->url/?/$route");
+        $curl = curl_init("$this->url/api/?/$route");
         $headers = ["Authorization: Bearer $token", ...$extra];
         if ($data) {
             $headers[] = 'Content-Type: application/json';
@@ -354,12 +493,13 @@ final class audit_instance
      * Sends a request to the API of the installation and returns the headers of the answer,
      * with the names in lowercase, and the http status in the :status key.
      *
-     * @route => the route of the request
-     * @verb  => the method of the request, as GET or POST
+     * @route  => the route of the request
+     * @verb   => the method of the request, as GET or POST
+     * @script => the script of the url, empty for the index of the directory of the API
      */
-    public function headers(string $route, string $verb = 'GET'): array
+    public function headers(string $route, string $verb = 'GET', string $script = ''): array
     {
-        $curl = curl_init("$this->url/?/$route");
+        $curl = curl_init("$this->url/api/$script?/$route");
         $headers = [];
         curl_setopt_array($curl, [
             CURLOPT_CUSTOMREQUEST => $verb,
@@ -384,7 +524,7 @@ final class audit_instance
     /**
      * Restart
      *
-     * Restarts the HTTP server of the installation, as a PHP restart between two requests.
+     * Restarts php-fpm and nginx, as a PHP restart between two requests.
      */
     public function restart(): void
     {
@@ -395,7 +535,7 @@ final class audit_instance
     /**
      * Backup
      *
-     * Stops the HTTP server and saves the data directories, and the dump of MariaDB, in a
+     * Stops php-fpm and nginx and saves the data directories, and the dump of MariaDB, in a
      * compressed file, as a real backup of an installation.
      */
     public function backup(): void
@@ -423,7 +563,7 @@ final class audit_instance
     /**
      * With recovery
      *
-     * Restores the last backup in a clean directory with its own database and HTTP server,
+     * Restores the last backup in a clean installation with its own container and database,
      * calls the verify callback with the recovered instance and removes it at the end.
      *
      * @verify => the callback that receives the recovered instance
@@ -436,21 +576,13 @@ final class audit_instance
             throw new RuntimeException('Cannot create recovery directory');
         }
         try {
-            foreach (['apps', 'img', 'lib', 'locale', 'php', 'xml'] as $dir) {
-                symlink("$this->root/$dir", "$root/$dir");
-            }
-            copy("$this->root/index.php", "$root/index.php");
+            $target->launch((bool)$this->mariadb);
             self::command(['tar', '-xzf', "$this->root/backup.tar.gz"], '', $root);
-            foreach (['cache', 'cron', 'temp'] as $dir) {
-                mkdir("$root/data/$dir", 0700);
-            }
             if ($this->mariadb) {
-                $target->mariadb = $this->mariadb->recover(
-                    file_get_contents("$root/database.sql"),
-                    "$root/data/files/config.xml"
-                );
+                $dump = file_get_contents("$root/database.sql");
+                $target->mariadb = $this->mariadb->recover($dump, $target->container);
             }
-            register_shutdown_function(static fn() => $target->stop_server());
+            register_shutdown_function([$target, 'stop']);
             $target->start_server();
             $verify($target);
         } finally {
@@ -505,29 +637,33 @@ final class audit_instance
     /**
      * Stop server
      *
-     * Stops the HTTP server of the installation if it is running.
+     * Stops nginx and php-fpm in the container if it is running.
      */
     private function stop_server(): void
     {
-        if (is_resource($this->server)) {
-            proc_terminate($this->server);
-            proc_close($this->server);
+        if ($this->container !== '') {
+            $stop = 'service nginx stop > /dev/null; /etc/init.d/php*-fpm stop > /dev/null';
+            self::command(['docker', 'exec', $this->container, 'sh', '-ec', $stop]);
         }
     }
 
     /**
      * Stop
      *
-     * Stops the HTTP server and the database container, and removes the temporary
+     * Stops the container, that removes it and its database, and removes the temporary
      * installation.
      */
     public function stop(): void
     {
-        $this->stop_server();
         try {
-            $this->mariadb?->stop();
+            if ($this->container !== '') {
+                self::command(['docker', 'stop', '-t', '3', $this->container]);
+                $this->container = '';
+            }
         } finally {
-            $this->remove_tree($this->root);
+            if (is_dir($this->root)) {
+                $this->remove_tree($this->root);
+            }
         }
     }
 }

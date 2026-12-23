@@ -19,8 +19,8 @@ Run the commands from the repository root:
 
 ```
 make audit                        # SQLite, then MariaDB
-make audit db=sqlite              # No Docker required
-make audit db=mariadb             # Requires the local saltos4db image
+make audit db=sqlite              # SQLite inside the saltos4server container
+make audit db=mariadb             # MariaDB with Mroonga inside the saltos4server container
 make audit file=perms             # profiles, groups, policy, sharing and resources
 make audit file=auth,sessions     # Selected scenarios, by short name, on both engines
 make audit file=zap               # OWASP ZAP scan, excluded from the default run
@@ -35,7 +35,8 @@ Requirements:
 
 - PHP with the SQLite and MySQL PDO drivers and curl, and PHPUnit on the PATH or in the global
   Composer directory. `make test` checks the style and static analysis of the suite.
-- MariaDB: Docker and the local `saltos4db` image, built once with `make dbbuild`.
+- Docker and the local `saltos4server` image, built once with `make serverbuild`, for both
+  engines.
 - Documents: `pdftotext` from Poppler.
 - Recovery: `tar` and gzip.
 - Browser: the built frontend in `code/web`, Node.js, npm, Puppeteer, Chromium at
@@ -45,11 +46,22 @@ Requirements:
 
 ## How it works
 
-Each engine gets one clean setup under `code/data/temp/audit-*`, with symbolic links to the
-code of the API and the apps and its own data directories. The API is served with `php -S` on a
-dynamic loopback port. MariaDB runs in one disposable container started with `docker run --rm`,
-with temporary filesystems, a dynamic loopback port and a generated password for a database-scoped
-account. Neither a running Compose service nor a development database is used.
+Each engine gets one clean installation under `code/data/temp/audit-*`, served as in production
+by one disposable container of the `saltos4server` image, started with `docker run --rm` without
+the entrypoint of the image, so neither the demo data nor the cron run. The installation is
+mounted at `/opt/saltos4/instance` and built inside the container by `scripts/make_instance.sh`,
+with the repository mounted read only, plus the `auditcase` fixture as an app. Its directories are
+private to `www-data`, which gets the uid of the current user. nginx, with the recipe of
+`scripts/server.nginx.conf`, and php-fpm answer on a dynamic loopback port. With MariaDB, the
+server with Mroonga of the same container runs on temporary filesystems, with a generated password
+for a database-scoped account and a dynamic loopback port for the tests. The setup, the cron, the
+gc and the helpers of `audit/lib` run with the PHP CLI of the container. Neither a running Compose
+service nor a development database is used.
+
+The tests reach nginx through the gateway of the container, so the installation trusts that
+address in `server/trustedproxies`, as a production server trusts its reverse proxy. nginx answers
+the methods other than GET, HEAD and POST on `/api/` with its own 405, while `/api/index.php`
+answers them with the 405 and the `Allow` header of the API.
 
 The first case creates the reference dataset in `audit/lib/permission_profiles.php`:
 
@@ -277,7 +289,8 @@ and each scan leaves its report and the log of ZAP in `audit/reports/zap-MODE-EN
 `.log`, ignored by git and out of the reach of the gc, to be reviewed.
 
 The test starts one ZAP daemon of the official image with `docker run --rm --network host`, its
-API listens only on the loopback interface with a random key. The requests of the audit pass
+API listens only on the loopback interface with a random key, and it attacks the nginx and
+php-fpm of the `saltos4server` container of the installation. The requests of the audit pass
 through ZAP as a proxy: a visitor without session, a user without permissions and a user with
 the permissions of the admin request every route of every app, with and without a record id, and
 a sales user lists, views, edits and creates customers. ZAP records the requests and analyzes
@@ -289,8 +302,11 @@ Both scans fail with any alert, except the ones listed with their reason, risk a
 `ACCEPTED` constant of `audit/test_zap.php`: the names of the routes of the tokens log and the
 passwords contain the words token and pass, ZAP identifies the login request and its token, the
 answers change with other user agents because the token is bound to the browser of the login,
-and the data stored with a script is returned as is in the JSON of the apps, with low risk,
-because the client paints it as text, as the browser test checks.
+and because nginx redirects `/api` to `/api/` with the port of the container,
+the data stored with a script is returned as is in the JSON of the apps, with low risk,
+because the client paints it as text, as the browser test checks, and the logins log and the
+tokens log show the private address of the gateway of the container, as they show the addresses
+of the clients of an intranet.
 
 ## Browser and documents
 

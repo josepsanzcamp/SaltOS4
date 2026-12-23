@@ -119,12 +119,12 @@ final class test_emails extends permission_profiles
     public function test_remote_images(): void
     {
         $account = $this->account();
-        $dir = sys_get_temp_dir() . '/audit-images-' . bin2hex(random_bytes(8));
+        // The server of the installation runs in its container, so the tiny server that
+        // records the paths it receives runs in the same container, with its loopback
+        $temp = $this->instance->configuration()['dirs']['tempdir'];
+        $dir = "$temp/audit-images-" . bin2hex(random_bytes(8));
         mkdir($dir);
-        $socket = stream_socket_server('tcp://127.0.0.1:0');
-        $port = (int)substr(strrchr(stream_socket_get_name($socket, false), ':'), 1);
-        fclose($socket);
-        // A tiny server of the network that records the paths it receives.
+        $port = random_int(20000, 60000);
         file_put_contents("$dir/router.php", '<?php
             file_put_contents(__DIR__ . "/hits.txt", $_SERVER["REQUEST_URI"] . "\n", FILE_APPEND);
             if ($_SERVER["REQUEST_URI"] === "/redirect.png") {
@@ -134,12 +134,10 @@ final class test_emails extends permission_profiles
             header("Content-Type: image/gif");
             echo base64_decode("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7");');
         touch("$dir/hits.txt");
-        $server = proc_open([PHP_BINARY, '-S', "0.0.0.0:$port", "$dir/router.php"], [
-            1 => ['file', '/dev/null', 'w'],
-            2 => ['file', '/dev/null', 'w'],
-        ], $pipes);
+        $router = $this->instance->container_path("$dir/router.php");
+        $this->instance->exec(['php', '-S', "0.0.0.0:$port", $router], true);
         $private = '';
-        foreach (preg_split('/\s+/', trim(strval(shell_exec('hostname -I')))) as $addr) {
+        foreach (preg_split('/\s+/', trim($this->instance->exec(['hostname', '-I']))) as $addr) {
             $valid = filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_RES_RANGE);
             if ($valid && !filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE)) {
                 $private = $addr;
@@ -147,8 +145,13 @@ final class test_emails extends permission_profiles
             }
         }
         try {
-            for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', $port); $i++) {
-                usleep(100000);
+            for ($i = 0; $i < 50; $i++) {
+                try {
+                    $this->instance->exec(['php', '-r', "exit(@fsockopen('127.0.0.1', $port) ? 0 : 1);"]);
+                    break;
+                } catch (RuntimeException) {
+                    usleep(100000);
+                }
             }
             // The images of an email are urls of its sender, the server must not reach itself,
             // the link local addresses or the private networks that are not allowed.
@@ -173,8 +176,7 @@ final class test_emails extends permission_profiles
             $hits = file("$dir/hits.txt", FILE_IGNORE_NEW_LINES);
             $this->assertEqualsCanonicalizing(['/allowed.png', '/redirect.png'], $hits);
         } finally {
-            proc_terminate($server);
-            proc_close($server);
+            $this->instance->exec(['pkill', '-f', "php -S 0.0.0.0:$port"]);
             array_map('unlink', glob("$dir/*"));
             rmdir($dir);
         }

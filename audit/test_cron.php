@@ -58,12 +58,12 @@ final class test_cron extends TestCase
         $xml = '<root><tasks><task minute="*"><task cmd="about" user="*"/></task></tasks></root>';
         file_put_contents("$root/apps/auditcron/xml/cron.xml", $xml);
         try {
-            audit_instance::command([PHP_BINARY, 'index.php', 'cron'], '', $root);
+            $instance->php(['index.php', 'cron']);
             // Wait for the commands launched in the background
             for ($i = 0; $i < 60; $i++) {
                 $running = false;
                 foreach (glob("$root/data/cron/*.pid") as $file) {
-                    if (posix_kill(intval(unserialize(file_get_contents($file))['pid']), 0)) {
+                    if ($instance->running(intval(unserialize(file_get_contents($file))['pid']))) {
                         $running = true;
                     }
                 }

@@ -49,7 +49,12 @@ final class test_hardening extends permission_profiles
     {
         $path = $this->instance->configuration()['root'] . '/data/files/config.xml';
         $local = simplexml_load_file($path);
-        $local->addChild($section)->addChild($key, $value);
+        $node = isset($local->$section) ? $local->$section : $local->addChild($section);
+        if (isset($node->$key)) {
+            $node->$key = $value;
+        } else {
+            $node->addChild($key, $value);
+        }
         $this->assertTrue($local->asXML($path));
     }
 
@@ -133,7 +138,8 @@ final class test_hardening extends permission_profiles
         $attempts = array_slice($this->attempts(), $start);
         $statuses = array_column($attempts, 'status');
         $this->assertSame(['ko', 'ko', 'ko', 'ko', 'ko', 'blocked', 'blocked', 'ok', 'ok'], $statuses);
-        $this->assertSame(['test_alice', '127.0.0.1'], [$attempts[0]['login'], $attempts[0]['remote_addr']]);
+        $client = $this->instance->client();
+        $this->assertSame(['test_alice', $client], [$attempts[0]['login'], $attempts[0]['remote_addr']]);
         $last = ['login' => 'test_alice', 'remote_addr' => '198.51.100.7', 'user_agent' => 'Audit browser'];
         $this->assertSame([...$last, 'status' => 'ok'], $attempts[8]);
     }
@@ -292,11 +298,11 @@ final class test_hardening extends permission_profiles
             $query->execute([$response['token']]);
             return $query->fetchColumn();
         };
-        // The audit server is a loopback client, a trusted proxy by default.
+        // The tests reach the server through the gateway of its container, a trusted proxy.
         $this->assertSame('203.0.113.9', $token(['X-Real-IP: 203.0.113.9']));
         $this->configure('server', 'trustedproxies', '192.0.2.1');
-        $this->assertSame('127.0.0.1', $token(['X-Real-IP: 203.0.113.9']));
-        $this->assertSame('127.0.0.1', $token([]));
+        $this->assertSame($this->instance->client(), $token(['X-Real-IP: 203.0.113.9']));
+        $this->assertSame($this->instance->client(), $token([]));
     }
 
     /**
@@ -392,7 +398,10 @@ final class test_hardening extends permission_profiles
     public function test_malformed_requests(): void
     {
         foreach (['PUT', 'DELETE', 'PATCH'] as $method) {
-            $headers = $this->instance->headers('about', $method);
+            // nginx only runs the index of a directory for GET, HEAD and POST and answers the
+            // rest with its own 405, the script of the API answers with the allowed methods
+            $this->assertSame(405, $this->instance->headers('about', $method)[':status'], $method);
+            $headers = $this->instance->headers('about', $method, 'index.php');
             $this->assertSame(405, $headers[':status'], $method);
             $this->assertSame('GET, POST', $headers['allow'] ?? null, $method);
         }
