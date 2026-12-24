@@ -13,7 +13,7 @@ bootstrap|npm/bootstrap|5.3.9|
 echarts|npm/echarts|6.1.0|
 imaskjs|npm/imask|7.6.1|
 interactjs|npm/interactjs|1.10.29|
-joditeditor|npm/jodit|4.22.3|
+joditeditor|npm/jodit|4.22.4|
 jspreadsheet|npm/jspreadsheet-ce|5.0.4|
 #jstree|no advisories source, the version 4.0 is a branch of github
 jsuites|npm/jsuites|6.7.0|
