@@ -75,6 +75,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Bootstrap render and the bootstrap, bootstrap icons and themes libraries.
 
 ### Fixed
+- A spreadsheet that received empty data, as an invoice without lines, failed to paint and broke the screen, it shows the empty sheet now.
 - The charts of the invoices in the dashboard summarized the invoices of all the users, they summarize only the invoices that the user can list now.
 - An upload with an invalid base64 answered an internal error instead of being rejected.
 - Some requests of the client answered an internal error: the PDF of the apps without PDF and the help of an unknown app answer 404, and the certificate insert without files, the email without a sender account of the user and the test of an account without server answer 400.

@@ -108,11 +108,14 @@ saltos.material.__field.jspreadsheet = field => {
     if (field.numrows !== '') {
         numrows = parseInt(field.numrows, 10);
     }
-    if (field.data !== '') {
-        input.saltos.data = saltos.core.copy_object(field.data);
-    } else {
-        input.saltos.data = [...Array(numrows)].map(e => Array(numcols));
-    }
+    // An empty data is painted as the void sheet, jspreadsheet fails with an empty matrix
+    const _data_helper = data => {
+        if (data === '' || (Array.isArray(data) && !data.length)) {
+            return [...Array(numrows)].map(e => Array(numcols));
+        }
+        return saltos.core.copy_object(data);
+    };
+    input.saltos.data = _data_helper(field.data);
     // jspreadsheet parameters
     let minSpareRows = 0;
     if (field.minSpareRows !== '') {
@@ -532,12 +535,12 @@ saltos.material.__field.jspreadsheet = field => {
             return;
         }
         if (Array.isArray(value)) {
-            input.saltos.data = saltos.core.copy_object(value);
+            input.saltos.data = _data_helper(value);
             input.saltos.jspreadsheet[0].setData(input.saltos.data);
             _hidden_cols_helper();
         } else {
             if ('data' in value) {
-                input.saltos.data = saltos.core.copy_object(value.data);
+                input.saltos.data = _data_helper(value.data);
                 input.saltos.jspreadsheet[0].setData(input.saltos.data);
                 _hidden_cols_helper();
             }
