@@ -112,6 +112,10 @@ saltos.material.__field.iframe = field => {
     // When new load is detected
     element.addEventListener('load', event => {
         sync();
+        // A document of other origin, as the error page of a blocked frame, is not accessible
+        if (!element.contentDocument) {
+            return;
+        }
         // To prevent the infinite grow when the contents define a height relative to the iframe
         const body = element.contentWindow.document.body;
         if (body) {

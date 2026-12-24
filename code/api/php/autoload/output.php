@@ -69,8 +69,8 @@ function output_handler($array)
     __output_header('X-About: ' . get_name_version_revision());
     // The responses are never sniffed as other types or shown inside frames of other sites
     __output_header('X-Content-Type-Options: nosniff');
-    __output_header('X-Frame-Options: DENY');
-    __output_header("Content-Security-Policy: frame-ancestors 'none'");
+    __output_header('X-Frame-Options: SAMEORIGIN');
+    __output_header("Content-Security-Policy: frame-ancestors 'self'");
     $hash2 = '';
     if ($cache) {
         $hash1 = get_server('HTTP_IF_NONE_MATCH');

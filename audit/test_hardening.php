@@ -358,8 +358,8 @@ final class test_hardening extends permission_profiles
         foreach (['about', 'app/customers', 'auth/test'] as $route) {
             $headers = $this->instance->headers($route);
             $this->assertSame('nosniff', $headers['x-content-type-options'] ?? null, $route);
-            $this->assertSame('DENY', $headers['x-frame-options'] ?? null, $route);
-            $this->assertSame("frame-ancestors 'none'", $headers['content-security-policy'] ?? null, $route);
+            $this->assertSame('SAMEORIGIN', $headers['x-frame-options'] ?? null, $route);
+            $this->assertSame("frame-ancestors 'self'", $headers['content-security-policy'] ?? null, $route);
         }
     }
 
