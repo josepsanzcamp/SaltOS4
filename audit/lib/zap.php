@@ -36,6 +36,7 @@ final class audit_zap
     private string $container = '';
     private int $port;
     private string $key;
+    private string $scan = '';
 
     /**
      * Start
@@ -138,7 +139,11 @@ final class audit_zap
     public function active(string $site, string $progress): array
     {
         $this->passive($site);
+        // The rule of the DOM based cross site scripting opens each answer in a browser, the
+        // answers of the API are JSON and never run in a browser, as the client paints them
+        $this->api('ascan/action/disableScanners', ['ids' => '40026']);
         $id = $this->api('ascan/action/scan', ['url' => $site, 'recurse' => 'true'])['scan'];
+        $this->scan = (string)$id;
         $start = time();
         while (true) {
             $status = (int)$this->api('ascan/view/status', ['scanId' => $id])['status'];
@@ -150,6 +155,82 @@ final class audit_zap
             sleep(10);
         }
         return $this->passive($site);
+    }
+
+    /**
+     * Messages
+     *
+     * Calls the callback with each request and answer recorded by ZAP, the requests of the
+     * audit and the attacks of the active scan, and returns the number of messages. The
+     * messages are read by their ids in batches, from the first one to the last one of the
+     * active scan, because the pages of all the messages are slow with the offsets of a
+     * long scan, and the scan also records messages of other types between its own ones.
+     *
+     * @callback => the function that receives each message, as returned by ZAP
+     */
+    public function messages(callable $callback): int
+    {
+        $ids = $this->api('ascan/view/messagesIds', ['scanId' => $this->scan])['messagesIds'];
+        $last = max(array_map('intval', $ids));
+        $total = 0;
+        for ($first = 1; $first <= $last; $first += 200) {
+            $total += $this->batch(range($first, min($first + 199, $last)), $callback);
+        }
+        return $total;
+    }
+
+    /**
+     * Attacks
+     *
+     * Returns the number of messages sent by the active scan, zero without active scan.
+     */
+    public function attacks(): int
+    {
+        if ($this->scan === '') {
+            return 0;
+        }
+        return count($this->api('ascan/view/messagesIds', ['scanId' => $this->scan])['messagesIds']);
+    }
+
+    /**
+     * Total
+     *
+     * Returns the number of messages recorded by ZAP for the site, the requests and the
+     * attacks.
+     *
+     * @site => the address of the audited site
+     */
+    public function total(string $site): int
+    {
+        return (int)$this->api('core/view/numberOfMessages', ['baseurl' => $site])['numberOfMessages'];
+    }
+
+    /**
+     * Batch
+     *
+     * Calls the callback with each message of the ids and returns the number of messages,
+     * a batch with an id that does not exist is split until the id is found and skipped.
+     *
+     * @ids      => the ids of the messages
+     * @callback => the function that receives each message
+     */
+    private function batch(array $ids, callable $callback): int
+    {
+        try {
+            $messages = $this->api('core/view/messagesById', ['ids' => implode(',', $ids)])['messagesById'];
+        } catch (RuntimeException $e) {
+            if (!str_contains($e->getMessage(), 'does_not_exist')) {
+                throw $e;
+            }
+            if (count($ids) === 1) {
+                return 0;
+            }
+            $half = intdiv(count($ids), 2);
+            return $this->batch(array_slice($ids, 0, $half), $callback)
+                + $this->batch(array_slice($ids, $half), $callback);
+        }
+        array_map($callback, $messages);
+        return count($messages);
     }
 
     /**

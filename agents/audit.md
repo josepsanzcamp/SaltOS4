@@ -5,9 +5,12 @@ what each profile can see and change through the real REST API, on SQLite and on
 compare the HTTP responses with the final state of the database and the runtime files.
 
 The suite validates the behavior that the framework provides by default. Most scenarios use
-Customers, a YAML app rendered by `default.xml`, and Quotes, Invoices and Meetings cover the
-generated PDF documents. Apps with their own XML screens or PHP actions need their own scenarios
-before their permissions can be considered verified.
+Customers, a YAML app rendered by `default.xml`, and Invoices, an app with its own XML that adds
+lines, taxes, the issue of the proforma and its PDF. Every app uses the same backend: the routes,
+the checks of the permissions, the SQL filters of the rows, the insert, update and delete
+actions and the logs. Checking these two apps covers that shared code for all the apps, and
+Quotes and Meetings add the other generated PDF documents. The own PHP code of an app, as the
+emails or the certificates, is only covered by the scenarios of that app.
 
 The lower layers keep their own tests: `utest/test_perms.php` checks the internal permission
 functions and `ujest/test_perms.js` checks the row actions of the Material table. The Jest test
@@ -185,8 +188,9 @@ The session test checks the default lifetime and changes the short lifetime to
 original configuration. The filter test saves the same filter name for three
 users, deletes one copy and checks that the others retain their own settings.
 
-These checks apply to the temporary deployment. Production filesystem permissions,
-web server settings and dependency advisories require separate review.
+These checks apply to the temporary deployment. Production filesystem permissions
+and web server settings require separate review, and the published advisories of
+the dependencies are checked with `make advisories`.
 
 ## Deployment and cleanup
 
@@ -216,8 +220,9 @@ the resulting files and rows. The filesystem test covers files without rows.
 | Cleanup | Effective cache and trash intervals, scheduler timezone, last successful run and next due run. The default `code/api/xml/cron.xml` schedules `gc` at 22:00. |
 | Logs | Retention period, responsible service, archive destination and evidence of the most recent expiry run. The tested cleanup leaves the sample log files intact. |
 
-The suite runs the CLI task directly and uses PHP's built-in HTTP server.
-It does not validate the live scheduler, Apache, nginx or hosting overrides.
+The suite runs the CLI task directly and serves the installation with the nginx
+and php-fpm of the `saltos4server` container. It does not validate the live
+scheduler, Apache, the nginx of a deployment or hosting overrides.
 
 ## Diagnostics and log rotation
 
@@ -285,10 +290,16 @@ name, version and path. Keep separate entries for different installed copies.
 
 `make audit file=zap` checks the API with OWASP ZAP, an independent security scanner. It is
 excluded from the default run in `scripts/phpunit_audit.xml` because it needs the image of ZAP
-and takes about twenty minutes for each engine: a few minutes the passive scan and the rest the
-active scan. The active scan writes its progress in `audit/reports/zap-active-ENGINE.progress`,
-and each scan leaves its report and the log of ZAP in `audit/reports/zap-MODE-ENGINE.html` and
-`.log`, ignored by git and out of the reach of the gc, to be reviewed.
+and takes a long time: the scan of the routes takes about twenty minutes for each engine, a few
+minutes the passive scan and the rest the active scan, and each block of the isolation between
+users runs its own active scan. Use `name` to run one test, as
+`make audit file=zap name=test_emails db=sqlite`. Each active scan writes its progress in
+`audit/reports/zap-NAME-ENGINE.progress`, and each scan leaves its report and the log of ZAP in
+`audit/reports/zap-NAME-ENGINE.html` and `.log`, ignored by git and out of the reach of the gc,
+to be reviewed. Each test also writes a summary for humans in
+`audit/reports/zap-NAME-ENGINE.txt`: the requests and attacks sent, the markers, answers, log
+entries, data and versions checked, the alerts of ZAP and the result, and
+`audit/reports/zap-summary-ENGINE.txt` joins the summaries of all the tests of the engine.
 
 The test starts one ZAP daemon of the official image with `docker run --rm --network host`, its
 API listens only on the loopback interface with a random key, and it attacks the nginx and
@@ -298,17 +309,65 @@ the permissions of the admin request every route of every app, with and without 
 a sales user lists, views, edits and creates customers. ZAP records the requests and analyzes
 their answers with its passive rules, as the security headers, the cookies, the errors and the
 information disclosed. The active scan repeats the recorded requests with the attacks of its
-active rules, as SQL injection, cross site scripting, command injection or path traversal.
+active rules, as SQL injection, cross site scripting, command injection or path traversal. The
+rule of the DOM based cross site scripting is disabled, because it opens each answer in a
+browser and the answers of the API are JSON that the client paints as text.
 
-Both scans fail with any alert, except the ones listed with their reason, risk and urls in the
+Every scan fails with any alert, except the ones listed with their reason, risk and urls in the
 `ACCEPTED` constant of `audit/test_zap.php`: the names of the routes of the tokens log and the
-passwords contain the words token and pass, ZAP identifies the login request and its token, the
-answers change with other user agents because the token is bound to the browser of the login,
-and because nginx redirects `/api` to `/api/` with the port of the container,
-the data stored with a script is returned as is in the JSON of the apps, with low risk,
-because the client paints it as text, as the browser test checks, and the logins log and the
-tokens log show the private address of the gateway of the container, as they show the addresses
-of the clients of an intranet.
+passwords contain the words token and pass, ZAP identifies the login request and its token and
+the requests that create a user or change its password, the answers change with other user
+agents because the token is bound to the browser of the login, and because nginx redirects
+`/api` to `/api/` with the port of the container, the data stored with a script is returned as
+is in the JSON of the apps, with low risk, because the client paints it as text, as the browser
+test checks, and the logins log, the tokens log and the source of an email, with its
+`X-Originating-IP` header, show the private address of the gateway of the container, as they
+show the addresses of the clients of an intranet. In the client, the help pages keep their
+styles inline, the pages of nginx for the directories and the missing files have only the
+policy of its headers and are padded for Internet Explorer, the index allows its inline
+handlers by their hashes and the inline styles of the libraries and of the bodies of the
+emails, and the comments and constants of the code look like disclosures.
+
+### Frontend
+
+`test_frontend` requests the client as a browser does: the index, every static file of the public
+directory, a missing file and the directories. The passive rules check the policies, headers and
+contents of the answers, and the active rules look for hidden, backup and traversed files. The
+help pages of the apps and the page of the network check carry their own content security
+policy, without scripts in the help and with only the hash of its script in the ping, so they
+do not depend on the headers of the web server.
+
+### Isolation between users
+
+The rules of ZAP find injections and leaks of the server, but an answer with the data of another
+user is a normal answer for them. The isolation tests give ZAP that check. Carol, a user of the
+`sales_b` team, is the victim: her data carries unique markers, random words that only exist in
+her data. Alice, a user of the `sales_a` team, Grace, a user without permissions, and a visitor
+without session request that data through ZAP, with the ids of Carol and mixed with their own
+ids, and the active scan repeats those requests with its attacks. After the scan the test
+checks three things:
+
+- No answer recorded by ZAP contains a marker of Carol, as is, escaped in JSON or in base64 as
+  the downloads, unless the request contains it too, as an echo of the input. The answers to the
+  admin and to Eva, the supervisor with the certificates, are skipped, because they see all the
+  data by design.
+- The access log of each app has no entry of Alice or Grace on the records of Carol. SaltOS logs
+  a view, a download or a PDF only after its checks, so this also covers the PDFs, where the
+  markers are compressed.
+- The data of Carol is unchanged: her records, controls, versions, attachments, notes, lines,
+  pending uploads, emails, folders, certificates, users, groups, permissions, passwords and
+  sessions, and the contents of her files. The hash chain of the versions of all the records of
+  the apps is valid.
+
+Each block prepares its own data, runs its own ZAP and is independent of the others:
+
+| Test | Apps | Checks |
+|---|---|---|
+| `test_records` | Customers, a YAML app, and Invoices, an app with its own XML | records, attachments, notes, versions, access log and uploads, the code shared by all the apps, and the products, the issue and the PDF of the invoices |
+| `test_emails` | Emails and Emails accounts | the passwords of the accounts, the emails, attachments, source, PDF, replies, forwards, states, moves between accounts, folders, signatures and addresses |
+| `test_certs` | Certs | the certificates are shared by the users with permissions and denied to the others, and the name of a certificate with shell syntax never runs |
+| `test_admin` | Tokens, logins, trash, config, push, cron, upload and files logs, DB stats, users and groups | the data of Carol in the apps of the admin, and the attempts of Alice to raise her permissions, join other groups, change the password of Carol, create a user or close her sessions |
+| `test_widgets` | Dashboard and the widgets of every app | the summaries of the widgets of the invoices and the last emails, with the emails and a closed invoice of Carol, the widgets show only what the user can list |
 
 ## Browser and documents
 

@@ -53,7 +53,7 @@ final class test_certs extends permission_profiles
         $nick = "audit\"; touch $marker; echo \"";
         try {
             audit_instance::command([
-                'openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
+                'openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-quiet',
                 '-subj', '/CN=audit', '-keyout', "$dir/key.pem", '-out', "$dir/cert.pem",
             ]);
             audit_instance::command([

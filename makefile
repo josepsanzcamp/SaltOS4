@@ -256,10 +256,10 @@ ifeq ($(db), all)
 	$(MAKE) audit db=sqlite
 	$(MAKE) audit db=mariadb
 else ifeq ($(db), sqlite)
-	SALTOS_AUDIT_DB=sqlite phpunit -c scripts/phpunit_audit.xml $(AUDIT_FILES)
+	SALTOS_AUDIT_DB=sqlite phpunit -c scripts/phpunit_audit.xml $(if $(name),--filter '$(name)') $(AUDIT_FILES)
 	$(if $(AUDIT_COMPACT),SALTOS_AUDIT_DB=sqlite SALTOS_AUDIT_COMPACT=1 phpunit -c scripts/phpunit_audit.xml $(AUDIT_COMPACT))
 else ifeq ($(db), mariadb)
-	SALTOS_AUDIT_DB=mariadb phpunit -c scripts/phpunit_audit.xml $(AUDIT_FILES)
+	SALTOS_AUDIT_DB=mariadb phpunit -c scripts/phpunit_audit.xml $(if $(name),--filter '$(name)') $(AUDIT_FILES)
 	$(if $(AUDIT_COMPACT),SALTOS_AUDIT_DB=mariadb SALTOS_AUDIT_COMPACT=1 phpunit -c scripts/phpunit_audit.xml $(AUDIT_COMPACT))
 else
 	$(error Expected db=sqlite, mariadb or all)

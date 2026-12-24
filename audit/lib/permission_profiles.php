@@ -163,12 +163,24 @@ abstract class permission_profiles extends TestCase
      */
     protected function api(string $user, string $route, array $data = []): array
     {
+        return $this->instance->request($route, $data, $this->token($user));
+    }
+
+    /**
+     * Token
+     *
+     * Returns the token of the session of the user, the login is done the first time.
+     *
+     * @user => the name of the profile
+     */
+    protected function token(string $user): string
+    {
         if (!isset($this->tokens[$user])) {
             $login = $this->login($user);
             $this->assertSame('ok', $login['status'] ?? null, "Login for $user");
             $this->tokens[$user] = $login['token'];
         }
-        return $this->instance->request($route, $data, $this->tokens[$user]);
+        return $this->tokens[$user];
     }
 
     /**

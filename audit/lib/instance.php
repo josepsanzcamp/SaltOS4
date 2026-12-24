@@ -410,6 +410,21 @@ final class audit_instance
     }
 
     /**
+     * Versions
+     *
+     * Checks the hash chain of the versions of all the records of the apps and returns the
+     * number of records and versions checked of each app.
+     *
+     * @apps => the codes of the apps
+     */
+    public function versions(array $apps): array
+    {
+        $input = json_encode($apps, JSON_THROW_ON_ERROR);
+        $output = $this->php(['/opt/saltos4/audit/lib/versions.php'], $input);
+        return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
+    }
+
+    /**
      * Connect
      *
      * Returns a PDO connection to the database of the installation.
@@ -519,6 +534,28 @@ final class audit_instance
         }
         $headers[':status'] = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         return $headers;
+    }
+
+    /**
+     * Fetch
+     *
+     * Requests a path of the site, as the browser does with the static files of the client,
+     * and returns the http status of the answer.
+     *
+     * @path => the path of the request, as index.html or lib/index.js
+     */
+    public function fetch(string $path): int
+    {
+        $curl = curl_init("$this->url/$path");
+        curl_setopt_array($curl, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_PROXY => $this->proxy,
+        ]);
+        if (curl_exec($curl) === false) {
+            throw new RuntimeException("$path: " . curl_error($curl));
+        }
+        return curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
     }
 
     /**
