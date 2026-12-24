@@ -46,13 +46,15 @@ declare(strict_types=1);
  */
 function compute_invoice_total_by_day()
 {
+    // The widgets summarize the invoices that the user can list
+    $check = check_sql('invoices', 'list');
     $sql = <<<SQL
     SELECT
         /*SQLITE strftime('%Y-%m-%d', invoice_date) AS day, */
         /*MYSQL DATE_FORMAT(invoice_date, '%Y-%m-%d') AS day, */
         SUM(total) AS total
     FROM app_invoices
-    WHERE is_closed = 1
+    WHERE is_closed = 1 AND $check
     GROUP BY day
     ORDER BY day ASC;
 SQL;
@@ -93,13 +95,15 @@ SQL;
  */
 function compute_invoice_avg_by_day()
 {
+    // The widgets summarize the invoices that the user can list
+    $check = check_sql('invoices', 'list');
     $sql = <<<SQL
     SELECT
         /*SQLITE strftime('%Y-%m-%d', invoice_date) AS day, */
         /*MYSQL DATE_FORMAT(invoice_date, '%Y-%m-%d') AS day, */
         AVG(total) AS average
     FROM app_invoices
-    WHERE is_closed = 1
+    WHERE is_closed = 1 AND $check
     GROUP BY day
     ORDER BY day ASC;
 SQL;
@@ -140,6 +144,8 @@ SQL;
  */
 function compute_invoice_avg_days_to_pay()
 {
+    // The widgets summarize the invoices that the user can list
+    $check = check_sql('invoices', 'list');
     $sql = <<<SQL
     SELECT
         /*SQLITE strftime('%Y-%m-%d', paid_date) AS day, */
@@ -147,7 +153,7 @@ function compute_invoice_avg_days_to_pay()
         /*SQLITE AVG(julianday(paid_date) - julianday(invoice_date)) AS avg_days */
         /*MYSQL AVG(DATEDIFF(paid_date, invoice_date)) AS avg_days */
     FROM app_invoices
-    WHERE is_closed = 1 AND is_paid = 1
+    WHERE is_closed = 1 AND is_paid = 1 AND $check
     GROUP BY day
     ORDER BY day ASC;
 SQL;
@@ -188,10 +194,12 @@ SQL;
  */
 function compute_top5_customers_by_total()
 {
+    // The widgets summarize the invoices that the user can list
+    $check = check_sql('invoices', 'list');
     $sql = <<<SQL
     SELECT customer_name, SUM(total) AS total
     FROM app_invoices
-    WHERE is_closed = 1
+    WHERE is_closed = 1 AND $check
     GROUP BY customer_name
     ORDER BY total DESC
     LIMIT 5;
@@ -233,10 +241,12 @@ SQL;
  */
 function compute_invoice_paid_vs_pending()
 {
+    // The widgets summarize the invoices that the user can list
+    $check = check_sql('invoices', 'list');
     $sql = <<<SQL
     SELECT is_paid, COUNT(*) AS count
     FROM app_invoices
-    WHERE is_closed = 1
+    WHERE is_closed = 1 AND $check
     GROUP BY is_paid;
 SQL;
 
@@ -272,9 +282,12 @@ SQL;
  */
 function compute_invoice_open_vs_closed()
 {
+    // The widgets summarize the invoices that the user can list
+    $check = check_sql('invoices', 'list');
     $sql = <<<SQL
     SELECT is_closed, COUNT(*) AS count
     FROM app_invoices
+    WHERE $check
     GROUP BY is_closed;
 SQL;
 

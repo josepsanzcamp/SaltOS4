@@ -244,15 +244,42 @@ final class test_sales extends TestCase
         db_query($query);
     }
 
+    #[Depends('test_authtoken')]
     #[testdox('echarts functions')]
     /**
      * echarts test
      *
      * This test performs some tests to validate the correctness
-     * of the echarts functions
+     * of the echarts functions, with the session of the admin, that
+     * can list all the invoices, its invoices are removed even when a
+     * check fails
      */
-    public function test_echarts(): void
+    public function test_echarts(array $json): void
     {
+        try {
+            $this->echarts_checks($json);
+        } finally {
+            db_query("DELETE FROM app_invoices
+                WHERE customer_name IN ('echarts cust', 'echarts cust open', 'echarts top cust')");
+        }
+    }
+
+    /**
+     * echarts checks
+     *
+     * This function creates the invoices of the echarts test and checks
+     * the result of each echarts function
+     *
+     * @json => the json with the token of the session
+     */
+    private function echarts_checks(array $json): void
+    {
+        $token = $json['token'];
+        $row = execute_query("SELECT * FROM tbl_users_tokens WHERE token='$token'");
+        set_data('server/token', $row['token']);
+        set_data('server/remote_addr', $row['remote_addr']);
+        set_data('server/user_agent', $row['user_agent']);
+
         // Use a date far away from any real demo data, to avoid mixing sums
         $day = '2099-09-09';
 
@@ -323,6 +350,12 @@ final class test_sales extends TestCase
         $result = compute_top5_customers_by_total();
         $this->assertContains('echarts top cust', $result['xAxis']['data']);
         $this->assertContains(9000000.0, $result['series'][0]['data']);
+
+        // Without a session that can list the invoices, the charts are empty
+        set_data('server/token', 'nada');
+        $result = compute_top5_customers_by_total();
+        $this->assertSame([], $result['xAxis']['data']);
+        set_data('server/token', $row['token']);
 
         $result = compute_invoice_paid_vs_pending();
         $names = array_column($result['series'][0]['data'], 'name');
