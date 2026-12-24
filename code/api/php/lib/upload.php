@@ -39,9 +39,9 @@ function add_upload_file($val)
     if (strncmp($pre, $data, $len) !== 0) {
         return $val;
     }
-    // Check for the data size
+    // Check for the data encoding and size
     $data = base64_decode(substr($data, $len), true);
-    if (strlen($data) !== $val['size']) {
+    if ($data === false || strlen($data) !== $val['size']) {
         return $val;
     }
     // Store it in a local file

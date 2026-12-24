@@ -164,6 +164,19 @@ final class test_upload extends TestCase
         $file1['data'] = '';
         $this->assertSame($file2, $file1);
 
+        // An invalid base64 is rejected as a wrong size, without errors
+        $file1 = [
+            'id' => 'idtest',
+            'app' => 'apptest',
+            'name' => 'file.txt',
+            'type' => $type,
+            'size' => strlen($data),
+            'data' => mime_inline($type, $data) . "'",
+        ];
+        $file2 = add_upload_file($file1);
+        $file1['data'] = '';
+        $this->assertSame($file2, $file1);
+
         return [
             'token' => $json['token'],
             'files' => $files,
