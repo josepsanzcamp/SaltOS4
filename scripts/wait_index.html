@@ -18,7 +18,8 @@
       try {
         const response = await fetch('/api/?/' + Date.now(), { method: 'GET' });
         const contentType = response.headers.get('content-type');
-        if (response.ok && contentType.includes('application/json')) {
+        // The api answers json, also with the 404 of this unknown request, the wait answers html
+        if (contentType && contentType.includes('application/json')) {
           clearInterval(interval);
           window.location.reload();
         }
