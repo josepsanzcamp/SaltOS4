@@ -54,13 +54,20 @@ saltos.core.adderror = async (message, source, lineno, colno, stack) => {
         backtrace: 'unknown',
     };
     let finished = false;
-    window.sourceMappedStackTrace.mapStackTrace(stack, mappedStack => {
-        mappedStack = mappedStack.map(line => line.trim());
-        data.backtrace = mappedStack.join('\n');
+    // Some errors have no stack, and the hash of the querystring of the files can contain
+    // slashes, that break the paths of their source maps, so the hash is removed
+    if (typeof stack === 'string' && stack !== '') {
+        stack = stack.replace(/\?sha384-[\w+/=]+/g, '');
+        window.sourceMappedStackTrace.mapStackTrace(stack, mappedStack => {
+            mappedStack = mappedStack.map(line => line.trim());
+            data.backtrace = mappedStack.join('\n');
+            finished = true;
+        }, {
+            filter: line => !line.includes(' > '),
+        });
+    } else {
         finished = true;
-    }, {
-        filter: line => !line.includes(' > '),
-    });
+    }
     // If the mapping never finishes, the error is sent with the unknown backtrace
     await saltos.core.wait_for(() => finished, 60000);
     saltos.core.ajax({

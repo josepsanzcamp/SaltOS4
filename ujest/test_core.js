@@ -120,6 +120,34 @@ describe('saltos.core.adderror/addlog', () => {
     });
 
     /**
+     * Test error reporting with the hashes of the files and without stack
+     *
+     * Verifies that the hashes of the querystrings are removed from the stack before
+     * mapping it, and that an error without stack is sent with the unknown backtrace
+     */
+    test('saltos.core.adderror should remove the hashes and accept errors without stack', async () => {
+        global.window.sourceMappedStackTrace = {
+            mapStackTrace: jest.fn((stack, callback) => {
+                callback(['mapped line']);
+            }),
+        };
+        const stack = 'at f (https://host/index.js?sha384-ab/c+d=:1:2)';
+        await global.saltos.core.adderror('Error message', 'index.js', 1, 2, stack);
+        expect(global.window.sourceMappedStackTrace.mapStackTrace).toHaveBeenCalledWith(
+            'at f (https://host/index.js:1:2)',
+            expect.any(Function),
+            {filter: expect.any(Function)}
+        );
+
+        global.window.sourceMappedStackTrace.mapStackTrace.mockClear();
+        global.saltos.core.ajax.mockClear();
+        await global.saltos.core.adderror('Error message', 'index.js', 1, 2, undefined);
+        expect(global.window.sourceMappedStackTrace.mapStackTrace).not.toHaveBeenCalled();
+        const data = JSON.parse(global.saltos.core.ajax.mock.calls[0][0].data);
+        expect(data.backtrace).toBe('unknown');
+    });
+
+    /**
      * Test log reporting functionality
      *
      * Verifies that log messages are properly formatted and sent to the server

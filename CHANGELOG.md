@@ -75,6 +75,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Bootstrap render and the bootstrap, bootstrap icons and themes libraries.
 
 ### Fixed
+- The backtraces of the errors of the client were not mapped to the sources when the hash of a file contained a slash, and the errors without stack were not reported to the server.
 - A spreadsheet that received empty data, as an invoice without lines, failed to paint and broke the screen, it shows the empty sheet now.
 - The help pages of the apps and the page of the network check had no content security policy of their own, they carry a strict one now.
 - The charts of the invoices in the dashboard summarized the invoices of all the users, they summarize only the invoices that the user can list now.
