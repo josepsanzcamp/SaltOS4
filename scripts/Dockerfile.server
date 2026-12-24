@@ -257,7 +257,7 @@ RUN cd /opt/saltos4 \
 
 # nginx site: the recipe of scripts/server.nginx.conf with the paths of the instance
 RUN rm -f /etc/nginx/sites-enabled/default \
-    && sed -e 's|/path/to/saltos4/code/web|/opt/saltos4/instance/web|' \
+    && sed -e 's|/path/to/saltos4/code/public|/opt/saltos4/instance/public|' \
         -e "s|php[0-9.]*-fpm.sock|php${PHP_VERSION}-fpm.sock|" \
         /opt/saltos4/scripts/server.nginx.conf > /etc/nginx/sites-enabled/saltos4
 

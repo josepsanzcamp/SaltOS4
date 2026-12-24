@@ -38,7 +38,7 @@ function ob_passthru($cmd)
 }
 
 // The public directory is the document root and only contains this script and
-// the links to the web directory of each instance, the instances live in the
+// the links to the public directory of each instance, the instances live in the
 // private directory that is not accessible from the web
 $public = getcwd();
 $private = dirname($public) . '/private';
@@ -85,7 +85,7 @@ if (!file_exists("$private/$hash")) {
     chdir($public);
 }
 
-// Publish the web directory of the instance
+// Publish the public directory of the instance
 require __DIR__ . '/demos_sync.php';
 demos_sync($private, $public);
 

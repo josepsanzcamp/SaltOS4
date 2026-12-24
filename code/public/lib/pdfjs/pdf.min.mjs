@@ -1,0 +1,1 @@
+../../../web/lib/pdfjs/pdf.min.mjs

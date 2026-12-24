@@ -12,18 +12,13 @@ NONE=\033[0m
 
 .PHONY: utest docs ujest audit
 
-JS_OBJ   := code/web/js/object.js
-JS_APP   := code/web/js/app.js
-JS_PROXY := code/web/js/proxy.js
-JS_ROOT  := $(filter-out $(JS_PROXY) $(JS_OBJ) $(JS_APP),$(wildcard code/web/js/*.js))
-JS_CORE  := code/web/js/material/material.js
-JS_REND  := $(JS_CORE) $(filter-out $(JS_CORE),$(wildcard code/web/js/material/*.js))
-
-CSS_LIB := lib/atkinson/atkinson.min.css lib/symbols/symbols.css
-CSS_APP := $(patsubst %,css/material/%.css, \
-	themes tokens reboot structure grid base button field navbar overlay screen table widget utilities)
-JS_LIB  := lib/md5/md5.min.js \
-	lib/sourcemap/sourcemapped-stacktrace.min.js lib/interactjs/interact.min.js lib/topbar/topbar.min.js
+# The files of the bundles, in the order of code/web/index.html and code/web/proxy.js
+WEBFILES = php scripts/webfiles.php
+CSS_LIB  = $(shell $(WEBFILES) list code/web/index.html css lib)
+CSS_APP  = $(shell $(WEBFILES) list code/web/index.html css app)
+JS_LIB   = $(shell $(WEBFILES) list code/web/index.html js lib)
+JS_APP   = $(shell $(WEBFILES) list code/web/index.html js app)
+JS_PROXY = $(shell $(WEBFILES) proxy code/web/proxy.js)
 
 export NODE_PATH := $(shell npm -g root 2>/dev/null)
 export NODE_OPTIONS := --no-deprecation --experimental-vm-modules
@@ -37,35 +32,6 @@ all:
 ################################################################################
 
 web: clean
-	cat $(addprefix code/web/,$(CSS_LIB)) | \
-	php scripts/fixpath.php fonts/AtkinsonHyperlegible atkinson/fonts/AtkinsonHyperlegible | \
-	php scripts/fixpath.php fonts/symbols symbols/fonts/symbols > code/web/lib/index.css
-
-	cat $(addprefix code/web/,$(CSS_APP)) | minify --css > code/web/index.css
-
-	cat $(addprefix code/web/,$(JS_LIB)) > code/web/lib/index.js
-
-	mkdir -p code/web/js/.js
-	@for i in $(JS_OBJ) $(JS_APP) $(JS_ROOT); do \
-		f=$${i##*/}; \
-		cat $$i | php scripts/sha384.php > code/web/js/.js/$$f || exit 1; \
-	done
-	@for i in $(JS_REND); do \
-		f=$${i##*/}; \
-		cat $$i | php scripts/sha384.php > code/web/js/.js/material.$$f || exit 1; \
-	done
-	uglifyjs \
-		$(patsubst code/web/js/%.js,code/web/js/.js/%.js,$(JS_OBJ)) \
-		$(patsubst code/web/js/%.js,code/web/js/.js/%.js,$(JS_ROOT)) \
-		$(patsubst code/web/js/material/%.js,code/web/js/.js/material.%.js,$(JS_REND)) \
-		$(patsubst code/web/js/%.js,code/web/js/.js/%.js,$(JS_APP)) \
-		-c reduce_vars=false -m \
-		-o code/web/index.js \
-		--source-map filename=code/web/index.js.map,url=index.js.map
-	rm -f code/web/js/.js/*.js
-	rmdir code/web/js/.js
-	cat code/web/html/index.html | php scripts/sha384.php | minify --html | php scripts/csphash.php > code/web/index.html
-
 	@for i in code/apps/*/js/*.js; do \
 	j=$${i%.*};  # file with path without extension    \
 	k=$${i##*/}; # file without path with extension    \
@@ -73,32 +39,38 @@ web: clean
 	uglifyjs $$i -c reduce_vars=false -m -o $$j.min.js --source-map url=$$m.min.js.map; \
 	done
 
-	uglifyjs code/web/lib/md5/md5.min.js $(JS_PROXY) -c reduce_vars=false -m -o code/web/proxy.js --source-map filename=code/web/proxy.js.map,url=proxy.js.map
+	php scripts/makepublic.php code code/public $(JS_LIB) > /dev/null
 
-	php scripts/makeapps.php code/apps code/web/apps > /dev/null
+	cat $(addprefix code/web/,$(CSS_LIB)) | \
+	php scripts/fixpath.php fonts/AtkinsonHyperlegible atkinson/fonts/AtkinsonHyperlegible | \
+	php scripts/fixpath.php fonts/symbols symbols/fonts/symbols > code/public/lib/index.css
+
+	cat $(addprefix code/web/,$(CSS_APP)) | minify --css > code/public/index.css
+
+	cat $(addprefix code/web/,$(JS_LIB)) > code/public/lib/index.js
+
+	mkdir -p code/web/js/.js
+	@for i in $(JS_APP); do \
+		cat code/web/$$i | php scripts/sha384.php > code/web/js/.js/$$(echo $$i | tr / .) || exit 1; \
+	done
+	uglifyjs $(addprefix code/web/js/.js/,$(subst /,.,$(JS_APP))) \
+		-c reduce_vars=false -m \
+		-o code/public/index.js \
+		--source-map filename=code/public/index.js.map,url=index.js.map
+	rm -f code/web/js/.js/*.js
+	rmdir code/web/js/.js
+	$(WEBFILES) index code/web/index.html | php scripts/sha384.php | minify --html | php scripts/csphash.php index > code/public/index.html
+	mkdir -p code/public/html
+	php scripts/csphash.php ping < code/web/html/ping.html > code/public/html/ping.html
+
+	uglifyjs $(addprefix code/web/,$(JS_PROXY)) -c reduce_vars=false -m -o code/public/proxy.js --source-map filename=code/public/proxy.js.map,url=proxy.js.map
 
 devel: clean
-	cat code/web/html/index.html | \
-	php scripts/debug.php lib/index.css $(CSS_LIB) | \
-	php scripts/debug.php index.css $(CSS_APP) | \
-	php scripts/debug.php lib/index.js $(JS_LIB) | \
-	php scripts/debug.php index.js \
-		$(patsubst code/web/js/%.js,js/%.js,$(JS_OBJ)) \
-		$(patsubst code/web/js/%.js,js/%.js,$(JS_ROOT)) \
-		$(patsubst code/web/js/%.js,js/%.js,$(JS_REND)) \
-		$(patsubst code/web/js/%.js,js/%.js,$(JS_APP)) | \
-	php scripts/csphash.php > code/web/index.html
-
-	echo "importScripts('lib/md5/md5.min.js','js/proxy.js');" > code/web/proxy.js
-
-	ln -s ../apps code/web/apps
+	php scripts/makepublic.php code code/public --devel > /dev/null
 
 clean:
-	rm -f code/web/index.{html,css,js,js.map}
-	rm -f code/web/lib/index.{js,css}
 	rm -f code/apps/*/js/*.min.{js,js.map}
-	rm -f code/web/proxy.{js,js.map}
-	rm -rf code/web/apps
+	rm -rf code/public
 
 ################################################################################
 # TEST PART
@@ -213,8 +185,7 @@ checkdirs:
 	@echo -e "$(YELLOW)Directories:$(NONE)"
 	@echo -n api/apps:" "; test -e code/api/apps && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 	@echo -n api/data:" "; test -e code/api/data && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
-	@echo -n web/api:" "; test -e code/web/api && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
-	@echo -n web/apps:" "; test -e code/web/apps && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
+	@echo -n public/api:" "; test -e code/public/api && echo -e "$(GREEN)OK$(NONE)" || echo -e "$(RED)KO$(NONE)"
 
 checkdev:
 	@echo -e "$(YELLOW)Devel commands:$(NONE)"
@@ -437,7 +408,7 @@ teststatus:
 ################################################################################
 
 httpstart:
-	php -S 0.0.0.0:8080 -t code/web/ scripts/router.php 2>/dev/null &
+	php -S 0.0.0.0:8080 -t code/public/ scripts/router.php 2>/dev/null &
 
 httpstop:
 	pkill -f "^php -S 0.0.0.0:8080" || true

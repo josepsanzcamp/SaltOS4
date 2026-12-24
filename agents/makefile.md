@@ -11,12 +11,12 @@ SaltOS4 includes several `make` targets to manage the build process for both pro
   - Uses `fixpath.php`, `sha384.php`, `uglifyjs`, `minify`, `csphash.php`
   - Handles app-specific JS from `apps/*/js/*.js`
   - Generates the `proxy.js` script with source maps
-  - Generates `web/apps/` with `makeapps.php`
+  - Generates `public/` with `makepublic.php`, reading the files of the bundles from `web/index.html` and `web/proxy.js` with `webfiles.php`
 
-- `make devel`: Prepares a development environment with unminified assets using `debug.php`, and links `web/apps` to the full `apps/` directory.
+- `make devel`: Prepares a development environment with the unminified sources: `public/` links the full `web/` and `apps/` directories.
 
 - `make clean`: Deletes generated files:
-  - Minified JS, CSS, maps, HTML, `proxy.js`, per-app compiled assets and `web/apps`
+  - The `public/` directory and the per-app compiled assets
 
 ## Documentation
 
@@ -88,7 +88,7 @@ Testing is divided into static analysis and unit testing.
 SaltOS4 includes helper targets to verify that the environment is correctly set up. The checks are divided into three levels:
 
 - `make checkdirs`:
-  Validates required symbolic links and directory structure (api/apps, api/data, web/api, web/apps).
+  Validates required symbolic links and directory structure (api/apps, api/data, public/api).
 - `make checkdev`:
   Verifies development tools used for building, testing, documentation generation, and asset compilation (node, jest, phpunit, phpcs, uglifyjs, txt2tags, etc.).
 - `make checkprod`:
@@ -217,7 +217,7 @@ These targets trigger internal maintenance operations in SaltOS4. They execute s
 ## Local Web Server
 
 These targets run the PHP built-in web server on `0.0.0.0:8080`, serving
-`code/web/`, in the background. The server uses `scripts/router.php`, which
+`code/public/`, in the background. The server uses `scripts/router.php`, which
 returns a 404 error for the files that do not exist and a 403 error for the
 directories without index, like apache or nginx do, because `php -S` returns
 the index of the parent directory in the first case and a 404 error in the
@@ -294,10 +294,10 @@ This section describes the purpose of each file in the `scripts/` directory, gro
 
 ### Build and Asset Generation
 
-- `debug.php`: Generates a development-mode frontend loader that references unminified JavaScript sources.
+- `webfiles.php`: Reads the css and js files of `web/index.html` and `web/proxy.js` for the bundles of `make web`, in their order, and generates the minified loader of the bundles from `web/index.html`.
 - `fixpath.php`: Adjusts file paths in generated HTML/JS/CSS files to match the deployment structure.
 - `sha384.php`: Adds the sha384 hash as querystring (`?sha384-...`) to the files of the generated HTML, filling too their Subresource Integrity (SRI) attribute, and to the `lib/` files named in the JavaScript code, used by `saltos.core.require()` as cache busting and as integrity of the tag.
-- `csphash.php`: Adds the sha384 hash of each inline script of the generated HTML to the `script-src` directive of its content security policy, used after the minify because the hash depends on the exact contents.
+- `csphash.php`: Adds the content security policy of `index.html` or of the ping page to the generated HTML, with the sha384 hash of each inline script in its `script-src` directive, used after the minify because the hash depends on the exact contents. The sources of `web/` have no policy, so the development mode has no restrictions.
 - `maket2t.php`: Scans a source directory and extracts `/** ... */` documentation comments from each file to generate a `.t2t` documentation file.
 - `makehtml.php`: Converts a help `.t2t` file into an HTML page using `txt2tags`, with the svg diagrams embedded as svg code.
 - `makepdf.php`: Converts a `.t2t` documentation file into a `.pdf` using LaTeX, the `.svg` diagrams are converted to vectorial `.pdf` files using `rsvg-convert`.
@@ -305,9 +305,9 @@ This section describes the purpose of each file in the `scripts/` directory, gro
 - `makedevel.php`: Generates the developer manual `docs/devel.t2t` joining the `agents/*.md` files in the order of the documentation index of `AGENTS.md`, translating the markdown headings and table headers to `txt2tags`.
 - `makelocale.php`: Generates the per-app help pages (html with the svg diagrams embedded, via `makehtml.php`) from `apps/<app>/locale/<lang>/*.t2t` in a single PHP process, including pages whose diagrams or translations changed.
 - `makeuser.php`: Assembles the per-language user manuals (`docs/user_*.t2t`) by concatenating each app's hand-written help snippets (`apps/<app>/locale/<lang>/*.t2t`), then generates their PDFs.
-- `make_instance.sh`: Creates a new runnable SaltOS4 instance by linking the files of `code/`, creating its own `web/api/` and `web/apps/` directories with links to the contents of `code/web/`, preparing directories like `data/` and `tmp/`, and applying correct permissions.
-- `migrate_instance.sh`: Migrates an instance created by an old `make_instance.sh`, that publishes the full `api/` and `apps/` directories, to the current layout, without touching its data.
-- `makeapps.php`: Creates the `web/apps/` directory with links to the public files of the apps, used by `make web`.
+- `make_instance.sh`: Creates a new runnable SaltOS4 instance by linking the files of `code/`, creating its own `public/api/index.php` link to the `api/` of the instance and its own `public/apps/` directory with links to the contents of `code/public/apps/`, the `web` link to the sources that the API reads from the disk, preparing directories like `data/` and `tmp/`, and applying correct permissions.
+- `migrate_instance.sh`: Migrates an instance created by an old `make_instance.sh`, that publishes the `web/` directory (with the full `api/` and `apps/` directories in the oldest ones), to the current layout with `public/`, without touching its data.
+- `makepublic.php`: Creates the `public/` directory with links to the public files of the web and the apps and the link to the entry point of the API, used by `make web` and, with `--devel`, by `make devel`.
 - `material_themes.mjs`: Generates `web/css/material/themes.css`, the color roles of each theme of the render in light and dark mode, using the Material color library.
 - `router.php`: Router for the PHP built-in web server, returns the same 403 and 404 errors that apache or nginx.
 - `server.nginx.conf`, `server.apache.conf`, `server.htaccess`: Web server recipes for nginx with PHP-FPM, Apache and Apache on shared hostings, to be adapted and validated with `setup/server`.

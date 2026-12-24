@@ -153,7 +153,7 @@ SaltOS4 supports access via HTTP or CLI.
 
 ### Web server access (Nginx or Apache)
 
-The web server publishes `code/web/` (see the recipes `scripts/server.nginx.conf`, `server.apache.conf` and `server.htaccess`), and the requests reach the API as REST routes, with the data sent as JSON.
+The web server publishes `code/public/` (see the recipes `scripts/server.nginx.conf`, `server.apache.conf` and `server.htaccess`), and the requests reach the API as REST routes, with the data sent as JSON.
 
 **Note:** `@rest/x` and `@json/x` below are shorthand for the corresponding
 `get_data('rest/x')` / `get_data('json/x')` call - the function that reads

@@ -9,7 +9,7 @@ declare(strict_types=1);
  *
  * The private directory contains the full instances, one directory for each
  * hash, and the public directory, that is the document root, contains one
- * link for each hash that points to the web directory of the instance, the
+ * link for each hash that points to the public directory of the instance, the
  * private directory is the source: this function creates the links of the
  * new instances and removes the links of the instances that not exist
  *
@@ -22,10 +22,10 @@ declare(strict_types=1);
  */
 function demos_sync($private, $public)
 {
-    foreach (glob("$private/*/web", GLOB_ONLYDIR) as $web) {
+    foreach (glob("$private/*/public", GLOB_ONLYDIR) as $web) {
         $hash = basename(dirname($web));
         if (strlen($hash) === 32 && !is_link("$public/$hash")) {
-            symlink("../private/$hash/web", "$public/$hash");
+            symlink("../private/$hash/public", "$public/$hash");
         }
     }
     foreach (glob("$public/*") as $link) {

@@ -1,20 +1,23 @@
 #!/bin/bash
 
-mkdir web
-cd web
-for i in ../../code/web/*; do
+mkdir public
+cd public
+for i in ../../code/public/*; do
     ln -s $i
 done
 rm -f api apps
 mkdir api
-ln -s ../../../code/web/api/index.php api/index.php
+ln -s ../../api/index.php api/index.php
 mkdir apps
 cd apps
-for i in ../../../code/web/apps/*; do
+for i in ../../../code/public/apps/*; do
     ln -s $i
 done
 cd ..
 cd ..
+
+# The sources of the web, not published, the api reads the licenses and the fonts of its libraries
+ln -s ../code/web
 
 mkdir api
 cd api

@@ -1,1 +1,102 @@
-<!doctype html><html lang=en data-md-mode="" data-md-theme=blue><meta charset=utf-8><meta http-equiv=Content-Security-Policy content="script-src 'self' 'sha384-KIvnL32XviJejZWqWZocQwfwhHmnfhmqf+pqxWohLm+tNld5WzLO86sjNu2Ej3/l' 'unsafe-hashes' 'sha384-1ehPX0C8RtxdlrkUIReRLn45XLeW3+l0R/fPs7a1m3rQ1XlOzLnYNTyUPoxuRVlR'; object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' blob: data:; img-src 'self' blob: data:"><meta name=viewport content="width=device-width,initial-scale=1"><title>SaltOS v4.2</title><link rel=icon type=image/svg+xml href=img/logo_blue.svg><meta name=color-scheme content="dark light"><script>(()=>{const e=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.mdMode=e?"dark":""})()</script><link href=lib/index.css?sha384-PgD3u0hDV5BdYFGjlPz++rC7FkSZGfhK9kAdd1IBGaErKPiRlU9BfOQWrKDfbWVm rel=stylesheet integrity=sha384-PgD3u0hDV5BdYFGjlPz++rC7FkSZGfhK9kAdd1IBGaErKPiRlU9BfOQWrKDfbWVm><link href=index.css?sha384-RE7n0nER4nTa4fqKBk53l2bDgPQUrTA9CTQC+5G1gqA00nCPxNzecx96RdHa1Kd7 rel=stylesheet integrity=sha384-RE7n0nER4nTa4fqKBk53l2bDgPQUrTA9CTQC+5G1gqA00nCPxNzecx96RdHa1Kd7><body><noscript><strong>We're sorry but SaltOS doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><script src=lib/index.js?sha384-6fCFil6ZaUtFtPIob/5WTGMmPbO7WhsTLmXjzcDdQcS7KCyxCKFIOa5ddhQloEzN integrity=sha384-6fCFil6ZaUtFtPIob/5WTGMmPbO7WhsTLmXjzcDdQcS7KCyxCKFIOa5ddhQloEzN></script><script src=index.js?sha384-y3fZTtnUWLu897McTjrarMMmGqJiRB9xHltyPKOXvn6+aETjUkg15Ue+kQxCUVFh integrity=sha384-y3fZTtnUWLu897McTjrarMMmGqJiRB9xHltyPKOXvn6+aETjUkg15Ue+kQxCUVFh></script>
+<!doctype html>
+
+<!--
+ -  ____        _ _    ___  ____  _  _
+ - / ___|  __ _| | |_ / _ \/ ___|| || |
+ - \___ \ / _` | | __| | | \___ \| || |_
+ -  ___) | (_| | | |_| |_| |___) |__   _|
+ - |____/ \__,_|_|\__|\___/|____/   |_|
+ -
+ - SaltOS: Framework to develop Rich Internet Applications
+ - Copyright (c) 2007-2026 Josep Sanz Campderrós
+ - SPDX-License-Identifier: MIT
+ - Licensed under the MIT License.
+ - See the LICENSE file in the project root for full license information.
+-->
+
+<html lang="en" data-md-mode="" data-md-theme="blue">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>SaltOS v4.2</title>
+        <link rel="icon" type="image/svg+xml" href="img/logo_blue.svg">
+        <meta name="color-scheme" content="dark light">
+        <script>
+            (() => {
+                const is_dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.mdMode = is_dark ? 'dark' : '';
+            })();
+        </script>
+        <link href="lib/atkinson/atkinson.min.css" rel="stylesheet">
+        <link href="lib/symbols/symbols.css" rel="stylesheet">
+        <link href="css/material/themes.css" rel="stylesheet">
+        <link href="css/material/tokens.css" rel="stylesheet">
+        <link href="css/material/reboot.css" rel="stylesheet">
+        <link href="css/material/structure.css" rel="stylesheet">
+        <link href="css/material/grid.css" rel="stylesheet">
+        <link href="css/material/base.css" rel="stylesheet">
+        <link href="css/material/button.css" rel="stylesheet">
+        <link href="css/material/field.css" rel="stylesheet">
+        <link href="css/material/navbar.css" rel="stylesheet">
+        <link href="css/material/overlay.css" rel="stylesheet">
+        <link href="css/material/screen.css" rel="stylesheet">
+        <link href="css/material/table.css" rel="stylesheet">
+        <link href="css/material/widget.css" rel="stylesheet">
+        <link href="css/material/utilities.css" rel="stylesheet">
+    </head>
+    <body>
+        <noscript>
+            <strong>We're sorry but SaltOS doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+        </noscript>
+        <script src="lib/md5/md5.min.js"></script>
+        <script src="lib/sourcemap/sourcemapped-stacktrace.min.js"></script>
+        <script src="lib/interactjs/interact.min.js"></script>
+        <script src="lib/topbar/topbar.min.js"></script>
+        <script src="js/object.js"></script>
+        <script src="js/actions.js"></script>
+        <script src="js/auth.js"></script>
+        <script src="js/backup.js"></script>
+        <script src="js/common.js"></script>
+        <script src="js/core.js"></script>
+        <script src="js/driver.js"></script>
+        <script src="js/filter.js"></script>
+        <script src="js/form.js"></script>
+        <script src="js/gettext.js"></script>
+        <script src="js/hash.js"></script>
+        <script src="js/polyfill.js"></script>
+        <script src="js/push.js"></script>
+        <script src="js/storage.js"></script>
+        <script src="js/token.js"></script>
+        <script src="js/window.js"></script>
+        <script src="js/material/material.js"></script>
+        <script src="js/material/alert.js"></script>
+        <script src="js/material/button.js"></script>
+        <script src="js/material/checkbox.js"></script>
+        <script src="js/material/codemirror.js"></script>
+        <script src="js/material/dropdown.js"></script>
+        <script src="js/material/echarts.js"></script>
+        <script src="js/material/file.js"></script>
+        <script src="js/material/icons.js"></script>
+        <script src="js/material/iframe.js"></script>
+        <script src="js/material/image.js"></script>
+        <script src="js/material/input.js"></script>
+        <script src="js/material/joditeditor.js"></script>
+        <script src="js/material/jspreadsheet.js"></script>
+        <script src="js/material/jstree.js"></script>
+        <script src="js/material/list.js"></script>
+        <script src="js/material/modal.js"></script>
+        <script src="js/material/native.js"></script>
+        <script src="js/material/navbar.js"></script>
+        <script src="js/material/offcanvas.js"></script>
+        <script src="js/material/password.js"></script>
+        <script src="js/material/pdfjs.js"></script>
+        <script src="js/material/screen.js"></script>
+        <script src="js/material/select.js"></script>
+        <script src="js/material/table.js"></script>
+        <script src="js/material/tags.js"></script>
+        <script src="js/material/textarea.js"></script>
+        <script src="js/material/themes.js"></script>
+        <script src="js/material/toast.js"></script>
+        <script src="js/app.js"></script>
+    </body>
+</html>

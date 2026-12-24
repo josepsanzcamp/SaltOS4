@@ -13,7 +13,7 @@ declare(strict_types=1);
 //   require of the client that uses the querystring as integrity
 function sha384($file)
 {
-    $digest = hash_file('sha384', "code/web/$file", true);
+    $digest = hash_file('sha384', "code/public/$file", true);
     if ($digest === false) {
         throw new RuntimeException("Cannot hash $file");
     }

@@ -39,7 +39,7 @@ Requirements:
   engines.
 - Documents: `pdftotext` from Poppler.
 - Recovery: `tar` and gzip.
-- Browser: the built frontend in `code/web`, Node.js, npm, Puppeteer, Chromium at
+- Browser: the built frontend in `code/public`, Node.js, npm, Puppeteer, Chromium at
   `/usr/bin/chromium` and the OpenSSL command.
 - ZAP: Docker and the official `ghcr.io/zaproxy/zaproxy:stable` image, downloaded once with
   `docker pull ghcr.io/zaproxy/zaproxy:stable`.
@@ -105,7 +105,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `denials` | Every action of every app, with and without a record id, for a user without permissions, and the help of every app for a user with the permissions of the admin |
 | `newapp` | The `auditcase` YAML fixture with team visibility and owner history |
 | `config` | Database driver, directories, Composer checks, session lifetime and filters |
-| `deployment` | Production packaging with `makeapps.php` and the `gc` cleanup task |
+| `deployment` | Production packaging with `makepublic.php` and the `gc` cleanup task |
 | `diagnostics` | Event and JavaScript error reports and log rotation |
 | `dependencies` | `checklibs.txt`, Composer metadata and PHPass |
 | `recovery` | PHP restart between writes and restoration into a clean directory |
@@ -193,11 +193,13 @@ web server settings and dependency advisories require separate review.
 Run `make audit file=deployment` to exercise the production packaging script
 and the CLI cleanup task in the temporary installation.
 
-The packaging test starts with a development symlink to a synthetic app tree.
-It runs `scripts/makeapps.php` twice, checks the public links and verifies
-that the source files remain intact. The fixtures cover minified JavaScript,
-source maps, modules, styles, help pages, tester files, Composer vendor files,
-PHP and declarative app definitions. The working frontend stays unchanged.
+The packaging test starts with the development tree of a synthetic web and
+app tree. It runs `scripts/makepublic.php` twice, checks the public links, the
+link to the entry point of the API and the removal of the generated files, and
+verifies that the source files remain intact. The fixtures cover the sources
+of the client, the files of the libraries, minified JavaScript, source maps,
+modules, styles, help pages, tester files, Composer vendor files, PHP and
+declarative app definitions. The working frontend stays unchanged.
 
 The cleanup test runs `php index.php gc` directly. It compares current,
 two-day-old and 31-day-old files with the default one-day and 30-day limits.
@@ -209,7 +211,7 @@ the resulting files and rows. The filesystem test covers files without rows.
 
 | Item | Evidence outside the isolated suite |
 |---|---|
-| Web root | Active site configuration and release build. The Apache and nginx templates publish `code/web`. The shared hosting recipe uses `scripts/server.htaccess` at the code root. |
+| Web root | Active site configuration and release build. The Apache and nginx templates publish `code/public`. The shared hosting recipe uses `scripts/server.htaccess` at the code root. |
 | Runtime | Effective PHP and database versions, selected site configuration and the service accounts used for HTTP and scheduled tasks. Omit credentials. |
 | Cleanup | Effective cache and trash intervals, scheduler timezone, last successful run and next due run. The default `code/api/xml/cron.xml` schedules `gc` at 22:00. |
 | Logs | Retention period, responsible service, archive destination and evidence of the most recent expiry run. The tested cleanup leaves the sample log files intact. |
@@ -314,7 +316,7 @@ Run `make audit file=browser` from the repository root to test two sales teams
 in a single Chromium profile. Add `db=sqlite` or `db=mariadb` to select one engine.
 The full `make audit` includes this test.
 
-Use the built frontend in `code/web` and the Node.js environment used by the
+Use the built frontend in `code/public` and the Node.js environment used by the
 frontend tests. The browser test requires Node.js and npm on PATH, Puppeteer
 available to Node, Chromium at `/usr/bin/chromium` and the OpenSSL command.
 The makefile sets NODE_PATH to the global npm module directory.

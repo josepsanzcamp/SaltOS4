@@ -141,10 +141,10 @@ final class test_system extends TestCase
         // expected Server warning depends on the header really received.
         // The directory too publishes an xml directory with a config.xml
         // file, two of the urls that check_server() expects as not found
-        mkdir('../web/zzz_server_test/xml', 0777, true);
-        file_put_contents('../web/zzz_server_test/xml/index.html', '<html></html>');
-        file_put_contents('../web/zzz_server_test/xml/config.xml', '<root></root>');
-        file_put_contents('../web/zzz_server_test/index.php', <<<'PHP'
+        mkdir('../public/zzz_server_test/xml', 0777, true);
+        file_put_contents('../public/zzz_server_test/xml/index.html', '<html></html>');
+        file_put_contents('../public/zzz_server_test/xml/config.xml', '<root></root>');
+        file_put_contents('../public/zzz_server_test/index.php', <<<'PHP'
             <?php
             header('X-About: SaltOS test');
             if (str_contains($_SERVER['QUERY_STRING'] ?? '', 'auth/test')) {
@@ -160,11 +160,11 @@ final class test_system extends TestCase
         $result = check_server('http://127.0.0.1:8080/zzz_server_test');
         $response = __url_get_contents('http://127.0.0.1:8080/zzz_server_test/');
         $server = $response['headers']['Server'] ?? '';
-        unlink('../web/zzz_server_test/index.php');
-        unlink('../web/zzz_server_test/xml/index.html');
-        unlink('../web/zzz_server_test/xml/config.xml');
-        rmdir('../web/zzz_server_test/xml');
-        rmdir('../web/zzz_server_test');
+        unlink('../public/zzz_server_test/index.php');
+        unlink('../public/zzz_server_test/xml/index.html');
+        unlink('../public/zzz_server_test/xml/config.xml');
+        rmdir('../public/zzz_server_test/xml');
+        rmdir('../public/zzz_server_test');
         $serverWarnings = array_values(array_filter(
             $result,
             fn($r) => isset($r['warning']) && str_starts_with($r['warning'], 'Server ')

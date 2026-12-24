@@ -38,9 +38,9 @@ const readline = require('node:readline');
 const input = readline.createInterface({input: process.stdin})[Symbol.asyncIterator]();
 let api;
 let profiles;
-const web = path.resolve(__dirname, '../../code/web');
+const web = path.resolve(__dirname, '../../code/public');
 const types = {js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', html: 'text/html',
-    svg: 'image/svg+xml', woff2: 'font/woff2', png: 'image/png'};
+    svg: 'image/svg+xml', woff2: 'font/woff2', png: 'image/png', map: 'application/json'};
 let unavailable = false;
 let updates = 0;
 
@@ -76,7 +76,9 @@ function serve(req, res) {
         return;
     }
     const asset = url.pathname === '/' ? '/index.html' : url.pathname;
-    if (!/^\/(index\.(html|css|js)|proxy\.js|apps\/\w+\/js\/[\w.-]+\.js|(lib|img)\/[\w./-]+)$/.test(asset)) {
+    // The source maps are served too, the client uses them to map the stack of its errors
+    const file = asset.replace(/\.map$/, '');
+    if (!/^\/(index\.(html|css|js)|proxy\.js|apps\/\w+\/js\/[\w.-]+\.js|(lib|img)\/[\w./-]+)$/.test(file)) {
         res.writeHead(404).end();
         return;
     }

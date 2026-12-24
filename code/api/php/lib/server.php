@@ -94,13 +94,13 @@ function check_server($url)
     }
 
     // access part, each url with the code that the web server must return:
-    // 404 for the contents that must not be published in the web directory,
+    // 404 for the contents that must not be published in the public directory,
     // 403 or 404 for public directories that must not list their contents and
     // 200 for the public contents, that too can define the content type that
     // the web server must return, the last urls detect when all the code is
-    // published instead of only the web directory, they must return 404 or
+    // published instead of only the public directory, they must return 404 or
     // 403 if they are protected by the web server, the ../api/index.php url
-    // only can be checked when the web directory is not the root of the
+    // only can be checked when the public directory is not the root of the
     // server, otherwise it is the same url that the public api, that answers
     // the empty route with a 404
     $web = dirname($url);
@@ -136,7 +136,13 @@ function check_server($url)
         ["$web/apps/common/xml/manifest.yaml", 404],
         ["$web/img/", [403, 404]],
         ["$web/js/", [403, 404]],
+        ["$web/js/app.js", 404],
+        ["$web/css/material/base.css", 404],
+        ["$web/img/sanz.txt", 404],
         ["$web/lib/", [403, 404]],
+        ["$web/lib/licenses.yaml", 404],
+        ["$web/lib/md5/md5.min.js", 404],
+        ["$web/lib/pdfjs/README.md", 404],
         ["$web/lib/pdfjs/pdf.worker.min.mjs", 200, 'javascript'],
         ["$web/../api/index.php", $root ? 404 : [403, 404]],
         ["$web/../api/xml/config.xml", [403, 404]],
@@ -144,6 +150,7 @@ function check_server($url)
         ["$web/../data/files/config.xml", [403, 404]],
         ["$web/../data/files/saltos.sqlite", [403, 404]],
         ["$web/../data/logs/", [403, 404]],
+        ["$web/../web/js/app.js", [403, 404]],
     ];
     foreach ($items as $item) {
         [$temp, $code, $type] = array_pad($item, 3, '');

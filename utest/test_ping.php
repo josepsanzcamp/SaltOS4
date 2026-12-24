@@ -66,6 +66,6 @@ final class test_ping extends TestCase
 
         $key = array_key_search('content-length', $response['headers']);
         $value = $response['headers'][$key];
-        $this->assertSame('199', $value);
+        $this->assertSame('219', $value);
     }
 }

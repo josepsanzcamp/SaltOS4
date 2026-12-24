@@ -9,7 +9,7 @@
  * a 403 error, this router returns the same errors that apache or nginx,
  * the rest is served by php -S as usual
  *
- * Usage: php -S 0.0.0.0:8080 -t code/web/ scripts/router.php
+ * Usage: php -S 0.0.0.0:8080 -t code/public/ scripts/router.php
  */
 
 declare(strict_types=1);

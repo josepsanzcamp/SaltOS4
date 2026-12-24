@@ -196,7 +196,7 @@ http {
 
     server {
         listen 127.0.0.1:$PORT;
-        root $PWD/web;
+        root $PWD/public;
         index index.html index.php;
         server_tokens off;
         client_max_body_size 50M;

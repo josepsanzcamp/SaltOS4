@@ -1,9 +1,12 @@
 #!/bin/bash
 
 # Migrate an instance created by an old make_instance.sh to the current layout,
-# the old instances publish the full api and apps directories using links in
-# the web directory, the current layout only publishes the index.php of the api
-# and the public files of the apps, the api, apps and data are not modified
+# the old instances publish the web directory, with the full api and apps
+# directories in the oldest ones, the current layout only publishes the public
+# directory, with the index.php of the api and the public files of the web and
+# the apps, and the web directory is a link to the sources, the api, apps and
+# data are not modified, after the migration, the web server must publish the
+# public directory of the instance instead of the web directory
 #
 # Usage: cd instance; bash ../scripts/migrate_instance.sh
 #
@@ -18,8 +21,12 @@ for i in web api apps data; do
         exit 1
     fi
 done
-if [ -n "$(find web -type f)" ]; then
+if [ ! -L web ] && [ -n "$(find web -type f)" ]; then
     echo "Error: web contains files that are not links in $(pwd), this is not an instance"
+    exit 1
+fi
+if [ -d public ] && [ -n "$(find public -type f)" ]; then
+    echo "Error: public contains files that are not links in $(pwd), this is not an instance"
     exit 1
 fi
 
@@ -28,23 +35,27 @@ if [ -L .htaccess ]; then
     rm -f .htaccess
 fi
 
-# The web directory only contains links, it is created again from scratch
-rm -rf web
-mkdir web
-cd web
-for i in ../../code/web/*; do
+# The public directory only contains links, it is created again from scratch
+rm -rf public
+mkdir public
+cd public
+for i in ../../code/public/*; do
     ln -s $i
 done
 rm -f api apps
 mkdir api
-ln -s ../../../code/web/api/index.php api/index.php
+ln -s ../../api/index.php api/index.php
 mkdir apps
 cd apps
-for i in ../../../code/web/apps/*; do
+for i in ../../../code/public/apps/*; do
     ln -s $i
 done
 cd ..
 cd ..
+
+# The web directory is replaced by a link to the sources, that are not published
+rm -rf web
+ln -s ../code/web
 
 # Minimum security links
 ln -sf ../../code/api/.htaccess api/.htaccess

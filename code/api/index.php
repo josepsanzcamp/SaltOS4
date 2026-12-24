@@ -29,9 +29,18 @@ if (version_compare(PHP_VERSION, '8.2', '<')) {
 /**
  * This chdir allow to this script to locate all needed files. If you are
  * using a saltos instance with symbolics links, this resolves the correct
- * path for the instance and not for the real files
+ * path for the instance and not for the real files. When the request comes
+ * by the link of the public directory (public/api/index.php), only this link
+ * is followed, to the index.php of its api, so the rest of the api is never
+ * published, and the backend sees the index.php of the api as the script
  */
-chdir(dirname($_SERVER['SCRIPT_FILENAME']));
+$file = $_SERVER['SCRIPT_FILENAME'];
+if (!is_dir(dirname($file) . '/php') && is_link($file)) {
+    $file = dirname($file) . '/' . readlink($file);
+    $_SERVER['SCRIPT_FILENAME'] = $file;
+}
+chdir(dirname($file));
+unset($file);
 
 /**
  * We include all core files, note that the last file (zindex.php) launches

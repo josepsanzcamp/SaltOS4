@@ -103,7 +103,7 @@ attr:
 
 ## Publish the Public Files
 
-Nothing must be linked by hand: `code/api/apps` and `code/api/data` are links of the repository to `../apps` and `../data`, and `code/web/api/index.php` jumps to `code/api/index.php`. When the app has public files (`js/`, `css/`, ...), run `make web` or `make devel` to publish them in `code/web/apps/`, the only part of the apps that the browser can reach.
+Nothing must be linked by hand: `code/api/apps` and `code/api/data` are links of the repository to `../apps` and `../data`, and `code/public/api/index.php` is a link to `code/api/index.php`, that finds the API next to `public`. When the app has public files (`js/`, `css/`, ...), run `make web` or `make devel` to publish them in `code/public/apps/`, the only part of the apps that the browser can reach.
 
 ## Run Database Setup
 
@@ -123,7 +123,7 @@ For a local test in a development checkout, run these commands from the project 
 
 ```
 cd code
-php -S 127.0.0.1:8080 -t web ../scripts/router.php
+php -S 127.0.0.1:8080 -t public ../scripts/router.php
 ```
 
 Sign in with a user who has menu access. Verify that the dashboard loads and open the app from its button. Check that:
