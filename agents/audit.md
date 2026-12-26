@@ -112,7 +112,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `diagnostics` | Event and JavaScript error reports and log rotation |
 | `dependencies` | `checklibs.txt`, Composer metadata and PHPass |
 | `recovery` | PHP restart between writes and restoration into a clean directory |
-| `zap` | Passive scan of OWASP ZAP of the requests to every route of every app, only with `file=zap` |
+| `zap` | Passive and active scans of OWASP ZAP of every route of every app and of the client, and the isolation between users, only with `file=zap` |
 
 The authentication tests move timestamps in the temporary database to exercise expiration without
 changing the system clock, and use the default session lifetime of `code/api/xml/config.xml`.
@@ -120,13 +120,15 @@ changing the system clock, and use the default session lifetime of `code/api/xml
 ## Recovery and continuity
 
 Run `make audit file=recovery` with `tar` and gzip available. The restart
-case stops the PHP server between completed HTTP writes. It reuses the
-original sessions and checks team access, saved values and version numbers.
+case restarts php-fpm and nginx in the container between completed HTTP
+writes. It reuses the original sessions and checks team access, saved
+values and version numbers.
 
-The recovery case closes the test database connection and stops the source
-HTTP server while creating a temporary archive. It includes files, inbox,
-outbox, logs, trash and pending uploads. SQLite lives under files. MariaDB
-uses a full schema and data dump from the existing audit container.
+The recovery case closes the test database connection and stops php-fpm
+and nginx in the source container while creating a temporary archive. It
+includes files, inbox, outbox, logs, trash and pending uploads. SQLite
+lives under files. MariaDB uses a full schema and data dump from the
+existing audit container.
 The archive gets its final name only after tar succeeds.
 
 After restarting the source, the test deletes its sample customer and
