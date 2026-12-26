@@ -151,5 +151,7 @@ final class test_push extends TestCase
         $this->assertArrayHasKey('timestamp', $rows[1]);
         $this->assertSame('danger', $rows[1]['type']);
         $this->assertSame('test message', $rows[1]['message']);
+
+        set_data('server/user', null);
     }
 }

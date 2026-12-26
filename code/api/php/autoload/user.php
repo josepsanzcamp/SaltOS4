@@ -66,24 +66,24 @@ function current_token()
  * This function allow to authenticate using the token_id provided by the
  * current_token function and using the server/user variable in the data
  * structure that contains the desired login when executed using the cli
- * sapi.
+ * sapi, the login of the cli has precedence over the token, and the user is
+ * resolved again only when the token or the login change
  */
 function current_user()
 {
     static $user_id = null;
-    static $token_id = null;
-    static $user = null;
-    if ($user_id === null || $token_id !== current_token()) {
-        $token_id = current_token();
-        $query = 'SELECT user_id FROM tbl_users_tokens WHERE id = ? AND active = 1';
-        $user_id = execute_query($query, [$token_id]);
-        $user_id = intval($user_id);
-    }
-    if ($user !== get_data('server/user')) {
-        $user = get_data('server/user');
-        $query = 'SELECT id FROM tbl_users WHERE login = ? AND active = 1';
-        $user_id = execute_query($query, [$user]);
-        $user_id = intval($user_id);
+    static $key = null;
+    $token_id = current_token();
+    $user = get_data('server/user');
+    if ($key !== [$token_id, $user]) {
+        $key = [$token_id, $user];
+        if ($user !== null) {
+            $query = 'SELECT id FROM tbl_users WHERE login = ? AND active = 1';
+            $user_id = intval(execute_query($query, [$user]));
+        } else {
+            $query = 'SELECT user_id FROM tbl_users_tokens WHERE id = ? AND active = 1';
+            $user_id = intval(execute_query($query, [$token_id]));
+        }
     }
     return $user_id;
 }
