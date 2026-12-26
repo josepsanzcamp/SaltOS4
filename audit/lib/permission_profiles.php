@@ -215,6 +215,23 @@ abstract class permission_profiles extends TestCase
     }
 
     /**
+     * Create DB stats
+     *
+     * Creates the isolated database of the DB stats app with two rows, the clean installation
+     * has none and its list and its view answer empty without reaching its SQL.
+     */
+    protected function create_dbstats(): void
+    {
+        $file = $this->instance->configuration()['root'] . '/data/files/dbstats.sqlite';
+        $db = new PDO("sqlite:$file");
+        $db->exec('CREATE TABLE tbl_slowqueries (id INTEGER PRIMARY KEY, source TEXT, count INTEGER,
+            min REAL, max REAL, sum REAL, datetime TEXT)');
+        $db->exec("INSERT INTO tbl_slowqueries VALUES
+            (1, 'user:52:current_token', 10, 0.001, 0.003, 0.02, '2026-12-26 10:00:00'),
+            (2, 'perms:49:check_user', 20, 0.002, 0.004, 0.05, '2026-12-26 10:00:00')");
+    }
+
+    /**
      * Create document
      *
      * Creates a quote or an invoice of the customer of the user with one line and returns

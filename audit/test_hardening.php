@@ -479,6 +479,10 @@ final class test_hardening extends permission_profiles
             'id sideways',
         ];
         $pages = [-1, '1 OR 1=1', 1000000];
+        // The DB stats app keeps its rows in its own database, its list must reach its SQL
+        $this->create_dbstats();
+        $json = $this->api('iris', 'app/dbstats/list/data', ['search' => 'check_user']);
+        $this->assertSame(['perms:49:check_user'], array_column($json['data'] ?? [], 'source'));
         $logs = $this->instance->host_path('/opt/saltos4/instance/data/logs');
         $before = glob("$logs/*");
         foreach ($routes as $route) {

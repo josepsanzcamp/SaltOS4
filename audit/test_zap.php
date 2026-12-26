@@ -560,6 +560,8 @@ final class test_zap extends zap_isolation
             ->execute([$this->users['iris']]);
         $apps = $this->db->query('SELECT code FROM tbl_apps WHERE active = 1 ORDER BY code')
             ->fetchAll(PDO::FETCH_COLUMN);
+        // The DB stats app answers empty without its own database
+        $this->create_dbstats();
         foreach ($this->instance->routes($apps) as $route) {
             foreach (['iris', 'grace'] as $user) {
                 $this->api($user, $route);
