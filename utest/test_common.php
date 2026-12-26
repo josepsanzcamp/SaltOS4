@@ -137,7 +137,11 @@ final class test_common extends TestCase
         );
         $form = json_encode($array['_form']);
         $this->assertStringContainsString('"value":"2"', $form);
-        $this->assertStringContainsString('FROM app_customers WHERE active = 1', $form);
+        // The rows of the selects of the tables of the apps are filtered by the list permission
+        $check = "check_sql('customers', 'list')";
+        $this->assertStringContainsString("FROM app_customers WHERE (active = 1) AND \\\".$check", $form);
+        $this->assertStringContainsString("FROM app_customers WHERE \\\".$check", $form);
+        $this->assertStringNotContainsString('FROM app_customers\")', $form);
 
         // Cover the auto detection of the dropdown attr
         $data2 = yaml_parse_file('apps/crm/xml/meetings.yaml');

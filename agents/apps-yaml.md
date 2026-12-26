@@ -62,8 +62,9 @@ select:
 ```
 
 - Without `name_field`, SaltOS4 uses the `field` of the manifest of the other app.
-- `where` filters the rows offered by the form, not the list.
-- The field of the table is an `INTEGER` with `fkey` to the other table.
+- `where` filters the rows offered by the `select` and `multiselect` of the form, not the list.
+- When the table belongs to an app, the form only offers the rows that the user can list (`check_sql` with the `list` permission), and the insert and the update reject an id that the user can not list.
+- The field of a `select` is an `INTEGER` with `fkey` to the other table, the `fkey` enables the check of the insert and the update. The field of a `multiselect` is a text with the ids, without `fkey`, so only the rows offered are filtered.
 
 ## Options section
 

@@ -64,7 +64,9 @@ declare(strict_types=1);
  *               last field is not specified, saltos tries to resolve it using the
  *               manifest information (internally use the table2field feature), a
  *               fourth optional element can be used to define the where applied
- *               to the rows of the form widget
+ *               to the rows of the select and multiselect widgets of the form, and
+ *               the rows of the table of an app are also filtered by the list
+ *               permission of the user
  * @options   => this spec is intended to defined the options used in the list and
  *               forms, requires a named array that defines the id of the field and
  *               each array entry must to be a list of arrays with 2 elements: value
@@ -322,10 +324,7 @@ function make_app_file($data)
             case 'select':
                 $field2 = $data['select'][$id]['field'];
                 $table2 = $data['select'][$id]['table'];
-                $where2 = $data['select'][$id]['where'];
-                if ($where2 !== '') {
-                    $where2 = "WHERE $where2";
-                }
+                $where2 = __make_app_file_where($data['select'][$id]);
                 $xml[] = "<select id=\"$id\" label=\"$label\" $attr>";
                 $xml[] = "<rows eval=\"true\">execute_query_array(\"
                     SELECT '' label, '0' value UNION
@@ -346,9 +345,10 @@ function make_app_file($data)
             case 'multiselect':
                 $field2 = $data['select'][$id]['field'];
                 $table2 = $data['select'][$id]['table'];
+                $where2 = __make_app_file_where($data['select'][$id]);
                 $xml[] = "<multiselect id=\"$id\" label=\"$label\" $attr>";
                 $xml[] = "<rows eval=\"true\">execute_query_array(\"
-                    SELECT $field2 label, id value FROM $table2\")</rows>";
+                    SELECT $field2 label, id value FROM $table2 $where2\")</rows>";
                 $xml[] = '</multiselect>';
                 break;
             case 'newline':
@@ -383,4 +383,30 @@ function make_app_file($data)
 
     // end of function
     return $array;
+}
+
+/**
+ * Make app file where
+ *
+ * This function returns the where of the rows offered by the select and multiselect
+ * widgets of the form, with the optional where of the select spec and, for the table
+ * of an app, the list permission of the user, evaluated in each request
+ *
+ * @select => the select spec of the field, with the table and the where
+ */
+function __make_app_file_where($select)
+{
+    $where = $select['where'];
+    if (table_exists($select['table'])) {
+        $check = "\".check_sql('" . table2app($select['table']) . "', 'list').\"";
+        if ($where === '') {
+            $where = $check;
+        } else {
+            $where = "($where) AND $check";
+        }
+    }
+    if ($where !== '') {
+        $where = "WHERE $where";
+    }
+    return $where;
 }

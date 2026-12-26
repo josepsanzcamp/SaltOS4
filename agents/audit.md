@@ -93,6 +93,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `resources` | Notes, attachments, history permission and the meeting PDF |
 | `api` | Customer lifecycle, partial updates, rejected writes and paginated search |
 | `tampering` | Record ids, links of the subtable rows and unknown attachments sent by authorized users |
+| `references` | Options of the selects that point to customers and invoices, references to the records of another team, and the isolation and PDF of the workorders |
 | `certs` | Certificate nicknames with shell syntax |
 | `cron` | Logins with shell syntax in the tasks launched for all the users |
 | `conversions` | PostScript and SVG files with the extension of an image in the conversion to text, skipped without `convert` and `tesseract` |

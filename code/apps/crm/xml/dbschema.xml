@@ -60,7 +60,7 @@
                 <field name="contact" type="TEXT"/>
                 <field name="source" type="VARCHAR(255)"/>
                 <field name="status_id" type="INTEGER" fkey="app_leads_status"/>
-                <field name="assigned_to" type="VARCHAR(255)"/>
+                <field name="assigned_to" type="INTEGER" fkey="app_employees"/>
             </fields>
         </table>
         <table name="app_leads_status">
@@ -83,7 +83,7 @@
                 <field name="topics_approved" type="TEXT"/>
                 <field name="topics_rejected" type="TEXT"/>
                 <field name="topics_pending" type="TEXT"/>
-                <field name="customer_id" type="INTEGER"/>
+                <field name="customer_id" type="INTEGER" fkey="app_customers"/>
             </fields>
         </table>
         <table name="app_quotes">

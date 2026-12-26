@@ -204,9 +204,14 @@ abstract class permission_profiles extends TestCase
      */
     protected function create_company(): int
     {
-        // The clean installation has no issuing company.
+        // The clean installation has no issuing company. The documents can only point to a
+        // company that the user can list.
         $this->db->exec("INSERT INTO app_company (active, name, prefix) VALUES (1, 'Audit Company', 'AC')");
-        return (int)$this->db->lastInsertId();
+        $id = (int)$this->db->lastInsertId();
+        foreach (['sales_a', 'sales_b', 'supervisors'] as $group) {
+            $this->permission($group, 'list|all', true, 'company');
+        }
+        return $id;
     }
 
     /**

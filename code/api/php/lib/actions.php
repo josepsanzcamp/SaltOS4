@@ -83,6 +83,65 @@ function __check_fields($app, $data, $extra, $update)
 }
 
 /**
+ * Check references
+ *
+ * This function checks that the fields of the main table and of the subtables that point
+ * to the table of another app only point to the records that the user can list, otherwise
+ * it ends with a permission denied error, before writing anything
+ *
+ * @app  => the application involved in the action
+ * @data => an array with the data that you want to use for the operation
+ * @id   => the id of the register, 0 for a new register
+ *
+ * Notes:
+ *
+ * The value that is not changed in a stored register is not checked, as the references
+ * written by a user that can list the other records, as a supervisor, and every user can
+ * point to itself in the fields that point to the users
+ */
+function __check_references($app, $data, $id)
+{
+    require_once 'php/lib/dbschema.php';
+    $rows = [[app2table($app), $data, $id]];
+    foreach (app2subtables($app) as $temp) {
+        if ($temp['alias'] === '' || !isset($data[$temp['alias']]) || !is_array($data[$temp['alias']])) {
+            continue;
+        }
+        foreach ($data[$temp['alias']] as $row) {
+            $id2 = intval($row['id'] ?? 0);
+            if ($id2 >= 0) {
+                $rows[] = [$temp['subtable'], $row, $id2];
+            }
+        }
+    }
+    foreach ($rows as [$table, $row, $id2]) {
+        foreach (get_fkeys_from_dbschema($table) as $field => $fkey) {
+            if (!isset($row[$field]) || !table_exists($fkey)) {
+                continue;
+            }
+            $value = intval($row[$field]);
+            if (!$value) {
+                continue;
+            }
+            if ($id2 > 0) {
+                $query = "SELECT $field FROM $table WHERE id = ?";
+                if ($value === intval(execute_query($query, [$id2]))) {
+                    continue;
+                }
+            }
+            // Every user can point to itself, as the owner of its own email account
+            if ($fkey === 'tbl_users' && $value === current_user()) {
+                continue;
+            }
+            $query = "SELECT COUNT(*) FROM $fkey WHERE id = ? AND " . check_sql(table2app($fkey), 'list');
+            if (!execute_query($query, [$value])) {
+                show_json_error('Permission denied', ['status' => 403]);
+            }
+        }
+    }
+}
+
+/**
  * Insert action
  *
  * This action allow to insert registers in the database associated to
@@ -120,6 +179,7 @@ function insert($app, $data)
     if ($error) {
         return $error;
     }
+    __check_references($app, $data, 0);
 
     // Separate the data associated to a subtables
     $subdata = array_intersect_key($data, $subtables);
@@ -231,6 +291,7 @@ function update($app, $id, $data)
     if ($error) {
         return $error;
     }
+    __check_references($app, $data, $id);
 
     // Separate the data associated to a subtables
     $subdata = array_intersect_key($data, $subtables);

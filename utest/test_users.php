@@ -142,6 +142,10 @@ final class test_users extends TestCase
         $query = 'UPDATE tbl_users_apps_perms SET allow = 1 WHERE id = 2';
         db_query($query);
 
+        // The group of the user is a reference that the current user must be able to list
+        $user = get_data('server/user');
+        set_data('server/user', 'admin');
+
         $result = insert_user([]);
         $this->assertIsArray($result);
         $this->assertSame($result['status'], 'ko');
@@ -247,6 +251,8 @@ final class test_users extends TestCase
         $result = delete_user($user_id);
         $this->assertIsArray($result);
         $this->assertSame($result['status'], 'ok');
+
+        set_data('server/user', $user);
     }
 
     #[testdox('groups functions')]
