@@ -43,6 +43,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - `make docs file=audit` generates the documentation of the audit tests (`docs/audit.t2t` and `docs/audit.pdf`) from the comments of `audit/`, and `make docs` includes it.
 - `make audit file=references` checks the options of the selects that point to the customers and the invoices, the references to the records of another team and the isolation and the PDF of the workorders.
 - The hardening audit sends values that try to break the SQL in the search, the order and the page of the lists of all the apps, and the ZAP audit attacks these parameters.
+- The invoices audit checks that the charts of the invoices only summarize the invoices that the user can list, and the browser audit that the charts show the markup of their labels as text.
 
 ### Changed
 - The first start of the `saltos4server` image creates a clean installation without sample data, and the first login of the admin asks for a new password.

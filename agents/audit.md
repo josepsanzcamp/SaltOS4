@@ -104,8 +104,8 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `files` | Removing one of two attachments and replacing a note |
 | `log` | Version authors, access log, list entries and attachment downloads |
 | `integrity` | Customer versions and ownership, and quotes that block a deletion |
-| `quotes`, `invoices` | Quote and proforma isolation, lists of ids, lines of each document, the issuing company and the text of the PDF documents |
-| `browser` | Shared browser, attachment names, stored logins, browsers and customer names, and widget data with markup, sandbox of the email frames, content security policy, offline edits, discarded queue and session expiration |
+| `quotes`, `invoices` | Quote and proforma isolation, lists of ids, lines of each document, the issuing company, the text of the PDF documents and the charts of the invoices |
+| `browser` | Shared browser, attachment names, stored logins, browsers and customer names, and widget data with markup, also in the charts and their tooltips, sandbox of the email frames, content security policy, offline edits, discarded queue and session expiration |
 | `denials` | Every action of every app, with and without a record id, for a user without permissions, and the help of every app for a user with the permissions of the admin |
 | `newapp` | The `auditcase` YAML fixture with team visibility and owner history |
 | `config` | Database driver, directories, Composer checks, session lifetime and filters |

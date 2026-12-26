@@ -367,11 +367,30 @@ async function widgets(page) {
                 '<script>window.parent.__audit_xss=1</script>' +
                 '<img src=x onerror="window.parent.__audit_xss=1">',
         }));
+        box('echarts', saltos.render.field('echarts', {
+            id: 'audit_echarts_chart',
+            data: {
+                xAxis: {type: 'category', data: [mark]},
+                yAxis: {type: 'value'},
+                series: [{name: mark, type: 'bar', data: [1]}],
+            },
+        }));
         saltos.render.modal({title: mark, body: mark});
         saltos.render.offcanvas({title: mark, body: mark});
         saltos.render.toast({title: mark, subtitle: mark, body: mark});
     });
     await page.waitForSelector('#audit_jstree .jstree-node-text');
+    // The tooltip of the charts is markup, it shows the labels and the names of the series
+    await page.waitForFunction(() => document.getElementById('audit_echarts_chart').saltos.chart, {
+        timeout: 30000,
+    });
+    await page.evaluate(() => {
+        document.getElementById('audit_echarts_chart').saltos.chart.dispatchAction({
+            type: 'showTip',
+            seriesIndex: 0,
+            dataIndex: 0,
+        });
+    });
     await new Promise(resolve => setTimeout(resolve, 1000));
     // The sandbox of the iframe must keep the height, the links and the keys of the app
     const frame = await page.evaluate(() => {
@@ -425,6 +444,7 @@ async function widgets(page) {
                 image: both('#audit_image'),
                 drawer: both('#audit_drawer'),
                 topbar: both('#audit_topbar'),
+                echarts: count('#audit_echarts'),
             },
         };
     }, frame);

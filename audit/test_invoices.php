@@ -24,8 +24,8 @@ declare(strict_types=1);
 /**
  * Audit invoices
  *
- * This test checks the isolation of the proformas, the lines of the invoices and the issuing
- * company.
+ * This test checks the isolation of the proformas and of the charts, the lines of the invoices
+ * and the issuing company.
  */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
@@ -36,6 +36,50 @@ require_once __DIR__ . '/lib/permission_profiles.php';
  */
 final class test_invoices extends permission_profiles
 {
+    /**
+     * Widget isolation
+     *
+     * Checks that the charts of the invoices only summarize the invoices that the user can
+     * list, each team only finds the names of its own customers and a user with the
+     * widgets but without the list of the invoices finds none.
+     */
+    public function test_widget_isolation(): void
+    {
+        foreach (['sales_a', 'sales_b'] as $group) {
+            foreach (['create', 'list|group', 'view|group', 'edit|user', 'widget'] as $perm) {
+                $this->permission($group, $perm, true, 'invoices');
+            }
+        }
+        $this->permission('readonly', 'widget', true, 'invoices');
+        $company = $this->create_company();
+        foreach (['alice', 'carol'] as $owner) {
+            $id = $this->create_document('invoices', $owner, $company, 'Widget');
+            $close = $this->api($owner, "app/invoices/update/$id", ['is_closed' => 1]);
+            $this->assertSame('ok', $close['status'] ?? null, "Invoice of $owner closed");
+        }
+        $widgets = [
+            'invoice_total_by_day', 'invoice_avg_by_day', 'top5_customers_by_total',
+            'invoice_paid_vs_pending', 'invoice_avg_days_to_pay', 'invoice_open_vs_closed',
+        ];
+        $cases = [
+            'bob' => [['alice'], ['carol']],
+            'david' => [['carol'], ['alice']],
+            'frank' => [[], ['alice', 'carol']],
+        ];
+        foreach ($cases as $reader => [$found, $missing]) {
+            $top5 = $this->api($reader, 'app/invoices/widget/top5_customers_by_total');
+            $labels = $top5['layout']['echarts']['value']['data']['xAxis']['data'] ?? null;
+            $this->assertSame($found, $labels, "Top customers of $reader");
+            foreach ($widgets as $widget) {
+                $json = json_encode($this->api($reader, "app/invoices/widget/$widget"), JSON_THROW_ON_ERROR);
+                $this->assertStringNotContainsString('"error"', $json, "$widget of $reader");
+                foreach ($missing as $name) {
+                    $this->assertStringNotContainsString("\"$name\"", $json, "$widget of $reader");
+                }
+            }
+        }
+    }
+
     /**
      * Proforma isolation
      *

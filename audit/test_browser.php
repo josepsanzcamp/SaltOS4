@@ -197,6 +197,7 @@ final class test_browser extends permission_profiles
                 'image' => [0, 2],
                 'drawer' => [3, 3],
                 'topbar' => [2, 0],
+                'echarts' => 2,
             ],
         ], $result);
     }
