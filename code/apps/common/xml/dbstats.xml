@@ -77,7 +77,7 @@
         <temp eval="true">[
             set_config('app/'.get_data('route/app').'/filter/last', json_encode(get_data('json'), JSON_FORCE_OBJECT), current_user()),
             set_data('json/search', strval(get_data('json/search'))),
-            set_data('json/page', intval(get_data('json/page'))),
+            set_data('json/page', max(0, intval(get_data('json/page')))),
             set_data('json/order', check_order(strval(get_data('json/order')), ['id', 'source', 'count', 'min', 'max', 'avg', 'sum', 'datetime'])),
             set_data('json/limit', 25),
             set_data('json/offset', intval(get_data('json/page') * get_data('json/limit'))),

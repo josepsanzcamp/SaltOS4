@@ -93,6 +93,10 @@ final class test_zap extends zap_isolation
         // The minified code of the client and of its libraries contains numbers that look like
         // dates, they are constants of the code
         [10096, 'Low', '~\.m?js$~'],
+        // The config log lists tbl_config, where each list request saves its own filter, so
+        // its pages change between two requests of the active scan, the order is rebuilt by
+        // check_order with the allowed fields, as the lists case of test_hardening.php checks
+        [40018, 'High', '~/\?/app/configlog/list/data$~'],
         // ZAP detects that the client is a modern web application, painted by its scripts
         [10109, 'Informational', '~^http://[^/]+/(index\.html|html/(index|ping)\.html)?$~'],
     ];
@@ -560,6 +564,10 @@ final class test_zap extends zap_isolation
             foreach (['iris', 'grace'] as $user) {
                 $this->api($user, $route);
                 $this->api($user, "$route/1");
+            }
+            // The parameters of the lists reach the SQL, the active scan attacks each one
+            if (str_ends_with($route, '/list/data')) {
+                $this->api('iris', $route, ['search' => 'zap', 'order' => 'id desc', 'page' => 1]);
             }
         }
         $id = $this->customers['alice'];

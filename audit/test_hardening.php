@@ -25,7 +25,8 @@ declare(strict_types=1);
  * Audit hardening
  *
  * This test checks the limits of the failed logins, the timing of the logins, the address of
- * the client, the disabled users, the anonymous reports and the security headers.
+ * the client, the disabled users, the anonymous reports, the security headers and the
+ * parameters of the lists.
  */
 require_once __DIR__ . '/lib/permission_profiles.php';
 
@@ -447,6 +448,62 @@ final class test_hardening extends permission_profiles
         $json = $this->api('alice', 'push/get/abc');
         $this->assertSame(500, $this->instance->status());
         $this->assertArrayHasKey('error', $json);
+    }
+
+    /**
+     * List parameters
+     *
+     * Sends the search, the order and the page of the lists of all the apps with values that
+     * try to break the SQL, and checks that each list answers its data without errors, that
+     * the order is always rebuilt with the allowed fields and that nothing is logged.
+     */
+    public function test_list_parameters(): void
+    {
+        // A user with the permissions of the admin, to reach the lists of all the apps
+        $this->db->prepare('INSERT INTO tbl_users_apps_perms (user_id, app_id, perm_id, allow, deny)
+            SELECT ?, app_id, perm_id, 1, 0 FROM tbl_apps_perms WHERE allow = 0 AND deny = 0')
+            ->execute([$this->users['iris']]);
+        $apps = $this->db->query('SELECT code FROM tbl_apps WHERE active = 1 ORDER BY code')
+            ->fetchAll(PDO::FETCH_COLUMN);
+        $routes = array_filter(
+            $this->instance->routes($apps),
+            fn ($route) => str_ends_with($route, '/list/data')
+        );
+        $this->assertNotEmpty($routes);
+        $searches = ["'", '"', '\\', "' OR 1=1 -- ", '") UNION SELECT 1 -- ', '+"a -b', '%_', '*', '()'];
+        $orders = [
+            'id desc AND 1=2 -- ',
+            'id desc, (SELECT 1) asc',
+            'id; DROP TABLE tbl_users',
+            '1 desc',
+            'id sideways',
+        ];
+        $pages = [-1, '1 OR 1=1', 1000000];
+        $logs = $this->instance->host_path('/opt/saltos4/instance/data/logs');
+        $before = glob("$logs/*");
+        foreach ($routes as $route) {
+            $cases = [];
+            foreach ($searches as $search) {
+                $cases[] = ['search' => $search];
+            }
+            foreach ($orders as $order) {
+                $cases[] = ['order' => $order];
+            }
+            foreach ($pages as $page) {
+                $cases[] = ['page' => $page];
+            }
+            foreach ($cases as $data) {
+                $context = "$route " . json_encode($data);
+                $json = $this->api('iris', $route, $data);
+                $this->assertSame(200, $this->instance->status(), $context);
+                $this->assertArrayNotHasKey('error', $json, $context);
+                if (isset($json['order'])) {
+                    $order = '~^\w+ (ASC|DESC)(,\w+ (ASC|DESC))*$~i';
+                    $this->assertMatchesRegularExpression($order, $json['order'], $context);
+                }
+            }
+        }
+        $this->assertSame($before, glob("$logs/*"), 'Logs of the list requests');
     }
 
     /**
