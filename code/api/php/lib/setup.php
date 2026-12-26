@@ -29,6 +29,12 @@ declare(strict_types=1);
  * usable by the admin user, only do things if the keys tables of the array are void,
  * too is able to maintain the integrity of the tbl_{users,groups}_apps_perms tables
  * by removing the unused registers, usefull when you modify the tbl_apps_perms rows
+ *
+ * Notes:
+ *
+ * The active flag of the json data is the active column of the password of the admin, false
+ * creates it expired, so its first login asks for a new password, it only applies when the
+ * admin is created
  */
 function setup()
 {
@@ -51,7 +57,7 @@ function setup()
         'tbl_users_passwords' => fn() => [
             [
                 'id' => 1,
-                'active' => 1,
+                'active' => get_data('json/active') === false ? 0 : 1,
                 'user_id' => 1,
                 'created_at' => current_datetime(),
                 'remote_addr' => get_data('server/remote_addr'),

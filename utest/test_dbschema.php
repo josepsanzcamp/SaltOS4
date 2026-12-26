@@ -192,6 +192,13 @@ final class test_dbschema extends TestCase
         $json = test_cli_helper('setup', [], '', '', '');
         $this->assertArrayHasKey('db_schema', $json);
         $this->assertArrayHasKey('db_static', $json);
+
+        // The active flag only applies when the admin is created, never to an existing admin
+        $query = 'SELECT id, active FROM tbl_users_passwords WHERE user_id = 1 ORDER BY id DESC LIMIT 1';
+        $before = execute_query($query);
+        $json = test_cli_helper('setup', ['active' => false], '', '', '');
+        $this->assertArrayHasKey('db_schema', $json);
+        $this->assertSame($before, execute_query($query));
     }
 
     #[testdox('sql functions')]

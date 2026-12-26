@@ -289,15 +289,9 @@ if [ -z "$(ls -A /var/lib/mysql)" ] && [ -z "$(ls -A /opt/saltos4/instance/data)
     echo "GRANT ALL PRIVILEGES ON saltos.* TO 'saltos'@'localhost';" | mariadb
     cat /usr/lib/mysql/plugin/install.sql | mariadb
 
-    php /opt/saltos4/instance/api/index.php setup
-    user=admin php /opt/saltos4/instance/api/index.php setup/common
-    user=admin php /opt/saltos4/instance/api/index.php setup/certs
-    user=admin php /opt/saltos4/instance/api/index.php setup/company
-    user=admin php /opt/saltos4/instance/api/index.php setup/emails
-    user=admin php /opt/saltos4/instance/api/index.php setup/crm
-    user=admin php /opt/saltos4/instance/api/index.php setup/hr
-    user=admin php /opt/saltos4/instance/api/index.php setup/purchases
-    user=admin php /opt/saltos4/instance/api/index.php setup/sales
+    # A clean installation without sample data, the first login of the admin must change
+    # its password
+    echo '{"active": false}' | php /opt/saltos4/instance/api/index.php setup
 
     kill "$WAIT_PID" || true
     wait "$WAIT_PID" || true

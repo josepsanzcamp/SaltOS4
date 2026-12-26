@@ -327,7 +327,9 @@ make serverstart
 
 - http://localhost:8080
 - Username: `admin`
-- Password: `admin`
+- Password: `admin`, the first login asks for a new password
+
+The first start creates a clean installation, without the sample data of the demos.
 
 The containers publish plain HTTP on their port 80, mapped to port 8080 on the host. HTTPS must be provided by an external layer, such as a reverse proxy.
 

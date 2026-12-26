@@ -110,6 +110,13 @@ If you prefer manual CLI execution instead of Make:
 php api/index.php setup
 ```
 
+To create the admin with its password expired, so the first login asks for a new one, as the
+`saltos4server` image does:
+
+```
+echo '{"active": false}' | php api/index.php setup
+```
+
 To install demo data manually:
 
 ```
