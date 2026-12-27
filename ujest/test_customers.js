@@ -28,7 +28,7 @@
  *
  * This lines contain the needed setup for run puppeteer and take screenshots
  */
-const pti = require('puppeteer-to-istanbul');
+const save_coverage = require('./lib/coverage.js');
 require('./lib/snapshot.js');
 const timeout = {timeout: 3000};
 const load_puppeteer = require('./lib/puppeteer.setup.js');
@@ -63,7 +63,7 @@ beforeAll(async () => {
     await page.coverage.startJSCoverage({
         resetOnNavigation: false,
         reportAnonymousScripts: false,
-        includeRawScriptCoverage: false,
+        includeRawScriptCoverage: true,
         useBlockCoverage: true,
     });
 });
@@ -77,7 +77,7 @@ beforeAll(async () => {
  */
 afterAll(async () => {
     const jsCoverage = await page.coverage.stopJSCoverage();
-    pti.write(jsCoverage, {storagePath: '/tmp/nyc_output/customers'});
+    await save_coverage(jsCoverage, 'customers');
     await browser.close();
 });
 

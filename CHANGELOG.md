@@ -148,6 +148,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The files of a view screen can not be deleted.
 - The tables of the PDF manuals wrap the long cells instead of overflowing the page.
 - The actions of the repeated nodes of the fields, as the second `actions` of the files table that only remains in the edit screen, were not resolved, so the files table of the edit screen failed with the error Table onclick not found when the register had files.
+- The coverage of the ujest tests was empty with Jest 30 and with the bundles of the public directory: Jest uses its v8 provider, and the browser tests translate the coverage of the bundles to the files of `code/web` with their source maps, that now point to the real files.
 
 ## [4.2] - 2026-11-13
 

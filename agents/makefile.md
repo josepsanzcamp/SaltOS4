@@ -11,6 +11,7 @@ SaltOS4 includes several `make` targets to manage the build process for both pro
   - Uses `fixpath.php`, `sha384.php`, `uglifyjs`, `minify`, `csphash.php`
   - Handles app-specific JS from `apps/*/js/*.js`
   - Generates the `proxy.js` script with source maps
+  - The source maps of `index.js` and `proxy.js` point to the real files of `code/web/`, used by the coverage of the browser tests
   - Generates `public/` with `makepublic.php`, reading the files of the bundles from `web/index.html` and `web/proxy.js` with `webfiles.php`
 
 - `make devel`: Prepares a development environment with the unminified sources: `public/` links the full `web/` and `apps/` directories.
@@ -69,7 +70,9 @@ Testing is divided into static analysis and unit testing.
   Executes Jest test suites located in the `ujest/` directory.
   - Cleans snapshot diffs and temporary coverage data
   - Supports full or filtered runs
-  - Generates coverage reports
+  - Generates coverage reports: the jsdom tests with the v8 provider of Jest, the
+    browser tests translating the coverage of the bundles to the files of `code/web/`
+    with their source maps (`ujest/lib/coverage.js`)
 
 - `make ujest_by_parts part=1|2|3`:
   Runs the Jest suites in three batches: core modules (`part=1`), apps and
@@ -315,7 +318,7 @@ This section describes the purpose of each file in the `scripts/` directory, gro
 ### Testing and Quality
 
 - `jest.config.js`: Configuration file for running JavaScript unit tests with Jest.
-- `jest_coverage.php`: Processes Jest coverage reports and formats them into a readable summary.
+- `jest_coverage.php`: Merges the coverage of the jsdom and browser tests of Jest, keeps only the code lines of `code/web/js/`, and writes the html, text and summary reports.
 - `jest_tester.php`: Parses the layout structure from `apps/tester/xml/tester.xml`, checks for duplicate widget definitions, and exports the result as `/tmp/tester.json`.
 - `jscs.json`: Defines JavaScript coding standards used by the JSCS style checker.
 - `phpcs.xml`: Configuration file for PHP_CodeSniffer to enforce PHP coding standards.

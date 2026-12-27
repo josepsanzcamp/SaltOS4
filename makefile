@@ -49,16 +49,16 @@ web: clean
 
 	cat $(addprefix code/web/,$(JS_LIB)) > code/public/lib/index.js
 
-	mkdir -p code/web/js/.js
 	@for i in $(JS_APP); do \
-		cat code/web/$$i | php scripts/sha384.php > code/web/js/.js/$$(echo $$i | tr / .) || exit 1; \
+		mkdir -p code/web/.js/$$(dirname $$i); \
+		cat code/web/$$i | php scripts/sha384.php > code/web/.js/$$i || exit 1; \
 	done
-	uglifyjs $(addprefix code/web/js/.js/,$(subst /,.,$(JS_APP))) \
+# The copies keep the paths of the sources, the source map points to the real files
+	cd code/web/.js && uglifyjs $(JS_APP) \
 		-c reduce_vars=false -m \
-		-o code/public/index.js \
-		--source-map filename=code/public/index.js.map,url=index.js.map
-	rm -f code/web/js/.js/*.js
-	rmdir code/web/js/.js
+		-o ../../public/index.js \
+		--source-map "filename='code/public/index.js.map',root='code/web/',url='index.js.map'"
+	rm -r code/web/.js
 	$(WEBFILES) index code/web/index.html | php scripts/sha384.php | minify --html | php scripts/csphash.php index > code/public/index.html
 	mkdir -p code/public/html
 	php scripts/csphash.php ping < code/web/html/ping.html > code/public/html/ping.html
