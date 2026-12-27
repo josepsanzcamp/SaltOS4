@@ -90,6 +90,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - `current_user()` kept the user of an old token when the login of the command line did not change. The login of the command line has precedence over the token now.
 - `make docs file=audit` stopped at the reports of ZAP and kept the old documentation of the audit.
 - A negative page in the lists gave an internal error on MariaDB.
+- The history of changes showed no changes and the tables lost the colors of their cells, their classes were missing in the Material render since Bootstrap was removed.
 - The waiting page of the server and development containers never reloaded when the instance was ready, because the API answers 404 to its unknown request now.
 - The help of the apps was not shown, because the headers against the frames of other sites also blocked the frames of the own site, and the frame widget failed when its document was not accessible.
 - The backtraces of the errors of the client were not mapped to the sources when the hash of a file contained a slash, and the errors without stack were not reported to the server.

@@ -273,9 +273,9 @@ saltos.material.__field.jspreadsheet = field => {
             if ('color' in cell) {
                 saltos.material.__check_color(cell.color);
                 if (saltos.core.eval_bool(cell.strong)) {
-                    coord.classList.add(`bg-${cell.color}`, 'text-white');
+                    coord.classList.add(`bg-${cell.color}`, `text-on-${cell.color}`);
                 } else {
-                    coord.classList.add(`bg-${cell.color}-subtle`, `text-${cell.color}-emphasis`);
+                    coord.classList.add(`bg-${cell.color}-container`, `text-on-${cell.color}-container`);
                 }
             }
             if (saltos.core.eval_bool(cell.wrap)) {

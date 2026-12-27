@@ -342,7 +342,7 @@ saltos.material.__field.table = field => {
                     if (iterator[key2].color in val) {
                         if (val[iterator[key2].color] !== '') {
                             const color = saltos.material.__check_color(val[iterator[key2].color]);
-                            td.classList.add(`bg-${color}-subtle`);
+                            td.classList.add(`bg-${color}-container`, `text-on-${color}-container`);
                         }
                     }
                 }

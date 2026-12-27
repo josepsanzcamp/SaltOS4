@@ -664,10 +664,6 @@
     color: var(--md-sys-color-info) !important;
 }
 
-.text-white {
-    color: #fff !important;
-}
-
 .text-body {
     color: var(--md-sys-color-on-surface) !important;
 }
@@ -676,12 +672,100 @@
     color: var(--md-sys-color-on-surface-variant) !important;
 }
 
-.bg-secondary-subtle {
-    background-color: var(--md-sys-color-surface-container-highest) !important;
+.bg-primary {
+    background-color: var(--md-sys-color-primary) !important;
 }
 
-.bg-body-secondary {
-    background-color: var(--md-sys-color-surface-container) !important;
+.text-on-primary {
+    color: var(--md-sys-color-on-primary) !important;
+}
+
+.bg-primary-container {
+    background-color: var(--md-sys-color-primary-container) !important;
+}
+
+.text-on-primary-container {
+    color: var(--md-sys-color-on-primary-container) !important;
+}
+
+.bg-secondary {
+    background-color: var(--md-sys-color-secondary) !important;
+}
+
+.text-on-secondary {
+    color: var(--md-sys-color-on-secondary) !important;
+}
+
+.bg-secondary-container {
+    background-color: var(--md-sys-color-secondary-container) !important;
+}
+
+.text-on-secondary-container {
+    color: var(--md-sys-color-on-secondary-container) !important;
+}
+
+.bg-success {
+    background-color: var(--md-sys-color-success) !important;
+}
+
+.text-on-success {
+    color: var(--md-sys-color-on-success) !important;
+}
+
+.bg-success-container {
+    background-color: var(--md-sys-color-success-container) !important;
+}
+
+.text-on-success-container {
+    color: var(--md-sys-color-on-success-container) !important;
+}
+
+.bg-danger {
+    background-color: var(--md-sys-color-error) !important;
+}
+
+.text-on-danger {
+    color: var(--md-sys-color-on-error) !important;
+}
+
+.bg-danger-container {
+    background-color: var(--md-sys-color-error-container) !important;
+}
+
+.text-on-danger-container {
+    color: var(--md-sys-color-on-error-container) !important;
+}
+
+.bg-warning {
+    background-color: var(--md-sys-color-warning) !important;
+}
+
+.text-on-warning {
+    color: var(--md-sys-color-on-warning) !important;
+}
+
+.bg-warning-container {
+    background-color: var(--md-sys-color-warning-container) !important;
+}
+
+.text-on-warning-container {
+    color: var(--md-sys-color-on-warning-container) !important;
+}
+
+.bg-info {
+    background-color: var(--md-sys-color-info) !important;
+}
+
+.text-on-info {
+    color: var(--md-sys-color-on-info) !important;
+}
+
+.bg-info-container {
+    background-color: var(--md-sys-color-info-container) !important;
+}
+
+.text-on-info-container {
+    color: var(--md-sys-color-on-info-container) !important;
 }
 
 .opacity-0 {
