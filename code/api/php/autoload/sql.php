@@ -424,7 +424,7 @@ function __has_engine($engine)
  */
 function make_insert_query($table, $array)
 {
-    [$names, $values] = __prepare_helper_query($table, $array);
+    [$names, $values] = __prepare_helper_query($table, $array, true);
     $names = implode(',', $names);
     foreach ($values as $key => $val) {
         if ($val === null) {
@@ -468,7 +468,7 @@ function make_insert_query($table, $array)
  */
 function make_update_query($table, $array, $where)
 {
-    [$names, $values] = __prepare_helper_query($table, $array);
+    [$names, $values] = __prepare_helper_query($table, $array, true);
     $temp = array_combine($names, $values);
     foreach ($temp as $key => $val) {
         if ($val === null) {
@@ -760,18 +760,29 @@ function make_fulltext_query($values, $app, $args = [])
  * with the array provided with data, and using the spec of the table
  * prepare the values with the needed type cast
  *
- * @table => the table where to you want to use the data
- * @array => the array that contains the data
+ * @table   => the table where to you want to use the data
+ * @array   => the array that contains the data
+ * @encrypt => encrypt the fields marked as password, used by the inserts and updates
  *
  * Notes:
  *
  * The null values are stored as null if the field allows nulls, otherwise
  * the default value defined in the dbschema is used, and if the field not
  * define a default value, an error will be triggered
+ *
+ * The fields marked as password in the dbschema are encrypted in the inserts
+ * and updates when the config defines the server/cryptkey, never in the where
+ * parts because each encryption of the same value is different
  */
-function __prepare_helper_query($table, $array)
+function __prepare_helper_query($table, $array, $encrypt = false)
 {
     $fields = get_fields($table);
+    $passwords = [];
+    if ($encrypt) {
+        require_once 'php/lib/dbschema.php';
+        require_once 'php/lib/password.php';
+        $passwords = get_passwords_from_dbschema($table);
+    }
     $names = [];
     $values = [];
     foreach ($fields as $field) {
@@ -807,7 +818,14 @@ function __prepare_helper_query($table, $array)
             $values[] = datetimeval($array[$name]);
         } elseif ($type2 === 'string') {
             $size2 = get_field_size($type);
-            $values[] = mb_substr(strval($array[$name]), 0, $size2);
+            $value = mb_substr(strval($array[$name]), 0, $size2);
+            if (in_array($name, $passwords, true)) {
+                $value = password_encrypt($value);
+                if (mb_strlen($value) > $size2) {
+                    show_php_error(['phperror' => "Encrypted value too long for the field '$name'"]);
+                }
+            }
+            $values[] = $value;
         } else {
             // @codeCoverageIgnoreStart
             show_php_error(['phperror' => "Unknown type '$type'"]);
@@ -834,7 +852,7 @@ function __prepare_helper_query($table, $array)
  */
 function prepare_insert_query($table, $array)
 {
-    [$names, $values] = __prepare_helper_query($table, $array);
+    [$names, $values] = __prepare_helper_query($table, $array, true);
     $temp = array_fill(0, count($names), '?');
     $names = implode(',', $names);
     $temp = implode(',', $temp);
@@ -856,7 +874,7 @@ function prepare_insert_query($table, $array)
  */
 function prepare_update_query($table, $array, $where = [])
 {
-    [$names, $values] = __prepare_helper_query($table, $array);
+    [$names, $values] = __prepare_helper_query($table, $array, true);
     $temp = [];
     foreach ($names as $name) {
         $temp[] = $name . '=?';

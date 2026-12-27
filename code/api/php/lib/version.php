@@ -143,10 +143,11 @@ function make_version($app, $reg_id)
     // The fields that store a password keep a hash, the same hash while the password is
     // the same, so the versions show when it changes and never its value
     require_once 'php/lib/dbschema.php';
+    require_once 'php/lib/password.php';
     foreach ($data_new as $table => $rows) {
         foreach (get_passwords_from_dbschema($table) as $field) {
             foreach ($rows as $key => $val) {
-                $new = strval($val[$field] ?? '');
+                $new = password_decrypt(strval($val[$field] ?? ''));
                 if ($new === '') {
                     continue;
                 }

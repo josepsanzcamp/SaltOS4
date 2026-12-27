@@ -67,6 +67,7 @@ function getmail_imap($account, &$newemail)
 function __getmail_imap_client($account): imap_class
 {
     require_once 'apps/emails/php/imap.php';
+    require_once 'php/lib/password.php';
     $imap = new imap_class();
     $imap->hostname = $account['pop3_host'];
     $imap->port = intval($account['pop3_port']);
@@ -74,7 +75,7 @@ function __getmail_imap_client($account): imap_class
     $imap->ssl = $account['pop3_extra'] === 'ssl' ? 1 : 0;
     $imap->verify = $account['pop3_insecure'] ? 0 : 1;
     $imap->user = $account['pop3_user'];
-    $imap->pass = $account['pop3_pass'];
+    $imap->pass = password_decrypt($account['pop3_pass']);
     return $imap;
 }
 

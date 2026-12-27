@@ -53,6 +53,14 @@ if (get_data('rest/1') === 'server') {
     ]);
 }
 
+// This part allow to change the key of the password fields, as setup/cryptkey
+if (get_data('rest/1') === 'cryptkey') {
+    require_once 'php/lib/password.php';
+    $output = password_cryptkey(get_data('json/old'), get_data('json/new'));
+    semaphore_release('setup');
+    output_handler_json(['cryptkey' => $output]);
+}
+
 // This part allow request like setup/crm for specific setups
 if (get_data('rest/1')) {
     $dir = encode_bad_chars(strval(get_data('rest/1')));

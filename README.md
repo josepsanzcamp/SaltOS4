@@ -329,7 +329,7 @@ make serverstart
 - Username: `admin`
 - Password: `admin`, the first login asks for a new password
 
-The first start creates a clean installation, without the sample data of the demos.
+The first start creates a clean installation, without the sample data of the demos, and a random key in `data/files/config.xml` to encrypt the passwords of the email accounts. Keep a copy of this key apart from the backups of the database, without it the passwords must be typed again.
 
 The containers publish plain HTTP on their port 80, mapped to port 8080 on the host. HTTPS must be provided by an external layer, such as a reverse proxy.
 

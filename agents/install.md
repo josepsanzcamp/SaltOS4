@@ -130,6 +130,37 @@ user=admin php api/index.php setup/purchases
 user=admin php api/index.php setup/sales
 ```
 
+## Encrypt the password fields
+
+The fields marked with `password="true"` in the dbschema, as the passwords of the email
+accounts, are stored encrypted when `data/files/config.xml` sets a key:
+
+```
+<root><server><cryptkey>a long random text</cryptkey></server></root>
+```
+
+Use a long random text, as `head -c 32 /dev/urandom | base64`, because a short word can be found
+by trying words against a copy of the database. The key protects the dumps and the backups of
+the database, not a server that is already compromised. Keep a copy of the key apart from the
+backups of the database, without it the passwords must be typed again. The `saltos4server` image
+creates a random key in its first start.
+
+The `setup/cryptkey` action changes the key of all the password fields: it decrypts each value
+with the old key and encrypts it with the new key. The old key must be the key of the config,
+an empty old key encrypts the passwords stored without key, and an empty new key removes the
+encryption. It can be repeated, and it does not change the versions. Pass the keys in a file,
+so they are not kept in the history of the shell:
+
+```
+echo '{"old": "", "new": "a long random text"}' > keys.json
+php api/index.php setup/cryptkey < keys.json
+rm keys.json
+```
+
+Then set the new key in `data/files/config.xml` at once: until then the server uses the old key
+and can not decrypt the passwords, so the email accounts fail to connect. Use it too to replace
+a key that may be compromised.
+
 ## Optional: use MariaDB or MySQL instead of SQLite3
 
 If you prefer MariaDB/MySQL, the easiest way to get a ready-to-use instance

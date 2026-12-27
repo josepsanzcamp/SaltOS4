@@ -289,6 +289,13 @@ if [ -z "$(ls -A /var/lib/mysql)" ] && [ -z "$(ls -A /opt/saltos4/instance/data)
     echo "GRANT ALL PRIVILEGES ON saltos.* TO 'saltos'@'localhost';" | mariadb
     cat /usr/lib/mysql/plugin/install.sql | mariadb
 
+    # A random key to encrypt the password fields, kept in the data volume, apart from the
+    # database volume
+    echo "<root><server><cryptkey>$(head -c 32 /dev/urandom | base64)</cryptkey></server></root>" \
+        > /opt/saltos4/instance/data/files/config.xml
+    chown www-data:www-data /opt/saltos4/instance/data/files/config.xml
+    chmod 600 /opt/saltos4/instance/data/files/config.xml
+
     # A clean installation without sample data, the first login of the admin must change
     # its password
     echo '{"active": false}' | php /opt/saltos4/instance/api/index.php setup

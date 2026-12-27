@@ -153,6 +153,28 @@ abstract class permission_profiles extends TestCase
     }
 
     /**
+     * Configure
+     *
+     * Sets a value of the private configuration, the baseline restores it in the next test.
+     *
+     * @section => the section of the configuration
+     * @key     => the key of the value
+     * @value   => the value
+     */
+    protected function configure(string $section, string $key, string $value): void
+    {
+        $path = $this->instance->configuration()['root'] . '/data/files/config.xml';
+        $local = simplexml_load_file($path);
+        $node = isset($local->$section) ? $local->$section : $local->addChild($section);
+        if (isset($node->$key)) {
+            $node->$key = $value;
+        } else {
+            $node->addChild($key, $value);
+        }
+        $this->assertTrue($local->asXML($path));
+    }
+
+    /**
      * API
      *
      * Sends a request with the session of the user, the login is done the first time.

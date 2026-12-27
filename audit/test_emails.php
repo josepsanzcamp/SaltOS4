@@ -93,6 +93,39 @@ final class test_emails extends permission_profiles
     }
 
     /**
+     * Account encryption
+     *
+     * Checks that with the key of the configuration the passwords of an account are stored
+     * encrypted, and that its form shows them to the user that can see the account.
+     */
+    public function test_account_encryption(): void
+    {
+        $this->configure('server', 'cryptkey', 'audit-key');
+        foreach (['create', 'view|user'] as $perm) {
+            $this->permission('alice', $perm, true, 'emails_accounts');
+        }
+        $insert = $this->api('alice', 'app/emails_accounts/insert', [
+            'email_name' => 'Alice',
+            'pop3_pass' => 'Secret-Pop3-8352',
+            'smtp_pass' => 'Secret-Smtp-8352',
+        ]);
+        $this->assertSame('ok', $insert['status'] ?? null);
+        $id = (int)$this->db->query('SELECT MAX(id) FROM app_emails_accounts')->fetchColumn();
+        $query = $this->db->prepare('SELECT pop3_pass, smtp_pass FROM app_emails_accounts WHERE id = ?');
+        $query->execute([$id]);
+        $row = $query->fetch(PDO::FETCH_ASSOC);
+        // The open cursor keeps a read lock in SQLite that blocks the writes of the API
+        $query->closeCursor();
+        foreach ($row as $field => $value) {
+            $this->assertNotSame('', $value, $field);
+            $this->assertStringNotContainsString('Secret-', $value, $field);
+        }
+        $view = $this->api('alice', "app/emails_accounts/view/$id");
+        $this->assertSame('Secret-Pop3-8352', $view['data']['pop3_pass'] ?? null);
+        $this->assertSame('Secret-Smtp-8352', $view['data']['smtp_pass'] ?? null);
+    }
+
+    /**
      * Send
      *
      * Stores an email with the given HTML body in the account.

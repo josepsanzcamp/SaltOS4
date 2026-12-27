@@ -53,6 +53,7 @@
         <commandexpires>3600</commandexpires><!-- in seconds, 3600 is 1 hour -->
         <commandtimeout>60</commandtimeout><!-- in seconds, 60 is 1 minute -->
         <trustedproxies>127.0.0.1,::1</trustedproxies><!-- addresses allowed to send the X-Real-IP header -->
+        <cryptkey></cryptkey><!-- key to encrypt the password fields of the dbschema, set it in data/files/config.xml -->
     </server>
     <dirs>
         <logsdir eval="true">getcwd()."/data/logs"</logsdir>

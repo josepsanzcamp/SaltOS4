@@ -51,6 +51,7 @@ function sendmail($account_id, $to, $subject, $body, $files = '', $async = true)
 {
     require_once 'apps/emails/lib/phpmailer/vendor/autoload.php';
     require_once 'apps/emails/php/getmail.php';
+    require_once 'php/lib/password.php';
     // FIND ACCOUNT DATA
     $query = 'SELECT * FROM app_emails_accounts WHERE id = ? AND user_id = ?';
     $result = execute_query($query, [$account_id, current_user()]);
@@ -64,7 +65,7 @@ function sendmail($account_id, $to, $subject, $body, $files = '', $async = true)
     $port = $result['smtp_port'];
     $extra = $result['smtp_extra'];
     $user = $result['smtp_user'];
-    $pass = $result['smtp_pass'];
+    $pass = password_decrypt($result['smtp_pass']);
     $from = $result['email_from'];
     $fromname = $result['email_name'];
     // CONTINUE
@@ -773,6 +774,7 @@ function sendmail_server()
     $result = execute_query_array($query, [current_user()]);
     require_once 'apps/emails/lib/phpmailer/vendor/autoload.php';
     require_once 'apps/emails/php/getmail.php';
+    require_once 'php/lib/password.php';
 
     $sended = 0; // Counter for successfully sent emails
     $haserror = []; // Array to collect error messages
@@ -831,7 +833,7 @@ function sendmail_server()
             $current_port = $result2['smtp_port'] ? $result2['smtp_port'] : 25;
             $current_extra = $result2['smtp_extra'];
             $current_user = $result2['smtp_user'];
-            $current_pass = $result2['smtp_pass'];
+            $current_pass = password_decrypt($result2['smtp_pass']);
 
             // Check if SMTP settings match the email account configuration
             $idem = 1;

@@ -188,6 +188,118 @@ final class test_control extends TestCase
         db_query('DELETE FROM app_emails_accounts_version WHERE reg_id = ?', [$id]);
     }
 
+    #[testdox('version of encrypted passwords')]
+    /**
+     * version of encrypted passwords test
+     *
+     * This test validates that the password fields are stored encrypted when the config has
+     * a key, that they are decrypted to be shown and that the versions keep the hash of the
+     * decrypted value, so a new encryption of the same password is not a change
+     */
+    public function test_version_encrypted_passwords(): void
+    {
+        require_once 'php/lib/password.php';
+        $old = get_config('server/cryptkey');
+        set_config('server/cryptkey', 'utest');
+        $table = 'app_emails_accounts';
+
+        // The password is stored encrypted and the empty passwords as is
+        $query = prepare_insert_query($table, [
+            'email_name' => 'utest',
+            'pop3_pass' => 'secret1',
+            'smtp_pass' => '',
+        ]);
+        db_query(...$query);
+        $id = intval(execute_query("SELECT MAX(id) FROM $table"));
+        db_query("DELETE FROM {$table}_version WHERE reg_id = ?", [$id]);
+        $row = execute_query("SELECT * FROM $table WHERE id = ?", [$id]);
+        $this->assertNotSame('secret1', $row['pop3_pass']);
+        $this->assertSame('', $row['smtp_pass']);
+        $cipher1 = $row['pop3_pass'];
+        $row = password_decrypt_row($table, $row);
+        $this->assertSame('secret1', $row['pop3_pass']);
+        $this->assertSame('', $row['smtp_pass']);
+        $this->assertSame(null, password_decrypt_row($table, null));
+
+        // The versions keep the hash of the decrypted password
+        $this->assertSame(make_version('emails_accounts', $id), 1);
+        $hash1 = get_version('emails_accounts', $id, 1)[$table][$id]['pop3_pass'];
+        $this->assertTrue(password_verify('secret1', $hash1));
+
+        // The same password encrypted again is not a change
+        $query = prepare_update_query($table, ['pop3_pass' => 'secret1'], ['id' => $id]);
+        db_query(...$query);
+        $cipher2 = execute_query("SELECT pop3_pass FROM $table WHERE id = ?", [$id]);
+        $this->assertNotSame($cipher1, $cipher2);
+        $this->assertSame(make_version('emails_accounts', $id), 1);
+        $this->assertSame($hash1, get_version('emails_accounts', $id, 2)[$table][$id]['pop3_pass']);
+
+        // The make functions encrypt too, but never the where parts
+        $query = make_update_query($table, ['pop3_pass' => 'secret1'], ['id' => $id]);
+        $this->assertStringNotContainsString('secret1', $query);
+        $query = prepare_where_query($table, ['pop3_pass' => 'secret1']);
+        $this->assertSame(['secret1'], $query[1]);
+
+        db_query("DELETE FROM $table WHERE id = ?", [$id]);
+        db_query("DELETE FROM {$table}_version WHERE reg_id = ?", [$id]);
+        set_config('server/cryptkey', $old);
+    }
+
+    #[testdox('change of the key of the passwords')]
+    /**
+     * change of the key of the passwords test
+     *
+     * This test validates the change of the key of the password fields, from the values that
+     * are not encrypted to a key, from a key to other key and from a key to no encryption,
+     * that it can be repeated and that the versions are not changed
+     */
+    public function test_password_cryptkey(): void
+    {
+        require_once 'php/lib/password.php';
+        $old = get_config('server/cryptkey');
+        set_config('server/cryptkey', '');
+        $table = 'app_emails_accounts';
+        $query = prepare_insert_query($table, [
+            'email_name' => 'utest',
+            'pop3_pass' => 'secret1',
+            'smtp_pass' => '',
+        ]);
+        db_query(...$query);
+        $id = intval(execute_query("SELECT MAX(id) FROM $table"));
+        db_query("DELETE FROM {$table}_version WHERE reg_id = ?", [$id]);
+        $this->assertSame(make_version('emails_accounts', $id), 1);
+        $versions = execute_query_array("SELECT * FROM {$table}_version WHERE reg_id = ?", [$id]);
+        $value = fn () => execute_query("SELECT pop3_pass FROM $table WHERE id = ?", [$id]);
+
+        // From the values that are not encrypted to a key, and repeated
+        $this->assertGreaterThanOrEqual(1, password_cryptkey('', 'key1')[$table]);
+        $this->assertNotSame('secret1', $value());
+        $this->assertSame('secret1', password_decrypt($value(), 'key1'));
+        $cipher = $value();
+        password_cryptkey('', 'key1');
+        $this->assertSame($cipher, $value());
+
+        // From a key to other key
+        set_config('server/cryptkey', 'key1');
+        $this->assertGreaterThanOrEqual(1, password_cryptkey('key1', 'key2')[$table]);
+        $this->assertSame('secret1', password_decrypt($value(), 'key2'));
+        $this->assertSame($value(), password_decrypt($value(), 'key1'));
+
+        // From a key to no encryption
+        set_config('server/cryptkey', 'key2');
+        $this->assertGreaterThanOrEqual(1, password_cryptkey('key2', '')[$table]);
+        $this->assertSame('secret1', $value());
+        $this->assertSame('', execute_query("SELECT smtp_pass FROM $table WHERE id = ?", [$id]));
+
+        // The versions are not changed
+        $query = "SELECT * FROM {$table}_version WHERE reg_id = ?";
+        $this->assertSame($versions, execute_query_array($query, [$id]));
+
+        db_query("DELETE FROM $table WHERE id = ?", [$id]);
+        db_query("DELETE FROM {$table}_version WHERE reg_id = ?", [$id]);
+        set_config('server/cryptkey', $old);
+    }
+
     #[testdox('indexing functions')]
     /**
      * indexing test

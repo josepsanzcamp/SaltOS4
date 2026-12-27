@@ -239,5 +239,6 @@ final class test_sql extends TestCase
         test_external_exec('php/sql6.php', 'phperror.log', 'null value not null field id');
         test_external_exec('php/sql7.php', 'phperror.log', 'null value where');
         test_external_exec('php/sql8.php', 'phperror.log', 'null value where');
+        test_external_exec('php/sql9.php', 'phperror.log', 'encrypted value too long');
     }
 }

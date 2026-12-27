@@ -36,6 +36,7 @@ declare(strict_types=1);
 function getmail_pop3($row, &$newemail)
 {
     require_once 'apps/emails/php/pop3.php';
+    require_once 'php/lib/password.php';
     $id_cuenta = $row['id'];
     $prefix = get_directory('dirs/inboxdir') . $id_cuenta;
     if (!file_exists($prefix)) {
@@ -58,7 +59,7 @@ function getmail_pop3($row, &$newemail)
     $pop3->ssl = ($row['pop3_extra'] === 'ssl') ? 1 : 0;
     $pop3->verify = $row['pop3_insecure'] ? 0 : 1;
     $pop3->user = $row['pop3_user'];
-    $pop3->pass = $row['pop3_pass'];
+    $pop3->pass = password_decrypt($row['pop3_pass']);
     $error = $pop3->Open();
     $uidls = null;
     if ($error === '') {
