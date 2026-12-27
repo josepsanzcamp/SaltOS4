@@ -1,5 +1,5 @@
 Phpunit Test Documentation
-SaltOS 4.2 r3003
+SaltOS 4.2 r3007
 December 2026
 
 
@@ -4739,3 +4739,95 @@ This test performs some tests to validate the correctness
 of the zindex functions
 
 
++Results+
+
+The results of the last runs of the tests kept when this document was generated. Each one
+says when it was run and the code it ran on, the code of this document can be newer.
+
+++PHPUnit tests of SaltOS++
+
+```
+Run: 2026-12-27 19:25 UTC, 3 minutes of tests
+Code: SaltOS r3004 (f72f006ac) with local changes
+
+  File                              Tests  Assertions  Result
+  test_about.php                        1          18  PASSED
+  test_actions.php                      1           9  PASSED
+  test_add.php                          3          28  PASSED
+  test_apps.php                         4         255  PASSED
+  test_array.php                        1          52  PASSED
+  test_ascii.php                        1           3  PASSED
+  test_authrenew.php                    1          46  PASSED
+  test_authupdate.php                   1          51  PASSED
+  test_cli_customers.php                8          39  PASSED
+  test_cli_invoices.php                 8          52  PASSED
+  test_cli_tokens.php                   4          27  PASSED
+  test_color.php                        1          12  PASSED
+  test_common.php                       2          22  PASSED
+  test_config.php                       1          27  PASSED
+  test_control.php                      8          90  PASSED
+  test_crm.php                          7         119  PASSED
+  test_cron.php                         1          49  PASSED
+  test_customers.php                    1          43  PASSED
+  test_dashboard.php                    2          21  PASSED
+  test_database.php                     9         300  PASSED
+  test_datetime.php                     1          21  PASSED
+  test_dbschema.php                     2          66  PASSED
+  test_dbstats.php                      1          23  PASSED
+  test_emails.php                       7         991  PASSED
+  test_error.php                        1          24  PASSED
+  test_exec.php                         1           7  PASSED
+  test_export.php                      10          62  PASSED
+  test_file.php                         1          65  PASSED
+  test_files.php                        3          73  PASSED
+  test_gc.php                           3          24  PASSED
+  test_gdlib.php                        1          14  PASSED
+  test_getdata.php                      1          18  PASSED
+  test_gettext.php                      1          21  PASSED
+  test_help.php                         1          12  PASSED
+  test_html.php                         1          64  PASSED
+  test_html2text.php                    1          14  PASSED
+  test_ids.php                          1          16  PASSED
+  test_image.php                        4          74  PASSED
+  test_import.php                      10          56  PASSED
+  test_indexing.php                     1          29  PASSED
+  test_iniset.php                       1          19  PASSED
+  test_invoices.php                     1          31  PASSED
+  test_log.php                          1          39  PASSED
+  test_mailparse.php                    2        1001  PASSED
+  test_math.php                         1          23  PASSED
+  test_memory.php                       1           9  PASSED
+  test_mime.php                         1          15  PASSED
+  test_nssdb.php                        3         183  PASSED
+  test_output.php                       2          34  PASSED
+  test_password.php                     3          22  PASSED
+  test_pdf.php                          1          40  PASSED
+  test_perms.php                        3          68  PASSED
+  test_ping.php                         1           4  PASSED
+  test_push.php                         1          61  PASSED
+  test_replace.php                      1           5  PASSED
+  test_sales.php                        9         176  PASSED
+  test_semaphore.php                    1          44  PASSED
+  test_server.php                       1          13  PASSED
+  test_sql.php                          1          68  PASSED
+  test_strings.php                      1          31  PASSED
+  test_strtr.php                        1           3  PASSED
+  test_system.php                       1          56  PASSED
+  test_tokens.php                       1          14  PASSED
+  test_unoconv.php                      4         154  PASSED
+  test_upload.php                       4          51  PASSED
+  test_user.php                         2          21  PASSED
+  test_users.php                        3          77  PASSED
+  test_version.php                      1          12  PASSED
+  test_web_customers.php                8          39  PASSED
+  test_web_invoices.php                 8          52  PASSED
+  test_web_tokens.php                   4          27  PASSED
+  test_xml.php                          1          56  PASSED
+  test_yaml.php                         1         353  PASSED
+  test_zindex.php                       1           5  PASSED
+  Total                               193        5743
+
+Line coverage: 96.33% (13276 of 13781 lines)
+
+Result: PASSED
+```

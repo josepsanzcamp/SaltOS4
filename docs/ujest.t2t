@@ -1,10 +1,48 @@
 Jest Test Documentation
-SaltOS 4.2 r3003
+SaltOS 4.2 r3007
 December 2026
 
 
 
 +Jest Libraries+
+
+++Coverage helper++
+
+```
+lib/coverage.js
+```
+
+This file contains the function that saves the coverage of the browser tests: the browser
+runs the bundles of the public directory, so their coverage is translated to the original
+files of code/web with the source maps of the bundles.
+
+
++++The libraries of the coverage are the ones used by Jest for its v8 provider+++
+
+```
+const jest_dir = path.dirname(require.resolve('jest/package.json'));
+```
+
+
++++The bundles of the public directory with the code of code/web/js+++
+
+```
+const bundles = ['/index.js', '/proxy.js'];
+```
+
+
++++Save coverage+++
+
+```
+module.exports = async (coverage, name)
+```
+
+Translates the raw coverage of the bundles to the original files and writes it in the
+coverage-final.json file of /tmp/nyc_output/NAME, merged later by jest_coverage.php.
+
+- @coverage => the result of page.coverage.stopJSCoverage() with the raw script coverage
+- @name     => the name of the test, used as directory
+
 
 ++Diagrams helper++
 
@@ -351,7 +389,7 @@ This file contains the apps unit tests
 +++Puppeteer setup+++
 
 ```
-const pti = require('puppeteer-to-istanbul');
+const save_coverage = require('./lib/coverage.js');
 ```
 
 This lines contain the needed setup for run puppeteer and take screenshots
@@ -1339,7 +1377,7 @@ This file contains the customers unit tests
 +++Puppeteer setup+++
 
 ```
-const pti = require('puppeteer-to-istanbul');
+const save_coverage = require('./lib/coverage.js');
 ```
 
 This lines contain the needed setup for run puppeteer and take screenshots
@@ -1594,7 +1632,7 @@ This file contains the emails unit tests
 +++Puppeteer setup+++
 
 ```
-const pti = require('puppeteer-to-istanbul');
+const save_coverage = require('./lib/coverage.js');
 ```
 
 This lines contain the needed setup for run puppeteer and take screenshots
@@ -2834,7 +2872,7 @@ This file contains the invoices unit tests
 +++Puppeteer setup+++
 
 ```
-const pti = require('puppeteer-to-istanbul');
+const save_coverage = require('./lib/coverage.js');
 ```
 
 This lines contain the needed setup for run puppeteer and take screenshots
@@ -3177,7 +3215,7 @@ This file contains the screenshots unit tests
 +++Puppeteer setup+++
 
 ```
-const pti = require('puppeteer-to-istanbul');
+const save_coverage = require('./lib/coverage.js');
 ```
 
 This lines contain the needed setup for run puppeteer and take screenshots
@@ -3299,7 +3337,7 @@ This file contains the tester unit tests
 +++Puppeteer setup+++
 
 ```
-const pti = require('puppeteer-to-istanbul');
+const save_coverage = require('./lib/coverage.js');
 ```
 
 This lines contain the needed setup for run puppeteer and take screenshots
@@ -3468,7 +3506,7 @@ painted alone in light and dark mode and compared with its snapshot
 +++Puppeteer setup+++
 
 ```
-const pti = require('puppeteer-to-istanbul');
+const save_coverage = require('./lib/coverage.js');
 ```
 
 This lines contain the needed setup for run puppeteer and take screenshots
@@ -3723,3 +3761,38 @@ Verifies that events for unregistered event names don't trigger
 any callbacks
 
 
++Results+
+
+The results of the last runs of the tests kept when this document was generated. Each one
+says when it was run and the code it ran on, the code of this document can be newer.
+
+++Jest tests of SaltOS++
+
+```
+Run: 2026-12-27 20:29 UTC, 2 minutes of tests
+Code: SaltOS r3004 (f72f006ac) with local changes
+
+  File                              Tests  Assertions  Result
+  test_apps.js                          6           -  PASSED
+  test_colors.js                       29           -  PASSED
+  test_core.js                         65           -  PASSED
+  test_customers.js                    15           -  PASSED
+  test_emails.js                       10           -  PASSED
+  test_filter.js                       20           -  PASSED
+  test_gettext.js                       6           -  PASSED
+  test_hash.js                         56           -  PASSED
+  test_invoices.js                      6           -  PASSED
+  test_perms.js                         4           -  PASSED
+  test_proxy.js                        30           -  PASSED
+  test_push.js                          9           -  PASSED
+  test_storage.js                       1           -  PASSED
+  test_tester.js                       23           -  PASSED
+  test_token.js                         1           -  PASSED
+  test_widgets.js                     192           -  PASSED
+  test_window.js                       13           -  PASSED
+  Total                               486           -
+
+Line coverage: 81.31% (8428 of 10365 lines)
+
+Result: PASSED
+```
