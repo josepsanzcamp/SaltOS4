@@ -140,6 +140,25 @@ function make_version($app, $reg_id)
             $data_new[$subtable][$val['id']] = $val;
         }
     }
+    // The fields that store a password keep a hash, the same hash while the password is
+    // the same, so the versions show when it changes and never its value
+    require_once 'php/lib/dbschema.php';
+    foreach ($data_new as $table => $rows) {
+        foreach (get_passwords_from_dbschema($table) as $field) {
+            foreach ($rows as $key => $val) {
+                $new = strval($val[$field] ?? '');
+                if ($new === '') {
+                    continue;
+                }
+                $old = strval($data_old[$table][$key][$field] ?? '');
+                if ($old !== '' && ($old === $new || password_verify($new, $old))) {
+                    $data_new[$table][$key][$field] = $old;
+                } else {
+                    $data_new[$table][$key][$field] = password_hash($new, PASSWORD_DEFAULT);
+                }
+            }
+        }
+    }
     // Continue computing the diff from old data and new data
     $data = [];
     foreach ($data_new as $table => $rows) {

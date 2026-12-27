@@ -26,6 +26,7 @@ A typical `dbschema.xml` file includes:
   - `fkey`: The field stores the `id` of a row of the table named here.
   - `null`: `false` to forbid the NULL values.
   - `default`: Default value of the field, the existing rows get it when the field is added.
+  - `password`: `true` when the field stores a password, the versions keep a hash of its value instead of the value, the same hash while the password does not change.
 
 - `<indexes>` (optional): Contains `<index>` entries listing:
   - `fields`: Comma-separated list of fields in the index.

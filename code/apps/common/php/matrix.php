@@ -111,6 +111,16 @@ function make_matrix_version($app, $id)
         $ranges[] = $pos;
     }
 
+    // Detect the rows of the fields that store a password, before simplifying the headers
+    require_once 'php/lib/dbschema.php';
+    $passwords = [];
+    foreach ($headers as $key => $val) {
+        $temp = explode('.', $val);
+        if (in_array($temp[2], get_passwords_from_dbschema($temp[0]), true)) {
+            $passwords[] = $key;
+        }
+    }
+
     // Simplify headers by removing table and ID information
     foreach ($headers as $key => $val) {
         $temp = explode('.', $val);
@@ -156,6 +166,16 @@ function make_matrix_version($app, $id)
                 ];
             }
             $val0 = $val2;
+        }
+    }
+
+    // The fields that store a password are masked after the colorization, the color shows
+    // the versions where the password changes and the mask hides the stored hashes
+    foreach ($passwords as $key) {
+        foreach ($data[$key] as $key2 => $val2) {
+            if ($val2 !== '') {
+                $data[$key][$key2] = '********';
+            }
         }
     }
 

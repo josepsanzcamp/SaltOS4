@@ -53,6 +53,46 @@ final class test_emails extends permission_profiles
     }
 
     /**
+     * Account history
+     *
+     * Checks that the history of an email account never shows its passwords, the versions
+     * keep a hash of them and the history masks it, and that the change of the password is
+     * marked only in the version where it changes.
+     */
+    public function test_account_history(): void
+    {
+        foreach (['create', 'view|user', 'edit|user', 'info'] as $perm) {
+            $this->permission('alice', $perm, true, 'emails_accounts');
+        }
+        $insert = $this->api('alice', 'app/emails_accounts/insert', [
+            'email_name' => 'Alice',
+            'email_from' => 'alice@example.com',
+            'pop3_pass' => 'Secret-One-8352',
+        ]);
+        $this->assertSame('ok', $insert['status'] ?? null);
+        $id = (int)$this->db->query('SELECT MAX(id) FROM app_emails_accounts')->fetchColumn();
+        $update = $this->api('alice', "app/emails_accounts/update/$id", ['email_name' => 'Alice Two']);
+        $this->assertSame('ok', $update['status'] ?? null);
+        $update = $this->api('alice', "app/emails_accounts/update/$id", ['pop3_pass' => 'Secret-Two-8352']);
+        $this->assertSame('ok', $update['status'] ?? null);
+        $history = $this->api('alice', "app/emails_accounts/view/version/$id");
+        $json = json_encode($history, JSON_THROW_ON_ERROR);
+        $this->assertStringNotContainsString('Secret-', $json);
+        $this->assertStringNotContainsString('$2y$', $json);
+        $sheet = $history['layout']['value']['row']['value']['jspreadsheet']['value'];
+        $row = array_search('pop3_pass', array_column($sheet['rows'], 'title'), true);
+        $this->assertIsInt($row);
+        $this->assertSame(['********', '********', '********'], $sheet['data'][$row]);
+        $marked = [];
+        foreach ($sheet['cells'] as $cell) {
+            if ($cell['row'] === $row && !empty($cell['strong'])) {
+                $marked[] = $cell['col'];
+            }
+        }
+        $this->assertSame([2], $marked);
+    }
+
+    /**
      * Send
      *
      * Stores an email with the given HTML body in the account.

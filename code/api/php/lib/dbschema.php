@@ -371,6 +371,19 @@ function get_fkeys_from_dbschema($table)
 }
 
 /**
+ * Get Passwords from DB Schema
+ *
+ * This function returns the fields that store a password from the DB Schema file, the
+ * versions keep a hash of these fields instead of their values
+ *
+ * @table => the table that you want to request the passwords
+ */
+function get_passwords_from_dbschema($table)
+{
+    return __dbschema_helper(__FUNCTION__, $table);
+}
+
+/**
  * Get Defaults from DB Schema
  *
  * This function returns the defaults from the DB Schema file, the fields
@@ -413,6 +426,7 @@ function __dbschema_helper($fn, $table)
     static $fkeys = null;
     static $defaults = null;
     static $notnulls = null;
+    static $passwords = null;
     if ($tables === null) {
         $dbschema = eval_attr(xmlfiles2array(detect_apps_files('xml/dbschema.xml')));
         $dbschema = __dbschema_auto_apps($dbschema);
@@ -425,6 +439,7 @@ function __dbschema_helper($fn, $table)
         $fkeys = [];
         $defaults = [];
         $notnulls = [];
+        $passwords = [];
         if (is_array($dbschema) && isset($dbschema['tables']) && is_array($dbschema['tables'])) {
             foreach ($dbschema['tables'] as $tablespec) {
                 if (isset($tablespec['#attr']['ignore']) && eval_bool($tablespec['#attr']['ignore'])) {
@@ -447,6 +462,12 @@ function __dbschema_helper($fn, $table)
                     }
                     if (isset($fieldspec['#attr']['null']) && !eval_bool($fieldspec['#attr']['null'])) {
                         $notnulls[$tablespec['#attr']['name']][] = $fieldspec['#attr']['name'];
+                    }
+                    if (
+                        isset($fieldspec['#attr']['password']) &&
+                        eval_bool($fieldspec['#attr']['password'])
+                    ) {
+                        $passwords[$tablespec['#attr']['name']][] = $fieldspec['#attr']['name'];
                     }
                 }
                 if (isset($tablespec['value']['indexes'])) {
@@ -494,6 +515,11 @@ function __dbschema_helper($fn, $table)
     } elseif (stripos($fn, 'get_notnulls') !== false) {
         if (isset($notnulls[$table])) {
             return $notnulls[$table];
+        }
+        return [];
+    } elseif (stripos($fn, 'get_passwords') !== false) {
+        if (isset($passwords[$table])) {
+            return $passwords[$table];
         }
         return [];
     }

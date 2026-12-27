@@ -170,6 +170,12 @@ final class test_dbschema extends TestCase
         $this->assertIsArray($fkeys);
         $this->assertTrue(count($fkeys) === 0);
 
+        $passwords = get_passwords_from_dbschema('app_emails_accounts');
+        $this->assertSame(['pop3_pass', 'smtp_pass'], $passwords);
+
+        $passwords = get_passwords_from_dbschema('nada');
+        $this->assertSame([], $passwords);
+
         $apps = get_apps_from_dbstatic();
         $this->assertIsArray($apps);
         $this->assertTrue(count($apps) > 0);
