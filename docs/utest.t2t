@@ -1,5 +1,5 @@
 Phpunit Test Documentation
-SaltOS 4.2 r2932
+SaltOS 4.2 r3003
 December 2026
 
 
@@ -92,11 +92,12 @@ As you can see in the code, the function detects if data is provided and send th
 using GET or POST, in addition, an application/json content-type header is send when POST
 is used.
 
-The token is sent using the TOKEN header to be used in the authentication process.
+The token is sent as a bearer token in the Authorization header.
 
 - @rest  => The rest request, like update/customers/3
 - @data  => The data used as json in the SaltOS app
 - @token => The token used if authentication is required
+- @lang  => The requested language
 
 
 +++Test CLI helper+++
@@ -272,10 +273,21 @@ final class test_add extends TestCase
 ```
 
 
++++Authtoken+++
+
+```
+public function test_authtoken(): array
+```
+
+This function execute the authtoken rest request, and must to get the
+json with the valid token to continue in the nexts unit tests, the add
+actions require a session
+
+
 +++addlog test+++
 
 ```
-public function test_addlog(): void
+public function test_addlog(array $json): void
 ```
 
 This test performs some tests to validate the correctness
@@ -285,7 +297,7 @@ of the addlog functions
 +++adderror test+++
 
 ```
-public function test_adderror(): void
+public function test_adderror(array $json): void
 ```
 
 This test performs some tests to validate the correctness
@@ -1043,6 +1055,38 @@ public function test_version(): void
 
 This test performs some tests to validate the correctness
 of the version functions
+
+
++++version passwords test+++
+
+```
+public function test_version_passwords(): void
+```
+
+This test checks that the versions keep a hash of the fields that store a password,
+the same hash while the password is the same and a new hash when it changes
+
+
++++version of encrypted passwords test+++
+
+```
+public function test_version_encrypted_passwords(): void
+```
+
+This test validates that the password fields are stored encrypted when the config has
+a key, that they are decrypted to be shown and that the versions keep the hash of the
+decrypted value, so a new encryption of the same password is not a change
+
+
++++change of the key of the passwords test+++
+
+```
+public function test_password_cryptkey(): void
+```
+
+This test validates the change of the key of the password fields, from the values that
+are not encrypted to a key, from a key to other key and from a key to no encryption,
+that it can be repeated and that the versions are not changed
 
 
 +++indexing test+++
@@ -3233,7 +3277,7 @@ use PHPUnit\Framework\TestCase;
 +++Loading helper function+++
 
 ```
-require_once 'php/lib/password.php';
+require_once 'lib/utestlib.php';
 ```
 
 This file contains the needed function used by the unit tests
@@ -3254,6 +3298,26 @@ public function test_password(): void
 
 This test performs some tests to validate the correctness
 of the password functions
+
+
++++password encryption test+++
+
+```
+public function test_password_encryption(): void
+```
+
+This test validates the encryption of the password fields, with and without key, the
+values already encrypted and the values that can not be decrypted
+
+
++++password cryptkey errors test+++
+
+```
+public function test_password_cryptkey_errors(): void
+```
+
+This test validates that the change of the key requires both keys and that the old key
+is the key of the config
 
 
 ++Test pdf++
@@ -3533,11 +3597,25 @@ through the insert and update rest actions of the invoices app
 +++echarts test+++
 
 ```
-public function test_echarts(): void
+public function test_echarts(array $json): void
 ```
 
 This test performs some tests to validate the correctness
-of the echarts functions
+of the echarts functions, with the session of the admin, that
+can list all the invoices, its invoices are removed even when a
+check fails
+
+
++++echarts checks+++
+
+```
+private function echarts_checks(array $json): void
+```
+
+This function creates the invoices of the echarts test and checks
+the result of each echarts function
+
+- @json => the json with the token of the session
 
 
 +++invoices matrix edge cases test+++

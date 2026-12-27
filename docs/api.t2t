@@ -1,5 +1,5 @@
 Api Documentation
-SaltOS 4.2 r2932
+SaltOS 4.2 r3003
 December 2026
 
 
@@ -1608,7 +1608,7 @@ errors, too contains the code used for the error and exception handlers
 +++Show PHP Error+++
 
 ```
-function show_php_error($array)
+function show_php_error($array, $extra = [])
 ```
 
 This function allow to SaltOS to trigger the errors in a multiple levels:
@@ -1628,7 +1628,9 @@ but the execution of the code will continue (if it can continue!!!)
 5) Try to categorize the error and log the text in the specific log file, this part
 is optimized to prevent the addition of repeated errors using a hash as a trick
 
-6) Send a json to the stdout using the output handler.
+6) Send a json to the stdout using the output handler, with the 500 http status by
+default, or with the status of the extra options, as the 403 of the permission errors
+that are logged as the attempts to do something not allowed.
 
 THs input @array can contain pairs of key val:
 
@@ -1646,6 +1648,11 @@ THs input @array can contain pairs of key val:
 - @query      => The text used in the Query section
 - @backtrace  => The text used in the Backtrace section
 - @debug      => The text used in the Debug section
+
+
+The optional @extra array can contain these options:
+
+- @status => the http status of the answer, 500 by default
 
 
 Notes:
@@ -1764,7 +1771,7 @@ param is to expect an array for the trace and a number for the index.
 +++Show JSON Error+++
 
 ```
-function show_json_error($msg, $logout = false)
+function show_json_error($msg, $extra = [])
 ```
 
 This function is triggered from the code in a controlate errors, the idea is to have
@@ -1772,8 +1779,12 @@ a simple way to send controled errors to the user using a json output channel, a
 do it, we have this function that can be called with a simple message and the code
 is created automatically to help the backtrace of the issues
 
-- @msg    => this contains a simple text that is used in the json output
-- @logout => this allow to send the logout flag to force to show the login screen
+- @msg   => this contains a simple text that is used in the json output
+- @extra => an optional array with these options:
+          logout => true to send the logout flag to force to show the login screen
+          status => the http status of the answer, as 401 without session, 403 without
+                    permission or 404 for the unknown requests, the json is the same
+                    with any status, the output_handler uses the 200 by default
 
 
 +++Get code from file and line+++
@@ -2007,6 +2018,10 @@ for request remote files using protocols as http or https
 - @headers => an array with the headers to be send in the request
 - @body    => the full body used of the request, useful when you want to send a
             json file in the body instead of pairs of keys vals
+- @follow  => false to return the redirections instead of following them
+- @resolve => an array of host:port:address used instead of the DNS, to connect
+            to an address that has been checked before
+- @timeout => maximum seconds of the whole request, without limit by default
 
 
 This function returns an array with four elements, body, headers, cookies and code
@@ -2112,9 +2127,10 @@ function uses the stream_socket_client to emulate the original fsockopen
 function file_with_hash($file)
 ```
 
-This function returns the name of the file adding as argument the hash
-of the file for the http/https requests, this allow to helps the browser
-to know when the file has changed
+This function returns the name of the file adding as argument the sha384 hash
+of the file for the http/https requests, using the format of the integrity
+attribute (sha384-base64), this allow to helps the browser to know when the
+file has changed and to check its contents
 
 - @file => the file that you want to add the hash querystring argument
 
@@ -2718,13 +2734,27 @@ function output_handler($array)
 This function is intended to send data to the output channel, and can have
 the follow arguments:
 
-- @array => array with the follow pairs of key val
-- @file  => file that contains the contents that you want to send
-- @data  => contents that you want to send to the output channel
-- @type  => content type header used
-- @cache => boolean to enable the cache usage, includes the etag algorithm
-- @name  => the filename used in the content disposition attachment header
-- @extra => headers that you can add to the transfer
+- @array  => array with the follow pairs of key val
+- @file   => file that contains the contents that you want to send
+- @data   => contents that you want to send to the output channel
+- @type   => content type header used
+- @cache  => boolean to enable the cache usage, includes the etag algorithm
+- @name   => the filename used in the content disposition attachment header
+- @extra  => headers that you can add to the transfer
+- @status => the http status of the answer, 200 by default
+
+
++++Output status helper+++
+
+```
+function __output_status($status)
+```
+
+This function sends the http status of the answer, and is a filter to ignore it when CLI
+SAPI is detected, the last status sent is the one of the answer, and the 405 also sends
+the allowed methods, because the API only allows GET and POST
+
+- @status => The http status of the answer
 
 
 +++Output header helper+++
@@ -2742,13 +2772,16 @@ This function is a filter to ignore the headers when CLI SAPI is detected
 +++Output Handler JSON+++
 
 ```
-function output_handler_json($array)
+function output_handler_json($array, $extra = [])
 ```
 
 This function allow to quickly send json output, the unique argument that it
 requires is the data that you want to send
 
 - @array => content to convert to json and send to the output channel
+- @extra => an optional array with these options:
+          status => the http status of the answer, only sent when it is present, the
+                    output_handler uses the 200 by default
 
 
 Notes:
@@ -2911,7 +2944,7 @@ of each action, to guarantee the security
 
 - @app  => the app to check
 - @perm => the perm to check
-- @id   => the id to check, if needed, you can omit in the create case
+- @id   => the id or the list of ids to check, if needed, you can omit in the create case
 
 
 +++Check App Perm Ids+++
@@ -3113,6 +3146,17 @@ If the IP address is valid, it returns it as-is; otherwise, it returns null.
 
 
 Return the valid IP address, or null if the input is not a valid IP address.
+
+
++++Get remote address+++
+
+```
+function get_remote_addr()
+```
+
+This function returns the address of the client, the X-Real-IP header is only used when
+the request comes from one of the trusted proxies of the server/trustedproxies setting,
+otherwise the client could choose the address stored in the tokens and in the logs
 
 
 ++SQL utils helper module++
@@ -3472,7 +3516,7 @@ app and the prefix to be added to the id field of the in subquery
 +++Prepare Helper Query+++
 
 ```
-function __prepare_helper_query($table, $array)
+function __prepare_helper_query($table, $array, $encrypt = false)
 ```
 
 This function allow to get the names and values used internaly by the
@@ -3481,8 +3525,9 @@ main idea is to get the fields of the table and computes the intersect
 with the array provided with data, and using the spec of the table
 prepare the values with the needed type cast
 
-- @table => the table where to you want to use the data
-- @array => the array that contains the data
+- @table   => the table where to you want to use the data
+- @array   => the array that contains the data
+- @encrypt => encrypt the fields marked as password, used by the inserts and updates
 
 
 Notes:
@@ -3490,6 +3535,10 @@ Notes:
 The null values are stored as null if the field allows nulls, otherwise
 the default value defined in the dbschema is used, and if the field not
 define a default value, an error will be triggered
+
+The fields marked as password in the dbschema are encrypted in the inserts
+and updates when the config defines the server/cryptkey, never in the where
+parts because each encryption of the same value is different
 
 
 +++Prepare Insert Query+++
@@ -3932,7 +3981,8 @@ Notes:
 This function allow to authenticate using the token_id provided by the
 current_token function and using the server/user variable in the data
 structure that contains the desired login when executed using the cli
-sapi.
+sapi, the login of the cli has precedence over the token, and the user is
+resolved again only when the token or the login change
 
 
 +++Current Group+++
@@ -5441,6 +5491,50 @@ update and delete, this modules uses features from others modules
 as controol, log, version, indexing, upload, depend and trash.
 
 
++++Check fields helper+++
+
+```
+function __check_fields($app, $data, $extra, $update)
+```
+
+This function validates the data received by the insert and update actions before
+any write, the main table never accepts the id, because the id identifies the register
+and is never changed by the client, and each row of the subtables never accepts the
+field that links it with the main register, because this link is always set by the
+server, the id of the rows of the subtables is only accepted by the update action,
+where it identifies the row to update or to delete
+
+- @app    => the application involved in the action
+- @data   => the data received by the action
+- @extra  => the extra keys accepted in the data, like addfiles or addnotes
+- @update => true for the update action, false for the insert action
+
+
+Returns an error array if the data is not valid, otherwise returns null
+
+
++++Check references+++
+
+```
+function __check_references($app, $data, $id)
+```
+
+This function checks that the fields of the main table and of the subtables that point
+to the table of another app only point to the records that the user can list, otherwise
+it ends with a permission denied error, before writing anything
+
+- @app  => the application involved in the action
+- @data => an array with the data that you want to use for the operation
+- @id   => the id of the register, 0 for a new register
+
+
+Notes:
+
+The value that is not changed in a stored register is not checked, as the references
+written by a user that can list the other records, as a supervisor, and every user can
+point to itself in the fields that point to the users
+
+
 +++Insert action+++
 
 ```
@@ -5615,6 +5709,9 @@ to the user will be revoked when a new token is assigned, as the result of this 
 is a flag that indicates the validity of the token, this action returns a json with the
 status of te token instead of returns a json with an error in case of non validity
 
+Returns an array with the answer and the extra options of output_handler_json, as the
+429 status of the blocked logins
+
 
 +++Deauthentication token action+++
 
@@ -5627,6 +5724,9 @@ using a valid token, for security reasons, the deauth action only can
 be performed by the same actor that execute the login action
 
 The unique requirement to execute this action is to have a valid token
+
+Returns an array with the answer and the extra options of output_handler_json, as the
+429 status of the blocked logins
 
 
 +++Check token action+++
@@ -5642,6 +5742,9 @@ The unique requirement to execute this action is to have a token to be checked, 
 result of this action is a flag that indicates the validity of the token, this action
 returns a json with the status of te token instead of returns a json with an error in
 case of non validity
+
+Returns an array with the answer and the extra options of output_handler_json, as the
+429 status of the blocked logins
 
 
 +++Authentication update action+++
@@ -5670,6 +5773,9 @@ On success, this function returns the same response shape as a successful authto
 always ends in the same atomic, self-explanatory outcome: a fresh session issued for the
 new password, replacing the token used to authorize the update
 
+Returns an array with the answer and the extra options of output_handler_json, as the
+429 status of the blocked logins
+
 
 +++Authentication renew action+++
 
@@ -5696,6 +5802,9 @@ Notes:
 
 On success, this function returns the same response shape as a successful authtoken call
 (via token_issue), to allow a seamless login using the new password
+
+Returns an array with the answer and the extra options of output_handler_json, as the
+429 status of the blocked logins
 
 
 +++Score check+++
@@ -5781,6 +5890,65 @@ before they ever logged in again) can still be recognized as expired instead of 
 - @pass    => the password to use in the check task
 
 
++++Login blocked+++
+
+```
+function login_blocked($user)
+```
+
+This function checks if the attempts of the login from the remote address, or the
+attempts from the remote address, are locked by their failures, counting by login and
+address prevents that a third party can block the access of a user from its usual
+address, a successful login only resets the failures of its login and address
+
+- @user => the login used in the request
+
+
++++Login locked helper+++
+
+```
+function __login_locked($where, $args, $limit, $reset)
+```
+
+This function returns true when the last failures of the scope, as many as the limit,
+happened inside the login window, and the window has not elapsed since the last of them,
+in this way the lock always lasts the whole window from the failure that reached the
+limit, the blocked attempts are stored but are not counted, so they do not extend it
+
+- @where => the condition of the scope
+- @args  => the arguments of the condition
+- @limit => the number of failures that locks the scope
+- @reset => true if a successful login of the scope resets its failures
+
+
++++Login attempt+++
+
+```
+function login_attempt($user, $status)
+```
+
+This function stores an attempt to login or to renew the password, with the status ok,
+ko, expired or blocked, the attempts are never removed, they are the register of the
+accesses that allows to audit who tried to access, when and from where
+
+- @user   => the login used in the request
+- @status => the result of the attempt
+
+
++++Login delay+++
+
+```
+function login_delay($pass)
+```
+
+This function checks the password of a login that does not exist against the last stored
+password hash, without using the result, in this way the response spends the same time
+that the check of an existing login and the response time does not reveal which logins
+exist, the stored row is never modified
+
+- @pass => the password used in the request
+
+
 +++User check+++
 
 ```
@@ -5810,6 +5978,21 @@ a legacy format matches, the row is migrated in place to the current password_ha
 
 - @row  => the tbl_users_passwords row to check, requires at least the id and password keys
 - @pass => the password to use in the check task
+
+
++++Password match+++
+
+```
+function password_match($hash, $pass)
+```
+
+This function checks the password against the hash and returns current when the hash
+uses the password_hash format, legacy when the hash uses the MD5/SHA1/PHPASS formats of
+old SaltOS3 installations, and false otherwise, all the formats are always checked when
+the password_hash format does not match, to spend the same time in all the failures
+
+- @hash => the stored password hash
+- @pass => the password to check
 
 
 +++Password check+++
@@ -6273,6 +6456,18 @@ function get_fkeys_from_dbschema($table)
 This function returns the fkeys from the DB Schema file
 
 - @table => the table that you want to request the fkeys
+
+
++++Get Passwords from DB Schema+++
+
+```
+function get_passwords_from_dbschema($table)
+```
+
+This function returns the fields that store a password from the DB Schema file, the
+versions keep a hash of these fields instead of their values
+
+- @table => the table that you want to request the passwords
 
 
 +++Get Defaults from DB Schema+++
@@ -7515,8 +7710,8 @@ must to shown the needed widgets related with the new notes
 api/php/lib/password.php
 ```
 
-This fie contains useful functions related to password, currently only publish one feature to check
-the password strength, but is open to be used to add more password features if it is needed
+This fie contains useful functions related to password, as the password strength, the legacy
+hashes and the encryption of the password fields
 
 
 +++Password Strength+++
@@ -7553,6 +7748,95 @@ Returns true if the given password matches the stored hash, false otherwise.
 Notes:
 
 - see https://www.openwall.com/phpass/ (Original PHPass project)
+
+
++++Password key+++
+
+```
+function __password_key($text = null)
+```
+
+This function returns the key used to encrypt the password fields, derived from the
+server/cryptkey of the config, or an empty string when the config has no key
+
+- @text => the text of the key, the server/cryptkey of the config when it is null
+
+
++++Password open+++
+
+```
+function __password_open($value, $key)
+```
+
+This function returns the decrypted value, or null when the value can not be decrypted
+with the key, as a value that was not encrypted or a manipulated value
+
+- @value => the value to decrypt
+- @key   => the key returned by __password_key
+
+
++++Password encrypt+++
+
+```
+function password_encrypt($value, $text = null)
+```
+
+This function encrypts the value of a password field, using the server/cryptkey of the
+config, the value is returned as is when the config has no key, when it is empty or when
+it was already encrypted
+
+- @value => the value to encrypt
+- @text  => the text of the key, the server/cryptkey of the config when it is null
+
+
++++Password decrypt+++
+
+```
+function password_decrypt($value, $text = null)
+```
+
+This function decrypts the value of a password field, using the server/cryptkey of the
+config, the value is returned as is when it can not be decrypted, as the values stored
+before the key was set
+
+- @value => the value to decrypt
+- @text  => the text of the key, the server/cryptkey of the config when it is null
+
+
++++Password decrypt row+++
+
+```
+function password_decrypt_row($table, $row)
+```
+
+This function decrypts the fields marked as password in the dbschema of the table, used
+by the screens that show the passwords to the users that can see the register
+
+- @table => the table of the row
+- @row   => the row with the fields of the table
+
+
++++Password cryptkey+++
+
+```
+function password_cryptkey($old, $new)
+```
+
+This function changes the key of all the password fields of the dbschema, each value is
+decrypted with the old key and encrypted with the new key, an empty old key encrypts the
+values that are not encrypted and an empty new key removes the encryption
+
+- @old => the current key, it must be the server/cryptkey of the config
+- @new => the new key, to be set in the server/cryptkey of the config after this change
+
+
+Returns an array with the number of rows changed in each table
+
+Notes:
+
+The old key must be the key of the config, so a wrong old key can not encrypt twice the
+values, and the values that already use the new key are not changed, so it can be
+repeated, the versions are not changed because they keep the hash of the passwords
 
 
 ++PDF helper module++
@@ -7849,6 +8133,12 @@ This function allow to create the minimal user and group information to do SaltO
 usable by the admin user, only do things if the keys tables of the array are void,
 too is able to maintain the integrity of the tbl_{users,groups}_apps_perms tables
 by removing the unused registers, usefull when you modify the tbl_apps_perms rows
+
+Notes:
+
+The active flag of the json data is the active column of the password of the admin, false
+creates it expired, so its first login asks for a new password, it only applies when the
+admin is created
 
 
 +++Load and initialize sample data for all apps in the given directory.+++

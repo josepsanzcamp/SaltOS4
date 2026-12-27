@@ -1,5 +1,5 @@
 Jest Test Documentation
-SaltOS 4.2 r2932
+SaltOS 4.2 r3003
 December 2026
 
 
@@ -569,6 +569,16 @@ Verifies that error details including stack traces are properly
 processed and sent to the server
 
 
++++Test error reporting with the hashes of the files and without stack+++
+
+```
+test('saltos.core.adderror should remove the hashes and accept errors without stack', async ()
+```
+
+Verifies that the hashes of the querystrings are removed from the stack before
+mapping it, and that an error without stack is sent with the unknown backtrace
+
+
 +++Test log reporting functionality+++
 
 ```
@@ -812,6 +822,16 @@ test('handles non-200 responses and calls error callback', async ()
 Verifies proper error callback invocation for non-200 responses
 
 
++++Test JSON error response handling+++
+
+```
+test('handles non-200 JSON responses as the other answers', async ()
+```
+
+Verifies that the errors of the API, as the 404 of the unknown requests, that contain
+the JSON with the text of the error, are processed as the other answers
+
+
 +++Test POST request handling+++
 
 ```
@@ -993,13 +1013,27 @@ afterEach(()
 Restores real timer implementation
 
 
++++Settle helper+++
+
+```
+const settle = async (selector, type)
+```
+
+Waits the pending promises, then dispatches the event of the tag that loads the file, as
+the browser does when the file is loaded or fails.
+
+- @selector => the selector of the tag in the head
+- @type     => the type of the event, load or error
+
+
 +++Test JavaScript file loading+++
 
 ```
 test('loads a JavaScript file successfully', async ()
 ```
 
-Verifies proper loading and injection of JavaScript files
+Verifies that the JavaScript files are loaded with a script tag with src, without
+inline code, and that the callback is executed after the load
 
 
 +++Test CSS file loading+++
@@ -1008,7 +1042,7 @@ Verifies proper loading and injection of JavaScript files
 test('loads a CSS file successfully', async ()
 ```
 
-Verifies proper loading and injection of CSS files
+Verifies that the CSS files are loaded with a link tag
 
 
 +++Test cached resource handling+++
@@ -1035,7 +1069,7 @@ Verifies proper waiting behavior for resources already being loaded
 test('loads a JavaScript module file successfully', async ()
 ```
 
-Verifies proper handling of JavaScript module files
+Verifies that the JavaScript modules are loaded with a script tag of type module
 
 
 +++Test hashed resource loading+++
@@ -1044,17 +1078,36 @@ Verifies proper handling of JavaScript module files
 test('loads a CSS file with hash successfully', async ()
 ```
 
-Verifies proper handling of resources with cache-busting hashes
+Verifies that the sha384 hash of the querystring is used as integrity of the tag
 
 
 +++Test outdated resource handling+++
 
 ```
-test('reloads the page when the hash and the about are different', async ()
+test('reloads the page when the load fails and the about is different', async ()
 ```
 
-Verifies that a different hash reloads the page when the about of the API changed,
-instead of loading the resource
+Verifies that a failed load of a file with hash reloads the page when the about of the
+API changed, and that the load remains pending until the reload
+
+
++++Test failed resource handling+++
+
+```
+test('throws the error when the load fails and the about is the same', async ()
+```
+
+Verifies that a failed load without a new version of the server throws the error and
+allows a new try
+
+
++++Test unknown resource handling+++
+
+```
+test('rejects the files of unknown type', async ()
+```
+
+Verifies that the files of unknown type are rejected
 
 
 +++Test suite for the about check+++
@@ -2883,6 +2936,13 @@ test('Action Edit', async ()
 ```
 
 This part of the test tries to load the edit screen
+
+
+++The HTTP profile test verifies the same row actions against the Customers API.++
+
+```
+test_perms.js
+```
 
 
 ++Proxy unit tests++

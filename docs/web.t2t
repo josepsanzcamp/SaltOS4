@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r2932
+SaltOS 4.2 r3003
 December 2026
 
 
@@ -1165,9 +1165,26 @@ desired file intead of create the object and throwing an error.
 
 Notes:
 
-This function is intended to load styles (css files) or javacript code (js files), in each
-case, they uses a different technique, for css the load is asynchronous and for javascript
-the load will be synchronous.
+This function loads styles (css files), javascript code (js files) and javascript modules
+(mjs files) using tags with src or href, never with inline code, to be compatible with the
+content security policy of the page. When the file contains the sha384 hash as querystring
+argument (file.js?sha384-...), the same value is used as integrity of the tag, in this way
+the hash allows to the browser to detect the new versions of the files and to check their
+contents. The files are loaded in order and the callback is executed after all of them, too
+returns the promise of the load to be awaited.
+
+
++++Require tag helper+++
+
+```
+saltos.core.__require_tag = file
+```
+
+This function adds the tag that loads the file, a link for the css files and a script for
+the js and mjs files, and returns a promise resolved when the browser loads the file, the
+sha384 hash of the querystring is used as integrity of the tag.
+
+- @file => the file desired to be loaded
 
 
 +++On destroy feature+++
@@ -1953,15 +1970,6 @@ At the end of the object replacement, the load event is triggered to the old obj
 that the update was finished.
 
 
-+++Style helper array+++
-
-```
-saltos.form.__style = {};
-```
-
-This array allow to the require feature to control the loaded libraries
-
-
 +++Form style helper+++
 
 ```
@@ -1972,15 +1980,6 @@ This function allow to specify styles, you can use the inline of file key to spe
 what kind of usage do you want to do.
 
 - @data => the object that contains the styles requirements (can be file or inline)
-
-
-+++Javascript helper array+++
-
-```
-saltos.form.__javascript = {};
-```
-
-This array allow to the require feature to control the loaded libraries
 
 
 +++Form javascript helper+++
@@ -2699,7 +2698,7 @@ other plugins such as plots or rich editors
 saltos.material.__field.checkbox = field
 ```
 
-[../code/data/cache/4a7c8781641e643c3e62fc76449fbe17.png]
+[../code/data/cache/78f2d1ec0f74320ef286200ba174e2a3.png]
 
 This function returns a checkbox object, you can pass the follow arguments:
 
@@ -2728,7 +2727,7 @@ This widget returns their value by setting a zero or one (0/1) value on the valu
 saltos.material.__field.switch = field
 ```
 
-[../code/data/cache/86b404457688b576cd04526631c0b6dc.png]
+[../code/data/cache/af6e46e6c07d8bdf2970ff8a680656b4.png]
 
 This function returns a switch object, you can pass the follow arguments:
 
@@ -3075,6 +3074,21 @@ render of the html, this function is intended to be used inside the
 iframw widget
 
 - @html => the code that you need to process
+
+
++++Iframe sandbox+++
+
+```
+saltos.material.__iframe_sandbox = (element, enable)
+```
+
+This function enables or disables the sandbox of the iframe, the contents passed as srcdoc,
+as the body of the emails, are painted without scripts, forms and navigation of the app,
+the same origin is allowed to load the fonts and to compute the height of the contents, and
+the popups are allowed to open the links in a new window
+
+- @element => the iframe element
+- @enable  => true to enable the sandbox, false to disable it
 
 
 ++Material helper module++
@@ -3655,6 +3669,20 @@ item changes using the update_item feature of the list.
 - @val   => the data of the item
 
 
++++List badge+++
+
+```
+saltos.material.__list_badge = (color, text, icon)
+```
+
+This function returns the badge used by the header, the body and the footer of the items of
+the list, the text is painted as text and the icon is one of the icons vocabulary
+
+- @color => the classes of the color of the badge
+- @text  => the text of the badge
+- @icon  => the name of the icon of the badge
+
+
 ++Material helper module++
 
 ```
@@ -3980,7 +4008,7 @@ saltos.material.raw_error = text
 ```
 
 This function returns the element used to show an error that is not a JSON response, for
-example, the raw output of a fatal error of the server, the text is painted as html.
+example, the raw output of a fatal error of the server, the text is painted as text.
 
 - @text => the text of the error
 
@@ -4317,8 +4345,8 @@ This function creates a Material dialog (modal) and open it, offers two ways of 
 - @modal_size => the size of the modal, xl for the extra large modals, void for the default
 - @title   => title used by the modal
 - @close   => text used in the close button for aria purposes
-- @body    => the content used in the modal's body
-- @footer  => the content used in the modal's footer
+- @body    => the content used in the modal's body, a string is painted as text
+- @footer  => the content used in the modal's footer, a string is painted as text
 - @static  => forces the modal to be static (prevent close by clicking outside the modal or
             by pressing the escape key)
 - @color   => the color of the widget (primary, secondary, success, danger, warning, info, none)
@@ -4669,7 +4697,7 @@ This function creates a Material sheet (offcanvas) and open it, offers two ways 
 - @pos      => allow to specify the position of the offcanvac (start, end, top or bottom)
 - @title    => title used by the offcanvas
 - @close    => text used in the close button for aria purposes
-- @body     => the content used in the offcanvas's body
+- @body     => the content used in the offcanvas's body, a string is painted as text
 - @static   => forces the offcanvas to be static (prevent close by clicking outside the
              offcanvas or by pressing the escape key)
 - @backdrop => to configure the backdrop feature (true or false)
@@ -4883,8 +4911,10 @@ saltos.material.zone_title = category
 ```
 
 This function returns the element used to show the title of a category of contents, or null
-if the category does not have a title in the current screen, as the categories shown in the
-columns of the screen.
+if the category does not have a title in the current screen. The categories shown using a
+dialog use the title of the modal, the categories that replace the list in its column use the
+title of the top bar, and the categories shown in other columns, next to the list, do not
+have a title.
 
 - @category => the category of contents (detail, extra, help or panel)
 
@@ -5244,6 +5274,19 @@ and link, the color attribute in the header specification contains the name of t
 field that contains the background color of the cell
 
 
++++Table link+++
+
+```
+saltos.material.__table_link = url
+```
+
+This function returns the element used by the cells of the link type, the url is painted as
+text and only is used as link when it uses the http, https or mailto protocols, to prevent
+the execution of code using urls as javascript:
+
+- @url => the url of the cell
+
+
 ++Material helper module++
 
 ```
@@ -5579,7 +5622,7 @@ This function creates a Material snackbar (toast) and show it, and can accept th
 - @title    => title used by the toast
 - @subtitle => small text used by the toast
 - @close    => text used in the close button for aria purposes
-- @body     => the content used in the toast's body
+- @body     => the content used in the toast's body, a string is painted as text
 - @color    => the color of the widget (primary, secondary, success, danger, warning, info, none)
 
 

@@ -1,5 +1,5 @@
 Applications Documentation
-SaltOS 4.2 r2932
+SaltOS 4.2 r3003
 December 2026
 
 
@@ -481,7 +481,9 @@ This function returns the xml of an app using the follow specs passed in @data:
               last field is not specified, saltos tries to resolve it using the
               manifest information (internally use the table2field feature), a
               fourth optional element can be used to define the where applied
-              to the rows of the form widget
+              to the rows of the select and multiselect widgets of the form, and
+              the rows of the table of an app are also filtered by the list
+              permission of the user
 - @options   => this spec is intended to defined the options used in the list and
               forms, requires a named array that defines the id of the field and
               each array entry must to be a list of arrays with 2 elements: value
@@ -497,6 +499,19 @@ This function returns the xml of an app using the follow specs passed in @data:
 - @overload  => optional xml file whose nodes are added to the app, as extra actions,
               a node with the name of an existing node does not replace it, it
               is added as another node with the same name
+
+
++++Make app file where+++
+
+```
+function __make_app_file_where($select)
+```
+
+This function returns the where of the rows offered by the select and multiselect
+widgets of the form, with the optional where of the select spec and, for the table
+of an app, the list permission of the user, evaluated in each request
+
+- @select => the select spec of the field, with the table and the where
 
 
 ++File management functions++
@@ -3165,6 +3180,50 @@ where necessary. It also manages caching and handles errors gracefully.
 
 
 Returns the inline image data or a placeholder GIF in case of errors.
+
+
++++Inline Image Fetch+++
+
+```
+function __inline_img_fetch($src)
+```
+
+This function downloads a remote image of an email, the url is written by the sender, so
+each address is checked before the connection and the redirections are followed one by
+one, to prevent that the server is used to reach itself or the services of its network
+
+- @src => Image source URL
+
+
+Returns the response of __url_get_contents, or a void response when it is not allowed
+
+
++++Inline Image Address+++
+
+```
+function __inline_img_address($host, $port)
+```
+
+This function resolves the host of a remote image and returns the address used to
+connect, or an empty string when it is not allowed: the server itself and the link local
+addresses are never allowed, the private networks only when the host or the address is
+listed in emails/imageshosts, and the public addresses only in the ports 80 and 443
+
+- @host => Host of the url
+- @port => Port of the url
+
+
++++Inline Image Network+++
+
+```
+function __inline_img_network($addr, $rule)
+```
+
+This function returns true if the address is the rule, or is inside the network of the
+rule when it is written as address/bits
+
+- @addr => IPv4 or IPv6 address
+- @rule => Address or network, as 192.168.1.20 or 192.168.1.0/24
 
 
 +++Extract Inline Images from Tags+++

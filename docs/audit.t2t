@@ -1,5 +1,5 @@
 Audit Test Documentation
-SaltOS 4.2 r2961
+SaltOS 4.2 r3003
 December 2026
 
 
@@ -211,8 +211,9 @@ sandbox of the email frames.
 async function csp(page) {
 ```
 
-Checks that the page has a content security policy, that the app runs without violations,
-and that a request and an image to another origin are blocked.
+Checks that the page has a content security policy, that the app and the widgets that load
+libraries run without violations, and that a request and an image to another origin, an
+injected script and an injected event handler are blocked.
 
 - @page => the page of puppeteer
 
@@ -270,8 +271,9 @@ lib/instance.php
 ```
 
 This file contains the temporary installation of SaltOS used by all the audit tests, with
-its own data directory, its own database (SQLite or a MariaDB container) and its own
-loopback HTTP server, so the tests never use the data of the development installation.
+its own data directory and database, served by a container of the saltos4server image as
+in production: nginx with the recipe of the image, php-fpm and, with MariaDB, the database
+with Mroonga of the image. The tests never use the data of the development installation.
 
 
 +++Main class of the audit instance+++
@@ -280,8 +282,24 @@ loopback HTTP server, so the tests never use the data of the development install
 final class audit_instance
 ```
 
-One installation and one loopback HTTP server for the whole PHPUnit process, created by
-the first test that requests it and removed when the process ends.
+One installation and one container for the whole PHPUnit process, created by the first
+test that requests it and removed when the process ends. The installation is built by
+make_instance.sh in a temporary directory of the host, mounted in the container at the
+path of the production instance, with the code of the repository mounted read only.
+
+
++++The path of the installation in the container+++
+
+```
+private const PATH = '/opt/saltos4/instance';
+```
+
+
++++The http status of the last answer of the request function+++
+
+```
+private int $status = 0;
+```
 
 
 +++Get instance+++
@@ -317,9 +335,94 @@ the command continues when it ends.
 private function start(): void
 ```
 
-Creates the temporary directory with links to the code of the API and the apps, adds
-the auditcase fixture as an app, prepares the data directories and the database, and
-runs the setup of SaltOS before starting the HTTP server.
+Creates the temporary directory, starts its container with the installation built by
+make_instance.sh and the auditcase fixture as an app, prepares the database and runs
+the setup of SaltOS before starting the HTTP server.
+
+
++++Launch+++
+
+```
+private function launch(bool $mariadb): void
+```
+
+Starts the container of the installation without the entrypoint of the image, so no
+service runs until it is started, gives the uid of the current user to www-data, so the
+tests can change the files that php-fpm writes, and builds the installation with
+make_instance.sh and the auditcase fixture.
+
+- @mariadb => true to publish the port and the memory storage of MariaDB
+
+
++++Client+++
+
+```
+public function client(): string
+```
+
+Returns the address of the tests as seen by the server of the installation, the
+gateway of its container.
+
+
++++PHP+++
+
+```
+public function php(array $args, string $input = ''): string
+```
+
+Runs PHP in the container as www-data from the API of the installation, as the CLI of
+production, and returns its standard output.
+
+- @args  => the arguments of PHP
+- @input => the text written to the standard input
+
+
++++Exec+++
+
+```
+public function exec(array $command, bool $detach = false): string
+```
+
+Runs a command in the container as www-data and returns its standard output, or starts
+it in the background.
+
+- @command => the command and its arguments
+- @detach  => true to start the command in the background
+
+
++++Running+++
+
+```
+public function running(int $pid): bool
+```
+
+Returns whether a process of the container is running, as the commands launched by
+the cron in the background.
+
+- @pid => the process id in the container
+
+
++++Container path+++
+
+```
+public function container_path(string $path): string
+```
+
+Translates a path of the host inside the installation to its path in the container.
+
+- @path => the path of the host
+
+
++++Host path+++
+
+```
+public function host_path(mixed $value): mixed
+```
+
+Translates the paths of the container to the paths of the host in a string or in all
+the strings of an array.
+
+- @value => the string or the array
 
 
 +++Start server+++
@@ -328,8 +431,7 @@ runs the setup of SaltOS before starting the HTTP server.
 private function start_server(): void
 ```
 
-Starts the development server of PHP on an ephemeral port of the loopback interface
-and waits for its readiness line, a restart only reads the new lines of the log.
+Starts php-fpm and nginx in the container and waits until the API answers.
 
 
 +++Browser+++
@@ -352,7 +454,8 @@ public function configuration(): array
 ```
 
 Returns the effective configuration of the installation, as the database driver, the
-directories and the session lifetime, read by configuration.php.
+directories and the session lifetime, read by configuration.php in the container, with
+the paths of the host.
 
 
 +++Conversion+++
@@ -365,7 +468,7 @@ Converts to text the given files with the functions of the indexing, using
 conversion.php, and returns the text of each file and whether it was decoded as an
 image.
 
-- @files => the absolute paths of the files
+- @files => the absolute paths of the files in the host, inside the installation
 
 
 +++Routes+++
@@ -375,6 +478,18 @@ public function routes(array $apps): array
 ```
 
 Returns the routes of all the actions of the given apps, using routes.php.
+
+- @apps => the codes of the apps
+
+
++++Versions+++
+
+```
+public function versions(array $apps): array
+```
+
+Checks the hash chain of the versions of all the records of the apps and returns the
+number of records and versions checked of each app.
 
 - @apps => the codes of the apps
 
@@ -403,16 +518,60 @@ the data is sent as JSON when it is not empty.
 - @extra => additional headers of the request
 
 
++++Status+++
+
+```
+public function status(): int
+```
+
+Returns the http status of the last answer of the request function.
+
+
++++Site+++
+
+```
+public function site(): string
+```
+
+Returns the address of the server of the installation.
+
+
++++Set proxy+++
+
+```
+public function set_proxy(string $proxy): void
+```
+
+Sends the next requests to the API through the given proxy, as the proxy of ZAP, an
+empty proxy sends them directly.
+
+- @proxy => the address of the proxy
+
+
 +++Headers+++
 
 ```
-public function headers(string $route): array
+public function headers(string $route, string $verb = 'GET', string $script = ''): array
 ```
 
 Sends a request to the API of the installation and returns the headers of the answer,
-with the names in lowercase.
+with the names in lowercase, and the http status in the :status key.
 
-- @route => the route of the request
+- @route  => the route of the request
+- @verb   => the method of the request, as GET or POST
+- @script => the script of the url, empty for the index of the directory of the API
+
+
++++Fetch+++
+
+```
+public function fetch(string $path): int
+```
+
+Requests a path of the site, as the browser does with the static files of the client,
+and returns the http status of the answer.
+
+- @path => the path of the request, as index.html or lib/index.js
 
 
 +++Restart+++
@@ -421,7 +580,7 @@ with the names in lowercase.
 public function restart(): void
 ```
 
-Restarts the HTTP server of the installation, as a PHP restart between two requests.
+Restarts php-fpm and nginx, as a PHP restart between two requests.
 
 
 +++Backup+++
@@ -430,7 +589,7 @@ Restarts the HTTP server of the installation, as a PHP restart between two reque
 public function backup(): void
 ```
 
-Stops the HTTP server and saves the data directories, and the dump of MariaDB, in a
+Stops php-fpm and nginx and saves the data directories, and the dump of MariaDB, in a
 compressed file, as a real backup of an installation.
 
 
@@ -440,7 +599,7 @@ compressed file, as a real backup of an installation.
 public function with_recovery(callable $verify): void
 ```
 
-Restores the last backup in a clean directory with its own database and HTTP server,
+Restores the last backup in a clean installation with its own container and database,
 calls the verify callback with the recovered instance and removes it at the end.
 
 - @verify => the callback that receives the recovered instance
@@ -482,7 +641,7 @@ Removes a directory and all its contents, without following the links.
 private function stop_server(): void
 ```
 
-Stops the HTTP server of the installation if it is running.
+Stops nginx and php-fpm in the container if it is running.
 
 
 +++Stop+++
@@ -491,7 +650,7 @@ Stops the HTTP server of the installation if it is running.
 public function stop(): void
 ```
 
-Stops the HTTP server and the database container, and removes the temporary
+Stops the container, that removes it and its database, and removes the temporary
 installation.
 
 
@@ -501,19 +660,33 @@ installation.
 lib/mariadb.php
 ```
 
-One ephemeral server per audit run. Only the container ID returned by docker run is used
-for administration. The API gets a separate, database-scoped account.
+The MariaDB server with Mroonga of the saltos4server container of an installation, with its
+data in memory. Only the container ID returned by docker run is used for administration.
+The API gets a separate, database-scoped account.
+
+
++++Constructor+++
+
+```
+public function __construct(private string $container)
+```
+
+- @container => the saltos4server container of the installation
 
 
 +++Start+++
 
 ```
-public function start(): string
+public function start(string $password = ''): string
 ```
 
-Starts a container of the saltos4db image with the data in memory, waits for the final
-service and the Mroonga plugin, creates the database and the account of the API, and
-returns the database node of the config.xml file.
+Prepares the data of the server from the seed of the image, as its entrypoint does but
+without the demo data, starts the server with the Mroonga plugin, creates the database
+and the account of the API, and returns the database node of the config.xml file. The
+API connects inside the container and the tests by the port published in the loopback
+interface.
+
+- @password => the password of the account of the API, a new one by default
 
 
 +++SQL+++
@@ -548,14 +721,14 @@ Returns the dump of the database, used by the backups.
 +++Recover+++
 
 ```
-public function recover(string $dump, string $config): self
+public function recover(string $dump, string $container): self
 ```
 
-Creates a separate database and account in the same container, imports the dump and
-updates the config.xml file of the recovered installation.
+Starts the server of the container of the recovered installation with the same account,
+so its config.xml file is valid as it is, and imports the dump.
 
-- @dump   => the dump to import
-- @config => the config.xml file of the recovered installation
+- @dump      => the dump to import
+- @container => the container of the recovered installation
 
 
 +++Snapshot+++
@@ -576,15 +749,6 @@ public function restore(): void
 ```
 
 Restores the data saved by the snapshot.
-
-
-+++Stop+++
-
-```
-public function stop(): void
-```
-
-Stops the container, that removes it and its data.
 
 
 ++Permission profiles++
@@ -650,6 +814,19 @@ Sends the login of the user and returns the answer.
 - @password => the password, the password of the dataset by default
 
 
++++Configure+++
+
+```
+protected function configure(string $section, string $key, string $value): void
+```
+
+Sets a value of the private configuration, the baseline restores it in the next test.
+
+- @section => the section of the configuration
+- @key     => the key of the value
+- @value   => the value
+
+
 +++API+++
 
 ```
@@ -661,6 +838,17 @@ Sends a request with the session of the user, the login is done the first time.
 - @user  => the name of the profile
 - @route => the route of the request
 - @data  => the data of the request
+
+
++++Token+++
+
+```
+protected function token(string $user): string
+```
+
+Returns the token of the session of the user, the login is done the first time.
+
+- @user => the name of the profile
 
 
 +++Request+++
@@ -683,6 +871,16 @@ protected function create_company(): int
 ```
 
 Creates the issuing company of the documents, the clean installation has none.
+
+
++++Create DB stats+++
+
+```
+protected function create_dbstats(): void
+```
+
+Creates the isolated database of the DB stats app with two rows, the clean installation
+has none and its list and its view answer empty without reaching its SQL.
 
 
 +++Create document+++
@@ -813,6 +1011,476 @@ lib/routes.php
 This script runs in the temporary installation, receives a JSON list of apps in the
 standard input and prints as JSON the routes of all their actions, including the routes of
 the nodes with id requested by the id alone.
+
+
+++Audit versions++
+
+```
+lib/versions.php
+```
+
+This script runs in the temporary installation, receives a JSON list of apps in the
+standard input and checks the hash chain of the versions of all their records with the
+same function that the history of the apps uses, it prints as JSON the number of records
+and versions checked, or the error of the first break.
+
+
+++Audit ZAP++
+
+```
+lib/zap.php
+```
+
+One ephemeral OWASP ZAP daemon of the official image, listening only on the loopback
+interface with a random key for its API. The requests of the audit pass through it as a
+proxy, so it records them, analyzes their answers with the passive rules and can repeat
+them with the attacks of the active rules.
+
+
++++Start+++
+
+```
+public function start(): void
+```
+
+Starts the daemon in the network of the host, to reach the server of the audit in the
+loopback interface, and waits until its API answers. The silent mode avoids the updates
+of the add-ons and any other request to internet, so the rules are the ones of the image,
+and the callback service of the out of band attacks only listens on the loopback too.
+
+
++++Proxy+++
+
+```
+public function proxy(): string
+```
+
+Returns the address of the proxy of the daemon, used by the requests of the audit.
+
+
++++API+++
+
+```
+public function api(string $operation, array $params = []): array
+```
+
+Calls an operation of the API of the daemon and returns its decoded answer.
+
+- @operation => the component, the type and the name, as core/view/alerts
+- @params    => the parameters of the operation
+
+
++++Passive+++
+
+```
+public function passive(string $site): array
+```
+
+Waits until the passive rules have analyzed all the recorded requests and returns the
+alerts of the site.
+
+- @site => the address of the audited site
+
+
++++Active+++
+
+```
+public function active(string $site, string $progress): array
+```
+
+Repeats the recorded requests of the site with the attacks of the active rules, writes
+the progress in the given file and returns the alerts of the site.
+
+- @site     => the address of the audited site
+- @progress => the file where the progress is written
+
+
++++Messages+++
+
+```
+public function messages(callable $callback): int
+```
+
+Calls the callback with each request and answer recorded by ZAP, the requests of the
+audit and the attacks of the active scan, and returns the number of messages. The
+messages are read by their ids in batches, from the first one to the last one of the
+active scan, because the pages of all the messages are slow with the offsets of a
+long scan, and the scan also records messages of other types between its own ones.
+
+- @callback => the function that receives each message, as returned by ZAP
+
+
++++Attacks+++
+
+```
+public function attacks(): int
+```
+
+Returns the number of messages sent by the active scan, zero without active scan.
+
+
++++Total+++
+
+```
+public function total(string $site): int
+```
+
+Returns the number of messages recorded by ZAP for the site, the requests and the
+attacks.
+
+- @site => the address of the audited site
+
+
++++Batch+++
+
+```
+private function batch(array $ids, callable $callback): int
+```
+
+Calls the callback with each message of the ids and returns the number of messages,
+a batch with an id that does not exist is split until the id is found and skipped.
+
+- @ids      => the ids of the messages
+- @callback => the function that receives each message
+
+
++++Report+++
+
+```
+public function report(): string
+```
+
+Returns the HTML report of ZAP with all the alerts, as shown by its interface.
+
+
++++Log+++
+
+```
+public function log(): string
+```
+
+Returns the log of the daemon, with the warnings and the errors of ZAP.
+
+
++++Stop+++
+
+```
+public function stop(): void
+```
+
+Stops the daemon, the container is removed when it stops.
+
+
+++ZAP isolation++
+
+```
+lib/zap_isolation.php
+```
+
+This file contains the helpers of the ZAP test that check the isolation between users:
+they prepare the records, attachments, notes, versions and uploads of a victim user with
+unique markers, send through ZAP the requests of other users against them, and check after
+the scans that no answer contains a marker, that the access log has no entry of the other
+users, and that the data, the files and the versions of the victim are unchanged.
+
+
++++Main class of the ZAP isolation+++
+
+```
+abstract class zap_isolation extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Targets+++
+
+```
+protected const TARGETS = [
+```
+
+The apps checked, with the field changed by the victim to make a new version and the
+permissions granted to the sales teams, in addition to the ones of the dataset.
+
+
++++Admin apps+++
+
+```
+protected const ADMIN = [
+```
+
+The apps with data of the system or of all the users, only for the admin.
+
+
++++Prepare+++
+
+```
+protected function prepare(string $block): void
+```
+
+Prepares the data of the block, with the own data of alice and the data of carol, the
+victim, with markers, and saves the state of the data of carol. These requests do not
+pass through ZAP, so its attacks never use the session of carol.
+
+- @block => the name of the block
+
+
++++Attack+++
+
+```
+protected function attack(string $block): void
+```
+
+Sends through ZAP the requests of the block.
+
+- @block => the name of the block
+
+
++++Prepare targets+++
+
+```
+protected function prepare_targets(array $apps): void
+```
+
+Grants the permissions of the apps to the sales teams, and creates the own records of
+alice and the records of carol, the victim, with a changed field, an attachment, a
+note and a pending upload, all with markers.
+
+- @apps => the codes of the apps, keys of the targets
+
+
++++Attack records+++
+
+```
+protected function attack_records(): void
+```
+
+Attacks the customers and the invoices, and sends the own parts of the invoices: the
+products, the issue of the proforma as an invoice with markup and its PDF.
+
+
++++Attack targets+++
+
+```
+protected function attack_targets(): void
+```
+
+Sends the requests of alice to her own records, as the client does, and the requests
+of alice, of a user without permissions and of a visitor without session to the
+records, attachments, notes, versions, access log and uploads of carol, with the ids
+of carol and mixed with the ids of the own records of alice.
+
+
++++Prepare widgets+++
+
+```
+protected function prepare_widgets(): void
+```
+
+Leaves the emails of carol, for the widget of the last emails, grants the permission
+of the widgets of the invoices to the sales teams, as the users of the dashboard have
+it, and closes the invoice of carol, the widgets summarize the closed invoices.
+
+
++++Attack widgets+++
+
+```
+protected function attack_widgets(): void
+```
+
+Sends the requests of alice and of a user without permissions to the dashboard and to
+every widget of every app.
+
+
++++Prepare admin+++
+
+```
+protected function prepare_admin(): void
+```
+
+Leaves data of carol with markers in the apps of the admin: a second session from a
+browser whose user agent is a marker, in the logins log and the tokens log, a saved
+filter, a deleted attachment, a push message, a task of the cron, the description of
+her user and of her group, and an old password whose hash is a marker.
+
+
++++Attack admin+++
+
+```
+protected function attack_admin(): void
+```
+
+Sends the requests of alice and of a user without permissions to every route of the
+apps of the admin, without id and with the ids of the rows of carol, and the requests
+of alice that try to raise her permissions, to join other groups, to change the
+password of carol, to create a user, to close the sessions of carol and to read the
+push messages of other users.
+
+
++++Prepare certs+++
+
+```
+protected function prepare_certs(): void
+```
+
+Grants the permissions of the certificates to eva, the certificates are shared by all
+the users with permissions, and imports a certificate whose name, common name and
+password are markers. The other users have no permissions in the app.
+
+
++++Attack certs+++
+
+```
+protected function attack_certs(): void
+```
+
+Sends the requests of eva, as the client does, with the import of a certificate whose
+name contains shell syntax, and the requests of alice, of a user without permissions
+and of a visitor without session to the list, the view, the import and the delete of
+the certificates.
+
+
++++Certificate+++
+
+```
+protected function certificate(string $user, string $name, array $options): array
+```
+
+Creates a certificate with its key in a PKCS#12 file, uploads it with the session of
+the user and returns the data of its import.
+
+- @user    => the name of the profile
+- @name    => the friendly name, used as the nickname of the certificate
+- @options => the common name (cn) and the password (pass) of the file
+
+
++++Prepare emails+++
+
+```
+protected function prepare_emails(): void
+```
+
+Grants the permissions of the emails to the sales teams, sends an email of alice and
+an email of carol from their own accounts, each one with an attachment, and creates a
+folder in each account, the email, the address, the attachment and the folder of carol
+have markers. The emails stay in the outbox, the accounts use a closed port.
+
+
++++Attack emails+++
+
+```
+protected function attack_emails(): void
+```
+
+Sends the requests of alice to her own email, as the client does, and the requests of
+alice, of a user without permissions and of a visitor without session to the email,
+the attachment, the folders and the account of carol: the views, the source, the PDF,
+the downloads, the reply and the forward, the states, the moves between the folders of
+both accounts, the actions of the folders, the signature and the addresses.
+
+
++++Attachment+++
+
+```
+protected function attachment(string $user, int $email): string
+```
+
+Returns the id of the first attachment of the email, as the routes use it, with the id
+of the email and the hash of the attachment, read from the view of its owner.
+
+- @user  => the name of the owner
+- @email => the id of the email
+
+
++++Isolation results+++
+
+```
+protected function isolation_results(audit_zap $zap): array
+```
+
+Returns the results of the checks of the isolation, without asserting them, so the
+summary is written before: the answers recorded by ZAP to a request of a user other
+than the admin and eva that contain a marker of carol, unless the request contains it
+too, the entries of the access log of alice or grace on the records of carol, the
+parts of the data of carol that changed, the witness of the shell commands and the
+hash chains of the versions of all the records.
+
+- @zap => the ZAP daemon with the recorded messages
+
+
++++Assert isolation+++
+
+```
+protected function assert_isolation(array $results): void
+```
+
+Asserts the results of the checks of the isolation.
+
+- @results => the results of the checks
+
+
++++State+++
+
+```
+protected function state(): array
+```
+
+Returns the record, the control, the versions, the attachments, the notes and the
+lines of carol in each app, the attachments and the notes of the other records with
+a marker, the pending uploads of carol and the hashes of the contents of her files.
+
+
++++Record+++
+
+```
+protected function record(string $app, string $user, string $name): int
+```
+
+Creates a record of the app with the session of the user and returns its id.
+
+- @app  => the code of the app
+- @user => the name of the profile
+- @name => the name of the record, also used in the line of the invoices
+
+
++++Upload+++
+
+```
+protected function upload(string $user, string $app, int $id, string $what = ''): array
+```
+
+Uploads a text file for the record with the session of the user and returns the
+upload, its name and its contents are markers when the description is given.
+
+- @user => the name of the profile
+- @app  => the code of the app
+- @id   => the id of the record
+- @what => the description of the markers, none for an own file
+
+
++++File id+++
+
+```
+protected function file_id(string $app, int $id): string
+```
+
+Returns the id of the last attachment of the record, as the routes use it, with the
+id of the record and the id of the attachment.
+
+- @app => the code of the app
+- @id  => the id of the record
+
+
++++Marker+++
+
+```
+protected function marker(string $what): string
+```
+
+Returns a new unique marker for the description, its base64 has no slash or plus, so
+it is found as is in the JSON of the downloads.
+
+- @what => the description of the marker
 
 
 +Audit Code+
@@ -976,6 +1644,17 @@ Checks that the name of an attachment with markup is shown as text in its viewer
 in the files table of the edit screen.
 
 
++++Stored markup+++
+
+```
+public function test_stored_markup(): void
+```
+
+Checks that the markup stored by a visitor without session in the login and the browser
+of a failed attempt, and by a user in the name of a customer, is shown as text in the
+screens of the logins log and of the customers.
+
+
 +++Widgets text+++
 
 ```
@@ -992,8 +1671,9 @@ frames of the emails are sandboxed.
 public function test_content_security_policy(): void
 ```
 
-Checks that the app runs without violations of its policy and that the requests and
-the images to other origins are blocked.
+Checks that the app and the widgets that load libraries run without violations of its
+policy, and that the requests and the images to other origins, the injected scripts and
+the injected event handlers are blocked.
 
 
 +++Offline update+++
@@ -1211,6 +1891,17 @@ Requests every route of every app, with and without the id of a record, as a use
 group without permissions, only the apps open to every user can answer.
 
 
++++Help of every app+++
+
+```
+public function test_help_of_every_app(): void
+```
+
+Gives to a user the permissions that the setup gives to the admin of a new installation,
+and requests the help of every app with a screen, the apps that show the Help item of the
+navbar must declare the help permission in their manifest.
+
+
 ++Audit dependencies++
 
 ```
@@ -1237,6 +1928,17 @@ public function test_checklibs(): void
 ```
 
 Checks that every bundled library is listed in checklibs.txt with its source.
+
+
++++Check advisories+++
+
+```
+public function test_checkadvisories(): void
+```
+
+Checks that scripts/checkadvisories.txt contains the same dependencies than
+scripts/checklibs.txt, active or commented when they have no advisories source, and that
+the version of each bundled library is the version of its VERSION file.
 
 
 +++Manifest+++
@@ -1285,8 +1987,8 @@ Checks that the bundled PHPass library has its manifest, its code and its versio
 test_deployment.php
 ```
 
-This test checks the production packaging of the web with makeapps.php and the gc cleanup
-task of the temporary files and the attachments.
+This test checks the production packaging of the public directory with makepublic.php and the
+gc cleanup task of the temporary files and the attachments.
 
 
 +++Main class of this audit test+++
@@ -1314,19 +2016,20 @@ private root.
 public function test_web_package(): void
 ```
 
-Builds the production tree twice from a development link and checks that only the
-published files are copied.
+Builds the public tree twice from the development tree and checks that only the
+published files of the web and the apps are linked, with the link to the entry point
+of the api, and that the files generated by make web are removed when the tree is
+rebuilt.
 
 
 +++Collect files+++
 
 ```
-private function collect_files(string $root): array
+private function collect_files(): array
 ```
 
-Returns the files of a tree, relative to its root.
-
-- @root => the root of the tree
+Runs the gc of the installation in its container and returns its answer, with the
+real paths of the host, the gc reaches the data directory by the link of the API.
 
 
 +++Temporary files+++
@@ -1421,6 +2124,27 @@ private function account(): int
 ```
 
 Creates an email account for alice and returns its id.
+
+
++++Account history+++
+
+```
+public function test_account_history(): void
+```
+
+Checks that the history of an email account never shows its passwords, the versions
+keep a hash of them and the history masks it, and that the change of the password is
+marked only in the version where it changes.
+
+
++++Account encryption+++
+
+```
+public function test_account_encryption(): void
+```
+
+Checks that with the key of the configuration the passwords of an account are stored
+encrypted, and that its form shows them to the user that can see the account.
 
 
 +++Send+++
@@ -1530,7 +2254,8 @@ test_hardening.php
 ```
 
 This test checks the limits of the failed logins, the timing of the logins, the address of
-the client, the disabled users, the anonymous reports and the security headers.
+the client, the disabled users, the anonymous reports, the security headers and the
+parameters of the lists.
 
 
 +++Main class of this audit test+++
@@ -1542,26 +2267,14 @@ final class test_hardening extends permission_profiles
 The class uses the reference dataset of the permission profiles.
 
 
-+++Configure+++
-
-```
-private function configure(string $section, string $key, string $value): void
-```
-
-Sets a value of the private configuration.
-
-- @section => the section of the configuration
-- @key     => the key of the value
-- @value   => the value
-
-
 +++Blocked+++
 
 ```
 private function blocked(array $response, string $context): void
 ```
 
-Checks that the login is rejected because it is blocked.
+Checks that the login is rejected because it is blocked, with the 429 status and
+without the internal key of the status inside the JSON.
 
 - @response => the answer of the login
 - @context  => the text shown when the check fails
@@ -1697,6 +2410,61 @@ Checks that the answers, the errors and the authentication send the headers that
 prevent sniffing and framing.
 
 
++++Unknown requests+++
+
+```
+public function test_unknown_requests(): void
+```
+
+Checks that the unknown requests, apps, actions and routes answer 404 with the JSON of
+the error and the security headers, and that the known routes without permissions keep
+the 200 with the error inside the JSON.
+
+
++++Malformed requests+++
+
+```
+public function test_malformed_requests(): void
+```
+
+Checks that the methods other than GET and POST answer 405 with the allowed methods,
+that the GET with contents and the POST without JSON answer 400, that the requests
+without the required fields answer 400, and that a file that does not exist answers 403,
+as the files of other users, to not reveal which files exist.
+
+
++++Internal errors+++
+
+```
+public function test_internal_errors(): void
+```
+
+Checks that the actions only allowed from the command line answer 403 from the web,
+and that an internal error answers 500, both with the JSON of the error.
+
+
++++List parameters+++
+
+```
+public function test_list_parameters(): void
+```
+
+Sends the search, the order and the page of the lists of all the apps with values that
+try to break the SQL, and checks that each list answers its data without errors, that
+the order is always rebuilt with the allowed fields and that nothing is logged.
+
+
++++Permission statuses+++
+
+```
+public function test_permission_statuses(): void
+```
+
+Checks that the requests without session answer 401, that the requests of a user
+without the permission answer 403, that the validations of the data answer 409, and
+that all of them contain the JSON with the text of the error.
+
+
 ++Audit integrity++
 
 ```
@@ -1753,8 +2521,8 @@ attachments.
 test_invoices.php
 ```
 
-This test checks the isolation of the proformas, the lines of the invoices and the issuing
-company.
+This test checks the isolation of the proformas and of the charts, the lines of the invoices
+and the issuing company.
 
 
 +++Main class of this audit test+++
@@ -1764,6 +2532,17 @@ final class test_invoices extends permission_profiles
 ```
 
 The class uses the reference dataset of the permission profiles.
+
+
++++Widget isolation+++
+
+```
+public function test_widget_isolation(): void
+```
+
+Checks that the charts of the invoices only summarize the invoices that the user can
+list, each team only finds the names of its own customers and a user with the
+widgets but without the list of the invoices finds none.
 
 
 +++Proforma isolation+++
@@ -2103,6 +2882,80 @@ Restores a backup in a clean directory and checks the customer, its versions and
 attachment.
 
 
+++Audit references++
+
+```
+test_references.php
+```
+
+This test checks the select fields of the YAML apps that point to the records of other
+apps, as the customer of a workorder or a meeting and the invoice of a workorder, and the
+isolation and the PDF of the workorders.
+
+
++++Main class of this audit test+++
+
+```
+final class test_references extends permission_profiles
+```
+
+The class uses the reference dataset of the permission profiles.
+
+
++++Grant+++
+
+```
+private function grant(): void
+```
+
+Grants to both sales teams the permissions of the workorders, the meetings and the
+invoices, with the visibility of the group and the edition of the own records.
+
+
++++Options+++
+
+```
+private function options(string $user, string $app, string $field): array
+```
+
+Returns the values of the options of a select field of the create screen of an app,
+without the empty option.
+
+- @user  => the name of the profile
+- @app   => the code of the app
+- @field => the id of the select field
+
+
++++Select options+++
+
+```
+public function test_select_options(): void
+```
+
+Checks that the selects of the customers and the invoices only offer the records that
+the user can list: alice gets the customers and the invoices of her team.
+
+
++++Foreign references+++
+
+```
+public function test_foreign_references(): void
+```
+
+Checks that a user can not point a workorder or a meeting to a customer or an invoice of
+another team, neither when creating nor when editing, and that nothing changes.
+
+
++++Workorder isolation+++
+
+```
+public function test_workorder_isolation(): void
+```
+
+Checks that each team only reads its own workorders and that each PDF only contains the
+data of one workorder.
+
+
 ++Audit resources++
 
 ```
@@ -2276,5 +3129,234 @@ public function test_unknown_attachment(): void
 ```
 
 Checks that an attachment of another record or a missing one is ignored.
+
+
+++Audit ZAP++
+
+```
+test_zap.php
+```
+
+This test sends the requests of the audit through OWASP ZAP and checks its alerts, it is
+excluded from the default run because it needs the image of ZAP and takes several minutes,
+use make audit file=zap.
+
+
++++Main class of this audit test+++
+
+```
+final class test_zap extends zap_isolation
+```
+
+The class uses the reference dataset of the permission profiles and the checks of the
+isolation between users.
+
+
++++Accepted alerts+++
+
+```
+private const ACCEPTED = [
+```
+
+The alerts of ZAP that are expected, with the reason of each one: the id of the rule,
+the risk that is accepted, the pattern of the urls where it is accepted and, for the
+rules with several alerts, the pattern of the name of the alert.
+
+
++++Passive scan+++
+
+```
+public function test_passive_scan(): void
+```
+
+Sends through ZAP the requests of a visitor without session, of a user without
+permissions and of a user with the permissions of the admin to every route of every
+app, and of a sales user that creates and edits a customer, and checks that the passive
+rules only give the accepted alerts.
+
+
++++Active scan+++
+
+```
+public function test_active_scan(): void
+```
+
+Sends the same requests than the passive scan, and repeats them with the attacks of
+the active rules of ZAP, as SQL injection, cross site scripting, command injection or
+path traversal, and checks that they only give the accepted alerts.
+
+
++++Frontend+++
+
+```
+public function test_frontend(): void
+```
+
+Requests the client as a browser does, the index, every static file of the web
+directory, a missing file and the directories, and checks that the passive and the
+active rules of ZAP only give the accepted alerts.
+
+
++++Records+++
+
+```
+public function test_records(): void
+```
+
+Checks the isolation of the customers, a YAML app, and of the invoices, an app with
+its own XML, with their attachments, notes, versions, access log and uploads.
+
+
++++Emails+++
+
+```
+public function test_emails(): void
+```
+
+Checks the isolation of the email accounts, with their passwords, and of the emails,
+with their attachments, folders, replies, forwards, moves, signatures and addresses.
+
+
++++Certs+++
+
+```
+public function test_certs(): void
+```
+
+Checks that the certificates, shared by the users with permissions, are denied to the
+other users, and that the name of a certificate never runs as a shell command.
+
+
++++Admin+++
+
+```
+public function test_admin(): void
+```
+
+Checks that the apps of the admin are denied to the other users, with the sessions,
+logins, filters, trash, push messages, cron, users and groups of carol, and that a
+user can not raise her permissions.
+
+
++++Widgets+++
+
+```
+public function test_widgets(): void
+```
+
+Checks the dashboard and the widgets of every app.
+
+
++++Isolation+++
+
+```
+private function isolation(string $block): void
+```
+
+Starts ZAP, prepares the data of the block, sends its requests through ZAP, runs the
+active scan and checks the isolation and the alerts, the report, the log of ZAP and a
+summary for humans are kept in audit/reports.
+
+- @block => the name of the block
+
+
++++Summary+++
+
+```
+private function summary(string $block, string $engine, int $start, array $results, array $alerts): void
+```
+
+Writes the summary of a block of the isolation for humans: what was attacked, how
+many requests and attacks were sent, what was checked and what was found.
+
+- @block   => the name of the block
+- @engine  => the database engine
+- @start   => the time when the block started
+- @results => the results of the checks of the isolation
+- @alerts  => the new and the accepted alerts of ZAP
+
+
++++Header+++
+
+```
+private function header(string $name, string $engine, int $start): array
+```
+
+Returns the first lines of a summary: the test, the engine, the start and the time.
+
+- @name   => the name of the test
+- @engine => the database engine
+- @start  => the time when the test started
+
+
++++Alert lines+++
+
+```
+private function alert_lines(array $alerts): array
+```
+
+Returns the lines of a summary with the new and the accepted alerts of ZAP.
+
+- @alerts => the new and the accepted alerts of ZAP
+
+
++++Write summary+++
+
+```
+private function write_summary(
+```
+
+Writes the summary of a test in audit/reports/zap-NAME-ENGINE.txt, and joins the
+summaries of all the tests of the engine in audit/reports/zap-summary-ENGINE.txt.
+
+- @name   => the name of the test
+- @engine => the database engine
+- @lines  => the lines of the summary
+- @error  => the error that stopped the test, if any
+- @passed => if the checks passed
+
+
++++Scan+++
+
+```
+private function scan(string $mode): array
+```
+
+Starts ZAP, sends the traffic through it, runs the scan and returns its alerts, the
+report and the log of ZAP are kept in audit/reports, out of the reach of the gc, to be
+reviewed.
+
+- @mode => passive or active
+
+
++++Check alerts+++
+
+```
+private function check_alerts(array $alerts): void
+```
+
+Checks that the alerts are only the accepted ones, with their risk and urls.
+
+- @alerts => the alerts of ZAP
+
+
++++Classify alerts+++
+
+```
+private function classify_alerts(array $alerts): array
+```
+
+Returns the new alerts, not accepted, and the number of urls of each accepted alert.
+
+- @alerts => the alerts of ZAP
+
+
++++Traffic+++
+
+```
+private function traffic(): void
+```
+
+Sends the requests that ZAP records and analyzes.
 
 
