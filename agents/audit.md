@@ -30,7 +30,10 @@ make audit file=zap               # OWASP ZAP scan, excluded from the default ru
 ```
 
 The `file` parameter takes the short names of the `audit/test_*.php` files, separated by commas,
-and stops with an error on an unknown name. The PHPUnit configuration is `scripts/phpunit_audit.xml`
+and stops with an error on an unknown name. The full runs, without `file` or `name`, write
+`audit/reports/audit-summary-ENGINE.txt` with the time, the code (`rNNNN` and the hash) and the
+tests and assertions of each file, and `make docs file=audit` adds the summaries of the audit and
+of ZAP as the Results chapter of `docs/audit.t2t`, so the results can be older than the code. The PHPUnit configuration is `scripts/phpunit_audit.xml`
 and stops on the first failure. To check for order dependencies, run
 `SALTOS_AUDIT_DB=sqlite phpunit -c scripts/phpunit_audit.xml --order-by=reverse`.
 
@@ -302,7 +305,8 @@ users runs its own active scan. Use `name` to run one test, as
 to be reviewed. Each test also writes a summary for humans in
 `audit/reports/zap-NAME-ENGINE.txt`: the requests and attacks sent, the markers, answers, log
 entries, data and versions checked, the alerts of ZAP and the result, and
-`audit/reports/zap-summary-ENGINE.txt` joins the summaries of all the tests of the engine.
+`audit/reports/zap-summary-ENGINE.txt` joins the summaries of all the tests of the engine. Each
+summary names the code of its run, as `Code: SaltOS r3004 (f72f006ac)`.
 
 The test starts one ZAP daemon of the official image with `docker run --rm --network host`, its
 API listens only on the loopback interface with a random key, and it attacks the nginx and

@@ -29,6 +29,7 @@ declare(strict_types=1);
  * use make audit file=zap.
  */
 require_once __DIR__ . '/lib/zap_isolation.php';
+require_once __DIR__ . '/lib/revision.php';
 
 /**
  * Main class of this audit test
@@ -359,7 +360,8 @@ final class test_zap extends zap_isolation
     /**
      * Header
      *
-     * Returns the first lines of a summary: the test, the engine, the start and the time.
+     * Returns the first lines of a summary: the test, the engine, the start, the time and the
+     * code of the run.
      *
      * @name   => the name of the test
      * @engine => the database engine
@@ -368,7 +370,11 @@ final class test_zap extends zap_isolation
     private function header(string $name, string $engine, int $start): array
     {
         $minutes = intdiv(time() - $start, 60);
-        return ["ZAP audit: $name ($engine), " . date('Y-m-d H:i T', $start) . ", $minutes minutes", ''];
+        return [
+            "ZAP audit: $name ($engine), " . date('Y-m-d H:i T', $start) . ", $minutes minutes",
+            'Code: SaltOS ' . audit_revision(),
+            '',
+        ];
     }
 
     /**

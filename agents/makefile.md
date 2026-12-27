@@ -36,9 +36,9 @@ Supported sections:
 - `api`: generates the backend doc `docs/api.t2t` from `code/api/php`
 - `web`: generates the frontend doc `docs/web.t2t` from `code/web/js`
 - `apps`: generates the applications doc `docs/apps.t2t` from `code/apps/*/php` and `code/apps/*/js`
-- `utest`: generates the php unit test doc `docs/utest.t2t` from `utest/`
-- `ujest`: generates the javascript unit test `docs/ujest.t2t` from `ujest/`
-- `audit`: generates the audit test doc `docs/audit.t2t` from `audit/`, without the fixtures of `audit/files/`
+- `utest`: generates the php unit test doc `docs/utest.t2t` from `utest/`, with a final Results chapter from the summary of the last full run kept in `utest/reports/`
+- `ujest`: generates the javascript unit test `docs/ujest.t2t` from `ujest/`, with a final Results chapter from the summary of the last full run kept in `ujest/reports/`
+- `audit`: generates the audit test doc `docs/audit.t2t` from `audit/`, without the fixtures of `audit/files/`, with a final Results chapter from the summaries of the last runs kept in `audit/reports/`
 - `devel`: generates the developer manual `docs/devel.t2t` from the `agents/*.md` files, in the order of the documentation index of `AGENTS.md`, and regenerates its PDF
 - `locale`: regenerates all localized HTML help pages via `scripts/makelocale.php`
 - `user`: regenerates the per-language user manuals (`docs/user_*.t2t`) via
@@ -60,7 +60,9 @@ Testing is divided into static analysis and unit testing.
 
 - `make utest`:
   Executes PHPUnit test suites located in the `utest/` directory.
-  Supports optional filtering by file.
+  Supports optional filtering by file. The full run, `file=all`, writes
+  `utest/reports/utest-summary.txt` with the time, the code, the tests of each file and the
+  line coverage, added by `make docs file=utest` as the Results chapter of `docs/utest.t2t`.
 
 - `make audit` runs the isolated HTTP tests in `audit/` on SQLite and then MariaDB.
   Use `db=sqlite` or `db=mariadb` to select one engine, and `file=perms` or `file=auth,sessions`
@@ -74,7 +76,10 @@ Testing is divided into static analysis and unit testing.
     browser tests translating the coverage of the bundles to the files of `code/web/`
     with their source maps (`ujest/lib/coverage.js`)
   - The full run, `file=all`, runs every suite except the screenshots and the
-    diagrams, which are run by name (`file=screenshots`, `file=diagrams`)
+    diagrams, which are run by name (`file=screenshots`, `file=diagrams`), and
+    writes `ujest/reports/ujest-summary.txt` with the time, the code, the tests of
+    each file and the line coverage, added by `make docs file=ujest` as the Results
+    chapter of `docs/ujest.t2t`
 
 - `make ujest file=diagrams`:
   Measures the screens of the apps with the Material render and writes in
@@ -303,6 +308,8 @@ This section describes the purpose of each file in the `scripts/` directory, gro
 - `makehtml.php`: Converts a help `.t2t` file into an HTML page using `txt2tags`, with the svg diagrams embedded as svg code.
 - `makepdf.php`: Converts a `.t2t` documentation file into a `.pdf` using LaTeX, the `.svg` diagrams are converted to vectorial `.pdf` files using `rsvg-convert`.
 - `imagest2t.php`: Processes image resources for inclusion in `.t2t` documentation outputs.
+- `testsummary.php`: Writes the summary of a full run of the tests from its JUnit files, with the time, the code (`rNNNN` and the hash), the tests and assertions of each file and the line coverage when there is one: `audit/reports/audit-summary-ENGINE.txt` of `make audit`, `utest/reports/utest-summary.txt` of `make utest file=all` and `ujest/reports/ujest-summary.txt` of `make ujest file=all`, from the JSON file of Jest and the coverage summary of nyc.
+- `makeresults.php`: Adds the Results chapter at the end of a `.t2t` document with the summaries of the last runs of the tests, used by `make docs file=audit` with the summaries of `audit/reports` and by `make docs file=utest` and `file=ujest` with the ones of `utest/reports` and `ujest/reports`.
 - `makedevel.php`: Generates the developer manual `docs/devel.t2t` joining the `agents/*.md` files in the order of the documentation index of `AGENTS.md`, translating the markdown headings and table headers to `txt2tags`.
 - `makelocale.php`: Generates the per-app help pages (html with the svg diagrams embedded, via `makehtml.php`) from `apps/<app>/locale/<lang>/*.t2t` in a single PHP process, including pages whose diagrams or translations changed.
 - `makeuser.php`: Assembles the per-language user manuals (`docs/user_*.t2t`) by concatenating each app's hand-written help snippets (`apps/<app>/locale/<lang>/*.t2t`), then generates their PDFs.

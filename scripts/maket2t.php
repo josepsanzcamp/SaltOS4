@@ -37,7 +37,7 @@ $open = "/**\n";
 $close = " */\n";
 foreach ($files as $file => $temp) {
     $excludes = ['.htaccess', '.min.', 'utest/files/', 'utest/php/', 'ujest/snaps/', 'ujest/diagrams/',
-        'audit/files/', 'audit/reports/',
+        'audit/files/', 'audit/reports/', 'utest/reports/', 'ujest/reports/',
     ];
     $found = false;
     foreach ($excludes as $exclude) {

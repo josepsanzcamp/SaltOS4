@@ -79,3 +79,6 @@ function terminal($cmd)
 terminal('istanbul-merge --out /tmp/jest.report/coverage-final.json /tmp/nyc_output/*/*.new.json');
 terminal('nyc report --temp-dir=/tmp/jest.report --reporter=html --report-dir=/tmp/jest.report/html');
 terminal('nyc report --temp-dir=/tmp/jest.report --reporter=text');
+// The totals of the coverage are kept for the summary of the full runs
+$summary = '--reporter=json-summary --report-dir=/tmp/jest.report/summary';
+terminal("nyc report --temp-dir=/tmp/jest.report $summary");

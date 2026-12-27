@@ -149,16 +149,19 @@ ifneq (,$(findstring apps,$(file)))
 endif
 ifneq (,$(findstring utest,$(file)))
 	php scripts/maket2t.php docs/utest.t2t utest/
+	php scripts/makeresults.php docs/utest.t2t $(wildcard utest/reports/utest-summary.txt)
 	php scripts/makepdf.php docs/utest.t2t
 #~ 	php scripts/makehtml.php docs/utest.t2t
 endif
 ifneq (,$(findstring ujest,$(file)))
 	php scripts/maket2t.php docs/ujest.t2t ujest/
+	php scripts/makeresults.php docs/ujest.t2t $(wildcard ujest/reports/ujest-summary.txt)
 	php scripts/makepdf.php docs/ujest.t2t
 #~ 	php scripts/makehtml.php docs/ujest.t2t
 endif
 ifneq (,$(findstring audit,$(file)))
 	php scripts/maket2t.php docs/audit.t2t audit/
+	php scripts/makeresults.php docs/audit.t2t $(wildcard audit/reports/audit-summary-*.txt audit/reports/zap-summary-*.txt)
 	php scripts/makepdf.php docs/audit.t2t
 #~ 	php scripts/makehtml.php docs/audit.t2t
 endif
@@ -246,6 +249,8 @@ AUDIT_FILES = $(foreach name,$(subst $(comma), ,$(file)),audit/test_$(name).php)
 endif
 # The browser cases are repeated in the compact viewport when they are selected
 AUDIT_COMPACT = $(if $(AUDIT_FILES),$(filter audit/test_browser.php,$(AUDIT_FILES)),audit/test_browser.php)
+# The full runs keep their results in audit/reports for the results of the documentation
+AUDIT_JUNIT = $(if $(AUDIT_FILES)$(name),,audit/reports/audit-$(db))
 
 audit: export PATH := $(PATH):$(HOME)/.config/composer/vendor/bin
 audit:
@@ -256,11 +261,15 @@ ifeq ($(db), all)
 	$(MAKE) audit db=sqlite
 	$(MAKE) audit db=mariadb
 else ifeq ($(db), sqlite)
-	SALTOS_AUDIT_DB=sqlite phpunit -c scripts/phpunit_audit.xml $(if $(name),--filter '$(name)') $(AUDIT_FILES)
-	$(if $(AUDIT_COMPACT),SALTOS_AUDIT_DB=sqlite SALTOS_AUDIT_COMPACT=1 phpunit -c scripts/phpunit_audit.xml $(AUDIT_COMPACT))
+	$(if $(AUDIT_JUNIT),rm -f $(AUDIT_JUNIT)-*.xml audit/reports/audit-summary-sqlite.txt)
+	SALTOS_AUDIT_DB=sqlite phpunit -c scripts/phpunit_audit.xml $(if $(name),--filter '$(name)') $(if $(AUDIT_JUNIT),--log-junit $(AUDIT_JUNIT)-main.xml) $(AUDIT_FILES)
+	$(if $(AUDIT_COMPACT),SALTOS_AUDIT_DB=sqlite SALTOS_AUDIT_COMPACT=1 phpunit -c scripts/phpunit_audit.xml $(if $(AUDIT_JUNIT),--log-junit $(AUDIT_JUNIT)-compact.xml) $(AUDIT_COMPACT))
+	$(if $(AUDIT_JUNIT),php scripts/testsummary.php audit sqlite)
 else ifeq ($(db), mariadb)
-	SALTOS_AUDIT_DB=mariadb phpunit -c scripts/phpunit_audit.xml $(if $(name),--filter '$(name)') $(AUDIT_FILES)
-	$(if $(AUDIT_COMPACT),SALTOS_AUDIT_DB=mariadb SALTOS_AUDIT_COMPACT=1 phpunit -c scripts/phpunit_audit.xml $(AUDIT_COMPACT))
+	$(if $(AUDIT_JUNIT),rm -f $(AUDIT_JUNIT)-*.xml audit/reports/audit-summary-mariadb.txt)
+	SALTOS_AUDIT_DB=mariadb phpunit -c scripts/phpunit_audit.xml $(if $(name),--filter '$(name)') $(if $(AUDIT_JUNIT),--log-junit $(AUDIT_JUNIT)-main.xml) $(AUDIT_FILES)
+	$(if $(AUDIT_COMPACT),SALTOS_AUDIT_DB=mariadb SALTOS_AUDIT_COMPACT=1 phpunit -c scripts/phpunit_audit.xml $(if $(AUDIT_JUNIT),--log-junit $(AUDIT_JUNIT)-compact.xml) $(AUDIT_COMPACT))
+	$(if $(AUDIT_JUNIT),php scripts/testsummary.php audit mariadb)
 else
 	$(error Expected db=sqlite, mariadb or all)
 endif
@@ -269,7 +278,9 @@ utest:
 ifeq ($(file), ) # default behaviour
 	phpunit -c scripts/phpunit.xml $(shell git ls-files -m -o --exclude-standard -- 'utest/test_*.php' | gawk '{print "../../"$$0}' | sort | paste -s -d' ')
 else ifeq ($(file), all) # file=all
-	phpunit -c scripts/phpunit.xml
+	rm -f utest/reports/utest*
+	phpunit -c scripts/phpunit.xml --log-junit $(CURDIR)/utest/reports/utest.xml --coverage-clover $(CURDIR)/utest/reports/utest-clover.xml
+	php scripts/testsummary.php utest
 else # file=xxx,yyy,zzz
 	phpunit -c scripts/phpunit.xml $(shell echo ${file} | tr ',' '\n' | gawk '{print "../../utest/test_"$$0".php"}' | paste -s -d' ')
 endif
@@ -281,14 +292,18 @@ JEST_FILES = $(patsubst %,../%,$(filter-out ujest/test_screenshots.js ujest/test
 else # file=xxx,yyy,zzz
 JEST_FILES = $(shell echo ${file} | tr ',' '\n' | gawk '{print "../ujest/test_"$$0".js"}' | paste -s -d' ')
 endif
+# The full run keeps its results in ujest/reports for the results of the documentation
+JEST_JSON = $(if $(filter all,$(file)),$(if $(name),,$(CURDIR)/ujest/reports/ujest.json))
 
 ujest:
 	php scripts/jest_tester.php
 	rm -f /tmp/nyc_output/*/*.json
 	rm -f ujest/snaps/__diff_output__/*
 	rmdir ujest/snaps/__diff_output__ || true
-	cd scripts && jest $(JEST_OPTIONS) $(if $(name),-t '$(name)') --config=jest.config.js $(JEST_FILES)
+	$(if $(JEST_JSON),rm -f ujest/reports/ujest*)
+	cd scripts && jest $(JEST_OPTIONS) $(if $(name),-t '$(name)') $(if $(JEST_JSON),--json --outputFile=$(JEST_JSON)) --config=jest.config.js $(JEST_FILES)
 	php scripts/jest_coverage.php
+	$(if $(JEST_JSON),php scripts/testsummary.php ujest)
 
 ################################################################################
 # METRICS PART
