@@ -276,8 +276,8 @@ endif
 
 ifeq ($(file), ) # default behaviour
 JEST_FILES = $(shell git ls-files -m -o --exclude-standard -- 'ujest/test_*.js' | gawk '{print "../"$$0}' | sort | paste -s -d' ')
-else ifeq ($(file), all) # file=all
-JEST_FILES =
+else ifeq ($(file), all) # file=all, the screenshots and the diagrams are run by name
+JEST_FILES = $(patsubst %,../%,$(filter-out ujest/test_screenshots.js ujest/test_diagrams.js,$(wildcard ujest/test_*.js)))
 else # file=xxx,yyy,zzz
 JEST_FILES = $(shell echo ${file} | tr ',' '\n' | gawk '{print "../ujest/test_"$$0".js"}' | paste -s -d' ')
 endif
@@ -289,13 +289,6 @@ ujest:
 	rmdir ujest/snaps/__diff_output__ || true
 	cd scripts && jest $(JEST_OPTIONS) $(if $(name),-t '$(name)') --config=jest.config.js $(JEST_FILES)
 	php scripts/jest_coverage.php
-
-ujest_by_parts:
-ifeq ($(part),1)
-	$(MAKE) ujest file=core,filter,gettext,hash,proxy,push,storage,token,window
-else ifeq ($(part),2)
-	$(MAKE) ujest file=apps,widgets,customers,emails,invoices,tester
-endif
 
 ################################################################################
 # METRICS PART

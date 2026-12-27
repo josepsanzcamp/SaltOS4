@@ -73,10 +73,8 @@ Testing is divided into static analysis and unit testing.
   - Generates coverage reports: the jsdom tests with the v8 provider of Jest, the
     browser tests translating the coverage of the bundles to the files of `code/web/`
     with their source maps (`ujest/lib/coverage.js`)
-
-- `make ujest_by_parts part=1|2|3`:
-  Runs the Jest suites in three batches: core modules (`part=1`), apps and
-  widgets (`part=2`), and screenshots (`part=3`).
+  - The full run, `file=all`, runs every suite except the screenshots and the
+    diagrams, which are run by name (`file=screenshots`, `file=diagrams`)
 
 - `make ujest file=diagrams`:
   Measures the screens of the apps with the Material render and writes in

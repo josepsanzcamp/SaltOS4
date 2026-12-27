@@ -187,7 +187,7 @@ make audit file=perms   # Run specific scenarios
 
 # Frontend tests (Jest)
 make ujest              # Run modified tests only
-make ujest file=all     # Run all tests
+make ujest file=all     # Run all tests except screenshots and diagrams
 make ujest file=filter  # Run specific test file
 ```
 
