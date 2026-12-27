@@ -1,19 +1,14 @@
 /**
- *  ____        _ _    ___  ____    _  _    ___
- * / ___|  __ _| | |_ / _ \/ ___|  | || |  / _ \
- * \___ \ / _` | | __| | | \___ \  | || |_| | | |
- *  ___) | (_| | | |_| |_| |___) | |__   _| |_| |
- * |____/ \__,_|_|\__|\___/|____/     |_|(_)___/
+ *  ____        _ _    ___  ____  _  _
+ * / ___|  __ _| | |_ / _ \/ ___|| || |
+ * \___ \ / _` | | __| | | \___ \| || |_
+ *  ___) | (_| | | |_| |_| |___) |__   _|
+ * |____/ \__,_|_|\__|\___/|____/   |_|
  *
  * SaltOS: Framework to develop Rich Internet Applications
- * Copyright (C) 2007-2026 by Josep Sanz Campderrós
- * More information in https://www.saltos.org or info@saltos.org
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
+ * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * SPDX-License-Identifier: MIT
+ * Licensed under the MIT License.
  * See the LICENSE file in the project root for full license information.
  */
 
