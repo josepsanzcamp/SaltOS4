@@ -466,20 +466,23 @@ function fsockopen_protected($hostname, $port, &$errno = 0, &$errstr = '', $time
  * This function returns the name of the file adding as argument the sha384 hash
  * of the file for the http/https requests, using the format of the integrity
  * attribute (sha384-base64), this allow to helps the browser to know when the
- * file has changed and to check its contents
+ * file has changed and to check its contents, the hash is of the file that the
+ * browser receives, the one of the public directory when it exists
  *
  * @file => the file that you want to add the hash querystring argument
  */
 function file_with_hash($file)
 {
-    return $file . '?sha384-' . base64_encode(hash_file('sha384', $file, true));
+    return $file . '?sha384-' . base64_encode(hash_file('sha384', __public_file($file), true));
 }
 
 /**
  * File with min
  *
  * This function returns the name of the file adding the .min. between the
- * filename and the extension of the file if the .min. file exists
+ * filename and the extension of the file if the .min. file exists, in the public
+ * directory, where make web writes the minified files of the apps, or next to
+ * the file
  *
  * @file => the file that you want to add the .min. part if exists
  */
@@ -487,8 +490,26 @@ function file_with_min($file)
 {
     $ext = extension($file);
     $minfile = str_replace(".$ext", ".min.$ext", $file);
-    if (file_exists($minfile)) {
+    if (file_exists(__public_file($minfile))) {
         $file = $minfile;
+    }
+    return $file;
+}
+
+/**
+ * Public file
+ *
+ * This function returns the path of the file in the public directory, next to the
+ * api directory, when it exists, otherwise the file, the paths of the files that the
+ * browser loads are the paths of the public directory
+ *
+ * @file => the path of the file, relative to the public directory
+ */
+function __public_file($file)
+{
+    $public = "../public/$file";
+    if (file_exists($public)) {
+        return $public;
     }
     return $file;
 }

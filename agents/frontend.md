@@ -458,7 +458,7 @@ The sources, in `web/`:
 The generated `public/`, the only directory published by the web server:
 
 - `api/index.php`: link to the entry point of the backend API (`code/api/index.php`), that finds the API next to `public/`
-- `apps/`: links to the public files of the apps (production) or link to `code/apps` (development)
+- `apps/`: links to the public files of the apps, and the `js/*.min.js` files and the help pages minified by `make web` (production) or link to `code/apps` (development)
 - `index.html`: minified loader of the bundles (production) or link to `web/index.html` (development)
 - `index.css`, `index.js`, `index.js.map`, `lib/index.css` and `lib/index.js`: bundles (production only)
 - `proxy.js` and `proxy.js.map`: combined service worker (production) or link to `web/proxy.js` (development)

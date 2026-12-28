@@ -81,6 +81,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Content Security Policy only allows the scripts of the files of the own origin and the hash of the inline script of the dark mode (`script-src`), and only the inline event handler `return false` used by jspreadsheet, without `eval`: `saltos.core.require()` loads the libraries and the files of the apps with `script` and `link` tags instead of inline code, and the files use their sha384 hash (`?sha384-...`) both as cache busting querystring and as `integrity`, instead of the md5 (`scripts/md5sum.php` is merged into `scripts/sha384.php`, and the new `scripts/csphash.php` adds the hash of the inline script to the policy).
 - The title of the contents that replace the list in its column, as the PDF viewer of a file in a narrow screen, is shown in the top bar instead of being discarded.
 - `make ujest file=all` runs all the tests except the screenshots and the diagrams, that are run by name, and `make ujest_by_parts` is removed.
+- `make web` writes the minified js files and the help pages of the apps as files of the public directory instead of links, minifies the help pages and the ping page, and `file_with_min()` and `file_with_hash()` use the files of the public directory.
 
 ### Removed
 - `scripts/makeapps.php` and `scripts/debug.php`, replaced by `scripts/makepublic.php` and `scripts/webfiles.php`.

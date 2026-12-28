@@ -71,7 +71,7 @@ An action of the app, as the ones of `apps/emails/xml/emails.xml`:
 
 ## JavaScript of the app
 
-The JavaScript of an app lives in `js/<code>.js` of its folder, and the `<main>` node loads it:
+The JavaScript of an app lives in `js/<code>.js` of its folder, and the `<main>` node loads it. `make web` writes its minified file in the public directory, `file_with_min()` uses it when it exists and `file_with_hash()` adds the hash of the file that the browser receives:
 
 ```
 <javascript>

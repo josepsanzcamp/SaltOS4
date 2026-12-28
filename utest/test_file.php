@@ -164,6 +164,12 @@ final class test_file extends TestCase
         $this->assertSame($file2, file_with_min($file));
         unlink($file2);
 
+        // The minified files of the apps are in the public directory, written by make web
+        $minfile = 'apps/crm/js/quotes.min.js';
+        $this->assertSame($minfile, file_with_min('apps/crm/js/quotes.js'));
+        $sha384 = 'sha384-' . base64_encode(hash_file('sha384', "../public/$minfile", true));
+        $this->assertSame("$minfile?$sha384", file_with_hash($minfile));
+
         $this->assertSame(false, file_get_contents_protected($file));
         $this->assertSame(false, file_get_contents_protected($file2));
 

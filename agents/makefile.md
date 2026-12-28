@@ -9,7 +9,8 @@ SaltOS4 includes several `make` targets to manage the build process for both pro
 - `make web`: Builds and minifies production assets:
   - Combines and compresses the CSS and JS in `index.css`, `index.js` and `index.html`
   - Uses `fixpath.php`, `sha384.php`, `uglifyjs`, `minify`, `csphash.php`
-  - Handles app-specific JS from `apps/*/js/*.js`
+  - Minifies the JS of the apps (`apps/*/js/*.js`) directly into `public/apps/*/js/*.min.js`, with source maps that point to the real files
+  - Copies the help pages of the apps (`apps/*/locale/*/*.html`) minified into `public/`, each one with its own Content Security Policy
   - Generates the `proxy.js` script with source maps
   - The source maps of `index.js` and `proxy.js` point to the real files of `code/web/`, used by the coverage of the browser tests
   - Generates `public/` with `makepublic.php`, reading the files of the bundles from `web/index.html` and `web/proxy.js` with `webfiles.php`

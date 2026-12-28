@@ -57,7 +57,7 @@ final class test_ping extends TestCase
     public function test_ping(): void
     {
         $response = __url_get_contents('http://127.0.0.1:8080/html/ping.html');
-        $this->assertStringEndsWith('<script>close()</script>', $response['body']);
+        $this->assertStringContainsString('<script>close()</script>', $response['body']);
         $this->assertStringContainsString("default-src 'none'", $response['body']);
 
         $key = array_key_search('content-type', $response['headers']);
@@ -66,6 +66,6 @@ final class test_ping extends TestCase
 
         $key = array_key_search('content-length', $response['headers']);
         $value = $response['headers'][$key];
-        $this->assertSame('219', $value);
+        $this->assertSame('220', $value);
     }
 }

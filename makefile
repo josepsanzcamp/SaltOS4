@@ -43,14 +43,18 @@ all:
 ################################################################################
 
 web: clean
-	@for i in code/apps/*/js/*.js; do \
-	j=$${i%.*};  # file with path without extension    \
-	k=$${i##*/}; # file without path with extension    \
-	m=$${k%.*};  # file without path without extension \
-	uglifyjs $$i -c reduce_vars=false -m -o $$j.min.js --source-map url=$$m.min.js.map; \
-	done
-
 	php scripts/makepublic.php code code/public $(JS_LIB) > /dev/null
+
+# The js files of the apps are minified for the public directory, the source map points to the real files
+	@cd code && for i in apps/*/js/*.js; do \
+		j=public/$${i%.*}.min.js; \
+		mkdir -p $$(dirname $$j); \
+		uglifyjs $$i -c reduce_vars=false -m -o $$j --source-map "root='code/',url='$$(basename $$j).map'" || exit 1; \
+	done
+# The help pages of the apps are minified for the public directory, they contain their own policy,
+# in parallel because each minify starts its own node process
+	@cd code && ls apps/*/locale/*/*.html | \
+		xargs -P $$(nproc) -I{} sh -c 'mkdir -p public/$$(dirname {}) && minify --html < {} > public/{}'
 
 	cat $(addprefix code/web/,$(CSS_LIB)) | \
 	php scripts/fixpath.php fonts/AtkinsonHyperlegible atkinson/fonts/AtkinsonHyperlegible | \
@@ -72,7 +76,7 @@ web: clean
 	rm -r code/web/.js
 	$(WEBFILES) index code/web/index.html | php scripts/sha384.php | minify --html | php scripts/csphash.php index > code/public/index.html
 	mkdir -p code/public/html
-	php scripts/csphash.php ping < code/web/html/ping.html > code/public/html/ping.html
+	minify --html < code/web/html/ping.html | php scripts/csphash.php ping > code/public/html/ping.html
 
 	uglifyjs $(addprefix code/web/,$(JS_PROXY)) -c reduce_vars=false -m -o code/public/proxy.js --source-map filename=code/public/proxy.js.map,url=proxy.js.map
 
@@ -80,7 +84,6 @@ devel: clean
 	php scripts/makepublic.php code code/public --devel > /dev/null
 
 clean:
-	rm -f code/apps/*/js/*.min.{js,js.map}
 	rm -rf code/public
 
 ################################################################################
