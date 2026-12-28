@@ -2,23 +2,23 @@
     "packages": [
         {
             "name": "tecnickcom/tcpdf",
-            "version": "7.1.2",
-            "version_normalized": "7.1.2.0",
+            "version": "7.1.3",
+            "version_normalized": "7.1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tecnickcom/TCPDF.git",
-                "reference": "765ad9560f97df8ef4c018c3795b22ea41a63f4f"
+                "reference": "b21d2069e53b0dfdf06111dab62eada0e68e77ce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tecnickcom/TCPDF/zipball/765ad9560f97df8ef4c018c3795b22ea41a63f4f",
-                "reference": "765ad9560f97df8ef4c018c3795b22ea41a63f4f",
+                "url": "https://api.github.com/repos/tecnickcom/TCPDF/zipball/b21d2069e53b0dfdf06111dab62eada0e68e77ce",
+                "reference": "b21d2069e53b0dfdf06111dab62eada0e68e77ce",
                 "shasum": ""
             },
             "require": {
                 "ext-curl": "*",
                 "php": ">=8.3",
-                "tecnickcom/tc-lib-pdf": "~8.95.2"
+                "tecnickcom/tc-lib-pdf": "~8.95.4"
             },
             "require-dev": {
                 "carthage-software/mago": "1.69.0",
@@ -30,8 +30,8 @@
                 "ext-imagick": "Enables additional image format support when available.",
                 "ext-zlib": "Recommended for compressed streams and related features."
             },
-            "time": "2026-12-23T13:54:42+00:00",
-            "published-time": "2026-12-23T13:56:13+00:00",
+            "time": "2026-12-27T10:52:03+00:00",
+            "published-time": "2026-12-27T10:53:20+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
