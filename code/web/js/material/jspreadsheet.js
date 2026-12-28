@@ -43,8 +43,8 @@
  *                    the dropdowns of the cells are shown outside of the widget
  * @color          => the color of the widget (primary, secondary, success, danger, warning, info, none)
  * @data           => 2D array with the data of the spreadsheet
- * @numcols        => number of cols used when data is void, 26 as default
- * @numrows        => number of rows used when data is void, 20 as default
+ * @numcols        => number of cols used when data is void, the columns or 26 as default
+ * @numrows        => number of rows used when data is void, the rows or 20 as default
  * @autoWidth      => computes the width of each col using its contents
  * @fitWidth       => adjusts the width of the cols to use all the width of the widget
  * @rowHeaders     => shows the headers of the rows, true as default
@@ -107,6 +107,14 @@ saltos.material.__field.jspreadsheet = field => {
     let numrows = 20;
     if (field.numrows !== '') {
         numrows = parseInt(field.numrows, 10);
+    }
+    // The void sheet uses the size of the columns and rows when they are defined, otherwise
+    // the data received later is padded to the default size
+    if (field.numcols === '' && Array.isArray(field.columns) && field.columns.length) {
+        numcols = field.columns.length;
+    }
+    if (field.numrows === '' && Array.isArray(field.rows) && field.rows.length) {
+        numrows = field.rows.length;
     }
     // An empty data is painted as the void sheet, jspreadsheet fails with an empty matrix
     const _data_helper = data => {

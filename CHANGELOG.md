@@ -90,6 +90,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The Bootstrap render and the bootstrap, bootstrap icons and themes libraries.
 
 ### Fixed
+- Saving a user from its screen answered an internal error, because the empty sheet of the permissions had more columns than the permissions, the empty sheet uses the size of its columns and rows now.
 - The selects of the forms offered all the rows of the other table, as the customers and the invoices of other teams in the workorders and the meetings, and any id could be saved. The options only include the records that the user can list, and the insert and the update check the foreign keys of the main table and the subtables.
 - `current_user()` kept the user of an old token when the login of the command line did not change. The login of the command line has precedence over the token now.
 - `make docs file=audit` stopped at the reports of ZAP and kept the old documentation of the audit.
