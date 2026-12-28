@@ -49,6 +49,13 @@
   "type": "button"
  },
  {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Autenticació en dos passos"
+ },
+ {
   "type": "label",
   "text": "Descripció*"
  },
@@ -148,6 +155,19 @@
   "heads": [
    "Creat al",
    "Expira al",
+   "Actiu"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Historial de l'autenticació en dos passos"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Creat al",
+   "Adreça remota",
+   "Agent d'usuari",
    "Actiu"
   ]
  },

@@ -88,11 +88,6 @@
  },
  {
   "type": "button",
-  "text": "Emails",
-  "icon": "mail"
- },
- {
-  "type": "button",
   "text": "Payment methods",
   "icon": "credit-card"
  },
@@ -135,11 +130,6 @@
   "type": "button",
   "text": "Employee Types",
   "icon": "tags"
- },
- {
-  "type": "button",
-  "text": "DB stats",
-  "icon": "chart"
  },
  {
   "type": "title",
@@ -185,8 +175,8 @@
  },
  {
   "type": "button",
-  "text": "Tester",
-  "icon": "bug"
+  "text": "Logins log",
+  "icon": "login"
  },
  {
   "type": "button",
@@ -209,7 +199,19 @@
   "icon": "building"
  },
  {
-  "type": "editor"
+  "type": "button",
+  "text": "Emails",
+  "icon": "mail"
+ },
+ {
+  "type": "button",
+  "text": "Tester",
+  "icon": "bug"
+ },
+ {
+  "type": "button",
+  "text": "DB stats",
+  "icon": "chart"
  },
  {
   "type": "table",
@@ -221,6 +223,9 @@
    "Paid",
    ""
   ]
+ },
+ {
+  "type": "editor"
  },
  {
   "type": "editor"

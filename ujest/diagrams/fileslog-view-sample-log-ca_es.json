@@ -1,0 +1,35 @@
+[
+ {
+  "type": "label",
+  "text": "Nom"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipus"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Mida"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Dades"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Tancar",
+  "icon": "close"
+ }
+]

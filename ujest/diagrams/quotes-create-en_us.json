@@ -1,7 +1,7 @@
 [
  {
   "type": "label",
-  "text": "Company"
+  "text": "Company*"
  },
  {
   "type": "field",

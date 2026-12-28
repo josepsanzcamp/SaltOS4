@@ -29,14 +29,24 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="664" y="80" width="203" height="40" rx="6" class="field"/>
 <rect x="871" y="80" width="112" height="40" rx="20" class="button"/>
 <rect x="986" y="80" width="104" height="40" rx="20" class="button"/>
-<rect x="317" y="137" width="788" height="120" rx="8" class="table"/>
+<rect x="317" y="137" width="788" height="195" rx="8" class="table"/>
 <line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
 <rect x="329" y="199" width="40" height="8" rx="4" class="stripe"/>
-<rect x="493" y="199" width="77" height="8" rx="4" class="stripe"/>
-<rect x="658" y="199" width="64" height="8" rx="4" class="stripe"/>
-<rect x="889" y="199" width="51" height="8" rx="4" class="stripe"/>
+<rect x="456" y="199" width="77" height="8" rx="4" class="stripe"/>
+<rect x="659" y="199" width="64" height="8" rx="4" class="stripe"/>
+<rect x="917" y="199" width="51" height="8" rx="4" class="stripe"/>
 <line x1="317" y1="221" x2="1105" y2="221" class="grid"/>
-<rect x="942" y="274" width="148" height="40" rx="20" class="button"/>
+<rect x="329" y="236" width="63" height="8" rx="4" class="stripe"/>
+<rect x="456" y="236" width="50" height="8" rx="4" class="stripe"/>
+<rect x="659" y="236" width="87" height="8" rx="4" class="stripe"/>
+<rect x="917" y="236" width="68" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="258" x2="1105" y2="258" class="grid"/>
+<rect x="329" y="273" width="86" height="8" rx="4" class="stripe"/>
+<rect x="456" y="273" width="73" height="8" rx="4" class="stripe"/>
+<rect x="659" y="273" width="60" height="8" rx="4" class="stripe"/>
+<rect x="917" y="273" width="47" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="295" x2="1105" y2="295" class="grid"/>
+<rect x="942" y="349" width="148" height="40" rx="20" class="button"/>
 </g>
 <text x="244" y="38" font-size="22" fill="#a7a7a7">Groups list</text>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
@@ -66,16 +76,18 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <text x="927" y="105" font-size="14" fill="#adadad" text-anchor="middle">Search</text>
 <text x="1038" y="105" font-size="14" fill="#adadad" text-anchor="middle">Reset</text>
 <text x="329" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Code</text>
-<text x="493" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Name</text>
-<text x="658" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Description</text>
-<text x="889" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Active</text>
+<text x="456" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Name</text>
+<text x="659" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Description</text>
+<text x="917" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Active</text>
 <text x="1009" y="166" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
-<text x="1016" y="299" font-size="14" fill="#adadad" text-anchor="middle">More groups</text>
+<text x="1016" y="374" font-size="14" fill="#adadad" text-anchor="middle">More groups</text>
 <rect x="1110" y="64" width="798" height="1095" rx="12" class="focus"/>
 <rect x="1130" y="84" width="40" height="24" rx="12" class="field"/>
 <rect x="1130" y="138" width="242" height="48" rx="6" class="field"/>
 <rect x="1388" y="138" width="242" height="48" rx="6" class="field"/>
 <rect x="1130" y="212" width="758" height="80" rx="6" class="field"/>
+<rect x="1154" y="236" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="258" width="604" height="8" rx="4" class="stripe"/>
 <rect x="1130" y="332" width="218" height="199" rx="6" class="field"/>
 <path d="M1323 429.5 L1328 434.5 L1333 429.5" class="chevron"/>
 <rect x="1360" y="384" width="40" height="40" rx="20" class="button"/>

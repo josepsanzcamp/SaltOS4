@@ -1,5 +1,5 @@
 Applications Documentation
-SaltOS 4.2 r3007
+SaltOS 4.2 r3017
 December 2026
 
 
@@ -277,6 +277,71 @@ saltos.profile.init = arg
 This method initializes the profile settings by setting the current color mode, theme and
 language preferences in the respective input fields, the select of the themes is created
 here because the themes are provided by the render.
+
+
++++Two-factor status helper+++
+
+```
+saltos.profile.__twofactor_status = async ()
+```
+
+This method requests the status of the two-factor authentication of the user and shows
+the alert of that status: off and pending with the enable button, on with the disable
+button, and forced without buttons, because it can not be disabled
+
+
++++Two-factor show helper+++
+
+```
+saltos.profile.__twofactor_show = ()
+```
+
+This method shows only the widgets of the current mode of the two-factor block: the
+status modes (off, pending, on and forced) show their alert and button, the enable mode
+shows the QR code, the secret key and the code, the disable mode shows the code, and both
+show the confirm and cancel buttons, the code is cleared in each change, and the secret key
+and the QR code when the mode is not enable
+
+
++++Two-factor setup+++
+
+```
+saltos.profile.twofactor_setup = async ()
+```
+
+This method requests a new secret with its QR code, that is not stored until the user
+confirms it with a code of the authenticator app
+
+
++++Two-factor disable+++
+
+```
+saltos.profile.twofactor_disable = ()
+```
+
+This method shows the code with its explanation, the two-factor authentication is only
+disabled when the user confirms it with a code of the authenticator app
+
+
++++Two-factor cancel+++
+
+```
+saltos.profile.twofactor_cancel = ()
+```
+
+This method cancels the enable or the disable of the two-factor authentication and shows
+the current status again
+
+
++++Two-factor confirm+++
+
+```
+saltos.profile.twofactor = async ()
+```
+
+This method sends the code of the authenticator app, to confirm the new secret when the
+mode is enable, or to disable the two-factor authentication when the mode is disable, and
+shows the new status on success
 
 
 +++Update authentication settings+++
@@ -5121,7 +5186,44 @@ it uses the authenticate function that send data to the authtoken action
 
 If the response of the authtoken action contains the expired flag, this function switches the screen to
 the renew box instead of showing the usual access denied message, allowing the user to set
-a new password without needing a valid session
+a new password without needing a valid session, and if it contains the twofactor flag, it
+switches the screen to the two-factor box to ask the code of the authenticator app
+
+
++++Success helper+++
+
+```
+saltos.login.__success = ()
+```
+
+This function goes to the dashboard when the login screen was the requested screen, and
+sends the saltos.app.login event that loads the screen with the new session
+
+
++++Two-factor box helper+++
+
+```
+saltos.login.__twofactor = response
+```
+
+This function shows the two-factor box, with the alert of the registration, the QR code
+and the secret key when the response contains the enroll data, because the user must
+register the secret, or with the alert that asks for the code otherwise, the secret is
+kept to be sent with the code, and the code is cleared and focused
+
+- @response => the response of the authtoken or authrenew actions with the twofactor flag
+
+
++++Two-factor function+++
+
+```
+saltos.login.twofactor = async ()
+```
+
+This function is intended to be used by the two-factor box, it sends the user, the
+password and the code, with the secret when the user is registering it, to the authtoken
+action, that returns a valid token when the code is right, a wrong code keeps the box,
+and any other error returns to the login box
 
 
 +++Renew function+++
@@ -5346,6 +5448,19 @@ apps/users/php/users.php
 ```
 
 This file contain all functions needed by the users app
+
+
++++Users bool helper+++
+
+```
+function __users_bool($data, $key)
+```
+
+This function returns the boolean value of a switch of the form, or null when the data
+does not contain the switch
+
+- @data => the array with the data of the form
+- @key  => the id of the switch
 
 
 +++Insert user action+++

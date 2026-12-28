@@ -254,7 +254,7 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="1130" y="1128" width="758" height="80" rx="6" class="field"/>
 <rect x="1650" y="1224" width="102" height="40" rx="20" class="button"/>
 <rect x="1757" y="1224" width="131" height="40" rx="20" class="button"/>
-<text x="1142" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Empresa</text>
+<text x="1142" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Empresa*</text>
 <text x="1336" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Estat</text>
 <text x="1569" y="120" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Tancada</text>
 <text x="1763" y="120" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Pagada</text>

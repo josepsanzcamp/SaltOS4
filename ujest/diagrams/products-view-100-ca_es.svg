@@ -141,6 +141,8 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="1324" y="286" width="178" height="48" rx="6" class="field"/>
 <path d="M1477 307.5 L1482 312.5 L1487 307.5" class="chevron"/>
 <rect x="1130" y="360" width="758" height="80" rx="6" class="field"/>
+<rect x="1154" y="384" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="406" width="604" height="8" rx="4" class="stripe"/>
 <rect x="1130" y="466" width="178" height="48" rx="6" class="field"/>
 <path d="M1283 487.5 L1288 492.5 L1293 487.5" class="chevron"/>
 <rect x="1324" y="466" width="178" height="48" rx="6" class="field"/>

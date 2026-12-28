@@ -233,6 +233,8 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="1130" y="314" width="178" height="48" rx="6" class="field"/>
 <rect x="1324" y="314" width="178" height="48" rx="6" class="field"/>
 <rect x="1130" y="388" width="758" height="80" rx="6" class="field"/>
+<rect x="1154" y="412" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="434" width="604" height="8" rx="4" class="stripe"/>
 <rect x="1130" y="494" width="178" height="48" rx="6" class="field"/>
 <path d="M1283 515.5 L1288 520.5 L1293 515.5" class="chevron"/>
 <rect x="1324" y="494" width="178" height="48" rx="6" class="field"/>
@@ -271,7 +273,7 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="1524" y="956" width="128" height="40" rx="20" class="button"/>
 <rect x="1656" y="956" width="120" height="40" rx="20" class="button"/>
 <rect x="1781" y="956" width="107" height="40" rx="20" class="button"/>
-<text x="1142" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Empresa</text>
+<text x="1142" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Empresa*</text>
 <text x="1336" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Estado</text>
 <text x="1529" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Presupuesto</text>
 <text x="1723" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Fecha</text>

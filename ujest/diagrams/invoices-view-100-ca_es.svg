@@ -217,6 +217,8 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="1130" y="388" width="178" height="48" rx="6" class="field"/>
 <rect x="1324" y="388" width="178" height="48" rx="6" class="field"/>
 <rect x="1130" y="462" width="758" height="80" rx="6" class="field"/>
+<rect x="1154" y="486" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="508" width="604" height="8" rx="4" class="stripe"/>
 <rect x="1130" y="568" width="178" height="48" rx="6" class="field"/>
 <path d="M1283 589.5 L1288 594.5 L1293 589.5" class="chevron"/>
 <rect x="1324" y="568" width="178" height="48" rx="6" class="field"/>
@@ -267,7 +269,7 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="1520" y="1270" width="128" height="40" rx="20" class="button"/>
 <rect x="1652" y="1270" width="122" height="40" rx="20" class="button"/>
 <rect x="1778" y="1270" width="110" height="40" rx="20" class="button"/>
-<text x="1142" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Empresa</text>
+<text x="1142" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Empresa*</text>
 <text x="1336" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Estat</text>
 <text x="1569" y="120" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Tancada</text>
 <text x="1763" y="120" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Pagada</text>

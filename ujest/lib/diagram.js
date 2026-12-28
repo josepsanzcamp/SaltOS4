@@ -228,6 +228,20 @@ const measure = `(category => {
                 add('check', el);
                 return;
             }
+            // The textareas of the focus that exceed the window are cut at its bottom, as the
+            // editors, and their contents are drawn as lines
+            if (el.tagName === 'TEXTAREA') {
+                let r = visible(el);
+                if (r && !screen && r.y < window.innerHeight - 100 && r.y + r.h > window.innerHeight) {
+                    cuts.push({at: window.innerHeight, size: r.y + r.h - window.innerHeight});
+                    r = {...r, h: window.innerHeight - r.y};
+                }
+                if (r && r.h > 1) {
+                    const lines = el.value.trim() !== '';
+                    out.push({el, type: 'field', ...r, lines, hint: lines ? '' : el.placeholder || ''});
+                }
+                return;
+            }
             // The fields of the third party libraries hide the native element, the visible box
             // is the wrapper of the library or the nearest visible ancestor
             let item = el.closest('.ts-wrapper') || el;
@@ -370,6 +384,19 @@ const svg = data => {
         const st = styles(faded);
         const back = [];
         const front = [];
+        // The editors and the textareas with contents use grey lines that simulate the texts,
+        // from the top to the bottom, with a short line at the end of each paragraph
+        const lines = (x, top, w, bottom) => {
+            for (let i = 0, ly = top; ly + 8 <= bottom - 16; i++, ly += 22) {
+                const last = i % 6 === 5;
+                const lw = Math.round((w - 48) * (last ? 0.35 : 0.75 + ((i * 7) % 5) * 0.05));
+                back.push(`<rect x="${x + 24}" y="${ly}" width="${lw}" height="8" rx="4" ` +
+                    'class="stripe"/>');
+                if (last) {
+                    ly += 14;
+                }
+            }
+        };
         for (const b of boxes) {
             const {x, y, w, h} = b;
             switch (b.type) {
@@ -388,6 +415,10 @@ const svg = data => {
                 case 'field':
                     back.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" ` +
                         `rx="${Math.min(h / 2, 6)}" class="field"/>`);
+                    if (b.lines) {
+                        lines(x, y + 24, w, y + h);
+                        break;
+                    }
                     if (b.select) {
                         const cx = x + w - 20;
                         const cy = y + Math.round(h / 2);
@@ -410,18 +441,8 @@ const svg = data => {
                             'class="grid"/>');
                         top = y + 60;
                     }
-                    // The editors with contents use grey lines that simulate the texts, with a
-                    // short line at the end of each paragraph
                     if (b.content) {
-                        for (let i = 0, ly = top; ly + 8 <= y + h - 16; i++, ly += 22) {
-                            const last = i % 6 === 5;
-                            const lw = Math.round((w - 48) * (last ? 0.35 : 0.75 + ((i * 7) % 5) * 0.05));
-                            back.push(`<rect x="${x + 24}" y="${ly}" width="${lw}" height="8" rx="4" ` +
-                                'class="stripe"/>');
-                            if (last) {
-                                ly += 14;
-                            }
-                        }
+                        lines(x, top, w, y + h);
                     }
                     break;
                 }

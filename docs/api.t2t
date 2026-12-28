@@ -1,5 +1,5 @@
 Api Documentation
-SaltOS 4.2 r3007
+SaltOS 4.2 r3017
 December 2026
 
 
@@ -2130,7 +2130,8 @@ function file_with_hash($file)
 This function returns the name of the file adding as argument the sha384 hash
 of the file for the http/https requests, using the format of the integrity
 attribute (sha384-base64), this allow to helps the browser to know when the
-file has changed and to check its contents
+file has changed and to check its contents, the hash is of the file that the
+browser receives, the one of the public directory when it exists
 
 - @file => the file that you want to add the hash querystring argument
 
@@ -2142,9 +2143,24 @@ function file_with_min($file)
 ```
 
 This function returns the name of the file adding the .min. between the
-filename and the extension of the file if the .min. file exists
+filename and the extension of the file if the .min. file exists, in the public
+directory, where make web writes the minified files of the apps, or next to
+the file
 
 - @file => the file that you want to add the .min. part if exists
+
+
++++Public file+++
+
+```
+function __public_file($file)
+```
+
+This function returns the path of the file in the public directory, next to the
+api directory, when it exists, otherwise the file, the paths of the files that the
+browser loads are the paths of the public directory
+
+- @file => the path of the file, relative to the public directory
 
 
 +++File Get Contents Protected+++
@@ -5694,20 +5710,71 @@ This file contain all functions needed by the logins app
 +++Authentication token action+++
 
 ```
-function authtoken($user, $pass)
+function authtoken($user, $pass, $code = null, $secret = null)
 ```
 
 This file implements the login action, allowing to authenticate users using the pair
 of login/password to validate the credentials and get a valid token to operate in SaltOS
 
-- @user => username used in the authentication process
-- @pass => password used in the authentication process
+- @user   => username used in the authentication process
+- @pass   => password used in the authentication process
+- @code   => code of the authenticator app, required when the user uses the two-factor
+           authentication
+- @secret => the secret returned by a previous attempt, used with the code when the user
+           must register the two-factor authentication
 
 
 This action not requires a valid token, all valid tokens associated
 to the user will be revoked when a new token is assigned, as the result of this action
 is a flag that indicates the validity of the token, this action returns a json with the
 status of te token instead of returns a json with an error in case of non validity
+
+Returns an array with the answer and the extra options of output_handler_json, as the
+429 status of the blocked logins
+
+
++++Two-factor step of the authentication+++
+
+```
+function __authtoken_twofactor($user, $user_id, $code, $secret)
+```
+
+This function is the step that follows a valid password in the login and in the renew
+of an expired password, it returns null when the user can receive the token, because
+the user does not use the two-factor authentication or because the code is valid, or
+the answer of the action otherwise, with the twofactor flag that asks for the code
+
+When the user must register a secret, the answer also contains the enroll data (the
+secret and its QR code), and the next attempt must send the same secret with a code of
+the authenticator app, the secret is only stored when the code confirms it
+
+- @user    => the login used in the request
+- @user_id => the id of the user
+- @code    => the code of the authenticator app
+- @secret  => the secret returned by a previous attempt, only used to register it
+
+
++++Two-factor action+++
+
+```
+function authtwofactor($action, $code, $secret)
+```
+
+This function implements the actions used by the profile of the user to manage its own
+two-factor authentication, all of them require a valid token
+
+- @action => status, setup, enable or disable
+- @code   => the code of the authenticator app, used by enable and disable
+- @secret => the secret returned by setup, used by enable
+
+
+The status action returns the status of the user (off, pending or on) and if the config
+forces it to all the users, the setup action returns a new secret and its QR code without
+storing it, the enable action stores the secret when the code confirms it, and the disable
+action removes the secret when the code is valid and the config does not force it
+
+The wrong codes are stored as failed attempts of the login of the user, so the codes can
+not be guessed using a stolen session
 
 Returns an array with the answer and the extra options of output_handler_json, as the
 429 status of the blocked logins
@@ -5801,7 +5868,10 @@ standard login has failed because the password has expired
 Notes:
 
 On success, this function returns the same response shape as a successful authtoken call
-(via token_issue), to allow a seamless login using the new password
+(via token_issue), to allow a seamless login using the new password, except when the user
+uses the two-factor authentication, then the password is changed and the answer contains
+the twofactor flag of authtoken, and the client continues with a login using the new
+password and the code
 
 Returns an array with the answer and the extra options of output_handler_json, as the
 429 status of the blocked logins
@@ -5856,13 +5926,15 @@ This function disable all passwords associated to the user_id
 +++New password insert+++
 
 ```
-function newpass_insert($user_id, $newpass)
+function newpass_insert($user_id, $newpass, $expired = false)
 ```
 
 This function inserts a new password record to the database
 
 - @user_id => the user_id to use in the insert task
 - @newpass => the password to use in the insert task
+- @expired => true to store the password already expired, so the user must set a new one
+            in the next login, used by the administrators in the users app
 
 
 Notes:
@@ -5928,8 +6000,9 @@ function login_attempt($user, $status)
 ```
 
 This function stores an attempt to login or to renew the password, with the status ok,
-ko, expired or blocked, the attempts are never removed, they are the register of the
-accesses that allows to audit who tried to access, when and from where
+ko, expired, blocked or twofactor (the password was right and the code of the
+two-factor authentication is still required), the attempts are never removed, they are
+the register of the accesses that allows to audit who tried to access, when and from where
 
 - @user   => the login used in the request
 - @status => the result of the attempt
@@ -8136,9 +8209,9 @@ by removing the unused registers, usefull when you modify the tbl_apps_perms row
 
 Notes:
 
-The active flag of the json data is the active column of the password of the admin, false
-creates it expired, so its first login asks for a new password, it only applies when the
-admin is created
+The auth/forcenewpass of the config creates expired the password of the admin, as the other
+passwords set by the administrators, so its first login asks for a new password, it only
+applies when the admin is created
 
 
 +++Load and initialize sample data for all apps in the given directory.+++
@@ -8186,6 +8259,264 @@ function gc_trash()
 This function tries to clean the trash database of old files, the parameters
 that this function uses is defined in the config file, only uses the timeout
 that is getted from the server/trashtimeout
+
+
+++Two-factor authentication functions++
+
+```
+api/php/lib/twofactor.php
+```
+
+This file contains the functions of the two-factor authentication, based on the time
+based one-time passwords of the RFC 6238 (TOTP) with the parameters supported by all the
+authenticator apps: SHA1, six digits and periods of thirty seconds
+
+Each user has at most one row in tbl_users_twofactor, the absence of the row means that
+the two-factor authentication is disabled for the user (unless auth/forcetwofactor of the
+config requires it to all the users), a row without active means that it is enabled but
+the user has not registered the secret yet, and an active row contains the secret
+registered by the user, encrypted with server/cryptkey as the other password fields
+
+
++++Base32 alphabet+++
+
+```
+function __twofactor_alphabet()
+```
+
+This function returns the alphabet of the base32 encoding of the RFC 4648, used by the
+secrets of the authenticator apps
+
+
++++Base32 encode+++
+
+```
+function __twofactor_base32_encode($data)
+```
+
+This function encodes the binary data in base32 without padding
+
+- @data => the binary data to encode
+
+
++++Base32 decode+++
+
+```
+function __twofactor_base32_decode($text)
+```
+
+This function decodes a base32 text, ignoring the spaces, the padding and the case, and
+returns an empty string when the text contains chars outside the alphabet
+
+- @text => the base32 text to decode
+
+
++++HOTP code+++
+
+```
+function __twofactor_hotp($key, $counter)
+```
+
+This function returns the six digits code of the RFC 4226 for the key and the counter
+
+- @key     => the binary key
+- @counter => the counter, the number of periods since the epoch in the TOTP case
+
+
++++Two-factor secret+++
+
+```
+function twofactor_secret()
+```
+
+This function returns a new random secret of 160 bits encoded in base32, the size
+recommended by the RFC 4226
+
+
++++Two-factor valid secret+++
+
+```
+function twofactor_valid_secret($secret)
+```
+
+This function checks that the secret has the format of the secrets generated by
+twofactor_secret, used to validate the secrets that come from the clients
+
+- @secret => the secret to check
+
+
++++Two-factor code+++
+
+```
+function twofactor_code($secret, $time = null)
+```
+
+This function returns the code of the secret for the time
+
+- @secret => the secret encoded in base32
+- @time   => the unix time, the current time when it is null
+
+
++++Two-factor verify+++
+
+```
+function twofactor_verify($secret, $code, $last = 0, $time = null)
+```
+
+This function checks the code against the secret, accepting the previous, the current
+and the next period to tolerate small clock differences, and only the periods greater
+than the last used period, so a code can not be used twice
+
+- @secret => the secret encoded in base32
+- @code   => the code to check, the spaces are ignored
+- @last   => the last period used by the user, zero when there is none
+- @time   => the unix time, the current time when it is null
+
+
+Returns the period of the code when it is valid, or false otherwise
+
+
++++Two-factor uri+++
+
+```
+function twofactor_uri($login, $secret)
+```
+
+This function returns the otpauth uri used by the QR code that the authenticator apps
+scan, the issuer is the brand/alt of the config
+
+- @login  => the login of the user, used as account name
+- @secret => the secret encoded in base32
+
+
++++Two-factor enroll+++
+
+```
+function twofactor_enroll($login, $secret = '')
+```
+
+This function returns the data needed by the clients to register a secret: the secret,
+to type it by hand, and the QR code as a data uri, to scan it, the secret is not stored
+until the user confirms it with a valid code
+
+- @login  => the login of the user
+- @secret => the secret to reuse, a new secret is created when it is not valid
+
+
++++Two-factor forced+++
+
+```
+function twofactor_forced()
+```
+
+This function returns true when the auth/forcetwofactor of the config requires the
+two-factor authentication to all the users
+
+
++++Two-factor flag+++
+
+```
+function twofactor_flag($user_id)
+```
+
+This function returns true when the two-factor authentication is enabled for the user in
+the twofactor field of the users table, by the user in the profile or by the
+administrators in the users app
+
+- @user_id => the id of the user
+
+
++++Two-factor row+++
+
+```
+function twofactor_row($user_id)
+```
+
+This function returns the active row of the user with the secret decrypted, or null when
+the user has not registered a secret, the rows are never removed, a new secret and the
+disable action deactivate the previous rows, so the table keeps the history
+
+- @user_id => the id of the user
+
+
++++Two-factor required+++
+
+```
+function twofactor_required($user_id)
+```
+
+This function returns true when the user must use the two-factor authentication, because
+the config requires it to all the users or because it is enabled for the user
+
+- @user_id => the id of the user
+
+
++++Two-factor status+++
+
+```
+function twofactor_status($user_id)
+```
+
+This function returns the status of the two-factor authentication of the user: on when
+the user has registered a secret, pending when it is required but the user has not
+registered a secret and off in other case, and if the config forces it to all the users
+
+- @user_id => the id of the user
+
+
++++Two-factor set+++
+
+```
+function twofactor_set($user_id, $value)
+```
+
+This function sets the twofactor field of the user using the update action of the users
+app, so the change, and the rows of the secrets, go to the control, the log and the
+versions, used by the enable and disable actions of the profile
+
+- @user_id => the id of the user
+- @value   => 1 to enable, 0 to disable
+
+
++++Two-factor disable+++
+
+```
+function twofactor_disable($user_id)
+```
+
+This function deactivates the secret of the user, used when the two-factor authentication
+is disabled and when the administrators reset it because the user lost the device, in
+this case the user registers a new secret in the next login
+
+- @user_id => the id of the user
+
+
++++Two-factor save+++
+
+```
+function twofactor_save($user_id, $secret, $counter)
+```
+
+This function stores the secret registered by the user, after a code has confirmed it,
+deactivating the previous secret, with the period of the code used to confirm it as the
+last used period
+
+- @user_id => the id of the user
+- @secret  => the secret encoded in base32
+- @counter => the period of the code used to confirm the secret
+
+
++++Two-factor check+++
+
+```
+function twofactor_check($user_id, $code)
+```
+
+This function checks the code against the registered secret of the user and stores its
+period as the last used period, so the same code can not be used again
+
+- @user_id => the id of the user
+- @code    => the code to check
 
 
 ++Unoconv library++

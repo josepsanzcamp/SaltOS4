@@ -1,5 +1,5 @@
 Manual de usuario
-SaltOS 4.2 r3007
+SaltOS 4.2 r3017
 December 2026
 
 
@@ -1804,6 +1804,9 @@ El formulario incluye los siguientes campos:
 - Nombre: Nombre completo del usuario.
 - Nueva contraseña: Clave de acceso nueva (para restablecimiento o cambio).
 - Repetir contraseña: Confirmación de la nueva contraseña.
+- Cambiar la contraseña en el próximo inicio de sesión: Guarda la nueva contraseña ya caducada, y el usuario debe indicar una nueva en su primer acceso. Sin nueva contraseña, caduca la actual.
+- Autenticación en dos pasos: Activa el código de una app de autenticación en el acceso. El usuario registra la app en su próximo acceso, y puede desactivarla en su perfil.
+- Reiniciar la autenticación en dos pasos: Elimina la app registrada, por ejemplo cuando el usuario pierde el dispositivo, y el usuario la vuelve a registrar en su próximo acceso.
 - Descripción: Notas internas sobre el perfil del usuario.
 - Inicio: Fecha desde la cual la cuenta es válida.
 - Fin: Fecha de expiración tras la cual no se permite el acceso.
@@ -1811,6 +1814,7 @@ El formulario incluye los siguientes campos:
 - Grupos: Grupos adicionales asociados al usuario.
 - Aplicaciones y permisos: Matriz detallada de accesos y acciones permitidas.
 - Historial de contraseñas: Lista de contraseñas anteriores para control y seguridad.
+- Historial de la autenticación en dos pasos: Lista de las apps de autenticación registradas por el usuario, con su fecha, dirección y navegador, y la que está activa.
 
 
 ++Eliminación++
@@ -1964,9 +1968,10 @@ Las entradas de DB Stats no se pueden eliminar individualmente desde esta aplica
 
 ++Descripción++
 
-La aplicación de registro de archivos registra todos los eventos de acceso a archivos dentro de SaltOS4.
-Rastrea cuándo los archivos son visualizados, descargados o accedidos por los usuarios, incluyendo los metadatos asociados.
-Este módulo proporciona una trazabilidad completa de la actividad documental, respaldando políticas de gobernanza y seguridad de datos.
+La aplicación de registro de archivos muestra los archivos de log de SaltOS4, guardados en la carpeta de logs del servidor.
+Incluyen los errores de PHP, JavaScript y la base de datos, los mensajes de depuración y el resto de logs que escribe el sistema.
+Cuando un archivo de log llega a su tamaño máximo se rota, y las copias antiguas se guardan comprimidas con gzip; desde esta aplicación se pueden abrir tanto los archivos normales como los comprimidos.
+Este módulo permite a los administradores revisar qué ha pasado en el sistema sin acceder al servidor.
 
 ++Vista de lista++
 
@@ -1974,28 +1979,31 @@ Este módulo proporciona una trazabilidad completa de la actividad documental, r
 
 Los siguientes campos se muestran en la vista de lista:
 
-- Nombre: Nombre del archivo accedido o gestionado dentro del sistema.
-- Tipo: Formato o clasificación del archivo (ej: PDF, imagen, texto).
-- Tamaño: Tamaño del archivo en bytes.
+- Nombre: Nombre del archivo de log.
+- Tipo: Formato del archivo, texto normal o comprimido con gzip.
+- Tamaño: Tamaño del archivo.
+- Fecha y hora: Fecha y hora del último cambio del archivo.
 
 
 ++Vista del registro++
 
-Esta vista muestra información detallada sobre un evento de acceso a archivo.
+Esta vista muestra el contenido de un archivo de log.
+
+[../ujest/diagrams/fileslog-view-sample-log-es_es.svg]
 
 Incluye:
 
-- Nombre: Nombre del archivo accedido o gestionado dentro del sistema.
-- Tipo: Formato o clasificación del archivo (ej: PDF, imagen, texto).
-- Tamaño: Tamaño del archivo en bytes.
-- Datos: Contenido interno, metadatos o estructura serializada que representa el acceso o acción sobre el archivo.
+- Nombre: Nombre del archivo de log.
+- Tipo: Formato del archivo.
+- Tamaño: Tamaño del archivo.
+- Datos: Contenido del archivo, descomprimido cuando es un archivo gzip, hasta 10 MB.
 
 
 ++Eliminación++
 
-Las entradas del registro de archivos generalmente no se eliminan de forma manual.
+Los archivos de log no se pueden eliminar desde esta aplicación.
 
-Se conservan por motivos de auditoría y control de seguridad, y pueden depurarse automáticamente según la configuración del sistema.
+Forman parte del historial del sistema y se gestionan en el servidor.
 
 
 +Registro de accesos+
@@ -2015,7 +2023,7 @@ Los siguientes campos se muestran en la vista de lista:
 - Creado: Fecha y hora del intento.
 - Acceso: Acceso utilizado en el intento, puede no pertenecer a ningún usuario.
 - Dirección remota: Dirección IP del cliente.
-- Estado: Resultado del intento: ok cuando se aceptó, ko cuando el acceso o la contraseña eran incorrectos, expired cuando la contraseña era correcta pero había caducado, y blocked cuando se rechazó sin comprobar la contraseña por exceso de fallos.
+- Estado: Resultado del intento: ok cuando se aceptó, ko cuando el acceso o la contraseña eran incorrectos, expired cuando la contraseña era correcta pero había caducado, blocked cuando se rechazó sin comprobar la contraseña por exceso de fallos, y twofactor cuando la contraseña era correcta y faltaba el código de la autenticación en dos pasos.
 
 
 ++Vista de registro++

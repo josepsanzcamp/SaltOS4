@@ -109,6 +109,8 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="1130" y="84" width="40" height="24" rx="12" class="field"/>
 <rect x="1130" y="138" width="371" height="48" rx="6" class="field"/>
 <rect x="1130" y="212" width="758" height="80" rx="6" class="field"/>
+<rect x="1154" y="236" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="258" width="604" height="8" rx="4" class="stripe"/>
 <rect x="1675" y="308" width="98" height="40" rx="20" class="button"/>
 <rect x="1777" y="308" width="111" height="40" rx="20" class="button"/>
 <text x="1182" y="102" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Active</text>

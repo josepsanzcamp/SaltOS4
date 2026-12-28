@@ -49,6 +49,13 @@
   "type": "button"
  },
  {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Two-factor authentication"
+ },
+ {
   "type": "label",
   "text": "Description*"
  },
@@ -148,6 +155,19 @@
   "heads": [
    "Created at",
    "Expires at",
+   "Active"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Two-factor authentication history"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Created at",
+   "Remote Address",
+   "User Agent",
    "Active"
   ]
  },

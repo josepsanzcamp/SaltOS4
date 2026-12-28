@@ -196,6 +196,8 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="1646" y="138" width="242" height="48" rx="6" class="field"/>
 <path d="M1863 159.5 L1868 164.5 L1873 159.5" class="chevron"/>
 <rect x="1130" y="212" width="758" height="80" rx="6" class="field"/>
+<rect x="1154" y="236" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="258" width="604" height="8" rx="4" class="stripe"/>
 <rect x="1130" y="308" width="157" height="40" rx="20" class="button"/>
 <rect x="1575" y="308" width="93" height="40" rx="20" class="button"/>
 <rect x="1672" y="308" width="109" height="40" rx="20" class="button"/>

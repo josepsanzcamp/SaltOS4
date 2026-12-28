@@ -194,6 +194,8 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="1324" y="90" width="371" height="48" rx="6" class="field"/>
 <path d="M1670 111.5 L1675 116.5 L1680 111.5" class="chevron"/>
 <rect x="1130" y="166" width="758" height="80" rx="6" class="field"/>
+<rect x="1154" y="190" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="212" width="604" height="8" rx="4" class="stripe"/>
 <rect x="1130" y="272" width="178" height="48" rx="6" class="field"/>
 <rect x="1324" y="272" width="178" height="48" rx="6" class="field"/>
 <rect x="1517" y="272" width="178" height="48" rx="6" class="field"/>
@@ -204,6 +206,8 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="1517" y="346" width="178" height="48" rx="6" class="field"/>
 <rect x="1711" y="346" width="178" height="50" rx="6" class="field"/>
 <rect x="1130" y="422" width="758" height="80" rx="6" class="field"/>
+<rect x="1154" y="446" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="468" width="604" height="8" rx="4" class="stripe"/>
 <rect x="1130" y="528" width="758" height="88" rx="6" class="field"/>
 <rect x="1130" y="642" width="758" height="80" rx="6" class="field"/>
 <rect x="1675" y="738" width="98" height="40" rx="20" class="button"/>

@@ -56,9 +56,10 @@ pre { background: var(--md-sys-color-surface-container); padding: 8px 12px; bord
 <h2>Descripción</h2>
 
 <p>
-La aplicación de registro de archivos registra todos los eventos de acceso a archivos dentro de SaltOS4.
-Rastrea cuándo los archivos son visualizados, descargados o accedidos por los usuarios, incluyendo los metadatos asociados.
-Este módulo proporciona una trazabilidad completa de la actividad documental, respaldando políticas de gobernanza y seguridad de datos.
+La aplicación de registro de archivos muestra los archivos de log de SaltOS4, guardados en la carpeta de logs del servidor.
+Incluyen los errores de PHP, JavaScript y la base de datos, los mensajes de depuración y el resto de logs que escribe el sistema.
+Cuando un archivo de log llega a su tamaño máximo se rota, y las copias antiguas se guardan comprimidas con gzip; desde esta aplicación se pueden abrir tanto los archivos normales como los comprimidos.
+Este módulo permite a los administradores revisar qué ha pasado en el sistema sin acceder al servidor.
 </p>
 
 </section>
@@ -120,24 +121,34 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="652" y="80" width="203" height="40" rx="6" class="field"/>
 <rect x="859" y="80" width="111" height="40" rx="20" class="button"/>
 <rect x="974" y="80" width="116" height="40" rx="20" class="button"/>
-<rect x="317" y="137" width="788" height="83" rx="8" class="table"/>
+<rect x="317" y="137" width="788" height="194" rx="8" class="table"/>
 <line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
 <rect x="329" y="199" width="40" height="8" rx="4" class="stripe"/>
-<rect x="522" y="199" width="77" height="8" rx="4" class="stripe"/>
-<rect x="666" y="199" width="64" height="8" rx="4" class="stripe"/>
-<rect x="851" y="199" width="51" height="8" rx="4" class="stripe"/>
+<rect x="515" y="199" width="77" height="8" rx="4" class="stripe"/>
+<rect x="701" y="199" width="64" height="8" rx="4" class="stripe"/>
+<rect x="846" y="199" width="51" height="8" rx="4" class="stripe"/>
 <line x1="317" y1="221" x2="1105" y2="221" class="grid"/>
-<rect x="950" y="237" width="140" height="40" rx="20" class="button"/>
+<rect x="329" y="236" width="63" height="8" rx="4" class="stripe"/>
+<rect x="515" y="236" width="50" height="8" rx="4" class="stripe"/>
+<rect x="701" y="236" width="87" height="8" rx="4" class="stripe"/>
+<rect x="846" y="236" width="74" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="258" x2="1105" y2="258" class="grid"/>
+<rect x="329" y="273" width="86" height="8" rx="4" class="stripe"/>
+<rect x="515" y="273" width="73" height="8" rx="4" class="stripe"/>
+<rect x="701" y="273" width="60" height="8" rx="4" class="stripe"/>
+<rect x="846" y="273" width="47" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="295" x2="1105" y2="295" class="grid"/>
+<rect x="950" y="348" width="140" height="40" rx="20" class="button"/>
 <text x="352" y="104" font-size="11" fill="#666666" text-anchor="middle">filter</text>
 <text x="668" y="105" font-size="14" fill="#aaaaaa">Buscar</text>
 <text x="915" y="105" font-size="14" fill="#333333" text-anchor="middle">Buscar</text>
 <text x="1032" y="105" font-size="14" fill="#333333" text-anchor="middle">Limpiar</text>
 <text x="329" y="166" font-size="14" fill="#444444" font-weight="bold">Nombre</text>
-<text x="522" y="166" font-size="14" fill="#444444" font-weight="bold">Tipo</text>
-<text x="666" y="166" font-size="14" fill="#444444" font-weight="bold">Tamaño</text>
-<text x="851" y="166" font-size="14" fill="#444444" font-weight="bold">Fecha y hora</text>
-<text x="1093" y="166" font-size="14" fill="#444444" font-weight="bold"></text>
-<text x="1020" y="262" font-size="14" fill="#333333" text-anchor="middle">Cargar más</text>
+<text x="515" y="166" font-size="14" fill="#444444" font-weight="bold">Tipo</text>
+<text x="701" y="166" font-size="14" fill="#444444" font-weight="bold">Tamaño</text>
+<text x="846" y="166" font-size="14" fill="#444444" font-weight="bold">Fecha y hora</text>
+<text x="1081" y="166" font-size="14" fill="#444444" font-weight="bold"></text>
+<text x="1020" y="373" font-size="14" fill="#333333" text-anchor="middle">Cargar más</text>
 </svg></div>
 </p>
 <p>
@@ -145,11 +156,13 @@ Los siguientes campos se muestran en la vista de lista:
 </p>
 
 <ul>
-<li>Nombre: Nombre del archivo accedido o gestionado dentro del sistema.
+<li>Nombre: Nombre del archivo de log.
 </li>
-<li>Tipo: Formato o clasificación del archivo (ej: PDF, imagen, texto).
+<li>Tipo: Formato del archivo, texto normal o comprimido con gzip.
 </li>
-<li>Tamaño: Tamaño del archivo en bytes.
+<li>Tamaño: Tamaño del archivo.
+</li>
+<li>Fecha y hora: Fecha y hora del último cambio del archivo.
 </li>
 </ul>
 
@@ -158,20 +171,151 @@ Los siguientes campos se muestran en la vista de lista:
 <h2>Vista del registro</h2>
 
 <p>
-Esta vista muestra información detallada sobre un evento de acceso a archivo.
+Esta vista muestra el contenido de un archivo de log.
+</p>
+<p>
+<div class="diagram" style="--extra: 4.58333%"><div class="bar"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<style>
+text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.screen { fill: #ffffff; stroke: #d0d0d0; stroke-width: 1.5; }
+.bar { fill: #f2f2f2; }
+.zone { fill: #fafafa; stroke: #d0d0d0; stroke-width: 1.5; }
+.focus { fill: #fafafa; stroke: #9a9a9a; stroke-width: 2; }
+.backdrop { fill: #000000; fill-opacity: 0.12; }
+.chevron { fill: none; stroke: #777; stroke-width: 1.6; }
+.field { fill: #fff; stroke: #9a9a9a; stroke-width: 1.2; }
+.button { fill: #e8e8e8; stroke: #9a9a9a; stroke-width: 1.2; }
+.table { fill: #fff; stroke: #c8c8c8; stroke-width: 1.2; }
+.sheethead { fill: #f0f0f0; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }
+.grid2 { stroke: #d6d6d6; stroke-width: 1; }
+.stripe { fill: #e6e6e6; }
+.stripe2 { fill: #cfcfcf; }
+.dot { fill: #d6d6d6; }
+</style>
+<clipPath id="window-2"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+<rect x="0.75" y="0.75" width="1918.5" height="1078.5" class="screen"/>
+<g clip-path="url(#window-2)" opacity="0.5">
+<rect x="0" y="0" width="1920" height="64" class="bar"/>
+<circle cx="34" cy="32" r="9" class="dot"/>
+<rect x="0" y="64" width="300" height="1016" class="bar"/>
+<rect x="312" y="64" width="798" height="1000" rx="12" class="zone"/>
+<rect x="332" y="80" width="40" height="40" rx="20" class="button"/>
+<rect x="652" y="80" width="203" height="40" rx="6" class="field"/>
+<rect x="859" y="80" width="111" height="40" rx="20" class="button"/>
+<rect x="974" y="80" width="116" height="40" rx="20" class="button"/>
+<rect x="317" y="137" width="788" height="194" rx="8" class="table"/>
+<line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
+<rect x="329" y="199" width="40" height="8" rx="4" class="stripe"/>
+<rect x="515" y="199" width="77" height="8" rx="4" class="stripe"/>
+<rect x="701" y="199" width="64" height="8" rx="4" class="stripe"/>
+<rect x="846" y="199" width="51" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="221" x2="1105" y2="221" class="grid"/>
+<rect x="329" y="236" width="63" height="8" rx="4" class="stripe"/>
+<rect x="515" y="236" width="50" height="8" rx="4" class="stripe"/>
+<rect x="701" y="236" width="87" height="8" rx="4" class="stripe"/>
+<rect x="846" y="236" width="74" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="258" x2="1105" y2="258" class="grid"/>
+<rect x="329" y="273" width="86" height="8" rx="4" class="stripe"/>
+<rect x="515" y="273" width="73" height="8" rx="4" class="stripe"/>
+<rect x="701" y="273" width="60" height="8" rx="4" class="stripe"/>
+<rect x="846" y="273" width="47" height="8" rx="4" class="stripe"/>
+<line x1="317" y1="295" x2="1105" y2="295" class="grid"/>
+<rect x="950" y="348" width="140" height="40" rx="20" class="button"/>
+</g>
+<text x="244" y="38" font-size="22" fill="#a7a7a7">Listado - Files log</text>
+<text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
+<text x="18" y="97" font-size="14" fill="#bbbbbb">Panel</text>
+<text x="18" y="186" font-size="14" fill="#bbbbbb">Clientes</text>
+<text x="18" y="226" font-size="14" fill="#bbbbbb">Oportunidades</text>
+<text x="18" y="266" font-size="14" fill="#bbbbbb">Reuniones</text>
+<text x="18" y="306" font-size="14" fill="#bbbbbb">Presupuestos</text>
+<text x="18" y="346" font-size="14" fill="#bbbbbb">Tipos clientes</text>
+<text x="18" y="386" font-size="14" fill="#bbbbbb">Estado oportunidad</text>
+<text x="18" y="426" font-size="14" fill="#bbbbbb">Estado presupuesto</text>
+<text x="18" y="515" font-size="14" fill="#bbbbbb">Facturas</text>
+<text x="18" y="555" font-size="14" fill="#bbbbbb">Productos</text>
+<text x="18" y="595" font-size="14" fill="#bbbbbb">Órdenes trabajo</text>
+<text x="18" y="635" font-size="14" fill="#bbbbbb">Estado factura</text>
+<text x="18" y="675" font-size="14" fill="#bbbbbb">Métodos pago</text>
+<text x="18" y="715" font-size="14" fill="#bbbbbb">Categorías productos</text>
+<text x="18" y="755" font-size="14" fill="#bbbbbb">Tipos productos</text>
+<text x="18" y="795" font-size="14" fill="#bbbbbb">Impuestos</text>
+<text x="18" y="884" font-size="14" fill="#bbbbbb">Compra</text>
+<text x="18" y="924" font-size="14" fill="#bbbbbb">Proveedores</text>
+<text x="18" y="964" font-size="14" fill="#bbbbbb">Estado compra</text>
+<text x="18" y="1004" font-size="14" fill="#bbbbbb">Tipos proveedores</text>
+<text x="352" y="104" font-size="11" fill="#c2c2c2" text-anchor="middle">filter</text>
+<text x="668" y="105" font-size="14" fill="#dddddd">Buscar</text>
+<text x="915" y="105" font-size="14" fill="#adadad" text-anchor="middle">Buscar</text>
+<text x="1032" y="105" font-size="14" fill="#adadad" text-anchor="middle">Limpiar</text>
+<text x="329" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Nombre</text>
+<text x="515" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Tipo</text>
+<text x="701" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Tamaño</text>
+<text x="846" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Fecha y hora</text>
+<text x="1081" y="166" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
+<text x="1020" y="373" font-size="14" fill="#adadad" text-anchor="middle">Cargar más</text>
+<rect x="1110" y="64" width="798" height="1088" rx="12" class="focus"/>
+<rect x="1130" y="90" width="242" height="48" rx="6" class="field"/>
+<rect x="1388" y="90" width="242" height="48" rx="6" class="field"/>
+<rect x="1646" y="90" width="242" height="48" rx="6" class="field"/>
+<rect x="1130" y="164" width="758" height="916" rx="6" class="field"/>
+<rect x="1154" y="188" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="210" width="604" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="232" width="675" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="254" width="568" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="276" width="639" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="298" width="248" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="334" width="604" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="356" width="675" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="378" width="568" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="400" width="639" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="422" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="444" width="248" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="480" width="675" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="502" width="568" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="524" width="639" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="546" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="568" width="604" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="590" width="248" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="626" width="568" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="648" width="639" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="670" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="692" width="604" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="714" width="675" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="736" width="248" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="772" width="639" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="794" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="816" width="604" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="838" width="675" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="860" width="568" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="882" width="248" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="918" width="533" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="940" width="604" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="962" width="675" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="984" width="568" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="1006" width="639" height="8" rx="4" class="stripe"/>
+<rect x="1154" y="1028" width="248" height="8" rx="4" class="stripe"/>
+<rect x="1781" y="1096" width="107" height="40" rx="20" class="button"/>
+<text x="1142" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Nombre</text>
+<text x="1400" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Tipo</text>
+<text x="1658" y="95" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Tamaño</text>
+<text x="1142" y="169" font-size="14" fill="#555555" stroke="#fafafa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Datos</text>
+<text x="1835" y="1121" font-size="14" fill="#333333" text-anchor="middle">Cerrar</text>
+</svg></div>
 </p>
 <p>
 Incluye:
 </p>
 
 <ul>
-<li>Nombre: Nombre del archivo accedido o gestionado dentro del sistema.
+<li>Nombre: Nombre del archivo de log.
 </li>
-<li>Tipo: Formato o clasificación del archivo (ej: PDF, imagen, texto).
+<li>Tipo: Formato del archivo.
 </li>
-<li>Tamaño: Tamaño del archivo en bytes.
+<li>Tamaño: Tamaño del archivo.
 </li>
-<li>Datos: Contenido interno, metadatos o estructura serializada que representa el acceso o acción sobre el archivo.
+<li>Datos: Contenido del archivo, descomprimido cuando es un archivo gzip, hasta 10 MB.
 </li>
 </ul>
 
@@ -180,10 +324,10 @@ Incluye:
 <h2>Eliminación</h2>
 
 <p>
-Las entradas del registro de archivos generalmente no se eliminan de forma manual.
+Los archivos de log no se pueden eliminar desde esta aplicación.
 </p>
 <p>
-Se conservan por motivos de auditoría y control de seguridad, y pueden depurarse automáticamente según la configuración del sistema.
+Forman parte del historial del sistema y se gestionan en el servidor.
 </p>
 </section>
 </section>

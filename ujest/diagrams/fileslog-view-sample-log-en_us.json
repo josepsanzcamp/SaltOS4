@@ -1,0 +1,35 @@
+[
+ {
+  "type": "label",
+  "text": "Name"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Type"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Size"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Data"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Close",
+  "icon": "close"
+ }
+]

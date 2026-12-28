@@ -49,6 +49,13 @@
   "type": "button"
  },
  {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Autenticación en dos pasos"
+ },
+ {
   "type": "label",
   "text": "Descripción*"
  },
@@ -148,6 +155,19 @@
   "heads": [
    "Creado en",
    "Expira en",
+   "Activo"
+  ]
+ },
+ {
+  "type": "label",
+  "text": "Historial de la autenticación en dos pasos"
+ },
+ {
+  "type": "table",
+  "heads": [
+   "Creado en",
+   "Dirección remota",
+   "Agente de usuario",
    "Activo"
   ]
  },

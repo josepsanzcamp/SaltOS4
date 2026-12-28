@@ -5,35 +5,39 @@
 
 ==Descripció==
 
-L'aplicació de registre de fitxers registra tots els esdeveniments d'accés a fitxers dins de SaltOS4.
-Traça quan els fitxers són visualitzats, descarregats o accedits per usuaris, incloent metadades associades.
-Aquest mòdul proporciona una traçabilitat completa de l'activitat documental, donant suport a polítiques de governança i seguretat de les dades.
+L'aplicació de registre de fitxers mostra els fitxers de log de SaltOS4, guardats a la carpeta de logs del servidor.
+Inclouen els errors de PHP, JavaScript i la base de dades, els missatges de depuració i la resta de logs que escriu el sistema.
+Quan un fitxer de log arriba a la seva mida màxima es rota, i les còpies antigues es guarden comprimides amb gzip; des d'aquesta aplicació es poden obrir tant els fitxers normals com els comprimits.
+Aquest mòdul permet als administradors revisar què ha passat al sistema sense accedir al servidor.
 
 ==Vista de llista==
 
 [../../../../../ujest/diagrams/fileslog-list-ca_es.svg]
 
-Els següents camps es mostren a la vista de llista:
+Els camps següents es mostren a la vista de llista:
 
-- Nom: Nom del fitxer accedit o gestionat dins del sistema.
-- Tipus: Format o classificació del fitxer (ex: PDF, imatge, text).
-- Mida: Mida del fitxer en bytes.
+- Nom: Nom del fitxer de log.
+- Tipus: Format del fitxer, text normal o comprimit amb gzip.
+- Mida: Mida del fitxer.
+- Data i hora: Data i hora de l'últim canvi del fitxer.
 
 
 ==Vista del registre==
 
-Aquesta vista mostra informació detallada sobre un esdeveniment d'accés a fitxer.
+Aquesta vista mostra el contingut d'un fitxer de log.
+
+[../../../../../ujest/diagrams/fileslog-view-sample-log-ca_es.svg]
 
 Inclou:
 
-- Nom: Nom del fitxer accedit o gestionat dins del sistema.
-- Tipus: Format o classificació del fitxer (ex: PDF, imatge, text).
-- Mida: Mida del fitxer en bytes.
-- Dades: Contingut intern, metadades o estructura serialitzada que representa l'accés o acció sobre el fitxer.
+- Nom: Nom del fitxer de log.
+- Tipus: Format del fitxer.
+- Mida: Mida del fitxer.
+- Dades: Contingut del fitxer, descomprimit quan és un fitxer gzip, fins a 10 MB.
 
 
 ==Eliminació==
 
-Les entrades del registre de fitxers normalment no es poden eliminar de forma manual.
+Els fitxers de log no es poden eliminar des d'aquesta aplicació.
 
-Es conserven per motius d'auditoria i control de seguretat, i poden ser depurades automàticament segons la configuració del sistema.
+Formen part de l'historial del sistema i es gestionen al servidor.

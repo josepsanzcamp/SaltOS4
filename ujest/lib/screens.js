@@ -73,7 +73,7 @@ const apps = {
         'trashlog': ['list', 'view/1'],
         'tokenslog': ['list', 'view/1'],
         'loginslog': ['list', 'view/1'],
-        'fileslog': ['list'],
+        'fileslog': ['list', 'view/sample.log'],
         'dbstats': ['list', 'view/1']
     },
     'purchases': {

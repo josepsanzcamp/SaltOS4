@@ -1,0 +1,35 @@
+[
+ {
+  "type": "label",
+  "text": "Nombre"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tipo"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Tamaño"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "label",
+  "text": "Datos"
+ },
+ {
+  "type": "field"
+ },
+ {
+  "type": "button",
+  "text": "Cerrar",
+  "icon": "close"
+ }
+]

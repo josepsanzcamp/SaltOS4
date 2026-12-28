@@ -49,6 +49,27 @@
   "type": "button"
  },
  {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Cambiar la contraseña en el próximo inicio de sesión"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Autenticación en dos pasos"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Reiniciar la autenticación en dos pasos"
+ },
+ {
   "type": "label",
   "text": "Descripción*"
  },

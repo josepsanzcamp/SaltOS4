@@ -49,6 +49,27 @@
   "type": "button"
  },
  {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Canviar la clau al proper inici de sessió"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Autenticació en dos passos"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Reiniciar l'autenticació en dos passos"
+ },
+ {
   "type": "label",
   "text": "Descripció*"
  },

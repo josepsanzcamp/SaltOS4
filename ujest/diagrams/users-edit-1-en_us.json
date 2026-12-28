@@ -49,6 +49,27 @@
   "type": "button"
  },
  {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Change the password in the next login"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Two-factor authentication"
+ },
+ {
+  "type": "check"
+ },
+ {
+  "type": "label",
+  "text": "Reset the two-factor authentication"
+ },
+ {
   "type": "label",
   "text": "Description*"
  },

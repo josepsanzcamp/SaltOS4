@@ -1,5 +1,5 @@
 Web Client Documentation
-SaltOS 4.2 r3007
+SaltOS 4.2 r3017
 December 2026
 
 
@@ -392,17 +392,21 @@ the access and the deauthtoken to close the access
 +++Authenticate token function+++
 
 ```
-saltos.authenticate.authtoken = async (user, pass)
+saltos.authenticate.authtoken = async (user, pass, code, secret)
 ```
 
 This function uses the authtoken action to try to authenticate an user with the user/pass
 credentials passed by argument.
 
-This function returns the response of the action, useful to detect the expired flag
-of a 'ko' response, that requires a different treatment than a plain access denied
+This function returns the response of the action, useful to detect the expired and the
+twofactor flags of a 'ko' response, that require a different treatment than a plain
+access denied
 
-- @user => username used to the authentication process
-- @pass => password used to the authentication process
+- @user   => username used to the authentication process
+- @pass   => password used to the authentication process
+- @code   => code of the authenticator app, when the user uses the two-factor authentication
+- @secret => secret returned by a previous attempt, when the user registers the two-factor
+           authentication
 
 
 +++Check token function+++
@@ -450,12 +454,30 @@ This function is intended to be used in the login screen, exclusively after a lo
 attempt returns the expired flag, to allow setting a new password without an active
 session, using the expired password as the proof of identity.
 
-On success, the response contains a valid token, exactly as the authtoken function does.
+On success, the response contains a valid token, exactly as the authtoken function does,
+except when the user uses the two-factor authentication, then the password is changed and
+the response contains the twofactor flag, and the login continues with the new password
+and the code of the authenticator app.
 
 - @user      => username used in the authentication process
 - @oldpass   => the expired password used to validate the transaction
 - @newpass   => new password used to update the old password
 - @renewpass => repeats the new password used to update the old password
+
+
++++Two-factor function+++
+
+```
+saltos.authenticate.twofactor = async (action, data = null)
+```
+
+This function is intended to be used in the profile feature to allow the user to manage
+its own two-factor authentication, using the actions status, setup, enable and disable of
+the twofactor action, the errors are shown and the response is returned to the caller.
+
+- @action => status, setup, enable or disable
+- @data   => the code and the secret used by the enable and disable actions, null for
+           the status and setup actions
 
 
 ++Backup & Autosave helper module++
@@ -3522,8 +3544,8 @@ arguments:
                    the dropdowns of the cells are shown outside of the widget
 - @color          => the color of the widget (primary, secondary, success, danger, warning, info, none)
 - @data           => 2D array with the data of the spreadsheet
-- @numcols        => number of cols used when data is void, 26 as default
-- @numrows        => number of rows used when data is void, 20 as default
+- @numcols        => number of cols used when data is void, the columns or 26 as default
+- @numrows        => number of rows used when data is void, the rows or 20 as default
 - @autoWidth      => computes the width of each col using its contents
 - @fitWidth       => adjusts the width of the cols to use all the width of the widget
 - @rowHeaders     => shows the headers of the rows, true as default

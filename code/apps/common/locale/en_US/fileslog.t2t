@@ -5,9 +5,10 @@
 
 ==Description==
 
-The Files Log application records all file access events within SaltOS4.
-It tracks when files are viewed, downloaded, or otherwise accessed by users, including associated metadata.
-This module provides a complete audit trail for document activity, supporting traceability and data governance policies.
+The Files Log application shows the log files of SaltOS4, stored in the logs directory of the server.
+They include the errors of PHP, JavaScript and the database, the debug messages and the other logs written by the system.
+When a log file reaches its maximum size it is rotated, and the old copies are kept compressed with gzip; both the plain and the compressed files can be opened from this application.
+This module allows administrators to check what happened in the system without access to the server.
 
 ==List view==
 
@@ -15,25 +16,28 @@ This module provides a complete audit trail for document activity, supporting tr
 
 The following fields are displayed in the list view:
 
-- Name: Name of the accessed or managed file within the system.
-- Type: File format or classification (e.g., PDF, image, text).
-- Size: Size of the file in bytes.
+- Name: Name of the log file.
+- Type: Format of the file, plain text or gzip compressed.
+- Size: Size of the file.
+- Datetime: Date and time of the last change of the file.
 
 
 ==View entry==
 
-This view shows detailed information about a file access event.
+This view shows the contents of a log file.
+
+[../../../../../ujest/diagrams/fileslog-view-sample-log-en_us.svg]
 
 It includes:
 
-- Name: Name of the accessed or managed file within the system.
-- Type: File format or classification (e.g., PDF, image, text).
-- Size: Size of the file in bytes.
-- Data: Internal content, metadata or serialized structure representing the file access or action.
+- Name: Name of the log file.
+- Type: Format of the file.
+- Size: Size of the file.
+- Data: Contents of the file, uncompressed when it is a gzip file, up to 10 MB.
 
 
 ==Delete==
 
-Files log entries are usually not deleted manually.
+Log files can not be deleted from this application.
 
-They are retained for accountability and security monitoring, and may be purged automatically based on system settings.
+They are part of the history of the system, and they are managed on the server.
