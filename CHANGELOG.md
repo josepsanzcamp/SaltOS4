@@ -31,7 +31,8 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Logins log app (core group) to audit the attempts to login and to renew the password, with their address, browser and result.
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
 - The hash keeps the filters and the open panel as params (`#/app/X/?/k1/v1`), so the history can go back to each search and panel.
-- Demo data for the push, cron, upload, trash and DB stats logs (`setup/common`).
+- Demo data for the push, cron, upload, trash, logins, files and DB stats logs (`setup/common`).
+- Demo data for the users and groups apps (`setup/users`): two groups with the permissions of their apps, a user with the two-factor authentication registered, a user with its password expired and a disabled user, with their tokens and filters for the tokens and config logs.
 - The emails help describes the search form and the Move and Send/Receive buttons, with screenshots of the search form and the folders.
 - `scripts/benchmark.sh` measures the API with the cli, fcgi and curl clients for each PHP version, using its own private php-fpm and nginx, and reports the app time measured by php-fpm. `scripts/saltos_client.c` can send an Accept-Encoding with `SALTOS_ENCODING`.
 - The widgets support a readonly mode (`readonly`, `set_readonly` and `saltos.app.form_readonly`): the fields can be read, selected and copied but not modified.

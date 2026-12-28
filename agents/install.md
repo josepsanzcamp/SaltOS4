@@ -128,6 +128,7 @@ To install demo data manually:
 
 ```
 user=admin php api/index.php setup/common
+user=admin php api/index.php setup/users
 user=admin php api/index.php setup/certs
 user=admin php api/index.php setup/company
 user=admin php api/index.php setup/emails

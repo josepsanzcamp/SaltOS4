@@ -26,7 +26,8 @@ declare(strict_types=1);
  * Setup helper common
  *
  * This function loads the sample data of the common logs using the generic
- * setup helper, and creates the isolated dbstats database with sample data
+ * setup helper, creates the isolated dbstats database with sample data and
+ * creates the log files shown by the files log
  */
 function __setup_helper_common()
 {
@@ -68,5 +69,42 @@ function __setup_helper_common()
     }
 
     $output['setup']['total']['dbstats'] = $total;
+
+    // Create the log files of the files log, with fixed contents and dates
+    $total = 0;
+    $words = explode(' ', 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod ' .
+        'tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud ' .
+        'exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat');
+    $files = [
+        ['sample.log', '2026-11-07 13:10:05', 40],
+        ['sample.1.log.gz', '2026-11-06 23:59:59', 120],
+        ['sample.2.log.gz', '2026-11-05 23:59:59', 80],
+    ];
+    foreach ($files as $index => [$name, $datetime, $lines]) {
+        $file = get_directory('dirs/logsdir') . $name;
+        if (file_exists($file)) {
+            continue;
+        }
+        $time = strtotime($datetime);
+        $buffer = '';
+        for ($i = 0; $i < $lines; $i++) {
+            $line = [];
+            for ($j = 0; $j < 8 + ($i * 7 + $index) % 9; $j++) {
+                $line[] = $words[($i * 5 + $j * 3 + $index) % count($words)];
+            }
+            $line = ucfirst(implode(' ', $line)) . '.';
+            $stamp = date('Y-m-d H:i:s', $time - ($lines - $i) * 600);
+            $decimals = sprintf('%04d', ($i * 3797 + $index * 1013) % 10000);
+            $buffer .= "$stamp.$decimals: $line\n";
+        }
+        if (extension($file) === 'gz') {
+            $buffer = gzencode($buffer);
+        }
+        file_put_contents($file, $buffer);
+        touch($file, $time);
+        $total++;
+    }
+
+    $output['setup']['total']['fileslog'] = $total;
     return $output;
 }

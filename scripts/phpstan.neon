@@ -14,6 +14,7 @@ parameters:
     level: 5
     scanFiles:
         - ../code/api/index.php
+        - demos_sync.php
     scanDirectories:
         - ../code/api/php
         - ../code/api/lib
