@@ -17,7 +17,7 @@ The following fields are displayed in the list view:
 - Created: Date and time of the attempt.
 - Login: Login used in the attempt, it may not belong to any user.
 - Remote Address: IP address of the client.
-- Status: Result of the attempt: ok when it succeeded, ko when the login or the password were wrong, expired when the password was right but expired, and blocked when the attempt was rejected without checking the password because of too many failures.
+- Status: Result of the attempt: ok when it succeeded, ko when the login or the password were wrong, expired when the password was right but expired, blocked when the attempt was rejected without checking the password because of too many failures, and twofactor when the password was right and the code of the two-factor authentication was still required.
 
 
 ==View entry==

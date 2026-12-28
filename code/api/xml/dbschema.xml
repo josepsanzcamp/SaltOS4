@@ -69,6 +69,7 @@ that maintain the database using as reference this file
                 <field name="end" type="TIME"/>
                 <field name="days" type="VARCHAR(10)"/><!-- 0/1 for each day, Monday Tuesday Wednesday Thursday Friday Saturday Sunday -->
                 <field name="groups_id" type="TEXT"/>
+                <field name="twofactor" type="INTEGER" null="false" default="0"/>
             </fields>
         </table>
         <table name="tbl_users_passwords">
@@ -100,6 +101,18 @@ that maintain the database using as reference this file
                 <index fields="active,expires_at"/>
                 <index fields="active,user_id"/>
             </indexes>
+        </table>
+        <table name="tbl_users_twofactor">
+            <fields>
+                <field name="id" type="INTEGER" pkey="true"/>
+                <field name="active" type="INTEGER" null="false" default="0"/>
+                <field name="user_id" type="INTEGER" fkey="tbl_users"/>
+                <field name="created_at" type="DATETIME"/>
+                <field name="remote_addr" type="VARCHAR(255)"/>
+                <field name="user_agent" type="VARCHAR(255)"/>
+                <field name="secret" type="VARCHAR(255)" password="true"/>
+                <field name="counter" type="INTEGER" null="false" default="0"/>
+            </fields>
         </table>
         <table name="tbl_groups">
             <fields>

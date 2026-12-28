@@ -32,9 +32,9 @@ declare(strict_types=1);
  *
  * Notes:
  *
- * The active flag of the json data is the active column of the password of the admin, false
- * creates it expired, so its first login asks for a new password, it only applies when the
- * admin is created
+ * The auth/forcenewpass of the config creates expired the password of the admin, as the other
+ * passwords set by the administrators, so its first login asks for a new password, it only
+ * applies when the admin is created
  */
 function setup()
 {
@@ -57,7 +57,7 @@ function setup()
         'tbl_users_passwords' => fn() => [
             [
                 'id' => 1,
-                'active' => get_data('json/active') === false ? 0 : 1,
+                'active' => eval_bool(get_config('auth/forcenewpass') ?? '0') ? 0 : 1,
                 'user_id' => 1,
                 'created_at' => current_datetime(),
                 'remote_addr' => get_data('server/remote_addr'),

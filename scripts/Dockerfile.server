@@ -301,15 +301,17 @@ if [ -z "$(ls -A /var/lib/mysql)" ] && [ -z "$(ls -A /opt/saltos4/instance/data)
     cat /usr/lib/mysql/plugin/install.sql | mariadb
 
     # A random key to encrypt the password fields, kept in the data volume, apart from the
-    # database volume
-    echo "<root><server><cryptkey>$(head -c 32 /dev/urandom | base64)</cryptkey></server></root>" \
+    # database volume, and the passwords set by the administrators, as the first password of
+    # the admin, expired, and the two-factor authentication required to all the users
+    echo "<root><server><cryptkey>$(head -c 32 /dev/urandom | base64)</cryptkey></server>" \
+        "<auth><forcenewpass>1</forcenewpass><forcetwofactor>1</forcetwofactor></auth></root>" \
         > /opt/saltos4/instance/data/files/config.xml
     chown www-data:www-data /opt/saltos4/instance/data/files/config.xml
     chmod 600 /opt/saltos4/instance/data/files/config.xml
 
     # A clean installation without sample data, the first login of the admin must change
-    # its password
-    echo '{"active": false}' | php /opt/saltos4/instance/api/index.php setup
+    # its password and register its authenticator app
+    php /opt/saltos4/instance/api/index.php setup
 
     kill "$WAIT_PID" || true
     wait "$WAIT_PID" || true

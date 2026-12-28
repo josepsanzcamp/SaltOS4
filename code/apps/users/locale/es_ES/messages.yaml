@@ -75,3 +75,8 @@ login_form: Formulario de inicio de sesión
 users_list: Lista de usuarios
 detail_of_the_user: Detalle del usuario
 modify_this_user: Modificar este usuario
+change_the_password_in_the_next_login: Cambiar la contraseña en el próximo inicio de sesión
+reset_the_two_factor_authentication: Reiniciar la autenticación en dos pasos
+two_factor_authentication_history: Historial de la autenticación en dos pasos
+remote_address: Dirección remota
+user_agent: Agente de usuario

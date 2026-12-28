@@ -143,3 +143,30 @@ homepage: Homepage
 legal: Legal Notice
 nothing_selected_yet: Nothing selected yet
 choose_an_item_from_the_list_to_see_it_here_double_click_opens_it_directly: Choose an item from the list to see it here. Double click opens it directly.
+two_factor_code_required: Two-factor code required
+two_factor_code_error: Two-factor code error
+two_factor_enrollment_required: Two-factor registration required
+two_factor_already_enabled: Two-factor authentication already enabled
+two_factor_required_by_the_configuration: Two-factor authentication required by the configuration
+two_factor_authentication_enabled: Two-factor authentication enabled
+two_factor_authentication_disabled: Two-factor authentication disabled
+two_factor_authentication: Two-factor authentication
+secret_key: Secret key
+enable: Enable
+confirm: Confirm
+disable: Disable
+enable_the_two_factor_authentication: Enable the two-factor authentication
+confirm_the_code_of_the_authenticator_app: Confirm the code of the authenticator app
+disable_the_two_factor_authentication: Disable the two-factor authentication
+enter_the_code_that_your_authenticator_app_shows: Enter the code that your authenticator app shows
+verify: Verify
+incorrect_code_try_again: Incorrect code, please try again
+two_factor_authentication_pending: Two-factor authentication pending
+enable_it_to_ask_for_the_code_of_your_authenticator_app_in_each_login: Enable it to ask for the code of your authenticator app in each login
+it_is_enabled_for_your_user_register_your_authenticator_app_to_use_it: It is enabled for your user, register your authenticator app to use it
+each_login_asks_for_the_code_of_your_authenticator_app: Each login asks for the code of your authenticator app
+it_is_required_to_all_the_users_and_it_can_not_be_disabled: It is required to all the users and it can not be disabled
+register_your_authenticator_app: Register your authenticator app
+scan_the_qr_code_with_your_authenticator_app_or_type_the_secret_key_and_enter_the_code_that_it_shows: Scan the QR code with your authenticator app, or type the secret key, and enter the code that it shows
+enter_the_code_that_your_authenticator_app_shows_to_confirm_it: Enter the code that your authenticator app shows to confirm it
+cancel_and_keep_the_current_status: Cancel and keep the current status

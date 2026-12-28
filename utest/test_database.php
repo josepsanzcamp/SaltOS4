@@ -484,6 +484,7 @@ final class test_database extends TestCase
                 'end',
                 'days',
                 'groups_id',
+                'twofactor',
             ],
             'rows' => [
                 [
@@ -497,6 +498,7 @@ final class test_database extends TestCase
                     'end' => '23:59:59',
                     'days' => '1111111',
                     'groups_id' => null,
+                    'twofactor' => 0,
                 ],
             ],
         ];

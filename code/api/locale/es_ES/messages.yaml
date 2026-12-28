@@ -143,3 +143,30 @@ homepage: Página de inicio
 legal: Texto legal
 nothing_selected_yet: Nada seleccionado todavía
 choose_an_item_from_the_list_to_see_it_here_double_click_opens_it_directly: Elige un elemento del listado para verlo aquí. Con doble clic se abre directamente.
+two_factor_code_required: Se requiere el código del segundo factor
+two_factor_code_error: Código del segundo factor incorrecto
+two_factor_enrollment_required: Se requiere registrar el segundo factor
+two_factor_already_enabled: La autenticación en dos pasos ya está activada
+two_factor_required_by_the_configuration: La configuración exige la autenticación en dos pasos
+two_factor_authentication_enabled: Autenticación en dos pasos activada
+two_factor_authentication_disabled: Autenticación en dos pasos desactivada
+two_factor_authentication: Autenticación en dos pasos
+secret_key: Clave secreta
+enable: Activar
+confirm: Confirmar
+disable: Desactivar
+enable_the_two_factor_authentication: Activar la autenticación en dos pasos
+confirm_the_code_of_the_authenticator_app: Confirmar el código de la app de autenticación
+disable_the_two_factor_authentication: Desactivar la autenticación en dos pasos
+enter_the_code_that_your_authenticator_app_shows: Introduce el código que muestra tu app de autenticación
+verify: Verificar
+incorrect_code_try_again: Código incorrecto, inténtalo de nuevo
+two_factor_authentication_pending: Autenticación en dos pasos pendiente
+enable_it_to_ask_for_the_code_of_your_authenticator_app_in_each_login: Actívala para que cada inicio de sesión pida el código de tu app de autenticación
+it_is_enabled_for_your_user_register_your_authenticator_app_to_use_it: Está activada para tu usuario, registra tu app de autenticación para usarla
+each_login_asks_for_the_code_of_your_authenticator_app: Cada inicio de sesión pide el código de tu app de autenticación
+it_is_required_to_all_the_users_and_it_can_not_be_disabled: Es obligatoria para todos los usuarios y no se puede desactivar
+register_your_authenticator_app: Registra tu app de autenticación
+scan_the_qr_code_with_your_authenticator_app_or_type_the_secret_key_and_enter_the_code_that_it_shows: Escanea el código QR con tu app de autenticación, o escribe la clave secreta, e introduce el código que muestra
+enter_the_code_that_your_authenticator_app_shows_to_confirm_it: Introduce el código que muestra tu app de autenticación para confirmarlo
+cancel_and_keep_the_current_status: Cancelar y mantener el estado actual

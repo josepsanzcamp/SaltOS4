@@ -37,13 +37,17 @@ saltos.authenticate = {};
  * This function uses the authtoken action to try to authenticate an user with the user/pass
  * credentials passed by argument.
  *
- * This function returns the response of the action, useful to detect the expired flag
- * of a 'ko' response, that requires a different treatment than a plain access denied
+ * This function returns the response of the action, useful to detect the expired and the
+ * twofactor flags of a 'ko' response, that require a different treatment than a plain
+ * access denied
  *
- * @user => username used to the authentication process
- * @pass => password used to the authentication process
+ * @user   => username used to the authentication process
+ * @pass   => password used to the authentication process
+ * @code   => code of the authenticator app, when the user uses the two-factor authentication
+ * @secret => secret returned by a previous attempt, when the user registers the two-factor
+ *            authentication
  */
-saltos.authenticate.authtoken = async (user, pass) => {
+saltos.authenticate.authtoken = async (user, pass, code, secret) => {
     let result = null;
     await saltos.app.ajax({
         url: 'auth/login',
@@ -52,6 +56,8 @@ saltos.authenticate.authtoken = async (user, pass) => {
         data: {
             user: user,
             pass: pass,
+            code: code,
+            secret: secret,
         },
         success: (response, http) => {
             result = response;
@@ -164,7 +170,10 @@ saltos.authenticate.authupdate = async (oldpass, newpass, renewpass) => {
  * attempt returns the expired flag, to allow setting a new password without an active
  * session, using the expired password as the proof of identity.
  *
- * On success, the response contains a valid token, exactly as the authtoken function does.
+ * On success, the response contains a valid token, exactly as the authtoken function does,
+ * except when the user uses the two-factor authentication, then the password is changed and
+ * the response contains the twofactor flag, and the login continues with the new password
+ * and the code of the authenticator app.
  *
  * @user      => username used in the authentication process
  * @oldpass   => the expired password used to validate the transaction
@@ -194,8 +203,43 @@ saltos.authenticate.authrenew = async (user, oldpass, newpass, renewpass) => {
                 saltos.core.sync();
                 return;
             }
+            if (response.status === 'ko' && 'twofactor' in response) {
+                return;
+            }
             saltos.app.show_error(response);
         },
     });
+    return result;
+};
+
+/**
+ * Two-factor function
+ *
+ * This function is intended to be used in the profile feature to allow the user to manage
+ * its own two-factor authentication, using the actions status, setup, enable and disable of
+ * the twofactor action, the errors are shown and the response is returned to the caller.
+ *
+ * @action => status, setup, enable or disable
+ * @data   => the code and the secret used by the enable and disable actions, null for
+ *            the status and setup actions
+ */
+saltos.authenticate.twofactor = async (action, data = null) => {
+    let result = null;
+    const args = {
+        url: 'auth/twofactor/' + action,
+        proxy: 'no',
+        success: response => {
+            result = response;
+            if (response.status === 'ok') {
+                return;
+            }
+            saltos.app.show_error(response);
+        },
+    };
+    // The actions without data are sent as GET requests, the API rejects an empty POST
+    if (data) {
+        args.data = data;
+    }
+    await saltos.app.ajax(args);
     return result;
 };

@@ -28,7 +28,7 @@ apps:
       description: Users management
       table: tbl_users
       field: CONCAT(name,' (',login,')')
-      subtables: tbl_users_apps_perms(user_id),tbl_users_passwords(user_id),tbl_users_tokens(user_id)
+      subtables: tbl_users_apps_perms(user_id),tbl_users_passwords(user_id),tbl_users_tokens(user_id),tbl_users_twofactor(user_id)
       has_index: 1
       has_control: 1
       has_version: 1

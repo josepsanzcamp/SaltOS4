@@ -199,12 +199,16 @@ final class test_dbschema extends TestCase
         $this->assertArrayHasKey('db_schema', $json);
         $this->assertArrayHasKey('db_static', $json);
 
-        // The active flag only applies when the admin is created, never to an existing admin
+        // The auth/forcenewpass only applies when the admin is created, never to an existing admin
+        global $_CONFIG;
+        $old = $_CONFIG['auth'];
+        $_CONFIG['auth']['forcenewpass'] = '1';
         $query = 'SELECT id, active FROM tbl_users_passwords WHERE user_id = 1 ORDER BY id DESC LIMIT 1';
         $before = execute_query($query);
-        $json = test_cli_helper('setup', ['active' => false], '', '', '');
-        $this->assertArrayHasKey('db_schema', $json);
+        require_once 'php/lib/setup.php';
+        $this->assertSame(0, setup()['tbl_users_passwords']);
         $this->assertSame($before, execute_query($query));
+        $_CONFIG['auth'] = $old;
     }
 
     #[testdox('sql functions')]

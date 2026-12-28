@@ -47,6 +47,141 @@ saltos.profile.init = arg => {
     });
     saltos.render.get_wrapper(document.getElementById('color_theme')).replaceChildren(theme);
     document.getElementById('lang').value = saltos.gettext.get();
+    saltos.profile.__twofactor_status();
+};
+
+/**
+ * Two-factor status helper
+ *
+ * This method requests the status of the two-factor authentication of the user and shows
+ * the alert of that status: off and pending with the enable button, on with the disable
+ * button, and forced without buttons, because it can not be disabled
+ */
+saltos.profile.__twofactor_status = async () => {
+    saltos.profile.__twofactor_mode = 'none';
+    saltos.profile.__twofactor_show();
+    const response = await saltos.authenticate.twofactor('status');
+    if (!response || response.status !== 'ok') {
+        return;
+    }
+    saltos.profile.__twofactor_mode = response.twofactor;
+    if (response.twofactor === 'on' && saltos.core.eval_bool(response.forced)) {
+        saltos.profile.__twofactor_mode = 'forced';
+    }
+    saltos.profile.__twofactor_show();
+};
+
+/**
+ * Two-factor show helper
+ *
+ * This method shows only the widgets of the current mode of the two-factor block: the
+ * status modes (off, pending, on and forced) show their alert and button, the enable mode
+ * shows the QR code, the secret key and the code, the disable mode shows the code, and both
+ * show the confirm and cancel buttons, the code is cleared in each change, and the secret key
+ * and the QR code when the mode is not enable
+ */
+saltos.profile.__twofactor_show = () => {
+    const mode = saltos.profile.__twofactor_mode;
+    const visible = {
+        twofactor_off: mode === 'off',
+        twofactor_pending: mode === 'pending',
+        twofactor_on: mode === 'on',
+        twofactor_forced: mode === 'forced',
+        twofactor_enroll: mode === 'enable',
+        twofactor_unroll: mode === 'disable',
+        twofactor_qrcode: mode === 'enable',
+        twofactor_secret: mode === 'enable',
+        twofactor_code: ['enable', 'disable'].includes(mode),
+        twofactor_setup: ['off', 'pending'].includes(mode),
+        twofactor_disable: mode === 'on',
+        twofactor_confirm: ['enable', 'disable'].includes(mode),
+        twofactor_cancel: ['enable', 'disable'].includes(mode),
+    };
+    for (const id in visible) {
+        const obj = document.getElementById(id);
+        saltos.render.set_visible(saltos.render.get_wrapper(obj), visible[id]);
+    }
+    document.getElementById('twofactor_code').value = '';
+    if (mode !== 'enable') {
+        document.getElementById('twofactor_secret').value = '';
+        document.getElementById('twofactor_qrcode').removeAttribute('src');
+    }
+};
+
+/**
+ * Two-factor setup
+ *
+ * This method requests a new secret with its QR code, that is not stored until the user
+ * confirms it with a code of the authenticator app
+ */
+saltos.profile.twofactor_setup = async () => {
+    const response = await saltos.authenticate.twofactor('setup');
+    if (!response || response.status !== 'ok') {
+        return;
+    }
+    saltos.profile.__twofactor_secret = response.secret;
+    document.getElementById('twofactor_qrcode').setAttribute('src', response.qrcode);
+    document.getElementById('twofactor_secret').value = response.secret.match(/.{1,4}/g).join(' ');
+    saltos.profile.__twofactor_mode = 'enable';
+    saltos.profile.__twofactor_show();
+    document.getElementById('twofactor_code').focus();
+};
+
+/**
+ * Two-factor disable
+ *
+ * This method shows the code with its explanation, the two-factor authentication is only
+ * disabled when the user confirms it with a code of the authenticator app
+ */
+saltos.profile.twofactor_disable = () => {
+    saltos.profile.__twofactor_mode = 'disable';
+    saltos.profile.__twofactor_show();
+    document.getElementById('twofactor_code').focus();
+};
+
+/**
+ * Two-factor cancel
+ *
+ * This method cancels the enable or the disable of the two-factor authentication and shows
+ * the current status again
+ */
+saltos.profile.twofactor_cancel = () => {
+    delete saltos.profile.__twofactor_secret;
+    saltos.profile.__twofactor_status();
+};
+
+/**
+ * Two-factor confirm
+ *
+ * This method sends the code of the authenticator app, to confirm the new secret when the
+ * mode is enable, or to disable the two-factor authentication when the mode is disable, and
+ * shows the new status on success
+ */
+saltos.profile.twofactor = async () => {
+    const mode = saltos.profile.__twofactor_mode;
+    if (!['enable', 'disable'].includes(mode)) {
+        return;
+    }
+    const code = document.getElementById('twofactor_code').value;
+    if (code === '') {
+        document.getElementById('twofactor_code').focus();
+        return;
+    }
+    const data = {code: code};
+    if (mode === 'enable') {
+        data.secret = saltos.profile.__twofactor_secret;
+    }
+    const response = await saltos.authenticate.twofactor(mode, data);
+    if (!response || response.status !== 'ok') {
+        return;
+    }
+    if (mode === 'enable') {
+        saltos.app.toast('Response', 'Two-factor authentication enabled');
+    } else {
+        saltos.app.toast('Response', 'Two-factor authentication disabled');
+    }
+    delete saltos.profile.__twofactor_secret;
+    saltos.profile.__twofactor_status();
 };
 
 /**
@@ -94,3 +229,7 @@ saltos.profile.authupdate = async () => {
  */
 saltos.actions.register('profile.init', () => saltos.profile.init());
 saltos.actions.register('profile.authupdate', () => saltos.profile.authupdate());
+saltos.actions.register('profile.twofactor_setup', () => saltos.profile.twofactor_setup());
+saltos.actions.register('profile.twofactor', () => saltos.profile.twofactor());
+saltos.actions.register('profile.twofactor_disable', () => saltos.profile.twofactor_disable());
+saltos.actions.register('profile.twofactor_cancel', () => saltos.profile.twofactor_cancel());

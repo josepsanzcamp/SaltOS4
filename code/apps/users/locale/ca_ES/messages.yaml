@@ -75,3 +75,8 @@ login_form: Formulari d'inici de sessió
 users_list: Llistat d'usuaris
 detail_of_the_user: Detall de l'usuari
 modify_this_user: Modificar aquest usuari
+change_the_password_in_the_next_login: Canviar la clau al proper inici de sessió
+reset_the_two_factor_authentication: Reiniciar l'autenticació en dos passos
+two_factor_authentication_history: Historial de l'autenticació en dos passos
+remote_address: Adreça remota
+user_agent: Agent d'usuari

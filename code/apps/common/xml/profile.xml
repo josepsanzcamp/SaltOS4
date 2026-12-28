@@ -52,6 +52,26 @@
                 <button onclick="profile.authupdate" label="Update" tooltip="Update the password" icon="check"/>
                 <button onclick="profile" label="Close" tooltip="Close this screen" icon="close"/>
             </row>
+            <hr/>
+            <row auto="true" type="form" col_size="12">
+                <alert id="twofactor_off" color="secondary" title="Two-factor authentication disabled" text="Enable it to ask for the code of your authenticator app in each login"/>
+                <alert id="twofactor_pending" color="warning" title="Two-factor authentication pending" text="It is enabled for your user, register your authenticator app to use it"/>
+                <alert id="twofactor_on" color="success" title="Two-factor authentication enabled" text="Each login asks for the code of your authenticator app"/>
+                <alert id="twofactor_forced" color="success" title="Two-factor authentication enabled" text="It is required to all the users and it can not be disabled"/>
+                <alert id="twofactor_enroll" color="primary" title="Register your authenticator app" text="Scan the QR code with your authenticator app, or type the secret key, and enter the code that it shows"/>
+                <alert id="twofactor_unroll" color="warning" title="Disable the two-factor authentication" text="Enter the code that your authenticator app shows to confirm it"/>
+                <image id="twofactor_qrcode" type="qrcode" color="none" shadow="none" alt="QR code"/>
+                <text id="twofactor_secret" label="Secret key" readonly="true" ignore="true"/>
+                <text id="twofactor_code" label="Code" ignore="true" onenter="profile.twofactor"/>
+            </row>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
+                <button id="twofactor_setup" onclick="profile.twofactor_setup" label="Enable" tooltip="Enable the two-factor authentication" icon="key"/>
+                <button id="twofactor_disable" onclick="profile.twofactor_disable" label="Disable" tooltip="Disable the two-factor authentication" icon="close"/>
+                <button id="twofactor_confirm" onclick="profile.twofactor" label="Confirm" tooltip="Confirm the code of the authenticator app" icon="check"/>
+                <button id="twofactor_cancel" onclick="profile.twofactor_cancel" label="Cancel" tooltip="Cancel and keep the current status" icon="close"/>
+                <button onclick="profile" label="Close" tooltip="Close this screen" icon="close"/>
+            </row>
         </layout>
         <javascript>
             <action>profile.init</action>

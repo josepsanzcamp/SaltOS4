@@ -110,11 +110,18 @@ If you prefer manual CLI execution instead of Make:
 php api/index.php setup
 ```
 
-To create the admin with its password expired, so the first login asks for a new one, as the
-`saltos4server` image does:
+To create the admin with its password expired, so the first login asks for a new one, set
+`auth/forcenewpass` to `1` in `data/files/config.xml` before the first setup, as the
+`saltos4server` image does. The same file can set `auth/forcetwofactor` to `1` to require the
+two-factor authentication to all the users:
 
 ```
-echo '{"active": false}' | php api/index.php setup
+<root>
+    <auth>
+        <forcenewpass>1</forcenewpass>
+        <forcetwofactor>1</forcetwofactor>
+    </auth>
+</root>
 ```
 
 To install demo data manually:

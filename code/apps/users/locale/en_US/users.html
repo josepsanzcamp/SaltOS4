@@ -666,6 +666,12 @@ The form includes the following fields:
 </li>
 <li>Retype password: Confirmation of the new password to avoid typos.
 </li>
+<li>Change the password in the next login: Stores the new password already expired, so the user must set a new one in the first login. Without a new password, it expires the current one.
+</li>
+<li>Two-factor authentication: Enables the code of an authenticator app in the login. The user registers the app in the next login, and can disable it in the profile.
+</li>
+<li>Reset the two-factor authentication: Removes the registered app, for example when the user loses the device, and the user registers it again in the next login.
+</li>
 <li>Description: Internal comments or notes about the user profile.
 </li>
 <li>Start: Start date from which the user account is valid.
@@ -679,6 +685,8 @@ The form includes the following fields:
 <li>Applications and permissions: Detailed matrix of app access and specific actions allowed for the user.
 </li>
 <li>Passwords history: List of previously used passwords for audit and reuse prevention.
+</li>
+<li>Two-factor authentication history: List of the authenticator apps registered by the user, with their date, address and browser, and the active one.
 </li>
 </ul>
 

@@ -216,16 +216,28 @@ SaltOS4 implements token-based authentication for both HTTP and CLI access. The 
 
 Supported authentication actions:
 
-- `auth/login`: Authenticates a user using `user` and `pass` (JSON fields). Returns the token with its creation and expiration dates.
+- `auth/login`: Authenticates a user using `user` and `pass` (JSON fields), with `code` (and `secret` while registering it) when the user uses the two-factor authentication. Returns the token with its creation and expiration dates.
 - `auth/check`: Validates the current token and refreshes its expiration within the absolute session lifetime.
 - `auth/logout`: Invalidates the current token and ends the session.
 - `auth/update`: Changes the password of the currently authenticated user.
 - `auth/renew`: Replaces an expired password using the login, expired password and confirmed new password.
+- `auth/twofactor/<action>`: Manages the two-factor authentication of the current user from the profile: `status`, `setup`, `enable` (`code` and `secret`) and `disable` (`code`).
 
 Successful login, update and renewal issue a fresh token and revoke earlier active tokens for that user.
-Every attempt to login or to renew the password is stored in `tbl_users_logins` with its address, browser and status (`ok`, `ko`, `expired` or `blocked`), and is never removed. Five failures of a login from the same address, or twenty from the same address, within fifteen minutes lock it until fifteen minutes after the last failure, and the locked attempts return `Too many attempts` without checking the password (`auth/loginattempts`, `auth/loginaddrattempts` and `auth/loginwindow` in `xml/config.xml`). A successful login resets the failures of its login and address. Disabling a user closes its active tokens.
+Every attempt to login or to renew the password is stored in `tbl_users_logins` with its address, browser and status (`ok`, `ko`, `expired`, `blocked` or `twofactor`), and is never removed. Five failures of a login from the same address, or twenty from the same address, within fifteen minutes lock it until fifteen minutes after the last failure, and the locked attempts return `Too many attempts` without checking the password (`auth/loginattempts`, `auth/loginaddrattempts` and `auth/loginwindow` in `xml/config.xml`). A successful login resets the failures of its login and address. Disabling a user closes its active tokens.
 The client address is `REMOTE_ADDR`, the `X-Real-IP` header is only used when the request comes from an address of `server/trustedproxies`.
 The HTTP regression tests are in `audit/test_auth.php`, `audit/test_sessions.php` and `audit/test_hardening.php`.
+
+### Two-factor Authentication
+
+The two-factor authentication uses the time based one-time passwords of the RFC 6238 (TOTP) with the parameters of all the authenticator apps: SHA1, six digits and periods of thirty seconds (`php/lib/twofactor.php`). It is always available: each user enables or disables it in the profile, the administrators enable, disable or reset it in the users app, and `auth/forcetwofactor` in `xml/config.xml` requires it to all the users.
+
+- The `twofactor` field of `tbl_users` enables it for the user, set by the administrators in the users app and by the user in the profile, the changes of the profile also go to the log and the versions of the users app.
+- The secret is only stored in `tbl_users_twofactor` when a code confirms it, encrypted with `server/cryptkey` as the other password fields. The rows are never removed: a new secret, the disable action and the reset of the administrators deactivate the active row, so the table keeps the history. It is a subtable of the users app, so the versions keep a hash of each secret, never its value, and deleting the user removes its rows.
+- A valid password of a user with the two-factor authentication returns `ko` with the `twofactor` flag instead of the token. If the user has not registered a secret yet, the answer also contains `enroll` (the secret and its QR code as a data uri), and the next login sends the same secret with a code of the app.
+- The renew of an expired password follows the same step: the password is changed and the login continues with the new password and the code.
+- The code of the previous, the current and the next period is accepted, a period is never accepted twice, and the wrong codes count as failed attempts of the login, also in the profile actions.
+- `auth/forcenewpass` in `xml/config.xml` stores expired the passwords set by the administrators, as the switch of the users app, so the user sets a new one in the first login.
 
 Each request is handled in `api/php/action/auth.php`, which delegates to utility functions defined in `php/lib/auth.php`.
 

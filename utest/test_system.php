@@ -100,7 +100,7 @@ final class test_system extends TestCase
         $this->assertSame($json['server']['count'], 0);
 
         $json = test_cli_helper('setup/cryptkey', ['old' => '', 'new' => ''], '', '', '');
-        $this->assertSame(['cryptkey' => ['app_emails_accounts' => 0]], $json);
+        $this->assertSame(['cryptkey' => ['tbl_users_twofactor' => 0, 'app_emails_accounts' => 0]], $json);
 
         // Cover the "url not reachable" error branch of check_server()
         $result = check_server('http://127.0.0.1:1');

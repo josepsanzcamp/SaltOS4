@@ -75,3 +75,8 @@ login_form: Login form
 users_list: Users list
 detail_of_the_user: Detail of the user
 modify_this_user: Modify this user
+change_the_password_in_the_next_login: Change the password in the next login
+reset_the_two_factor_authentication: Reset the two-factor authentication
+two_factor_authentication_history: Two-factor authentication history
+remote_address: Remote Address
+user_agent: User Agent

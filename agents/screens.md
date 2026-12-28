@@ -283,7 +283,7 @@ The `type` attribute contains the variant of each widget, the widget itself is t
 | `type` | div | `panel` (hidden content moved to a panel), `spacer` (vertical space), `login` (background of the login screen) |
 | `type` | hr | `form` (separator between the groups of fields) |
 | `type` | label | `login-title`, `login-text` |
-| `type` | image | (void) for a responsive image, `login` |
+| `type` | image | (void) for a responsive image, `login`, `qrcode` (centered image) |
 | `type` | button | `login`, `modal` (buttons of the modal footer), `dashboard` (buttons that fill the cell) |
 | `type` | alert | `dashboard` (alerts that fill the cell) |
 | `type` | table | `small` |

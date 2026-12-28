@@ -130,6 +130,16 @@
         <text id="name" label="Name" required="true"/>
         <password id="newpass" label="New password" autocomplete="false"/>
         <password id="renewpass" label="Retype password" autocomplete="false"/>
+        <div col_type="newline"/>
+
+        <switch id="expirepass" label="Change the password in the next login" ifeval="get_data('route/node') != 'view'">
+            <disabled eval="true">eval_bool(get_config('auth/forcenewpass') ?? '0')</disabled>
+        </switch>
+        <switch id="twofactor" label="Two-factor authentication">
+            <disabled require="php/lib/twofactor.php" eval="true">twofactor_forced()</disabled>
+        </switch>
+        <switch id="resettwofactor" label="Reset the two-factor authentication" ifeval="get_data('route/node') == 'edit'"/>
+        <div col_type="newline"/>
 
         <textarea id="description" label="Description" required="true" height="5em" col_size="xs:12"/>
 
@@ -166,24 +176,43 @@
                 <active label="Active" type="boolean"/>
             </header>
         </table>
+
+        <table id="twofactors" label="Two-factor authentication history" col_size="xs:12" ifeval="get_data('route/node')=='view'">
+            <header>
+                <created_at label="Created at"/>
+                <remote_addr label="Remote Address"/>
+                <user_agent label="User Agent"/>
+                <active label="Active" type="boolean"/>
+            </header>
+        </table>
     </_form>
 
     <_data require="apps/users/php/days.php,php/lib/log.php" eval="true">make_log_bypass(get_data('route/app'), get_data('route/node'), fix4days(execute_query('
         SELECT * FROM '.app2table(get_data('route/app')).' WHERE id = ? AND '.check_sql(get_data('route/app'), get_data('route/node')),
         [intval(get_data('route/id'))])))</_data>
     <_perms require="apps/users/php/matrix.php" eval="true">make_matrix_perms('tbl_users_apps_perms', 'user_id', intval(get_data('route/id')))</_perms>
+    <_expirepass eval="true">eval_bool(get_config('auth/forcenewpass') ?? '0') ? 1 : 0</_expirepass>
+    <_twofactor require="php/lib/twofactor.php" eval="true">twofactor_required(intval(get_data('route/id'))) ? 1 : 0</_twofactor>
     <_passwords eval="true">execute_query_array("
         SELECT created_at, expires_at,
         CASE active WHEN 1 THEN 1 ELSE 0 END active
         FROM tbl_users_passwords
         WHERE user_id = ?
         ORDER BY id DESC", [intval(get_data('route/id'))])</_passwords>
+    <_twofactors eval="true">execute_query_array("
+        SELECT created_at, remote_addr, user_agent,
+        CASE active WHEN 1 THEN 1 ELSE 0 END active
+        FROM tbl_users_twofactor
+        WHERE user_id = ?
+        ORDER BY id DESC", [intval(get_data('route/id'))])</_twofactors>
 
     <create>
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <cache>app/users/create/cache</cache>
         <data><perms eval="true">xmlfile2array('apps/users/xml/users.xml')['_perms']</perms></data>
+        <data><expirepass eval="true">xmlfile2array('apps/users/xml/users.xml')['_expirepass']</expirepass></data>
+        <data><twofactor eval="true">xmlfile2array('apps/users/xml/users.xml')['_twofactor']</twofactor></data>
         <javascript>
             <action arg="create">init</action>
         </javascript>
@@ -227,6 +256,8 @@
         <data eval="true">xmlfile2array('apps/users/xml/users.xml')['_data']</data>
         <data><perms eval="true">xmlfile2array('apps/users/xml/users.xml')['_perms']</perms></data>
         <data><passwords><data eval="true">xmlfile2array('apps/users/xml/users.xml')['_passwords']</data></passwords></data>
+        <data><twofactors><data eval="true">xmlfile2array('apps/users/xml/users.xml')['_twofactors']</data></twofactors></data>
+        <data><twofactor eval="true">xmlfile2array('apps/users/xml/users.xml')['_twofactor']</twofactor></data>
         <data><allfiles eval="true">xmlfile2array('apps/common/xml/files.xml')['_data']</allfiles></data>
         <data><allnotes eval="true">xmlfile2array('apps/common/xml/notes.xml')['_data']</allnotes></data>
         <javascript>
@@ -272,6 +303,8 @@
         <cache>app/users/edit/cache</cache>
         <data eval="true">xmlfile2array('apps/users/xml/users.xml')['_data']</data>
         <data><perms eval="true">xmlfile2array('apps/users/xml/users.xml')['_perms']</perms></data>
+        <data><expirepass eval="true">xmlfile2array('apps/users/xml/users.xml')['_expirepass']</expirepass></data>
+        <data><twofactor eval="true">xmlfile2array('apps/users/xml/users.xml')['_twofactor']</twofactor></data>
         <data><allfiles eval="true">xmlfile2array('apps/common/xml/files.xml')['_data']</allfiles></data>
         <data><allnotes eval="true">xmlfile2array('apps/common/xml/notes.xml')['_data']</allnotes></data>
         <javascript>

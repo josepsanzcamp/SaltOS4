@@ -17,7 +17,7 @@ Los siguientes campos se muestran en la vista de lista:
 - Creado: Fecha y hora del intento.
 - Acceso: Acceso utilizado en el intento, puede no pertenecer a ningún usuario.
 - Dirección remota: Dirección IP del cliente.
-- Estado: Resultado del intento: ok cuando se aceptó, ko cuando el acceso o la contraseña eran incorrectos, expired cuando la contraseña era correcta pero había caducado, y blocked cuando se rechazó sin comprobar la contraseña por exceso de fallos.
+- Estado: Resultado del intento: ok cuando se aceptó, ko cuando el acceso o la contraseña eran incorrectos, expired cuando la contraseña era correcta pero había caducado, blocked cuando se rechazó sin comprobar la contraseña por exceso de fallos, y twofactor cuando la contraseña era correcta y faltaba el código de la autenticación en dos pasos.
 
 
 ==Vista de registro==

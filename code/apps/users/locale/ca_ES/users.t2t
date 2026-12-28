@@ -46,6 +46,9 @@ El formulari inclou els següents camps:
 - Nom: Nom complet de l'usuari.
 - Nova contrasenya: Nova clau d'accés (per canvi o restabliment).
 - Repetir contrasenya: Confirmació de la nova clau per evitar errors.
+- Canviar la clau al proper inici de sessió: Desa la nova clau ja caducada, i l'usuari n'ha d'indicar una de nova al seu primer accés. Sense nova clau, caduca l'actual.
+- Autenticació en dos passos: Activa el codi d'una app d'autenticació a l'accés. L'usuari registra l'app al seu proper accés, i la pot desactivar al seu perfil.
+- Reiniciar l'autenticació en dos passos: Elimina l'app registrada, per exemple quan l'usuari perd el dispositiu, i l'usuari la torna a registrar al seu proper accés.
 - Descripció: Notes internes sobre el perfil d'usuari.
 - Inici: Data d'activació del compte.
 - Fi: Data de caducitat després de la qual no es pot accedir.
@@ -53,6 +56,7 @@ El formulari inclou els següents camps:
 - Grups: Grups addicionals o rols associats a aquest usuari.
 - Aplicacions i permisos: Matriu detallada d'accés a mòduls i accions permeses.
 - Historial de contrasenyes: Llista de contrasenyes utilitzades anteriorment per a control i seguretat.
+- Historial de l'autenticació en dos passos: Llista de les apps d'autenticació registrades per l'usuari, amb la seva data, adreça i navegador, i la que està activa.
 
 
 ==Eliminació==

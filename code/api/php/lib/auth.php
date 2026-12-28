@@ -28,8 +28,12 @@ declare(strict_types=1);
  * This file implements the login action, allowing to authenticate users using the pair
  * of login/password to validate the credentials and get a valid token to operate in SaltOS
  *
- * @user => username used in the authentication process
- * @pass => password used in the authentication process
+ * @user   => username used in the authentication process
+ * @pass   => password used in the authentication process
+ * @code   => code of the authenticator app, required when the user uses the two-factor
+ *            authentication
+ * @secret => the secret returned by a previous attempt, used with the code when the user
+ *            must register the two-factor authentication
  *
  * This action not requires a valid token, all valid tokens associated
  * to the user will be revoked when a new token is assigned, as the result of this action
@@ -39,7 +43,7 @@ declare(strict_types=1);
  * Returns an array with the answer and the extra options of output_handler_json, as the
  * 429 status of the blocked logins
  */
-function authtoken($user, $pass)
+function authtoken($user, $pass, $code = null, $secret = null)
 {
     // Zero check
     foreach (['user', 'pass'] as $key) {
@@ -75,6 +79,10 @@ function authtoken($user, $pass)
     }
 
     if (password_check($user_id, $pass)) {
+        $array = __authtoken_twofactor($user, $user_id, $code, $secret);
+        if ($array !== null) {
+            return [$array, []];
+        }
         login_attempt($user, 'ok');
         return [token_issue($user_id), []];
     }
@@ -93,6 +101,186 @@ function authtoken($user, $pass)
     return [[
         'status' => 'ko',
         'text' => 'Permission denied',
+        'code' => __get_code_from_trace(),
+    ], [], ];
+}
+
+/**
+ * Two-factor step of the authentication
+ *
+ * This function is the step that follows a valid password in the login and in the renew
+ * of an expired password, it returns null when the user can receive the token, because
+ * the user does not use the two-factor authentication or because the code is valid, or
+ * the answer of the action otherwise, with the twofactor flag that asks for the code
+ *
+ * When the user must register a secret, the answer also contains the enroll data (the
+ * secret and its QR code), and the next attempt must send the same secret with a code of
+ * the authenticator app, the secret is only stored when the code confirms it
+ *
+ * @user    => the login used in the request
+ * @user_id => the id of the user
+ * @code    => the code of the authenticator app
+ * @secret  => the secret returned by a previous attempt, only used to register it
+ */
+function __authtoken_twofactor($user, $user_id, $code, $secret)
+{
+    require_once 'php/lib/twofactor.php';
+    $row = twofactor_row($user_id);
+    if ($row === null && !twofactor_required($user_id)) {
+        return null;
+    }
+
+    $code = strval($code ?? '');
+    if ($row !== null) {
+        if ($code === '') {
+            login_attempt($user, 'twofactor');
+            return [
+                'status' => 'ko',
+                'text' => 'Two-factor code required',
+                'code' => __get_code_from_trace(),
+                'twofactor' => true,
+            ];
+        }
+        if (twofactor_check($user_id, $code)) {
+            return null;
+        }
+        login_attempt($user, 'ko');
+        return [
+            'status' => 'ko',
+            'text' => 'Two-factor code error',
+            'code' => __get_code_from_trace(),
+            'twofactor' => true,
+        ];
+    }
+
+    // The user must register a secret, confirmed with a code of the same secret
+    $secret = strval($secret ?? '');
+    if ($code !== '' && twofactor_valid_secret($secret)) {
+        $counter = twofactor_verify($secret, $code);
+        if ($counter !== false) {
+            twofactor_save($user_id, $secret, $counter);
+            return null;
+        }
+        login_attempt($user, 'ko');
+        return [
+            'status' => 'ko',
+            'text' => 'Two-factor code error',
+            'code' => __get_code_from_trace(),
+            'twofactor' => true,
+            'enroll' => twofactor_enroll($user, $secret),
+        ];
+    }
+
+    login_attempt($user, 'twofactor');
+    return [
+        'status' => 'ko',
+        'text' => 'Two-factor enrollment required',
+        'code' => __get_code_from_trace(),
+        'twofactor' => true,
+        'enroll' => twofactor_enroll($user),
+    ];
+}
+
+/**
+ * Two-factor action
+ *
+ * This function implements the actions used by the profile of the user to manage its own
+ * two-factor authentication, all of them require a valid token
+ *
+ * @action => status, setup, enable or disable
+ * @code   => the code of the authenticator app, used by enable and disable
+ * @secret => the secret returned by setup, used by enable
+ *
+ * The status action returns the status of the user (off, pending or on) and if the config
+ * forces it to all the users, the setup action returns a new secret and its QR code without
+ * storing it, the enable action stores the secret when the code confirms it, and the disable
+ * action removes the secret when the code is valid and the config does not force it
+ *
+ * The wrong codes are stored as failed attempts of the login of the user, so the codes can
+ * not be guessed using a stolen session
+ *
+ * Returns an array with the answer and the extra options of output_handler_json, as the
+ * 429 status of the blocked logins
+ */
+function authtwofactor($action, $code, $secret)
+{
+    $user_id = current_user();
+    if (!$user_id) {
+        return [[
+            'status' => 'ko',
+            'text' => 'Permission denied',
+            'code' => __get_code_from_trace(),
+        ], [], ];
+    }
+
+    require_once 'php/lib/twofactor.php';
+    $user = strval(execute_query('SELECT login FROM tbl_users WHERE id = ?', [$user_id]));
+    $status = twofactor_status($user_id);
+
+    if ($action === 'status') {
+        return [[
+            'status' => 'ok',
+            ...$status,
+        ], [], ];
+    }
+
+    if (!in_array($action, ['setup', 'enable', 'disable'], true)) {
+        show_php_error(['phperror' => 'Unknown action']);
+    }
+
+    if (login_blocked($user)) {
+        login_attempt($user, 'blocked');
+        return [[
+            'status' => 'ko',
+            'text' => 'Too many attempts',
+            'code' => __get_code_from_trace(),
+        ], [
+            'status' => 429,
+        ], ];
+    }
+
+    if (in_array($action, ['setup', 'enable'], true) && $status['twofactor'] === 'on') {
+        return [[
+            'status' => 'ko',
+            'text' => 'Two-factor already enabled',
+            'code' => __get_code_from_trace(),
+        ], [], ];
+    }
+
+    if ($action === 'setup') {
+        return [[
+            'status' => 'ok',
+            ...twofactor_enroll($user),
+        ], [], ];
+    }
+
+    if ($action === 'disable' && $status['forced']) {
+        return [[
+            'status' => 'ko',
+            'text' => 'Two-factor required by the configuration',
+            'code' => __get_code_from_trace(),
+        ], [], ];
+    }
+
+    if ($action === 'enable') {
+        $counter = twofactor_valid_secret($secret) ? twofactor_verify($secret, $code) : false;
+        if ($counter !== false) {
+            twofactor_save($user_id, $secret, $counter);
+            twofactor_set($user_id, 1);
+            return [['status' => 'ok'], []];
+        }
+    }
+
+    if ($action === 'disable' && twofactor_check($user_id, $code)) {
+        twofactor_disable($user_id);
+        twofactor_set($user_id, 0);
+        return [['status' => 'ok'], []];
+    }
+
+    login_attempt($user, 'ko');
+    return [[
+        'status' => 'ko',
+        'text' => 'Two-factor code error',
         'code' => __get_code_from_trace(),
     ], [], ];
 }
@@ -292,7 +480,10 @@ function authupdate($oldpass, $newpass, $renewpass)
  * Notes:
  *
  * On success, this function returns the same response shape as a successful authtoken call
- * (via token_issue), to allow a seamless login using the new password
+ * (via token_issue), to allow a seamless login using the new password, except when the user
+ * uses the two-factor authentication, then the password is changed and the answer contains
+ * the twofactor flag of authtoken, and the client continues with a login using the new
+ * password and the code
  *
  * Returns an array with the answer and the extra options of output_handler_json, as the
  * 429 status of the blocked logins
@@ -373,7 +564,12 @@ function authrenew($user, $oldpass, $newpass, $renewpass)
     oldpass_disable($user_id);
     newpass_insert($user_id, $newpass);
 
-    // The new password is already known to be correct, no need to go through authtoken again
+    // The new password is already known to be correct, no need to go through authtoken again,
+    // but the two-factor authentication must be passed, using the login with the new password
+    $array = __authtoken_twofactor($user, $user_id, null, null);
+    if ($array !== null) {
+        return [$array, []];
+    }
     login_attempt($user, 'ok');
     return [token_issue($user_id), []];
 }
@@ -455,19 +651,24 @@ function oldpass_disable($user_id)
  *
  * @user_id => the user_id to use in the insert task
  * @newpass => the password to use in the insert task
+ * @expired => true to store the password already expired, so the user must set a new one
+ *             in the next login, used by the administrators in the users app
  *
  * Notes:
  *
  * This function returns the created and expires timestamps
  */
-function newpass_insert($user_id, $newpass)
+function newpass_insert($user_id, $newpass, $expired = false)
 {
     $newpass = password_hash($newpass, PASSWORD_DEFAULT);
     $created_at = current_datetime();
     $expires_at = current_datetime(get_config('auth/passwordexpires'));
+    if ($expired) {
+        $expires_at = $created_at;
+    }
 
     $query = prepare_insert_query('tbl_users_passwords', [
-        'active' => 1,
+        'active' => $expired ? 0 : 1,
         'user_id' => $user_id,
         'created_at' => $created_at,
         'remote_addr' => get_data('server/remote_addr'),
@@ -567,8 +768,9 @@ function __login_locked($where, $args, $limit, $reset)
  * Login attempt
  *
  * This function stores an attempt to login or to renew the password, with the status ok,
- * ko, expired or blocked, the attempts are never removed, they are the register of the
- * accesses that allows to audit who tried to access, when and from where
+ * ko, expired, blocked or twofactor (the password was right and the code of the
+ * two-factor authentication is still required), the attempts are never removed, they are
+ * the register of the accesses that allows to audit who tried to access, when and from where
  *
  * @user   => the login used in the request
  * @status => the result of the attempt

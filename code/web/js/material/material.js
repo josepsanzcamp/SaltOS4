@@ -632,6 +632,7 @@ saltos.material.__widget_class = (widget, type) => {
         image: {
             '': 'img-fluid',
             login: 'md-login-image img-fluid',
+            qrcode: 'img-fluid d-block mx-auto',
         },
         label: {
             '': '',

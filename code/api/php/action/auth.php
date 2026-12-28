@@ -44,7 +44,9 @@ switch (get_data('rest/1')) {
     case 'login':
         [$array, $extra] = authtoken(
             get_data('json/user'),
-            get_data('json/pass')
+            get_data('json/pass'),
+            get_data('json/code'),
+            get_data('json/secret')
         );
         break;
     case 'logout':
@@ -66,6 +68,13 @@ switch (get_data('rest/1')) {
             get_data('json/oldpass'),
             get_data('json/newpass'),
             get_data('json/renewpass')
+        );
+        break;
+    case 'twofactor':
+        [$array, $extra] = authtwofactor(
+            get_data('rest/2'),
+            get_data('json/code'),
+            get_data('json/secret')
         );
         break;
     default:

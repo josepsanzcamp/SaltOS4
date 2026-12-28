@@ -23,6 +23,23 @@ declare(strict_types=1);
  */
 
 /**
+ * Users bool helper
+ *
+ * This function returns the boolean value of a switch of the form, or null when the data
+ * does not contain the switch
+ *
+ * @data => the array with the data of the form
+ * @key  => the id of the switch
+ */
+function __users_bool($data, $key)
+{
+    if (!array_key_exists($key, $data)) {
+        return null;
+    }
+    return eval_bool(strval($data[$key]));
+}
+
+/**
  * Insert user action
  *
  * This action allow to insert registers in the database associated to
@@ -47,9 +64,20 @@ function insert_user($data)
     $newpass = $data['newpass'] ?? null;
     $renewpass = $data['renewpass'] ?? null;
     $perms = $data['perms'] ?? null;
+    $expirepass = __users_bool($data, 'expirepass');
     unset($data['newpass']);
     unset($data['renewpass']);
     unset($data['perms']);
+    unset($data['expirepass']);
+
+    // The twofactor switch is locked when the config forces it to all the users
+    require_once 'php/lib/twofactor.php';
+    if (twofactor_forced()) {
+        unset($data['twofactor']);
+    }
+    if (isset($data['twofactor'])) {
+        $data['twofactor'] = __users_bool($data, 'twofactor') ? 1 : 0;
+    }
 
     if (!$newpass || !$renewpass) {
         return [
@@ -83,8 +111,8 @@ function insert_user($data)
     }
     $user_id = $array['created_id'];
 
-    // Continue creating the password entry
-    newpass_insert($user_id, $newpass);
+    // Continue creating the password entry, expired when the user must set a new one
+    newpass_insert($user_id, $newpass, $expirepass || eval_bool(get_config('auth/forcenewpass') ?? '0'));
 
     // Create the perms entries
     if (is_array($perms)) {
@@ -138,9 +166,23 @@ function update_user($user_id, $data)
     $newpass = $data['newpass'] ?? null;
     $renewpass = $data['renewpass'] ?? null;
     $perms = $data['perms'] ?? null;
+    $expirepass = __users_bool($data, 'expirepass');
+    $resettwofactor = __users_bool($data, 'resettwofactor');
     unset($data['newpass']);
     unset($data['renewpass']);
     unset($data['perms']);
+    unset($data['expirepass']);
+    unset($data['resettwofactor']);
+
+    // The twofactor switch is locked when the config forces it to all the users
+    require_once 'php/lib/twofactor.php';
+    if (twofactor_forced()) {
+        unset($data['twofactor']);
+    }
+    if (isset($data['twofactor'])) {
+        $data['twofactor'] = __users_bool($data, 'twofactor') ? 1 : 0;
+    }
+    $twofactor = __users_bool($data, 'twofactor');
 
     if ($newpass || $renewpass) {
         // Password checks
@@ -177,10 +219,19 @@ function update_user($user_id, $data)
         }
     }
 
-    // Continue creating the password entry
+    // Continue creating the password entry, expired when the user must set a new one, and
+    // without a new password, the switch expires the current password
     if ($newpass || $renewpass) {
         oldpass_disable($user_id);
-        newpass_insert($user_id, $newpass);
+        newpass_insert($user_id, $newpass, $expirepass || eval_bool(get_config('auth/forcenewpass') ?? '0'));
+    } elseif ($expirepass) {
+        oldpass_disable($user_id);
+    }
+
+    // Disabling the two-factor authentication deactivates the secret, and the reset only
+    // deactivates the secret, so the user registers a new one in the next login
+    if ($twofactor === false || $resettwofactor) {
+        twofactor_disable($user_id);
     }
 
     if (is_array($perms)) {
