@@ -13,7 +13,7 @@ bootstrap|npm/bootstrap|5.3.9|
 echarts|npm/echarts|6.1.0|
 imaskjs|npm/imask|7.6.1|
 interactjs|npm/interactjs|1.10.29|
-joditeditor|npm/jodit|4.22.4|
+joditeditor|npm/jodit|4.22.5|
 jspreadsheet|npm/jspreadsheet-ce|5.0.4|
 #jstree|no advisories source, the version 4.0 is a branch of github
 jsuites|npm/jsuites|6.7.0|
@@ -46,7 +46,7 @@ minify|npm/minify|15.3.1|
 #php|no advisories source, system package checked by make libs and the system (debsecan)
 phpcs|Packagist/squizlabs/php_codesniffer|3.13.6|
 phpstan|Packagist/phpstan/phpstan|2.4.1|
-phpunit|Packagist/phpunit/phpunit|13.5.5|
+phpunit|Packagist/phpunit/phpunit|13.5.6|
 uglifyjs|npm/uglify-js|3.19.3|
 #wpcs|no advisories source, not installed in the development environment
 semver|Packagist/composer/semver|3.6.2|
