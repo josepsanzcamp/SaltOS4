@@ -205,9 +205,6 @@ saltos.form.dashboard = data => {
                 'name': 'default',
                 'val': JSON.stringify(layout),
             },
-            success: response => {
-                saltos.window.send('saltos.dashboard.update');
-            },
         });
     };
 
@@ -237,7 +234,6 @@ saltos.form.dashboard = data => {
                 success: response => {
                     grid.load(defaults, false);
                     resize(div);
-                    saltos.window.send('saltos.dashboard.update');
                 },
             });
         },
