@@ -44,6 +44,8 @@ Only three attributes are interpreted by the engine, the rest are passed to the 
 | `<delete>` | `app/<code>/delete/<id>` | deletes the register (`delete()`) |
 | `<action id="name">` | `app/<code>/action/name` | an action of the app, with the `action` permission |
 
+The date filter of the YAML apps (`datefilter`) can be used in an XML app with the helpers of `apps/common/php/datefilter.php`: `add_datefilter_fields()` adds the From date and Until date fields to the search form, `make_datefilter_query()` returns the condition of the range for the queries of the list and of its total, and `check_datefilter()` checks a date of a list that is not read from a database (quotes, invoices, files log and DB stats use them).
+
 The nodes whose name starts with `_`, as `<_form>` (the fields of the form) and `<_data>` (the query of a register), have no `<check>`: they are not requests, they are parts included by other nodes with `xmlfile2array(detect_app_file(...))['_form']`.
 
 The screens with `id="cache"` are requested once and kept by the client, and the nodes with the data are requested each time. The screens are made of layouts, widgets and actions, explained in the chapter Screens.

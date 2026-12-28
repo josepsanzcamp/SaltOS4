@@ -44,6 +44,7 @@ require_once 'lib/utestlib.php';
 require_once 'php/lib/version.php';
 require_once 'apps/common/php/pdf.php';
 require_once 'apps/common/php/default.php';
+require_once 'apps/common/php/datefilter.php';
 
 /**
  * Main class of this unit test
@@ -151,5 +152,87 @@ final class test_common extends TestCase
             'true',
             $array2['list#1']['value']['layout']['value']['row#1']['value']['table']['#attr']['dropdown']
         );
+    }
+
+    #[testdox('datefilter functions')]
+    /**
+     * datefilter test
+     *
+     * This test performs some tests to validate the correctness of the date filter of the
+     * lists, the datefilter key of the yaml apps, the fields of the search form and the
+     * condition of the range of dates
+     */
+    public function test_datefilter(): void
+    {
+        // meetings.yaml uses the datefilter key with the start_time field
+        $data = yaml_parse_file('apps/crm/xml/meetings.yaml');
+        $this->assertSame('start_time', $data['datefilter']);
+        $array = make_app_file($data);
+        $div = $array['list#1']['value']['layout']['value']['div'];
+        $this->assertStringStartsWith('add_datefilter_fields(', $div['value']);
+        // The require must be processed before the eval
+        $this->assertSame(['require', 'eval'], array_keys($div['#attr']));
+        $data = $array['list#2']['value']['data']['value'];
+        $total = $array['list#2']['value']['temp#1']['value'];
+        $this->assertStringContainsString("make_datefilter_query('start_time')", $data);
+        $this->assertStringContainsString("make_datefilter_query('start_time')", $total);
+        // The query of the total keeps its count, without the fields and the limit of the list
+        $this->assertStringContainsString('SELECT COUNT(*) total', $total);
+        $this->assertStringNotContainsString('LIMIT', $total);
+
+        // Without the datefilter key the list does not use the date filter
+        $data = yaml_parse_file('apps/crm/xml/meetings.yaml');
+        unset($data['datefilter']);
+        $array = make_app_file($data);
+        $div = $array['list#1']['value']['layout']['value']['div'];
+        $this->assertStringStartsWith('xmlfile2array(', $div['value']);
+        $this->assertStringNotContainsString('make_datefilter_query', sprintr($array));
+        $this->assertStringNotContainsString('TODO2', sprintr($array));
+
+        // The fields are added to the first row of the search form
+        $div = add_datefilter_fields(xmlfile2array('apps/common/xml/filter.xml')['div']);
+        $row = $div['value']['div']['value']['row']['value'];
+        $this->assertSame('date1', $row['date']['#attr']['id']);
+        $this->assertSame('date2', $row['date#1']['#attr']['id']);
+
+        // The condition of the range, both dates are optional and are normalized
+        set_data('json/date1', '');
+        set_data('json/date2', '');
+        $this->assertSame('1 = 1', make_datefilter_query('start_time'));
+        set_data('json/date1', '2026-11-03');
+        $this->assertSame("(DATE(start_time) >= DATE('2026-11-03'))", make_datefilter_query('start_time'));
+        set_data('json/date2', '2026/11/30');
+        $this->assertSame(
+            "(DATE(start_time) >= DATE('2026-11-03') AND DATE(start_time) <= DATE('2026-11-30'))",
+            make_datefilter_query('start_time')
+        );
+        set_data('json/date1', '');
+        set_data('json/date2', "2026-11-30' OR 1 = 1");
+        $this->assertStringNotContainsString('OR', make_datefilter_query('start_time'));
+        set_data('json/date2', '');
+
+        // The check of the dates of the lists that are not read from a database
+        $this->assertTrue(check_datefilter('2026-11-03 10:00:00'));
+        set_data('json/date1', '2026-11-03');
+        set_data('json/date2', '2026-11-04');
+        $this->assertFalse(check_datefilter('2026-11-02 23:59:59'));
+        $this->assertTrue(check_datefilter('2026-11-03 00:00:00'));
+        $this->assertTrue(check_datefilter('2026-11-04 23:59:59'));
+        $this->assertFalse(check_datefilter('2026-11-05'));
+        set_data('json/date1', '');
+        set_data('json/date2', '');
+
+        // The rows of the list are limited to the range, and the total too
+        $json = test_cli_helper('app/loginslog/list/data', [
+            'date1' => '2026-11-03',
+            'date2' => '2026-11-03',
+        ], '', '', 'admin');
+        $this->assertIsArray($json);
+        foreach ($json['data'] as $row) {
+            $this->assertStringStartsWith('2026-11-03', $row['created_at']);
+        }
+        $this->assertSame(sprintf('Total: %d', count($json['data'])), $json['footer']);
+
+        test_external_exec('php/datefilter1.php', 'phperror.log', 'search form row not found');
     }
 }

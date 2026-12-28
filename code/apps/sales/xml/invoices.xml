@@ -70,6 +70,8 @@
                                 'value' => $row['id'],
                             ], get_companies_master()))</rows>
                         </select>
+                        <date id="date1" label="From date" col_size="xs:6"/>
+                        <date id="date2" label="Until date" col_size="xs:6"/>
                     </row>
                     <row auto="true" type="buttons" col_size="auto">
                         <div col_size="fill"/>
@@ -134,7 +136,7 @@
     <list id="data">
         <check eval="true" logout="true">current_user()</check>
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
-        <temp require="apps/common/php/order.php" eval="true">[
+        <temp require="apps/common/php/order.php,apps/common/php/datefilter.php" eval="true">[
             set_config('app/'.get_data('route/app').'/filter/last', json_encode(get_data('json'), JSON_FORCE_OBJECT), current_user()),
             set_data('json/search', strval(get_data('json/search'))),
             set_data('json/page', max(0, intval(get_data('json/page')))),
@@ -153,6 +155,7 @@
                 WHERE 1 = 1
                 AND '.make_fulltext_query(get_data('json/search'), get_data('route/app')).'
                 AND '.(intval(get_data('json/company')) ? 'company_id = '.intval(get_data('json/company')) : '1 = 1').'
+                AND '.make_datefilter_query('invoice_date').'
                 AND '.check_sql(get_data('route/app'), 'list').'
                 ORDER BY '.get_data('json/order').'
                 LIMIT '.get_data('json/offset').','.get_data('json/limit'))),
@@ -175,6 +178,7 @@
             WHERE 1 = 1
             AND '.make_fulltext_query(get_data('json/search'), get_data('route/app')).'
             AND '.(intval(get_data('json/company')) ? 'company_id = '.intval(get_data('json/company')) : '1 = 1').'
+            AND '.make_datefilter_query('invoice_date').'
             AND '.check_sql(get_data('route/app'), 'list')))</temp>
         <footer ifeval="!get_data('json/page')" eval="true">get_data('json/total') ? sprintf(T('Total: %d'), get_data('json/total')) : ''</footer>
         <order eval="true">str_replace('`', '', get_data('json/order'))</order>

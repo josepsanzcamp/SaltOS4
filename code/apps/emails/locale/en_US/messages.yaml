@@ -143,11 +143,9 @@ you_must_select_the_desired_emails_that_you_want_download_in_the_pdf_file: You m
 mark: Mark
 to_see_the_email: To see the email
 without_subject: Without subject
-until_date: Until date
 mark_options: Mark options
 error: Error
 sent: Sent
-from_date: From date
 emails_app_client: Emails app client
 emails_accounts_app: Emails accounts app
 uidl: UIDL

@@ -46,7 +46,8 @@ function __dbstats_connect()
  * List DB stats
  *
  * This function retrieves a list of rows from the tbl_slowqueries table, applies search
- * filters over the source column, and paginates the results based on offset and limit
+ * filters over the source column and the date filter over the datetime column, and
+ * paginates the results based on offset and limit
  *
  * @search => Search term or query to filter rows by source.
  * @order  => Column and direction to order by, already validated by check_order().
@@ -79,6 +80,9 @@ function __dbstats_list($search, $order, $offset, $limit)
         $where .= $type === '-' ? ' AND source NOT LIKE ?' : ' AND source LIKE ?';
         $params[] = '%' . $val . '%';
     }
+
+    require_once 'apps/common/php/datefilter.php';
+    $where .= ' AND ' . make_datefilter_query('datetime');
 
     $order = $order !== '' ? $order : 'sum DESC';
     $query = "SELECT *, sum * 1.0 / count AS avg FROM tbl_slowqueries WHERE $where ORDER BY $order";

@@ -170,3 +170,5 @@ register_your_authenticator_app: Registri la seva app d'autenticació
 scan_the_qr_code_with_your_authenticator_app_or_type_the_secret_key_and_enter_the_code_that_it_shows: Escanegi el codi QR amb la seva app d'autenticació, o escrigui la clau secreta, i entri el codi que mostra
 enter_the_code_that_your_authenticator_app_shows_to_confirm_it: Entri el codi que mostra la seva app d'autenticació per confirmar-ho
 cancel_and_keep_the_current_status: Cancel·lar i mantenir l'estat actual
+from_date: Data d'inici
+until_date: Fins la data

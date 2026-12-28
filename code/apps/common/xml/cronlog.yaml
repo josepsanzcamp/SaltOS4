@@ -17,6 +17,7 @@ indent: true
 screen: type2
 col_size: 4
 dropdown: false
+datefilter: start
 list:
     # [id, type, label]
     - [cmd, text, Command]

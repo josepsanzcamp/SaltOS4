@@ -57,6 +57,10 @@ function __files_list($search, $order, $offset, $limit)
         $list = array_grep($list, $val, $type === '-');
     }
 
+    // Apply the date filter over the date of the last change of the files
+    require_once 'apps/common/php/datefilter.php';
+    $list = array_values(array_filter($list, fn($file) => check_datefilter(date('Y-m-d', filemtime($file)))));
+
     // Apply order feature
     if ($order === 'name ASC') {
         sort($list);

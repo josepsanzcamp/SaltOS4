@@ -26,7 +26,10 @@ declare(strict_types=1);
 /**
  * Make app file
  *
- * This function returns the xml of an app using the follow specs passed in @data:
+ * This function returns the xml of an app using the follow specs passed in @data, the
+ * optional datefilter spec defines a date or datetime field of the table, it adds the from
+ * date and the until date fields to the search form and limits the rows of the list to the
+ * range of these dates:
  *
  * @require   => this field defines the required php that contains the make_app_file
  *               function like this file
@@ -125,8 +128,19 @@ function make_app_file($data)
     if (!isset($list)) {
         show_php_error(['phperror' => 'list/data node not found']);
     }
-    if (!strpos($list, 'TODO')) {
-        show_php_error(['phperror' => 'list/data TODO not found']);
+    if (!strpos($list, 'TODO1')) {
+        show_php_error(['phperror' => 'list/data TODO1 not found']);
+    }
+    if (!strpos($list, 'TODO2')) {
+        show_php_error(['phperror' => 'list/data TODO2 not found']);
+    }
+
+    $total = &$array['list#2']['value']['temp#1']['value'];
+    if (!isset($total)) {
+        show_php_error(['phperror' => 'list/total node not found']);
+    }
+    if (!strpos($total, 'TODO2')) {
+        show_php_error(['phperror' => 'list/total TODO2 not found']);
     }
 
     $form = &$array['_form'];
@@ -153,6 +167,18 @@ function make_app_file($data)
 
     // set the screen
     $screen = $data['screen'];
+
+    // add the date filter to the search form and to the queries of the list
+    $date = '1 = 1';
+    if (isset($data['datefilter'])) {
+        $div = &$array['list#1']['value']['layout']['value']['div'];
+        $div['value'] = "add_datefilter_fields({$div['value']})";
+        $div['#attr'] = ['require' => 'apps/common/php/datefilter.php'] + $div['#attr'];
+        unset($div);
+        $date = "'.make_datefilter_query('{$data['datefilter']}').'";
+    }
+    $list = str_replace('TODO2', $date, $list);
+    $total = str_replace('TODO2', $date, $total);
 
     // connect to the database if needed
     $bool = get_config('db/obj');
@@ -292,7 +318,7 @@ function make_app_file($data)
         }
     }
     $fields = implode(', ', $fields);
-    $query = str_replace('TODO', $fields, $query);
+    $query = str_replace('TODO1', $fields, $query);
     $list = $query;
 
     // set the form fields

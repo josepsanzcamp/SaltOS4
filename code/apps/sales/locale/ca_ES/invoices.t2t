@@ -24,7 +24,7 @@ Els següents camps es mostren a la vista de llista:
 - Pagada: Indica si la factura ha estat cobrada.
 
 
-El formulari de cerca permet filtrar els registres per empresa.
+El formulari de cerca permet filtrar els registres per empresa i per un rang de dates de la factura.
 
 ==Vista de formulari==
 

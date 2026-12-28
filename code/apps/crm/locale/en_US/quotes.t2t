@@ -23,7 +23,7 @@ The following fields are displayed in the list view:
 - Total: The total monetary value of the quote, including all taxes and discounts.
 
 
-The search form allows to filter the registers by company.
+The search form allows to filter the registers by company and by a range of dates of the quote.
 
 ==Form view==
 

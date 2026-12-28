@@ -147,11 +147,9 @@ you_must_select_the_desired_emails_that_you_want_download_in_the_pdf_file: Debes
 mark: Marcar
 to_see_the_email: Para ver el correo electrónico
 without_subject: Sin asunto
-until_date: Hasta la fecha
 mark_options: Marcar opciones
 error: Error
 sent: Enviado
-from_date: Fecha de inicio
 emails_app_client: Aplicación cliente de correo
 emails_accounts_app: Aplicación cuentas de correo
 uidl: UIDL

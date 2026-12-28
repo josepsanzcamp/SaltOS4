@@ -28,6 +28,7 @@ This comment traces the XML back to its original YAML source. The cache is rebui
 - `options`: fixed lists of values, used by the `options` type.
 - `attr`: extra attributes of the form fields.
 - `overload`: optional XML file whose nodes are added to the app, as extra actions (a node with the name of an existing node is added as another node, it does not replace it).
+- `datefilter`: optional date or datetime field of the table. It adds the From date and Until date fields to the search form, and the list only shows the rows of that range (both dates included, both optional). In a hash route the range is passed as `list/?/date1/2026-11-01/date2/2026-11-30`.
 
 ## Types of the list
 

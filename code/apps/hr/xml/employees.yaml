@@ -17,6 +17,7 @@ indent: true
 screen: type2modal
 col_size: 6
 dropdown: true
+datefilter: start_date
 list:
     # [id, type, label]
     - [name, text, Name]

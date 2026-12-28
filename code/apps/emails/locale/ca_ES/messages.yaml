@@ -147,11 +147,9 @@ you_must_select_the_desired_emails_that_you_want_download_in_the_pdf_file: Heu d
 mark: Marcar
 to_see_the_email: Per veure el correu electrònic
 without_subject: Sense assumpte
-until_date: Fins la data
 mark_options: Marca les opcions
 error: Error
 sent: Enviat
-from_date: Data d'inici
 emails_app_client: Aplicació client de correu
 emails_accounts_app: Aplicació comptes de correu
 uidl: UIDL

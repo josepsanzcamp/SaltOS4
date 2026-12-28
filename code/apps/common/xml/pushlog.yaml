@@ -17,6 +17,7 @@ indent: true
 screen: type2
 col_size: 6
 dropdown: false
+datefilter: datetime
 list:
     # [id, type, label]
     - [user_id, select, User]

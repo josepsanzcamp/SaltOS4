@@ -17,6 +17,7 @@ indent: true
 screen: type2
 col_size: 6
 dropdown: false
+datefilter: created_at
 list:
     # [id, type, label]
     - [created_at, text, Created]

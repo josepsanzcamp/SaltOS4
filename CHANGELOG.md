@@ -28,6 +28,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Run the setup after updating: `app_meetings.customer_id` gets its foreign key to the customers, and `app_leads.assigned_to` changes from text to an integer with a foreign key to the employees.
 
 ### Added
+- Date filter in the search form of the lists: the `datefilter` key of the YAML apps (logs, meetings, purchases, work orders and employees) and the helpers of `datefilter.php` for the XML apps (quotes, invoices, files log and DB stats).
 - Logins log app (core group) to audit the attempts to login and to renew the password, with their address, browser and result.
 - Automatic purge of Trash and Junk per account: delete option and days in each folder.
 - The hash keeps the filters and the open panel as params (`#/app/X/?/k1/v1`), so the history can go back to each search and panel.

@@ -24,7 +24,7 @@ Los siguientes campos se muestran en la vista de lista:
 - Pagada: Indica si la factura ha sido cobrada.
 
 
-El formulario de búsqueda permite filtrar los registros por empresa.
+El formulario de búsqueda permite filtrar los registros por empresa y por un rango de fechas de la factura.
 
 ==Vista de formulario==
 

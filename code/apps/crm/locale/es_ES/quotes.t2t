@@ -22,7 +22,7 @@ Los siguientes campos se muestran en la vista de lista:
 - Total: Importe total con impuestos incluidos.
 
 
-El formulario de búsqueda permite filtrar los registros por empresa.
+El formulario de búsqueda permite filtrar los registros por empresa y por un rango de fechas del presupuesto.
 
 ==Vista de formulario==
 
