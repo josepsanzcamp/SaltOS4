@@ -185,7 +185,7 @@ const load_screen = async info => {
         await page.evaluate(lang => { saltos.gettext.set(lang); }, info.lang);
         await page.goto('about:blank');
     }
-    if (['create', 'edit/100', 'edit/10', 'edit/1'].includes(info.action)) {
+    if (['create', 'edit/100', 'edit/10', 'edit/2', 'edit/1'].includes(info.action)) {
         await page.evaluate(() => {
             for (const i in localStorage) {
                 if (i.includes('saltos.autosave')) {
@@ -195,7 +195,8 @@ const load_screen = async info => {
         });
     }
 
-    await page.goto(`http://127.0.0.1:8080/#/app/${info.app}/${info.action}`);
+    const {route} = require('./lib/screens.js');
+    await page.goto(`http://127.0.0.1:8080/${route(info.app, info.action)}`);
     await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
 
     if (info.app === 'emails' && info.action === 'create') {

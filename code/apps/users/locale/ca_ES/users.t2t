@@ -32,11 +32,11 @@ En el mode **crear**, el formulari permet registrar un usuari nou amb credencial
 
 En el mode **visualització**, es mostren les dades del compte sense possibilitat d'edició.
 
-[../../../../../ujest/diagrams/users-view-1-ca_es.svg]
+[../../../../../ujest/diagrams/users-view-2-ca_es.svg]
 
 En el mode **edició**, es poden actualitzar les dades o restablir les credencials.
 
-[../../../../../ujest/diagrams/users-edit-1-ca_es.svg]
+[../../../../../ujest/diagrams/users-edit-2-ca_es.svg]
 
 El formulari inclou els següents camps:
 

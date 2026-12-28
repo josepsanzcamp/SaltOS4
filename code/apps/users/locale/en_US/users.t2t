@@ -32,11 +32,11 @@ In **create** mode, the form is used to register a new user with login credentia
 
 In **view** mode, the account details are shown without edit capability.
 
-[../../../../../ujest/diagrams/users-view-1-en_us.svg]
+[../../../../../ujest/diagrams/users-view-2-en_us.svg]
 
 In **edit** mode, you can update user information or reset credentials.
 
-[../../../../../ujest/diagrams/users-edit-1-en_us.svg]
+[../../../../../ujest/diagrams/users-edit-2-en_us.svg]
 
 The form includes the following fields:
 

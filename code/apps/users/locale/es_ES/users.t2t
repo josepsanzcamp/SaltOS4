@@ -32,11 +32,11 @@ En el modo **crear**, el formulario permite registrar un nuevo usuario con crede
 
 En el modo **visualización**, los datos del usuario se muestran sin opción de edición.
 
-[../../../../../ujest/diagrams/users-view-1-es_es.svg]
+[../../../../../ujest/diagrams/users-view-2-es_es.svg]
 
 En el modo **edición**, se puede actualizar la información o restablecer credenciales.
 
-[../../../../../ujest/diagrams/users-edit-1-es_es.svg]
+[../../../../../ujest/diagrams/users-edit-2-es_es.svg]
 
 El formulario incluye los siguientes campos:
 

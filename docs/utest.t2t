@@ -1,5 +1,5 @@
 Phpunit Test Documentation
-SaltOS 4.2 r3017
+SaltOS 4.2 r3019
 December 2026
 
 
@@ -949,6 +949,17 @@ public function test_make_app_file(): void
 This test performs some tests to validate the correctness of the
 make_app_file function, used to convert a quick app yaml spec into
 its equivalent xml file
+
+
++++datefilter test+++
+
+```
+public function test_datefilter(): void
+```
+
+This test performs some tests to validate the correctness of the date filter of the
+lists, the datefilter key of the yaml apps, the fields of the search form and the
+condition of the range of dates
 
 
 ++Test config++
@@ -4813,8 +4824,8 @@ says when it was run and the code it ran on, the code of this document can be ne
 ++PHPUnit tests of SaltOS++
 
 ```
-Run: 2026-12-28 17:41 UTC, 3 minutes of tests
-Code: SaltOS r3017 (060c47be5) with local changes
+Run: 2026-12-28 22:43 UTC, 3 minutes of tests
+Code: SaltOS r3019 (6c4e226ef) with local changes
 
   File                              Tests  Assertions  Result
   test_about.php                        1          18  PASSED
@@ -4829,7 +4840,7 @@ Code: SaltOS r3017 (060c47be5) with local changes
   test_cli_invoices.php                 8          52  PASSED
   test_cli_tokens.php                   4          27  PASSED
   test_color.php                        1          12  PASSED
-  test_common.php                       2          22  PASSED
+  test_common.php                       3          58  PASSED
   test_config.php                       1          27  PASSED
   test_control.php                      8          90  PASSED
   test_crm.php                          7         119  PASSED
@@ -4892,9 +4903,9 @@ Code: SaltOS r3017 (060c47be5) with local changes
   test_xml.php                          1          56  PASSED
   test_yaml.php                         1         353  PASSED
   test_zindex.php                       1           5  PASSED
-  Total                               196        5865
+  Total                               197        5901
 
-Line coverage: 96.33% (13523 of 14037 lines)
+Line coverage: 96.33% (13569 of 14085 lines)
 
 Result: PASSED
 ```

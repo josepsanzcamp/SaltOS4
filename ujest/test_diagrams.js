@@ -35,7 +35,7 @@ const fs = require('fs');
 const timeout = {timeout: 3000};
 const load_puppeteer = require('./lib/puppeteer.setup.js');
 const diagram = require('./lib/diagram.js');
-const {apps, langs} = require('./lib/screens.js');
+const {apps, langs, route} = require('./lib/screens.js');
 const base = 'http://127.0.0.1:8080/';
 const dir = `${__dirname}/diagrams`;
 let puppeteer;
@@ -113,7 +113,7 @@ describe('Diagrams', () => {
             }
         `);
         await page.goto('about:blank');
-        await page.goto(`${base}#/app/${info.app}/${info.action}`);
+        await page.goto(`${base}${route(info.app, info.action)}`);
         await page.waitForFunction(() => !saltos.form.screen('isloading'), timeout);
         await mypause(page, 500);
 

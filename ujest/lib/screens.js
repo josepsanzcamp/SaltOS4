@@ -62,7 +62,7 @@ const apps = {
         'employees_types': ['list', 'create', 'view/10', 'edit/10']
     },
     'users': {
-        'users': ['list', 'create', 'view/1', 'edit/1'],
+        'users': ['list', 'create', 'view/2', 'edit/2'],
         'groups': ['list', 'create', 'view/1', 'edit/1']
     },
     'common': {
@@ -94,4 +94,15 @@ const apps = {
  */
 const langs = ['en_US', 'ca_ES', 'es_ES'];
 
-module.exports = {apps, langs};
+// The params added to the route of some screens, without changing the names of the tests and
+// of their files, the lists of the logs only show the range of dates of the demo data, so the
+// rows created by the logins of the tests are not shown
+const params = {
+    'loginslog list': '/?/date1/2026-10-01/date2/2026-11-30',
+    'tokenslog list': '/?/date1/2026-10-01/date2/2026-11-30',
+};
+
+// This function returns the route of a screen, with its params
+const route = (app, action) => `#/app/${app}/${action}${params[`${app} ${action}`] ?? ''}`;
+
+module.exports = {apps, langs, route};

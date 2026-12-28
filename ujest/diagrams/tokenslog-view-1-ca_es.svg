@@ -28,39 +28,19 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="656" y="80" width="203" height="40" rx="6" class="field"/>
 <rect x="863" y="80" width="109" height="40" rx="20" class="button"/>
 <rect x="976" y="80" width="114" height="40" rx="20" class="button"/>
-<rect x="317" y="137" width="788" height="307" rx="8" class="table"/>
+<rect x="317" y="137" width="788" height="158" rx="8" class="table"/>
 <line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
 <rect x="329" y="199" width="40" height="8" rx="4" class="stripe"/>
-<rect x="511" y="199" width="77" height="8" rx="4" class="stripe"/>
-<rect x="690" y="199" width="64" height="8" rx="4" class="stripe"/>
+<rect x="512" y="199" width="77" height="8" rx="4" class="stripe"/>
+<rect x="692" y="199" width="64" height="8" rx="4" class="stripe"/>
 <rect x="1020" y="199" width="37" height="8" rx="4" class="stripe"/>
 <line x1="317" y1="221" x2="1105" y2="221" class="grid"/>
 <rect x="329" y="236" width="63" height="8" rx="4" class="stripe"/>
-<rect x="511" y="236" width="50" height="8" rx="4" class="stripe"/>
-<rect x="690" y="236" width="87" height="8" rx="4" class="stripe"/>
+<rect x="512" y="236" width="50" height="8" rx="4" class="stripe"/>
+<rect x="692" y="236" width="87" height="8" rx="4" class="stripe"/>
 <rect x="1020" y="236" width="37" height="8" rx="4" class="stripe"/>
 <line x1="317" y1="258" x2="1105" y2="258" class="grid"/>
-<rect x="329" y="273" width="86" height="8" rx="4" class="stripe"/>
-<rect x="511" y="273" width="73" height="8" rx="4" class="stripe"/>
-<rect x="690" y="273" width="60" height="8" rx="4" class="stripe"/>
-<rect x="1020" y="273" width="37" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="295" x2="1105" y2="295" class="grid"/>
-<rect x="329" y="310" width="59" height="8" rx="4" class="stripe"/>
-<rect x="511" y="310" width="46" height="8" rx="4" class="stripe"/>
-<rect x="690" y="310" width="83" height="8" rx="4" class="stripe"/>
-<rect x="1020" y="310" width="37" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="332" x2="1105" y2="332" class="grid"/>
-<rect x="329" y="348" width="82" height="8" rx="4" class="stripe"/>
-<rect x="511" y="348" width="69" height="8" rx="4" class="stripe"/>
-<rect x="690" y="348" width="56" height="8" rx="4" class="stripe"/>
-<rect x="1020" y="348" width="37" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="370" x2="1105" y2="370" class="grid"/>
-<rect x="329" y="385" width="55" height="8" rx="4" class="stripe"/>
-<rect x="511" y="385" width="42" height="8" rx="4" class="stripe"/>
-<rect x="690" y="385" width="79" height="8" rx="4" class="stripe"/>
-<rect x="1020" y="385" width="37" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="407" x2="1105" y2="407" class="grid"/>
-<rect x="936" y="461" width="154" height="40" rx="20" class="button"/>
+<rect x="936" y="312" width="154" height="40" rx="20" class="button"/>
 </g>
 <text x="244" y="38" font-size="22" fill="#a7a7a7">Llistat - Tokens log</text>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
@@ -89,11 +69,11 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <text x="918" y="105" font-size="14" fill="#adadad" text-anchor="middle">Cercar</text>
 <text x="1033" y="105" font-size="14" fill="#adadad" text-anchor="middle">Netejar</text>
 <text x="329" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Usuari</text>
-<text x="511" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Creat</text>
-<text x="690" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Testimoni</text>
+<text x="512" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Creat</text>
+<text x="692" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Testimoni</text>
 <text x="1020" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Actiu</text>
 <text x="1081" y="166" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
-<text x="1013" y="486" font-size="14" fill="#adadad" text-anchor="middle">Carregar més</text>
+<text x="1013" y="337" font-size="14" fill="#adadad" text-anchor="middle">Carregar més</text>
 <rect x="1110" y="64" width="798" height="1000" rx="12" class="focus"/>
 <rect x="1130" y="84" width="40" height="24" rx="12" class="field"/>
 <rect x="1130" y="138" width="371" height="48" rx="6" class="field"/>

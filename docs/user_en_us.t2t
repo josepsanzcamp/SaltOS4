@@ -1,5 +1,5 @@
 User Manual
-SaltOS 4.2 r3017
+SaltOS 4.2 r3019
 December 2026
 
 
@@ -363,7 +363,7 @@ The following fields are displayed in the list view:
 - Total: The total monetary value of the quote, including all taxes and discounts.
 
 
-The search form allows to filter the registers by company.
+The search form allows to filter the registers by company and by a range of dates of the quote.
 
 ++Form view++
 
@@ -500,7 +500,7 @@ The following fields are displayed in the list view:
 - Paid: Indicates whether the invoice has been marked as paid.
 
 
-The search form allows to filter the registers by company.
+The search form allows to filter the registers by company and by a range of dates of the invoice.
 
 ++Form view++
 
@@ -1793,11 +1793,11 @@ In **create** mode, the form is used to register a new user with login credentia
 
 In **view** mode, the account details are shown without edit capability.
 
-[../ujest/diagrams/users-view-1-en_us.svg]
+[../ujest/diagrams/users-view-2-en_us.svg]
 
 In **edit** mode, you can update user information or reset credentials.
 
-[../ujest/diagrams/users-edit-1-en_us.svg]
+[../ujest/diagrams/users-edit-2-en_us.svg]
 
 The form includes the following fields:
 

@@ -28,7 +28,7 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="656" y="80" width="203" height="40" rx="6" class="field"/>
 <rect x="863" y="80" width="109" height="40" rx="20" class="button"/>
 <rect x="976" y="80" width="114" height="40" rx="20" class="button"/>
-<rect x="317" y="137" width="788" height="860" rx="8" class="table"/>
+<rect x="317" y="137" width="788" height="712" rx="8" class="table"/>
 <line x1="317" y1="184" x2="1105" y2="184" class="grid"/>
 <rect x="329" y="199" width="40" height="8" rx="4" class="stripe"/>
 <rect x="594" y="199" width="77" height="8" rx="4" class="stripe"/>
@@ -115,27 +115,7 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <rect x="728" y="791" width="82" height="8" rx="4" class="stripe"/>
 <rect x="949" y="791" width="69" height="8" rx="4" class="stripe"/>
 <line x1="317" y1="813" x2="1105" y2="813" class="grid"/>
-<rect x="329" y="828" width="81" height="8" rx="4" class="stripe"/>
-<rect x="594" y="828" width="68" height="8" rx="4" class="stripe"/>
-<rect x="728" y="828" width="55" height="8" rx="4" class="stripe"/>
-<rect x="949" y="828" width="42" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="850" x2="1105" y2="850" class="grid"/>
-<rect x="329" y="865" width="54" height="8" rx="4" class="stripe"/>
-<rect x="594" y="865" width="41" height="8" rx="4" class="stripe"/>
-<rect x="728" y="865" width="78" height="8" rx="4" class="stripe"/>
-<rect x="949" y="865" width="65" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="887" x2="1105" y2="887" class="grid"/>
-<rect x="329" y="902" width="77" height="8" rx="4" class="stripe"/>
-<rect x="594" y="902" width="64" height="8" rx="4" class="stripe"/>
-<rect x="728" y="902" width="51" height="8" rx="4" class="stripe"/>
-<rect x="949" y="902" width="88" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="924" x2="1105" y2="924" class="grid"/>
-<rect x="329" y="939" width="50" height="8" rx="4" class="stripe"/>
-<rect x="594" y="939" width="87" height="8" rx="4" class="stripe"/>
-<rect x="728" y="939" width="74" height="8" rx="4" class="stripe"/>
-<rect x="949" y="939" width="61" height="8" rx="4" class="stripe"/>
-<line x1="317" y1="961" x2="1105" y2="961" class="grid"/>
-<rect x="936" y="1014" width="154" height="40" rx="20" class="button"/>
+<rect x="936" y="866" width="154" height="40" rx="20" class="button"/>
 </g>
 <text x="244" y="38" font-size="22" fill="#a7a7a7">Llistat - Logins log</text>
 <text x="1821" y="37" font-size="14" fill="#bbbbbb">Admin</text>
@@ -168,7 +148,7 @@ text { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-
 <text x="728" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Adreça remota</text>
 <text x="949" y="166" font-size="14" fill="#b4b4b4" font-weight="bold">Estat</text>
 <text x="1081" y="166" font-size="14" fill="#b4b4b4" font-weight="bold"></text>
-<text x="1013" y="1039" font-size="14" fill="#adadad" text-anchor="middle">Carregar més</text>
+<text x="1013" y="891" font-size="14" fill="#adadad" text-anchor="middle">Carregar més</text>
 <rect x="1110" y="64" width="798" height="1000" rx="12" class="focus"/>
 <rect x="1130" y="90" width="371" height="50" rx="6" class="field"/>
 <rect x="1517" y="90" width="371" height="48" rx="6" class="field"/>
