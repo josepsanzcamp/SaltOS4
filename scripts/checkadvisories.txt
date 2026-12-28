@@ -27,7 +27,7 @@ topbar|npm/topbar|3.0.1|
 
 fpdf|Packagist/setasign/fpdf|1.9.0|
 fpdi|Packagist/setasign/fpdi|2.6.12|
-gridstack|npm/gridstack|14.1.1|
+gridstack|npm/gridstack|14.1.2|
 mailmimeparser|Packagist/zbateson/mail-mime-parser|4.0.6|
 phpmailer|Packagist/phpmailer/phpmailer|7.5.0|
 
