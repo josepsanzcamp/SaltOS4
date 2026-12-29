@@ -26,6 +26,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The API answers its errors with an HTTP status other than 200, with the same JSON (see the HTTP status codes section of the developer docs). The own clients of the API must read the JSON of the answers with any status. The own code that calls `show_json_error($msg, true)` must use `show_json_error($msg, ['logout' => true])`.
 - The selects of the forms only offer the records that the user can list, and the insert and the update reject the ids that the user can not list. Grant the `list` permission of the catalogs (company, taxes, payment methods, statuses, types, products and employees) to the users and groups that use them in their forms.
 - Run the setup after updating: `app_meetings.customer_id` gets its foreign key to the customers, and `app_leads.assigned_to` changes from text to an integer with a foreign key to the employees.
+- The recipes of the web servers send the `Cross-Origin-Resource-Policy`, `Cross-Origin-Opener-Policy` and `Permissions-Policy` headers. Add them to the configuration of the web server of each instance, as in `scripts/server.nginx.conf`.
 
 ### Added
 - Date filter in the search form of the lists: the `datefilter` key of the YAML apps (logs, meetings, purchases, work orders and employees) and the helpers of `datefilter.php` for the XML apps (quotes, invoices, files log and DB stats).
@@ -49,6 +50,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - `make audit`, `make utest file=all` and `make ujest file=all` keep a summary of the last full run, with its time, its code (`rNNNN` and the hash), its tests and its line coverage, and `make docs` adds it as the Results chapter of the audit, phpunit and jest documentation.
 - Two-factor authentication with the codes of any authenticator app (TOTP). Each user enables or disables it in the profile, the administrators enable, disable or reset it in the users app, and `auth/forcetwofactor` requires it to all the users. The user registers the app with a QR code in the profile or in the next login.
 - The users app can store the password already expired (Change the password in the next login), so the user sets a new one in the first login, and `auth/forcenewpass` does it with all the passwords set by the administrators.
+- The API and the recipes of the web servers send the `Cross-Origin-Resource-Policy` header, so other sites can not load the answers and the files, and the recipes also send `Cross-Origin-Opener-Policy` and a `Permissions-Policy` that only allows the fullscreen and the clipboard.
 
 ### Changed
 - The first start of the `saltos4server` image creates a clean installation without sample data, with `auth/forcenewpass` and `auth/forcetwofactor` enabled, so the first login of the admin asks for a new password and registers its authenticator app.

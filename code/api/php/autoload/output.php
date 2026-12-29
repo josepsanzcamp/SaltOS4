@@ -67,10 +67,12 @@ function output_handler($array)
     }
     __output_status($status);
     __output_header('X-About: ' . get_name_version_revision());
-    // The responses are never sniffed as other types or shown inside frames of other sites
+    // The responses are never sniffed as other types, shown inside frames of other sites or
+    // loaded by other sites
     __output_header('X-Content-Type-Options: nosniff');
     __output_header('X-Frame-Options: SAMEORIGIN');
     __output_header("Content-Security-Policy: frame-ancestors 'self'");
+    __output_header('Cross-Origin-Resource-Policy: same-origin');
     $hash2 = '';
     if ($cache) {
         $hash1 = get_server('HTTP_IF_NONE_MATCH');
