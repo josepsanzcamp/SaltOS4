@@ -159,7 +159,7 @@
         <check eval="true">check_app_perm_id(get_data('route/app'), get_data('route/node'))</check>
         <temp eval="true">[
             set_config('app/'.get_data('route/app').'/filter/last', json_encode(get_data('json'), JSON_FORCE_OBJECT), current_user()),
-            set_data('json/search', strval(get_data('json/search'))),
+            set_data('json/search', strval_protected(get_data('json/search'))),
             set_data('json/page', max(0, intval(get_data('json/page')))),
             set_data('json/order', 'id DESC'),
             set_data('json/limit', 25),
@@ -294,7 +294,7 @@
                 AND IFNULL(folder_id, 0) NOT IN (SELECT id FROM app_emails_folders WHERE special_use = ?)
             WHERE b.id IS NOT NULL
                 AND type_id IN (1,2,3,4)
-                AND (".make_like_query('name,value',strval(get_data('json/term'))).')
+                AND (".make_like_query('name,value',strval_protected(get_data('json/term'))).')
                 AND datetime >= DATE(?)
             GROUP BY label
             ORDER BY score DESC LIMIT 25', [

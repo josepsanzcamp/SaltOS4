@@ -423,3 +423,26 @@ function get_string_from_quotes($val)
     }
     return $val;
 }
+
+/**
+ * Strval protected
+ *
+ * This function is a version of strval that never triggers an error, intended to be used
+ * with the data sent by the clients, that can contain arrays where a string is expected
+ *
+ * @x => the input, generally a string, a null returns a void string, an array with only one
+ *       element returns the string of that element, and the other arrays return a void string
+ */
+function strval_protected($x)
+{
+    if (is_array($x)) {
+        if (count($x) === 1) {
+            return strval_protected(reset($x));
+        }
+        return '';
+    }
+    if (!is_scalar($x) && $x !== null) {
+        return '';
+    }
+    return strval($x);
+}

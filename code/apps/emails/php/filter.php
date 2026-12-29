@@ -56,6 +56,7 @@ function make_where_query_emails($json)
         'subject' => 'subject',
         'body' => 'body',
     ];
+    $fields = strval_protected($fields);
     $fields = isset($fields_array[$fields]) ? $fields : '';
 
     // Define conditions for date ranges
@@ -65,6 +66,7 @@ function make_where_query_emails($json)
         'week' => "DATE(datetime)>=DATE('" . current_date(-86400 * 7) . "')",
         'month' => "DATE(datetime)>=DATE('" . current_date(-86400 * 30) . "')",
     ];
+    $date3 = strval_protected($date3);
     $date3 = isset($date3_array[$date3]) ? $date3 : '';
 
     // Define conditions for email states
@@ -98,7 +100,7 @@ function make_where_query_emails($json)
         }
     }
     if ($fields !== '') {
-        $query[] = make_like_query($fields_array[$fields], $search);
+        $query[] = make_like_query($fields_array[$fields], strval_protected($search));
     }
     if ($only !== '') {
         $query[] = $only_array[$only];
@@ -110,11 +112,11 @@ function make_where_query_emails($json)
         $query[] = 'files=0';
     }
     if ($date1 !== '') {
-        $date1 = dateval($date1);
+        $date1 = dateval(strval_protected($date1));
         $query[] = "(DATE(datetime)>=DATE('$date1'))";
     }
     if ($date2 !== '') {
-        $date2 = dateval($date2);
+        $date2 = dateval(strval_protected($date2));
         $query[] = "(DATE('$date2')>=DATE(datetime))";
     }
     if ($date3 !== '') {

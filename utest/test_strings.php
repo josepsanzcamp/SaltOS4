@@ -84,5 +84,16 @@ final class test_strings extends TestCase
         $this->assertSame(str_replace_one('', 'nada', 'nada'), 'nada');
         $this->assertSame(str_replace_one('nada', '', 'nada'), '');
         $this->assertSame(str_replace_one('nada', 'nada', 'nada'), 'nada');
+        $this->assertSame(strval_protected(null), '');
+        $this->assertSame(strval_protected('hola'), 'hola');
+        $this->assertSame(strval_protected(5), '5');
+        $this->assertSame(strval_protected(1.5), '1.5');
+        $this->assertSame(strval_protected(true), '1');
+        $this->assertSame(strval_protected(false), '');
+        $this->assertSame(strval_protected(['hola']), 'hola');
+        $this->assertSame(strval_protected(['key' => ['hola']]), 'hola');
+        $this->assertSame(strval_protected([]), '');
+        $this->assertSame(strval_protected(['hola', 'mundo']), '');
+        $this->assertSame(strval_protected(new stdClass()), '');
     }
 }

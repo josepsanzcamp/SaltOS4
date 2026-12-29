@@ -64,12 +64,12 @@ function make_datefilter_query($field)
 {
     $field = escape_reserved_word($field);
     $query = [];
-    $date1 = strval(get_data('json/date1'));
+    $date1 = strval_protected(get_data('json/date1'));
     if ($date1 !== '') {
         $date1 = dateval($date1);
         $query[] = "DATE($field) >= DATE('$date1')";
     }
-    $date2 = strval(get_data('json/date2'));
+    $date2 = strval_protected(get_data('json/date2'));
     if ($date2 !== '') {
         $date2 = dateval($date2);
         $query[] = "DATE($field) <= DATE('$date2')";
@@ -94,11 +94,11 @@ function make_datefilter_query($field)
 function check_datefilter($datetime)
 {
     $date = dateval($datetime);
-    $date1 = strval(get_data('json/date1'));
+    $date1 = strval_protected(get_data('json/date1'));
     if ($date1 !== '' && $date < dateval($date1)) {
         return false;
     }
-    $date2 = strval(get_data('json/date2'));
+    $date2 = strval_protected(get_data('json/date2'));
     if ($date2 !== '' && $date > dateval($date2)) {
         return false;
     }
