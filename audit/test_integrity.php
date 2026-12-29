@@ -70,7 +70,8 @@ final class test_integrity extends permission_profiles
         $this->assertSame($this->users['alice'], (int)$owner[0]['user_id']);
         $this->assertSame($this->groups['sales_a'], (int)$owner[0]['group_id']);
 
-        $versions = 'SELECT * FROM app_customers_version WHERE reg_id = ? ORDER BY ver_id';
+        $versions = 'SELECT * FROM app_customers_version WHERE reg_id = ? AND ver_id != -1 ORDER BY ver_id';
+        $cache = 'SELECT hash FROM app_customers_version WHERE reg_id = ? AND ver_id = -1';
         $previous = [];
         $steps = [
             ['alice', []],
@@ -87,6 +88,8 @@ final class test_integrity extends permission_profiles
             $this->assertSame($previous, array_slice($current, 0, $step));
             $this->assertSame($step + 1, (int)$current[$step]['ver_id']);
             $this->assertSame($this->users[$user], (int)$current[$step]['user_id']);
+            $last = [['hash' => $current[$step]['hash']]];
+            $this->assertSame($last, $this->rows($cache, $id), 'Cache of the last state');
             $this->assertSame($owner, $this->rows($control, $id));
             $view = $this->request('bob', "view/$id");
             $stored = $this->rows('SELECT name, city FROM app_customers WHERE id = ?', $id);
@@ -141,7 +144,7 @@ final class test_integrity extends permission_profiles
             $before[$sql] = $this->rows($sql, $id);
             $this->assertCount(1, $before[$sql], $sql);
         }
-        $versions = 'SELECT * FROM app_customers_version WHERE reg_id = ? ORDER BY ver_id';
+        $versions = 'SELECT * FROM app_customers_version WHERE reg_id = ? AND ver_id != -1 ORDER BY ver_id';
         $history = $this->rows($versions, $id);
         $this->assertCount(2, $history);
         $blocked = $this->request('eva', "delete/$id");

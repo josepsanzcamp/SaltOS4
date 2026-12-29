@@ -136,6 +136,51 @@ final class test_control extends TestCase
         $this->assertSame(del_version('customers', 1), 1);
     }
 
+    #[testdox('version cache')]
+    /**
+     * version cache test
+     *
+     * This test checks that the row with ver_id -1 keeps the last state, the same state
+     * that get_version restores from all the versions, also after a del_version
+     */
+    public function test_version_cache(): void
+    {
+        $table = 'app_emails_accounts';
+        $query = prepare_insert_query($table, ['email_name' => 'utest cache']);
+        db_query(...$query);
+        $id = intval(execute_query("SELECT MAX(id) FROM $table"));
+        db_query("DELETE FROM {$table}_version WHERE reg_id = ?", [$id]);
+        $cache = function () use ($table, $id) {
+            $query = "SELECT data, hash FROM {$table}_version WHERE reg_id = ? AND ver_id = -1";
+            $row = execute_query($query, [$id]);
+            $query = "SELECT hash FROM {$table}_version
+                WHERE reg_id = ? AND ver_id != -1 ORDER BY id DESC LIMIT 1";
+            $this->assertSame(execute_query($query, [$id]), $row['hash']);
+            return unserialize(base64_decode($row['data'], true));
+        };
+
+        // The cache is created by the first version and updated by the next ones
+        foreach (['one', 'two', 'three'] as $name) {
+            db_query("UPDATE $table SET email_name = ? WHERE id = ?", [$name, $id]);
+            $this->assertSame(make_version('emails_accounts', $id), 1);
+            $this->assertSame(get_version('emails_accounts', $id, INF), $cache());
+        }
+        $query = "SELECT id FROM {$table}_version WHERE reg_id = ? AND ver_id = -1";
+        $this->assertCount(1, execute_query_array($query, [$id]));
+        $this->assertCount(3, get_version('emails_accounts', $id));
+
+        // After a del_version the cache is old, the next version restores all the versions
+        $this->assertSame(del_version('emails_accounts', $id), 1);
+        db_query("UPDATE $table SET email_name = ? WHERE id = ?", ['four', $id]);
+        $this->assertSame(make_version('emails_accounts', $id), 1);
+        $this->assertSame(get_version('emails_accounts', $id, INF), $cache());
+        $this->assertSame('four', $cache()[$table][$id]['email_name']);
+        $this->assertCount(3, get_version('emails_accounts', $id));
+
+        db_query("DELETE FROM $table WHERE id = ?", [$id]);
+        db_query("DELETE FROM {$table}_version WHERE reg_id = ?", [$id]);
+    }
+
     #[testdox('version of passwords')]
     /**
      * version passwords test

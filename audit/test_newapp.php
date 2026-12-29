@@ -109,7 +109,7 @@ final class test_newapp extends permission_profiles
         $this->assertSame([$this->users['alice'], $this->groups['sales_a']], $owner->fetch(PDO::FETCH_NUM));
         $owner->closeCursor();
         $versions = $this->db->prepare('SELECT user_id FROM app_auditcase_version
-            WHERE reg_id = ? ORDER BY ver_id');
+            WHERE reg_id = ? AND ver_id != -1 ORDER BY ver_id');
         $versions->execute([$id]);
         $this->assertSame(array_fill(0, 2, $this->users['alice']), $versions->fetchAll(PDO::FETCH_COLUMN));
         $this->assertSame('ok', $this->api('alice', $delete)['status']);

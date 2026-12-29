@@ -49,7 +49,9 @@ final class test_recovery extends permission_profiles
         $rows = [];
         foreach (['control', 'version', 'log', 'files', 'notes'] as $table) {
             $field = $table === 'control' ? 'id' : 'reg_id';
-            $query = $db->prepare("SELECT * FROM app_customers_$table WHERE $field = ? ORDER BY id");
+            // The row with ver_id -1 is the cache of the last state, not a version
+            $where = $table === 'version' ? 'AND ver_id != -1' : '';
+            $query = $db->prepare("SELECT * FROM app_customers_$table WHERE $field = ? $where ORDER BY id");
             $query->execute([$id]);
             $rows[$table] = $query->fetchAll(PDO::FETCH_ASSOC);
             $this->assertNotEmpty($rows[$table], $table);
@@ -94,7 +96,7 @@ final class test_recovery extends permission_profiles
         $this->assertSame('ok', $update['status']);
         $this->assertSame('Girona', $this->request('bob', "view/$id")['data']['city']);
         $query = $this->db->prepare('SELECT ver_id FROM app_customers_version
-            WHERE reg_id = ? ORDER BY ver_id');
+            WHERE reg_id = ? AND ver_id != -1 ORDER BY ver_id');
         $query->execute([$id]);
         $this->assertSame([1, 2, 3], array_map('intval', $query->fetchAll(PDO::FETCH_COLUMN)));
     }

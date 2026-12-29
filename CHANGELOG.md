@@ -88,6 +88,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The title of the contents that replace the list in its column, as the PDF viewer of a file in a narrow screen, is shown in the top bar instead of being discarded.
 - `make ujest file=all` runs all the tests except the screenshots and the diagrams, that are run by name, and `make ujest_by_parts` is removed.
 - `make web` writes the minified js files and the help pages of the apps as files of the public directory instead of links, minifies the help pages and the ping page, and `file_with_min()` and `file_with_hash()` use the files of the public directory.
+- The versions keep a cache of the last state of each record, in a row with `ver_id` -1, so a new version no longer restores all the previous versions. The writes of records with many files, notes or lines are several times faster.
 
 ### Removed
 - `scripts/makeapps.php` and `scripts/debug.php`, replaced by `scripts/makepublic.php` and `scripts/webfiles.php`.

@@ -68,8 +68,8 @@ function make_version($app, $reg_id)
     if (!semaphore_acquire($semaphore)) {
         return [T('Could not acquire the semaphore')];
     }
-    // Check if exists data in the version table
-    $query = "SELECT MAX(id) FROM {$table}_version WHERE reg_id = ?";
+    // Check if exists data in the version table, the row with ver_id -1 is the cache
+    $query = "SELECT MAX(id) FROM {$table}_version WHERE reg_id = ? AND ver_id != -1";
     $version_id = execute_query($query, [$reg_id]);
     // Check if exists data in the main table
     $query = "SELECT id FROM $table WHERE id = ?";
@@ -83,14 +83,25 @@ function make_version($app, $reg_id)
             return -4;
         }
     }
+    // The row with ver_id -1 is the cache of the last state, it is used when its hash is the
+    // hash of the last version, else the old data is restored from all the versions
+    $query = "SELECT hash FROM {$table}_version WHERE id = ?";
+    $hash_old = strval(execute_query($query, [$version_id]));
+    $query = "SELECT id, data, hash FROM {$table}_version WHERE reg_id = ? AND ver_id = -1";
+    $cache = execute_query($query, [$reg_id]);
+    if (is_array($cache) && isset($cache['hash']) && $hash_old !== '' && $cache['hash'] === $hash_old) {
+        $data_old = unserialize(base64_decode($cache['data'], true));
+    } else {
+        $data_old = get_version($app, $reg_id, INF);
+    }
     // Compute the diff from old data and new data
-    $data_old = get_version($app, $reg_id, INF);
     if (!is_array($data_old)) {
         if ($data_old !== -3) {
             show_php_error(['phperror' => "Internal error for $app:$reg_id"]);
         }
         $data_old = [];
     }
+    $state = $data_old;
     $query = "SELECT * FROM $table WHERE id = ?";
     $data_new = [];
     $data_new[$table] = [];
@@ -178,8 +189,6 @@ function make_version($app, $reg_id)
     $user_id = current_user();
     $datetime = current_datetime();
     $table = app2table($app);
-    $query = "SELECT hash FROM {$table}_version WHERE id = ?";
-    $hash_old = strval(execute_query($query, [$version_id]));
     $query = "SELECT ver_id FROM {$table}_version WHERE id = ?";
     $ver_id = intval(execute_query($query, [$version_id]));
     // Prepare the array to the insert
@@ -196,8 +205,57 @@ function make_version($app, $reg_id)
     // Do the insert of the new version
     $query = prepare_insert_query("{$table}_version", $array);
     db_query(...$query);
+    // Update the cache of the last state, the old state with the diff of the new version
+    $temp = [
+        'user_id' => $array['user_id'],
+        'datetime' => $array['datetime'],
+        'reg_id' => $array['reg_id'],
+        'ver_id' => -1,
+        'data' => base64_encode(serialize(__version_merge($state, $data))),
+        'hash' => $array['hash'],
+    ];
+    if (is_array($cache) && isset($cache['id'])) {
+        $query = prepare_update_query("{$table}_version", $temp, ['id' => $cache['id']]);
+    } else {
+        $query = prepare_insert_query("{$table}_version", $temp);
+    }
+    db_query(...$query);
     semaphore_release($semaphore);
     return 1;
+}
+
+/**
+ * Version merge
+ *
+ * This function applies the diff of a version to the state of the previous version and
+ * returns the new state, used by get_version to restore the versions and by make_version
+ * to update the cache of the last state
+ *
+ * @data => the state of the previous version
+ * @diff => the diff stored in the new version
+ *
+ * Notes:
+ *
+ * Each diff contains all the rows of the tables, the unchanged rows as empty arrays, so the
+ * rows that are not in the diff are deleted
+ */
+function __version_merge($data, $diff)
+{
+    foreach ($diff as $table => $rows) {
+        if (!isset($data[$table])) {
+            $data[$table] = [];
+        }
+        foreach ($rows as $key => $val) {
+            if ($val) {
+                $data[$table][$key] = array_merge($data[$table][$key] ?? [], $val);
+            } elseif (!isset($data[$table][$key])) {
+                $data[$table][$key] = [];
+            }
+        }
+        // This part is to emulate the delete command
+        $data[$table] = array_intersect_key($data[$table], $rows);
+    }
+    return $data;
 }
 
 /**
@@ -238,7 +296,7 @@ function get_version($app, $reg_id, $ver_id = null)
     if (!db_check($query)) {
         return -2;
     }
-    $query = "SELECT * FROM {$table}_version WHERE reg_id = ? ORDER BY id ASC";
+    $query = "SELECT * FROM {$table}_version WHERE reg_id = ? AND ver_id != -1 ORDER BY id ASC";
     $rows = execute_query_array($query, [$reg_id]);
     $data = [];
     $hash_old = '';
@@ -269,24 +327,7 @@ function get_version($app, $reg_id, $ver_id = null)
             show_php_error(['phperror' => "Blockchain integrity break for $app:$reg_id:$ver_id"]);
         }
         // Merge the new data with the data of the previous versions
-        $data_new = unserialize(base64_decode($row['data'], true));
-        foreach ($data_new as $table => $temp) {
-            if (!isset($data[$table])) {
-                $data[$table] = [];
-            }
-            foreach ($temp as $key => $val) {
-                if (!isset($data[$table][$key])) {
-                    $data[$table][$key] = [];
-                }
-                $data[$table][$key] = array_merge($data[$table][$key], $val);
-            }
-            // This part is to emulate the delete command
-            foreach ($data[$table] as $key => $val) {
-                if (!isset($temp[$key])) {
-                    unset($data[$table][$key]);
-                }
-            }
-        }
+        $data = __version_merge($data, unserialize(base64_decode($row['data'], true)));
         $hash_old = $row['hash'];
         $datetime_old = $row['datetime'];
         $version_old = $row['ver_id'];
@@ -337,7 +378,7 @@ function del_version($app, $reg_id)
     if (!db_check($query)) {
         return -2;
     }
-    $query = "SELECT MAX(id) FROM {$table}_version WHERE reg_id = ?";
+    $query = "SELECT MAX(id) FROM {$table}_version WHERE reg_id = ? AND ver_id != -1";
     $version_id = execute_query($query, [$reg_id]);
     // Check if exists data in the main table
     if (!$version_id) {

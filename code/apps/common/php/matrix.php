@@ -40,7 +40,7 @@ function make_matrix_version($app, $id)
 
     // Compute headers for versions to be displayed in the sheet
     $query = "SELECT (SELECT name FROM tbl_users b WHERE b.id=user_id) user, datetime, ver_id
-        FROM {$table}_version WHERE reg_id = ? ORDER BY id ASC";
+        FROM {$table}_version WHERE reg_id = ? AND ver_id != -1 ORDER BY id ASC";
     $versions = execute_query_array($query, [$id]);
     foreach ($versions as $key => $val) {
         $val['user'] = $val['user'] ?? '-';
