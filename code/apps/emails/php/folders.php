@@ -254,9 +254,9 @@ function emails_folders_move_to($ids, $folder_id)
 function emails_folders_action($json)
 {
     $action = strval($json['action'] ?? '');
-    $account_id = intval($json['account_id'] ?? 0);
-    $folder_id = intval($json['folder_id'] ?? 0);
-    $parent_id = intval($json['parent_id'] ?? 0);
+    $account_id = intval_protected($json['account_id'] ?? 0);
+    $folder_id = intval_protected($json['folder_id'] ?? 0);
+    $parent_id = intval_protected($json['parent_id'] ?? 0);
     $label = trim(strval($json['label'] ?? ''));
     if ($action === 'create') {
         return __emails_folders_create($account_id, $parent_id, $label);
@@ -493,7 +493,7 @@ function __emails_folders_move_parent($folder_id, $parent_id)
  */
 function emails_folders_summary($json)
 {
-    $folder_id = intval($json['folder_id'] ?? 0);
+    $folder_id = intval_protected($json['folder_id'] ?? 0);
     $folder = __emails_folders_get($folder_id);
     if (!$folder) {
         return ['status' => 'ko', 'text' => T('Permission denied')];
@@ -597,7 +597,7 @@ function emails_folders_empty_summary($json)
     if ($special_use === '') {
         return ['status' => 'ko', 'text' => T('Unknown action')];
     }
-    $ids = __emails_folders_empty_ids(intval($json['account_id'] ?? 0), $special_use);
+    $ids = __emails_folders_empty_ids(intval_protected($json['account_id'] ?? 0), $special_use);
     if ($ids === null) {
         return ['status' => 'ko', 'text' => T('Permission denied')];
     }
@@ -684,7 +684,7 @@ function __emails_folders_purge($account)
  */
 function emails_folders_server($json)
 {
-    $account_id = intval($json['account_id'] ?? 0);
+    $account_id = intval_protected($json['account_id'] ?? 0);
     $query = 'SELECT COUNT(*) FROM app_emails_accounts WHERE id = ? AND user_id = ?';
     if (!execute_query($query, [$account_id, current_user()])) {
         return ['status' => 'ko', 'text' => T('Permission denied')];

@@ -158,6 +158,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The actions of the repeated nodes of the fields, as the second `actions` of the files table that only remains in the edit screen, were not resolved, so the files table of the edit screen failed with the error Table onclick not found when the register had files.
 - The coverage of the ujest tests was empty with Jest 30 and with the bundles of the public directory: Jest uses its v8 provider, and the browser tests translate the coverage of the bundles to the files of `code/web` with their source maps, that now point to the real files.
 - The lists answered an internal error, and wrote it in the log of PHP, when the search, the order or the dates of the request were arrays instead of texts. The new `strval_protected()` reads these values without errors.
+- The lists, the inserts, the updates and the actions of the emails answered an internal error, and wrote it in the log of PHP, when a number of the request was too big, as a huge page, or a text or a date was an array. The new `intval_protected()` and `floatval_protected()` limit the numbers to the range of each field of the database, the same in SQLite and MariaDB.
 
 ## [4.2] - 2026-11-13
 

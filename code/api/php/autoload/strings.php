@@ -446,3 +446,78 @@ function strval_protected($x)
     }
     return strval($x);
 }
+
+/**
+ * Intval protected
+ *
+ * This function is a version of intval that never triggers an error, intended to be used
+ * with the data sent by the clients, and returns an integer inside the range, by default a
+ * signed integer of 32 bits as the INT of MariaDB, that fits in the integer fields of all the
+ * databases
+ *
+ * @x   => the input, generally a string or a number, the numeric strings and the numbers out
+ *         of the range return the nearest limit, NAN and the other strings return the same as
+ *         intval, an array with only one element returns the integer of that element, and the
+ *         other arrays return zero
+ * @min => the minimum integer returned
+ * @max => the maximum integer returned
+ */
+function intval_protected($x, $min = -2147483648, $max = 2147483647)
+{
+    if (is_array($x)) {
+        if (count($x) === 1) {
+            return intval_protected(reset($x), $min, $max);
+        }
+        return 0;
+    }
+    if (!is_scalar($x) && $x !== null) {
+        return 0;
+    }
+    // The numbers and the numeric strings are compared as floats, so the huge numbers keep
+    // their sign and size, and intval only converts the values inside the range
+    if (is_float($x) || (is_string($x) && is_numeric($x))) {
+        $float = floatval($x);
+        if (is_nan($float)) {
+            return 0;
+        }
+        if ($float >= $max) {
+            return $max;
+        }
+        if ($float <= $min) {
+            return $min;
+        }
+    }
+    return min($max, max($min, intval($x)));
+}
+
+/**
+ * Floatval protected
+ *
+ * This function is a version of floatval that never triggers an error, intended to be used
+ * with the data sent by the clients, and returns a float inside the range, by default the
+ * range of the FLOAT of MariaDB, that fits in the float fields of all the databases
+ *
+ * @x   => the input, generally a string or a number, the numbers out of the range return the
+ *         nearest limit, NAN returns zero, the strings return the same as floatval, an array
+ *         with only one element returns the float of that element, and the other arrays
+ *         return zero
+ * @min => the minimum float returned
+ * @max => the maximum float returned
+ */
+function floatval_protected($x, $min = -3.4e38, $max = 3.4e38)
+{
+    if (is_array($x)) {
+        if (count($x) === 1) {
+            return floatval_protected(reset($x), $min, $max);
+        }
+        return 0.0;
+    }
+    if (!is_scalar($x) && $x !== null) {
+        return 0.0;
+    }
+    $float = floatval($x);
+    if (is_nan($float)) {
+        return 0.0;
+    }
+    return floatval(min($max, max($min, $float)));
+}

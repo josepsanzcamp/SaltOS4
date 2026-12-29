@@ -373,6 +373,44 @@ function get_field_size($type)
 }
 
 /**
+ * Get field range
+ *
+ * This function returns the minimum and the maximum values of the numeric types, with the
+ * ranges of MariaDB, smaller than the ranges of SQLite, so the values fit in both databases
+ *
+ * @type => the type of the field, as INTEGER, BIGINT, FLOAT or DECIMAL(9,2)
+ */
+function get_field_range($type)
+{
+    $type = parse_query($type);
+    $type1 = strtoupper(strtok($type, '('));
+    $type2 = strval(strtok(')'));
+    // The decimals keep the digits of the precision, the scale of them after the point
+    if (in_array($type1, ['DECIMAL', 'NUMERIC'], true)) {
+        $args = $type2 !== '' ? explode(',', $type2) : [];
+        $precision = intval($args[0] ?? 10);
+        $scale = intval($args[1] ?? 0);
+        $max = floatval(10 ** ($precision - $scale) - 10 ** -$scale);
+        return [-$max, $max];
+    }
+    $ranges = [
+        'TINYINT' => [-128, 127],
+        'SMALLINT' => [-32768, 32767],
+        'MEDIUMINT' => [-8388608, 8388607],
+        'INT' => [-2147483648, 2147483647],
+        'INTEGER' => [-2147483648, 2147483647],
+        'BIGINT' => [PHP_INT_MIN, PHP_INT_MAX],
+        'FLOAT' => [-3.4e38, 3.4e38],
+        'REAL' => [-1.7e308, 1.7e308],
+        'DOUBLE' => [-1.7e308, 1.7e308],
+    ];
+    if (isset($ranges[$type1])) {
+        return $ranges[$type1];
+    }
+    show_php_error(['phperror' => "Unknown type '$type1'"]);
+}
+
+/**
  * Has Engine
  *
  * This function allow to SaltOS to ask to the database if an enxine is
@@ -806,10 +844,13 @@ function __prepare_helper_query($table, $array, $encrypt = false)
         }
         $type = $field['type'];
         $type2 = get_field_type($type);
+        // The values sent by the clients can be arrays or out of the range of the field
         if ($type2 === 'int') {
-            $values[] = intval($array[$name]);
+            [$min, $max] = get_field_range($type);
+            $values[] = intval_protected($array[$name], $min, $max);
         } elseif ($type2 === 'float') {
-            $values[] = floatval($array[$name]);
+            [$min, $max] = get_field_range($type);
+            $values[] = floatval_protected($array[$name], $min, $max);
         } elseif ($type2 === 'date') {
             $values[] = dateval($array[$name]);
         } elseif ($type2 === 'time') {
@@ -818,7 +859,7 @@ function __prepare_helper_query($table, $array, $encrypt = false)
             $values[] = datetimeval($array[$name]);
         } elseif ($type2 === 'string') {
             $size2 = get_field_size($type);
-            $value = mb_substr(strval($array[$name]), 0, $size2);
+            $value = mb_substr(strval_protected($array[$name]), 0, $size2);
             if (in_array($name, $passwords, true)) {
                 $value = password_encrypt($value);
                 if (mb_strlen($value) > $size2) {

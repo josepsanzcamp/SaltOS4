@@ -204,6 +204,14 @@ final class test_sql extends TestCase
         $size = get_field_size('TINYTEXT');
         $this->assertSame($size, 255);
 
+        $this->assertSame(get_field_range('INTEGER'), [-2147483648, 2147483647]);
+        $this->assertSame(get_field_range('INT(11)'), [-2147483648, 2147483647]);
+        $this->assertSame(get_field_range('BIGINT(20)'), [PHP_INT_MIN, PHP_INT_MAX]);
+        $this->assertSame(get_field_range('FLOAT'), [-3.4e38, 3.4e38]);
+        $this->assertSame(get_field_range('DECIMAL(9,2)'), [-9999999.99, 9999999.99]);
+        $this->assertSame(get_field_range('DECIMAL(16,6)'), [-9999999999.999999, 9999999999.999999]);
+        $this->assertSame(get_field_range('DECIMAL'), [-9999999999.0, 9999999999.0]);
+
         // Test for searching features
         $query = make_like_query('', 'hola mundo');
         $this->assertSame($query, '1=1');

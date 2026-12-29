@@ -126,7 +126,7 @@ function current_datetime_decimals($offset = 0, $size = 4)
 function dateval($value)
 {
     $expr = ['-', ':', ',', '.', '/', 'T'];
-    $value = strval($value);
+    $value = strval_protected($value);
     $value = str_replace($expr, ' ', $value);
     $value = trim_words($value);
     $temp = explode(' ', $value);
@@ -178,7 +178,7 @@ function __days_of_a_month($year, $month)
 function timeval($value)
 {
     $expr = ['-', ':', ',', '.', '/', 'T'];
-    $value = strval($value);
+    $value = strval_protected($value);
     $value = str_replace($expr, ' ', $value);
     $value = trim_words($value);
     $temp = explode(' ', $value);
@@ -219,7 +219,7 @@ function timeval($value)
 function datetimeval($value)
 {
     $expr = ['-', ':', ',', '.', '/', 'T'];
-    $value = strval($value);
+    $value = strval_protected($value);
     $value = str_replace($expr, ' ', $value);
     $value = trim_words($value);
     $temp = explode(' ', $value);

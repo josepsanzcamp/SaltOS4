@@ -608,15 +608,15 @@ function sendmail_action($json, $action, $email_id)
     }
 
     // Extract data from input JSON
-    $account_id = intval($json['from'] ?? 0);
+    $account_id = intval_protected($json['from'] ?? 0);
     $to = strval($json['to'] ?? '');
     $cc = strval($json['cc'] ?? '');
     $bcc = strval($json['bcc'] ?? '');
     $subject = strval($json['subject'] ?? '');
     $body = strval($json['body'] ?? '');
-    $state_crt = intval($json['state_crt'] ?? 0);
-    $priority = intval($json['priority'] ?? 0);
-    $sensitivity = intval($json['sensitivity'] ?? 0);
+    $state_crt = intval_protected($json['state_crt'] ?? 0);
+    $priority = intval_protected($json['priority'] ?? 0);
+    $sensitivity = intval_protected($json['sensitivity'] ?? 0);
     $uploads = array_protected($json['files'] ?? []);
 
     // Validate sender account
@@ -994,11 +994,11 @@ function sendmail_signature($json)
     require_once 'apps/emails/php/getmail.php';
 
     // Extract data from input JSON
-    $old = intval($json['old'] ?? 0);
-    $new = intval($json['new'] ?? 0);
+    $old = intval_protected($json['old'] ?? 0);
+    $new = intval_protected($json['new'] ?? 0);
     $body = strval($json['body'] ?? '');
     $cc = strval($json['cc'] ?? '');
-    $state_crt = intval($json['state_crt'] ?? 0);
+    $state_crt = intval_protected($json['state_crt'] ?? 0);
 
     // Retrieve old and new account details
     $query = 'SELECT * FROM app_emails_accounts WHERE user_id = ? AND id = ?';
