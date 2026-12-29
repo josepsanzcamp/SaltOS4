@@ -253,11 +253,11 @@ function emails_folders_move_to($ids, $folder_id)
  */
 function emails_folders_action($json)
 {
-    $action = strval($json['action'] ?? '');
+    $action = strval_protected($json['action'] ?? '');
     $account_id = intval_protected($json['account_id'] ?? 0);
     $folder_id = intval_protected($json['folder_id'] ?? 0);
     $parent_id = intval_protected($json['parent_id'] ?? 0);
-    $label = trim(strval($json['label'] ?? ''));
+    $label = trim(strval_protected($json['label'] ?? ''));
     if ($action === 'create') {
         return __emails_folders_create($account_id, $parent_id, $label);
     }
@@ -271,13 +271,13 @@ function emails_folders_action($json)
         return __emails_folders_delete($folder_id);
     }
     if ($action === 'subscribe') {
-        return __emails_folders_subscribe($account_id, strval($json['ids'] ?? ''));
+        return __emails_folders_subscribe($account_id, strval_protected($json['ids'] ?? ''));
     }
     $folders = [
         'trash' => '\Trash',
         'junk' => '\Junk',
     ];
-    $folder = $folders[strval($json['folder'] ?? '')] ?? '';
+    $folder = $folders[strval_protected($json['folder'] ?? '')] ?? '';
     if ($action === 'empty' && $folder !== '') {
         return __emails_folders_empty($account_id, $folder);
     }
@@ -593,7 +593,7 @@ function emails_folders_empty_summary($json)
         'trash' => '\Trash',
         'junk' => '\Junk',
     ];
-    $special_use = $folders[strval($json['folder'] ?? '')] ?? '';
+    $special_use = $folders[strval_protected($json['folder'] ?? '')] ?? '';
     if ($special_use === '') {
         return ['status' => 'ko', 'text' => T('Unknown action')];
     }

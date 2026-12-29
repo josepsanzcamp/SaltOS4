@@ -41,7 +41,7 @@ use PHPMailer\PHPMailer\PHPMailer;
  */
 function emails_accounts_test($json)
 {
-    $value = fn ($key) => strval($json[$key] ?? '');
+    $value = fn ($key) => strval_protected($json[$key] ?? '');
     if ($value('server') === 'incoming') {
         return emails_accounts_test_incoming($value);
     }
