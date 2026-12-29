@@ -190,6 +190,7 @@ final class test_control extends TestCase
      */
     public function test_version_passwords(): void
     {
+        require_once 'php/lib/password.php';
         $query = prepare_insert_query('app_emails_accounts', [
             'email_name' => 'utest',
             'pop3_pass' => 'secret1',
@@ -205,7 +206,7 @@ final class test_control extends TestCase
         $this->assertSame(make_version('emails_accounts', $id), 1);
         $hash1 = get_version('emails_accounts', $id, 1)[$table][$id]['pop3_pass'];
         $this->assertNotSame('secret1', $hash1);
-        $this->assertTrue(password_verify('secret1', $hash1));
+        $this->assertSame(password_version_hash('secret1'), $hash1);
         $this->assertSame('', get_version('emails_accounts', $id, 1)[$table][$id]['smtp_pass']);
 
         // Other change keeps the same hash, so the password is not in its diff
@@ -221,7 +222,7 @@ final class test_control extends TestCase
         $this->assertSame(make_version('emails_accounts', $id), 1);
         $hash3 = get_version('emails_accounts', $id, 3)[$table][$id]['pop3_pass'];
         $this->assertNotSame($hash1, $hash3);
-        $this->assertTrue(password_verify('secret2', $hash3));
+        $this->assertSame(password_version_hash('secret2'), $hash3);
 
         // No version contains the passwords
         $query = 'SELECT data FROM app_emails_accounts_version WHERE reg_id = ?';
@@ -269,7 +270,7 @@ final class test_control extends TestCase
         // The versions keep the hash of the decrypted password
         $this->assertSame(make_version('emails_accounts', $id), 1);
         $hash1 = get_version('emails_accounts', $id, 1)[$table][$id]['pop3_pass'];
-        $this->assertTrue(password_verify('secret1', $hash1));
+        $this->assertSame(password_version_hash('secret1'), $hash1);
 
         // The same password encrypted again is not a change
         $query = prepare_update_query($table, ['pop3_pass' => 'secret1'], ['id' => $id]);

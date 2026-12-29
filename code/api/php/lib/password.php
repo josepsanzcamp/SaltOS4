@@ -155,6 +155,23 @@ function password_decrypt($value, $text = null)
 }
 
 /**
+ * Password version hash
+ *
+ * This function returns the hash of a password kept by the versions, a HMAC-SHA256 with a key
+ * derived from the server/cryptkey of the config, the same hash while the password does not
+ * change, the values of these fields are stored encrypted with the same key, so this hash
+ * does not need the cost of the hashes of the passwords of the users
+ *
+ * @value => the value of the password
+ * @text  => the text of the key, the server/cryptkey of the config when it is null
+ */
+function password_version_hash($value, $text = null)
+{
+    $key = sodium_crypto_generichash('versions', __password_key($text), SODIUM_CRYPTO_GENERICHASH_BYTES);
+    return hash_hmac('sha256', strval($value), $key);
+}
+
+/**
  * Password decrypt row
  *
  * This function decrypts the fields marked as password in the dbschema of the table, used

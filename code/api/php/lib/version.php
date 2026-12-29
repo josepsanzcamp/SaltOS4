@@ -163,10 +163,11 @@ function make_version($app, $reg_id)
                     continue;
                 }
                 $old = strval($data_old[$table][$key][$field] ?? '');
-                if ($old !== '' && ($old === $new || password_verify($new, $old))) {
+                $hash = password_version_hash($new);
+                if ($old !== '' && ($old === $new || $old === $hash)) {
                     $data_new[$table][$key][$field] = $old;
                 } else {
-                    $data_new[$table][$key][$field] = password_hash($new, PASSWORD_DEFAULT);
+                    $data_new[$table][$key][$field] = $hash;
                 }
             }
         }
