@@ -113,15 +113,24 @@ saltos.material.__field.jspreadsheet = field => {
     if (field.numcols === '' && Array.isArray(field.columns) && field.columns.length) {
         numcols = field.columns.length;
     }
-    if (field.numrows === '' && Array.isArray(field.rows) && field.rows.length) {
+    const fixed_rows = field.numrows === '' && Array.isArray(field.rows) && field.rows.length > 0;
+    if (fixed_rows) {
         numrows = field.rows.length;
     }
-    // An empty data is painted as the void sheet, jspreadsheet fails with an empty matrix
+    // An empty data is painted as the void sheet, jspreadsheet fails with an empty matrix, and
+    // the sheets with defined rows keep all their rows when the data has less rows, as an
+    // autosaved data without its last void row
     const _data_helper = data => {
         if (data === '' || (Array.isArray(data) && !data.length)) {
             return [...Array(numrows)].map(e => Array(numcols));
         }
-        return saltos.core.copy_object(data);
+        const copy = saltos.core.copy_object(data);
+        if (fixed_rows && Array.isArray(copy)) {
+            while (copy.length < numrows) {
+                copy.push(Array(numcols));
+            }
+        }
+        return copy;
     };
     input.saltos.data = _data_helper(field.data);
     // jspreadsheet parameters
@@ -500,7 +509,9 @@ saltos.material.__field.jspreadsheet = field => {
     input.saltos.get_data = () => {
         const val = _void_helper(input.saltos.data);
         const old = _void_helper(input.saltos.old_value);
-        if (val.length > 0 && val.at(-1).every(item => item === '')) {
+        // The last void row is the spare row of the free sheets, the sheets with defined rows
+        // keep it because it is the row of the last header
+        if (!fixed_rows && val.length > 0 && val.at(-1).every(item => item === '')) {
             val.pop();
         }
         return [val, old];

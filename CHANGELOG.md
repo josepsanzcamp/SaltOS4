@@ -162,6 +162,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The coverage of the ujest tests was empty with Jest 30 and with the bundles of the public directory: Jest uses its v8 provider, and the browser tests translate the coverage of the bundles to the files of `code/web` with their source maps, that now point to the real files.
 - The lists answered an internal error, and wrote it in the log of PHP, when the search, the order or the dates of the request were arrays instead of texts. The new `strval_protected()` reads these values without errors.
 - The lists, the inserts, the updates and the actions of the emails answered an internal error, and wrote it in the log of PHP, when a number of the request was too big, as a huge page, or a text or a date was an array. The new `intval_protected()` and `floatval_protected()` limit the numbers to the range of each field of the database, the same in SQLite and MariaDB.
+- The spreadsheets with defined rows, as the matrix of permissions of the users and the groups, lost their last row when it was empty, so the form saw a change that the user did not make and, going back and forward in the history, the restored data failed with a JavaScript error.
 
 ## [4.2] - 2026-11-13
 
