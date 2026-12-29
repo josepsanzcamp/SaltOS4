@@ -54,6 +54,8 @@ ini_set('date.timezone', $_CONFIG['iniset']['date.timezone']);
 db_connect();
 
 $files = glob('data/logs/*');
+$samples = ['sample.log', 'sample.1.log.gz', 'sample.2.log.gz'];
+$files = array_filter($files, fn ($x) => !in_array(basename($x), $samples, true));
 if (count($files)) {
     echo "\033[0;31mLog files found: " . implode(', ', $files) . "\033[0m\n";
     echo "Push enter to continue or ctrl+c to break\n";
