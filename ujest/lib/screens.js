@@ -103,6 +103,6 @@ const params = {
 };
 
 // This function returns the route of a screen, with its params
-const route = (app, action) => `#/app/${app}/${action}${params[`${app} ${action}`] ?? ''}`;
+const route = (app, action) => `#/app/${app}/${action}${params[`${app} ${action}`] || ''}`;
 
 module.exports = {apps, langs, route};
