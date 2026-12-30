@@ -2,7 +2,7 @@
 
 //============================================================+
 // File name    : tcpdf.php
-// Version      : 7.1.3
+// Version      : 7.1.5
 // Author       : Nicola Asuni - Tecnick.com LTD - www.tecnick.com - info@tecnick.com
 // License      : GNU-LGPL v3 (https://www.gnu.org/copyleft/lesser.html)
 // Copyright (C): 2002-2026 Nicola Asuni - Tecnick.com LTD
@@ -15,7 +15,7 @@
  * See: https://tcpdf.org
  * @package com.tecnick.tcpdf
  * @author Nicola Asuni
- * @version 7.1.3
+ * @version 7.1.5
  */
 
 // TCPDF configuration
@@ -34,6 +34,8 @@ require_once dirname(__FILE__) . '/tcpdf_autoconfig.php';
  *
  * See: https://tcpdf.org
  * @package com.tecnick.tcpdf
+ *
+ * @deprecated End of life on 2027-12-31. Use tecnickcom/tc-lib-pdf instead.
  *
  * @phpstan-import-type StyleDataOpt from \Com\Tecnick\Pdf\Graph\Style
  * @phpstan-import-type TAnnotOpts from \Com\Tecnick\Pdf\Base
@@ -1701,9 +1703,13 @@ class TCPDF
     }
 
     /**
-     * PDF code for a cell background fill and the requested border sides.
+     * PDF code for a cell background fill and the requested border sides,
+     * enclosed in its own graphics state.
+     *
+     * The cell margins are not applied. The fill color is read from the styles.
      *
      * @param array{T?: StyleDataOpt, R?: StyleDataOpt, B?: StyleDataOpt, L?: StyleDataOpt, all?: StyleDataOpt} $styles
+     * @param float $borderpos Border position (engine BORDERPOS_* value).
      */
     protected function cellBoxOutput(
         float $posx,
@@ -1711,31 +1717,22 @@ class TCPDF
         float $width,
         float $height,
         array $styles,
-        bool $fill,
+        float $borderpos = \Com\Tecnick\Pdf\Tcpdf::BORDERPOS_DEFAULT,
     ): string {
         $eng = $this->engine();
-        $out = '';
-        if ($fill) {
-            $out .= $eng->graph->getBasicRect($posx, $posy, $width, $height, 'f', [
-                'lineWidth' => 0.0,
-                'fillColor' => $this->fillcolorspec,
-            ]);
-        }
+        $cell = \Com\Tecnick\Pdf\Tcpdf::ZEROCELL;
+        $cell['borderpos'] = $borderpos;
+        $box = $this->engineMethod('drawCell')->invoke(
+            $eng,
+            $eng->toPoints($posx),
+            $eng->toYPoints($posy),
+            $eng->toPoints($width),
+            $eng->toPoints($height),
+            $styles,
+            $cell,
+        );
 
-        $sides = [
-            'T' => [$posx, $posy, $posx + $width, $posy],
-            'R' => [$posx + $width, $posy, $posx + $width, $posy + $height],
-            'B' => [$posx + $width, $posy + $height, $posx, $posy + $height],
-            'L' => [$posx, $posy + $height, $posx, $posy],
-        ];
-        foreach ($sides as $letter => $line) {
-            $sty = $styles[$letter] ?? $styles['all'] ?? null;
-            if (is_array($sty) && isset($sty['lineWidth']) && $sty['lineWidth'] > 0) {
-                $out .= $eng->graph->getLine($line[0], $line[1], $line[2], $line[3], $sty);
-            }
-        }
-
-        return $out;
+        return is_string($box) ? $box : '';
     }
 
     /**
@@ -1760,10 +1757,8 @@ class TCPDF
         int $startpage,
         int $contentstart,
         array $styles,
-        bool $fill,
         ?int $endpage = null,
     ): void {
-        $eng = $this->engine();
         $endpage ??= $this->getPage();
         $breaky = $this->getPageHeight() - $this->bmargin;
         for ($page = $startpage; $page <= $endpage; $page++) {
@@ -1778,7 +1773,7 @@ class TCPDF
                 $segstyles['B'] = ['lineWidth' => 0.0];
             }
 
-            $box = $this->cellBoxOutput($posx, $top, $width, $segbottom - $top, $segstyles, $fill);
+            $box = $this->cellBoxOutput($posx, $top, $width, $segbottom - $top, $segstyles);
             if ($box === '') {
                 continue;
             }
@@ -1786,7 +1781,7 @@ class TCPDF
             $this->insertPageContent(
                 $page - 1,
                 $page === $startpage ? $contentstart : 0,
-                $eng->graph->getStartTransform() . $box . $eng->graph->getStopTransform(),
+                $box,
             );
         }
     }
@@ -1810,6 +1805,28 @@ class TCPDF
     }
 
     /**
+     * Engine cell definition with the current cell margins and the given
+     * padding.
+     *
+     * @param array{T: float, R: float, B: float, L: float} $padding Cell padding in user units.
+     * @param float $borderpos Border position (engine BORDERPOS_* value).
+     *
+     * @return array{margin: array{T: float, R: float, B: float, L: float}, padding: array{T: float, R: float, B: float, L: float}, borderpos: float}
+     */
+    protected function engineCell(array $padding, float $borderpos = \Com\Tecnick\Pdf\Tcpdf::BORDERPOS_DEFAULT): array
+    {
+        $eng = $this->engine();
+        $cell = \Com\Tecnick\Pdf\Tcpdf::ZEROCELL;
+        $cell['borderpos'] = $borderpos;
+        foreach (['T', 'R', 'B', 'L'] as $side) {
+            $cell['margin'][$side] = $eng->toPoints($this->cellmargin[$side]);
+            $cell['padding'][$side] = $eng->toPoints($padding[$side]);
+        }
+
+        return $cell;
+    }
+
+    /**
      * PDF code for a stretched cell text run (legacy Cell stretch modes).
      *
      * Modes 1/2 scale the glyphs horizontally (via a CTM transform around
@@ -1819,6 +1836,7 @@ class TCPDF
      * triggers, and the ambient spacing/stretching plus the fit transform are
      * emitted here as self-contained text-state operators.
      *
+     * @param array{T: float, R: float, B: float, L: float} $padding Cell padding in user units.
      * @param array{xoffset: float, yoffset: float, opacity: float, mode: string, color: string}|null $shadow
      */
     protected function stretchedCellText(
@@ -1829,11 +1847,12 @@ class TCPDF
         float $height,
         float $textw,
         string $valign,
+        array $padding,
         ?array $shadow,
     ): string {
         $eng = $this->engine();
-        $padl = $this->cellpadding['L'];
-        $padr = $this->cellpadding['R'];
+        $padl = $padding['L'];
+        $padr = $padding['R'];
         $avail = $width - $padl - $padr;
 
         // Render the text at its natural width: neutralise the ambient
@@ -1853,7 +1872,7 @@ class TCPDF
             $height,
             $valign,
             $this->rtlmode ? 'R' : 'L',
-            null,
+            $this->engineCell($padding),
             $shadow,
         );
         $eng->font->popLastFont();
@@ -1867,7 +1886,7 @@ class TCPDF
             // Glyph scaling anchored at the text start edge: the ambient
             // spacing/stretching apply inside the saved graphics state and
             // the CTM brings the rendered width up to the available width.
-            $anchor = $this->rtlmode ? $cellx + $width - $padr : $cellx + $padl;
+            $anchor = $this->cellmargin['L'] + ($this->rtlmode ? $cellx + $width - $padr : $cellx + $padl);
             return (
                 $basestate
                 . $eng->graph->getStartTransform()
@@ -2186,6 +2205,7 @@ class TCPDF
             'style' => $this->fontstyle,
             'size' => $this->fontsizept,
             'padding' => $this->cellpadding,
+            'cellmargin' => $this->cellmargin,
             'lmargin' => $this->lmargin,
             'rmargin' => $this->rmargin,
         ];
@@ -2205,6 +2225,7 @@ class TCPDF
             $this->lmargin = $this->orig_lmargin;
             $this->rmargin = $this->orig_rmargin;
             $this->setCellPadding(0);
+            $this->setCellMargins(0, 0, 0, 0);
             // Header/footer rendering starts from the default text state
             // (no spacing, no stretching, no text shadow, default line
             // height). Legacy resets the full graphic state to the document
@@ -2245,6 +2266,12 @@ class TCPDF
         $this->lmargin = $saved['lmargin'];
         $this->rmargin = $saved['rmargin'];
         $this->cellpadding = $saved['padding'];
+        $this->setCellMargins(
+            $saved['cellmargin']['L'],
+            $saved['cellmargin']['T'],
+            $saved['cellmargin']['R'],
+            $saved['cellmargin']['B'],
+        );
         $this->fontspacing = $savedspacing;
         $this->fontstretching = $savedstretching;
         $this->textshadow = $savedshadow;
@@ -3687,6 +3714,10 @@ class TCPDF
         $cellposy = $this->posy;
         $this->posy -= $this->cellCalignShift((string) $_calign, (string) $_valign, $height);
 
+        // The engine offsets the text cells by the left and top cell margins.
+        $boxx = $cellx + $this->cellmargin['L'];
+        $boxy = $this->posy + $this->cellmargin['T'];
+
         $styles = $this->stylesFromLegacyBorder($_border, (bool) $_fill);
         $out = $eng->color->getPdfFillColor($this->textcolorspec);
 
@@ -3695,8 +3726,7 @@ class TCPDF
         // default position keeps the byte-identical null-cell path.
         $engcell = null;
         if ($borderpos !== \Com\Tecnick\Pdf\Tcpdf::BORDERPOS_DEFAULT) {
-            $engcell = \Com\Tecnick\Pdf\Tcpdf::ZEROCELL;
-            $engcell['borderpos'] = $borderpos;
+            $engcell = $this->engineCell($this->cellpadding, $borderpos);
         }
 
         // Legacy stretch modes: 1 scale / 3 space when the text exceeds the
@@ -3712,8 +3742,12 @@ class TCPDF
             $stretchraw = $this->naturalOrdWidth($txt);
             $stretchchars = (int) $this->GetNumChars($txt);
             $stretchtextw = (($stretchraw + ($this->fontspacing * $stretchchars)) * $this->fontstretching) / 100;
-            $stretchavail = $width - $this->cellpadding['L'] - $this->cellpadding['R'];
-            if ($stretchtextw <= 0 || $stretchmode !== 2 && $stretchmode !== 4 && $stretchtextw <= $stretchavail) {
+            $stretchavail = $width - $borderpadding['L'] - $borderpadding['R'];
+            if (
+                $stretchtextw <= 0
+                || $stretchavail <= 0
+                || $stretchmode !== 2 && $stretchmode !== 4 && $stretchtextw <= $stretchavail
+            ) {
                 $stretchmode = 0;
             }
         }
@@ -3747,7 +3781,7 @@ class TCPDF
         } elseif ($stretchmode > 0 && $txt !== '') {
             // Box and text drawn separately: the border must keep the
             // requested geometry while the text run is scaled or spaced.
-            $out .= $this->cellBoxOutput($cellx, $this->posy, $width, $height, $styles, (bool) $_fill);
+            $out .= $this->cellBoxOutput($boxx, $boxy, $width, $height, $styles, $borderpos);
             $out .= $this->stretchedCellText(
                 $stretchmode,
                 $txt,
@@ -3756,6 +3790,7 @@ class TCPDF
                 $height,
                 $stretchtextw,
                 $this->valignToEngine($_valign === 'M' ? 'C' : $_valign),
+                $borderpadding,
                 $this->engineShadow(),
             );
         } elseif ($txt !== '') {
@@ -3787,33 +3822,12 @@ class TCPDF
                 $this->engineShadow(),
             );
         } elseif ($styles !== []) {
-            // Empty text: getTextCell() would return nothing, but the legacy
-            // Cell still draws the background fill and the requested border
-            // sides (and only those: a 'T' border is a single line, not a
-            // rectangle).
-            if ((bool) $_fill) {
-                $out .= $eng->graph->getBasicRect($cellx, $this->posy, $width, $height, 'f', [
-                    'lineWidth' => 0.0,
-                    'fillColor' => $this->fillcolorspec,
-                ]);
-            }
-
-            $sides = [
-                'T' => [$cellx, $this->posy, $cellx + $width, $this->posy],
-                'R' => [$cellx + $width, $this->posy, $cellx + $width, $this->posy + $height],
-                'B' => [$cellx + $width, $this->posy + $height, $cellx, $this->posy + $height],
-                'L' => [$cellx, $this->posy + $height, $cellx, $this->posy],
-            ];
-            foreach ($sides as $letter => $line) {
-                $sty = $styles[$letter] ?? $styles['all'] ?? null;
-                if (is_array($sty) && isset($sty['lineWidth']) && $sty['lineWidth'] > 0) {
-                    $out .= $eng->graph->getLine($line[0], $line[1], $line[2], $line[3], $sty);
-                }
-            }
+            // Empty text: getTextCell() returns nothing, only the box is drawn.
+            $out .= $this->cellBoxOutput($boxx, $boxy, $width, $height, $styles, $borderpos);
         }
 
         $this->emitToPage($out);
-        $this->attachLink($_link, $cellx, $this->posy, $width, $height);
+        $this->attachLink($_link, $boxx, $boxy, $width, $height);
 
         $this->posy = $cellposy;
         $this->lasth = $height;
@@ -4106,7 +4120,6 @@ class TCPDF
                 $startpid,
                 $contentstart,
                 $styles,
-                (bool) $_fill,
                 $endpage,
             );
         }
@@ -7753,7 +7766,6 @@ class TCPDF
                 $startpid,
                 $contentstart,
                 $sidestyles,
-                (bool) $_fill,
             );
         }
 
