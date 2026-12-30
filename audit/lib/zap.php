@@ -31,12 +31,24 @@ declare(strict_types=1);
  */
 final class audit_zap
 {
-    public const IMAGE = 'ghcr.io/zaproxy/zaproxy:stable';
+    public const IMAGE = 'saltos4-zap';
+
+    /**
+     * The rules whose alerts are returned with the word of the answer around their evidence
+     */
+    private const CONTEXT = ['10062'];
 
     private string $container = '';
     private int $port;
     private string $key;
-    private string $scan = '';
+    private array $scans = [];
+
+    /**
+     * The minutes of the active scan of each phase, and the lines of progress of the phases
+     * that already finished
+     */
+    private array $minutes = [];
+    private string $finished = '';
 
     /**
      * Start
@@ -120,11 +132,34 @@ final class audit_zap
     {
         for ($i = 0; $i < 300; $i++) {
             if ((int)$this->api('pscan/view/recordsToScan')['recordsToScan'] === 0) {
-                return $this->api('core/view/alerts', ['baseurl' => $site])['alerts'];
+                $alerts = $this->api('core/view/alerts', ['baseurl' => $site])['alerts'];
+                foreach ($alerts as $key => $alert) {
+                    if (in_array($alert['pluginId'], self::CONTEXT, true) && $alert['evidence'] !== '') {
+                        $alerts[$key]['context'] = $this->context($alert);
+                    }
+                }
+                return $alerts;
             }
             sleep(1);
         }
         throw new RuntimeException('The passive scan of ZAP did not finish');
+    }
+
+    /**
+     * Context
+     *
+     * Returns the hexadecimal words of the answer that contain the evidence of the alert,
+     * separated by spaces, as the hashes where a rule found a number.
+     *
+     * @alert => the alert of ZAP, with its message and evidence
+     */
+    private function context(array $alert): string
+    {
+        $message = $this->api('core/view/message', ['id' => $alert['messageId']])['message'];
+        $answer = $message['responseHeader'] . $message['responseBody'];
+        $evidence = preg_quote($alert['evidence'], '~');
+        preg_match_all('~[0-9a-f]*' . $evidence . '[0-9a-f]*~', $answer, $matches);
+        return implode(' ', $matches[0]);
     }
 
     /**
@@ -133,28 +168,113 @@ final class audit_zap
      * Repeats the recorded requests of the site with the attacks of the active rules, writes
      * the progress in the given file and returns the alerts of the site.
      *
+     * With the pattern of the writes, the requests are attacked in two scans: first the
+     * requests that only read, while nothing changes the data that the rules compare between
+     * their attacks, and then the requests that write. Without it, one scan attacks all the
+     * requests.
+     *
      * @site     => the address of the audited site
      * @progress => the file where the progress is written
+     * @writes   => the regular expression of the urls of the requests that write
      */
-    public function active(string $site, string $progress): array
+    public function active(string $site, string $progress, string $writes = ''): array
     {
+        $this->finished = '';
         $this->passive($site);
         // The rule of the DOM based cross site scripting opens each answer in a browser, the
         // answers of the API are JSON and never run in a browser, as the client paints them
         $this->api('ascan/action/disableScanners', ['ids' => '40026']);
-        $id = $this->api('ascan/action/scan', ['url' => $site, 'recurse' => 'true'])['scan'];
-        $this->scan = (string)$id;
+        if ($writes === '') {
+            $this->run_scan($site, $progress, 'all');
+            return $this->passive($site);
+        }
+        // ZAP skips the urls that match a whole excluded expression
+        $this->api('ascan/action/excludeFromScan', ['regex' => $writes]);
+        $this->run_scan($site, $progress, 'reads');
+        $this->api('ascan/action/clearExcludedFromScan');
+        $this->api('ascan/action/excludeFromScan', ['regex' => "(?!(?:$writes)$).*"]);
+        $this->run_scan($site, $progress, 'writes');
+        $this->api('ascan/action/clearExcludedFromScan');
+        return $this->passive($site);
+    }
+
+    /**
+     * Run scan
+     *
+     * Starts an active scan of the site with the current exclusions, writes its progress in
+     * the given file, after the last line of progress of the phases that already finished,
+     * and waits until it finishes.
+     *
+     * @site     => the address of the audited site
+     * @progress => the file where the progress is written
+     * @phase    => the name of the scan shown in the progress
+     */
+    private function run_scan(string $site, string $progress, string $phase): void
+    {
+        $id = (string)$this->api('ascan/action/scan', ['url' => $site, 'recurse' => 'true'])['scan'];
+        $this->scans[$phase] = $id;
         $start = time();
         while (true) {
             $status = (int)$this->api('ascan/view/status', ['scanId' => $id])['status'];
             $minutes = intdiv(time() - $start, 60);
-            file_put_contents($progress, "$status% after $minutes minutes\n");
+            $line = "$phase: $status% after $minutes minutes\n";
+            file_put_contents($progress, $this->finished . $line);
             if ($status >= 100) {
-                break;
+                $this->minutes[$phase] = $minutes;
+                $this->finished .= $line;
+                return;
             }
             sleep(10);
         }
-        return $this->passive($site);
+    }
+
+    /**
+     * Scan ids
+     *
+     * Returns the ids of the messages sent by the active scans, or only by the scan of the
+     * given phase.
+     *
+     * @phase => the name of the scan, all, reads or writes, empty for all the scans
+     */
+    private function scan_ids(string $phase = ''): array
+    {
+        $ids = [];
+        foreach ($this->scans as $name => $scan) {
+            if ($phase === '' || $phase === $name) {
+                $answer = $this->api('ascan/view/messagesIds', ['scanId' => $scan]);
+                $ids = array_merge($ids, array_map('intval', $answer['messagesIds']));
+            }
+        }
+        return $ids;
+    }
+
+    /**
+     * Sample
+     *
+     * Returns the urls of a sample of the messages sent by the scan of the phase, taken at
+     * regular intervals from its first message to its last one.
+     *
+     * @phase => the name of the scan, reads or writes
+     * @count => the number of messages of the sample
+     */
+    public function sample(string $phase, int $count): array
+    {
+        $ids = $this->scan_ids($phase);
+        if (!$ids) {
+            return [];
+        }
+        sort($ids);
+        $step = max(1, intdiv(count($ids), $count));
+        $picked = [];
+        for ($i = 0; $i < count($ids) && count($picked) < $count; $i += $step) {
+            $picked[] = $ids[$i];
+        }
+        $urls = [];
+        // The first line of the request is the method, the url and the version of HTTP
+        $this->batch($picked, function ($message) use (&$urls) {
+            $urls[] = explode(' ', strtok($message['requestHeader'], "\r\n"))[1] ?? '';
+        });
+        return $urls;
     }
 
     /**
@@ -163,15 +283,14 @@ final class audit_zap
      * Calls the callback with each request and answer recorded by ZAP, the requests of the
      * audit and the attacks of the active scan, and returns the number of messages. The
      * messages are read by their ids in batches, from the first one to the last one of the
-     * active scan, because the pages of all the messages are slow with the offsets of a
+     * active scans, because the pages of all the messages are slow with the offsets of a
      * long scan, and the scan also records messages of other types between its own ones.
      *
      * @callback => the function that receives each message, as returned by ZAP
      */
     public function messages(callable $callback): int
     {
-        $ids = $this->api('ascan/view/messagesIds', ['scanId' => $this->scan])['messagesIds'];
-        $last = max(array_map('intval', $ids));
+        $last = max($this->scan_ids());
         $total = 0;
         for ($first = 1; $first <= $last; $first += 200) {
             $total += $this->batch(range($first, min($first + 199, $last)), $callback);
@@ -186,10 +305,26 @@ final class audit_zap
      */
     public function attacks(): int
     {
-        if ($this->scan === '') {
-            return 0;
+        return count($this->scan_ids());
+    }
+
+    /**
+     * Phases
+     *
+     * Returns the number of messages and the minutes of the active scan of each phase, as
+     * reads: 1000 attacks in 10 minutes, empty when the active scan has only one phase.
+     */
+    public function phases(): array
+    {
+        if (count($this->scans) < 2) {
+            return [];
         }
-        return count($this->api('ascan/view/messagesIds', ['scanId' => $this->scan])['messagesIds']);
+        $result = [];
+        foreach (array_keys($this->scans) as $phase) {
+            $count = count($this->scan_ids($phase));
+            $result[] = "$phase: $count attacks in {$this->minutes[$phase]} minutes";
+        }
+        return $result;
     }
 
     /**

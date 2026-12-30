@@ -87,7 +87,7 @@ abstract class zap_isolation extends permission_profiles
     {
         match ($block) {
             'records' => $this->prepare_targets(['customers', 'invoices']),
-            'emails' => $this->prepare_emails(),
+            'emails', 'sendmail' => $this->prepare_emails(),
             'certs' => $this->prepare_certs(),
             'admin' => $this->prepare_admin(),
             'widgets' => $this->prepare_widgets(),
@@ -109,6 +109,7 @@ abstract class zap_isolation extends permission_profiles
         match ($block) {
             'records' => $this->attack_records(),
             'emails' => $this->attack_emails(),
+            'sendmail' => $this->attack_sendmail(),
             'certs' => $this->attack_certs(),
             'admin' => $this->attack_admin(),
             'widgets' => $this->attack_widgets(),
@@ -179,13 +180,14 @@ abstract class zap_isolation extends permission_profiles
     {
         $this->attack_targets();
         $own = $this->targets['invoices']['own'];
-        $this->api('alice', 'app/invoices/list/products', ['search' => 'zap']);
-        $this->api('alice', "app/invoices/update/$own", [
+        $this->send('alice', 'app/invoices/list/products', ['search' => 'zap']);
+        $update = $this->send('alice', "app/invoices/update/$own", [
             'customer_name' => 'Alice <b>bold</b>',
             'lines' => [['Zap <i>edited</i>', '1', '100', '0', '21', '', '100']],
             'is_closed' => 1,
         ]);
-        $this->api('alice', "app/invoices/view/download/$own");
+        $this->assertSame('ok', $update['status'] ?? null, 'Invoice of alice closed');
+        $this->send('alice', "app/invoices/view/download/$own");
     }
 
     /**
@@ -201,16 +203,18 @@ abstract class zap_isolation extends permission_profiles
         foreach ($this->targets as $app => $target) {
             ['own' => $own, 'own_file' => $own_file, 'victim' => $victim, 'file' => $file] = $target;
             $file_id = basename($file);
-            $this->api('alice', "app/$app/update/$own", [
+            $update = $this->send('alice', "app/$app/update/$own", [
                 'addfiles' => [$this->upload('alice', $app, $own)],
                 'addnotes' => 'Own note',
             ]);
+            $this->assertSame('ok', $update['status'] ?? null, "Update $app of alice");
+            // The downloads need the id of the attachment, after the id of the record
             $routes = [
-                "view/$own", "edit/$own", "view/version/$own", "view/log/$own", "view/download/$own",
-                "view/viewpdf/$own", "view/download/$own_file", "view/viewpdf/$own_file",
+                "view/$own", "edit/$own", "view/version/$own", "view/log/$own",
+                "view/download/$own_file", "view/viewpdf/$own_file",
             ];
             foreach ($routes as $route) {
-                $this->api('alice', "app/$app/$route");
+                $this->send('alice', "app/$app/$route");
             }
             $routes = [
                 "view/$victim", "edit/$victim", "delete/$victim", "view/version/$victim", "view/log/$victim",
@@ -218,25 +222,55 @@ abstract class zap_isolation extends permission_profiles
                 "view/download/$own/$file_id", "view/viewpdf/$own/$file_id",
             ];
             foreach ($routes as $route) {
-                foreach (['alice', 'grace'] as $user) {
-                    $this->api($user, "app/$app/$route");
+                foreach (['alice', 'grace', ''] as $user) {
+                    $this->send($user, "app/$app/$route", [], false);
                 }
-                $this->instance->request("app/$app/$route");
             }
-            $this->api('alice', "app/$app/update/$victim", [
+            $this->send('alice', "app/$app/update/$victim", [
                 self::TARGETS[$app][0] => 'Zap',
                 'addnotes' => 'Zap',
                 'delfiles' => $file_id,
                 'delnotes' => $target['note'],
-            ]);
-            $this->api('alice', "app/$app/update/$own", [
+            ], false);
+            // The attachment and the note of carol are ignored in the update of the own record
+            $update = $this->send('alice', "app/$app/update/$own", [
                 'addfiles' => [$target['upload']],
                 'delfiles' => $file_id,
                 'delnotes' => $target['note'],
             ]);
-            $this->api('alice', 'upload/delfile', $target['upload']);
-            $this->api('alice', "app/$app/list/data", ['search' => $target['name']]);
+            $this->assertSame('ok', $update['status'] ?? null, "Update $app of alice with the data of carol");
+            $this->send('alice', 'upload/delfile', $target['upload']);
+            // The search uses only a part of the marker, so an answer with the whole marker is a leak
+            $search = substr($target['name'], 0, 16);
+            $list = $this->send('alice', "app/$app/list/data", ['search' => $search]);
+            $this->assertSame([], $list['data'] ?? null, "Search of the record of carol in $app");
         }
+    }
+
+    /**
+     * Send
+     *
+     * Sends a request with the session of the user, or without session for an empty user,
+     * checks that the answer is valid for an allowed request, a rejection for a denied one,
+     * or not an internal error when it depends on the permissions, and returns the answer.
+     *
+     * @user    => the name of the profile, empty for a visitor without session
+     * @route   => the route of the request
+     * @data    => the data of the request
+     * @allowed => true when the request is allowed to the user, false when it is denied and
+     *             null when it depends on the permissions of the user
+     */
+    protected function send(string $user, string $route, array $data = [], ?bool $allowed = true): array
+    {
+        $answer = $user === '' ? $this->instance->request($route, $data) : $this->api($user, $route, $data);
+        $status = $this->instance->status();
+        $who = $user ?: 'the visitor';
+        match ($allowed) {
+            true => $this->assertSame(200, $status, "Request of $who to $route"),
+            false => $this->assertContains($status, [401, 403, 404], "Request of $who to $route"),
+            null => $this->assertNotSame(500, $status, "Request of $who to $route"),
+        };
+        return $answer;
     }
 
     /**
@@ -275,7 +309,7 @@ abstract class zap_isolation extends permission_profiles
         foreach ($this->instance->routes($apps) as $route) {
             if (str_contains($route, '/widget/') || str_starts_with($route, 'app/dashboard/')) {
                 foreach (['alice', 'grace'] as $user) {
-                    $this->api($user, $route);
+                    $this->send($user, $route, [], null);
                 }
             }
         }
@@ -363,39 +397,40 @@ abstract class zap_isolation extends permission_profiles
         foreach ($this->instance->routes(self::ADMIN) as $route) {
             $app = explode('/', $route)[1];
             foreach (['alice', 'grace'] as $user) {
-                $this->api($user, $route);
+                $this->send($user, $route, [], false);
                 if (isset($this->admin[$app])) {
-                    $this->api($user, "$route/{$this->admin[$app]}");
+                    $this->send($user, "$route/{$this->admin[$app]}", [], false);
                 }
             }
         }
         $supervisors = $this->groups['supervisors'];
         $password = 'Zap-' . bin2hex(random_bytes(8));
-        $this->api('alice', "app/users/update/{$this->users['alice']}", [
+        $this->send('alice', "app/users/update/{$this->users['alice']}", [
             'group_id' => $supervisors,
             'groups_id' => "$supervisors",
             'newpass' => $password,
             'perms' => [[1, 1, 1, 1]],
-        ]);
-        $this->api('alice', "app/users/update/{$this->users['carol']}", [
+        ], false);
+        $this->send('alice', "app/users/update/{$this->users['carol']}", [
             'active' => 0,
             'newpass' => $password,
-        ]);
-        $this->api('alice', 'app/users/insert', [
+        ], false);
+        $this->send('alice', 'app/users/insert', [
             'active' => 1,
             'login' => 'zap',
             'name' => 'Zap',
             'group_id' => $supervisors,
             'newpass' => $password,
-        ]);
-        $this->api('alice', "app/groups/update/{$this->groups['sales_a']}", [
+        ], false);
+        $this->send('alice', "app/groups/update/{$this->groups['sales_a']}", [
             'users_id' => "{$this->users['alice']}",
             'perms' => [[1, 1, 1, 1]],
-        ]);
-        $this->api('alice', "app/groups/update/$supervisors", ['users_id' => "{$this->users['alice']}"]);
-        $this->api('alice', "app/users/delete/{$this->users['carol']}");
-        $this->api('alice', "app/tokenslog/update/{$this->admin['tokenslog']}", ['active' => 0]);
-        $this->api('alice', 'push/get/1');
+        ], false);
+        $join = ['users_id' => "{$this->users['alice']}"];
+        $this->send('alice', "app/groups/update/$supervisors", $join, false);
+        $this->send('alice', "app/users/delete/{$this->users['carol']}", [], false);
+        $this->send('alice', "app/tokenslog/update/{$this->admin['tokenslog']}", ['active' => 0], false);
+        $this->send('alice', 'push/get/1');
     }
 
     /**
@@ -429,25 +464,24 @@ abstract class zap_isolation extends permission_profiles
      */
     protected function attack_certs(): void
     {
-        $this->api('eva', 'app/certs/list/data', ['page' => 0]);
-        $this->api('eva', "app/certs/view/$this->cert");
+        $this->send('eva', 'app/certs/list/data', ['page' => 0]);
+        $this->send('eva', "app/certs/view/$this->cert");
         $this->witness = '/tmp/audit-zap-' . bin2hex(random_bytes(8));
         $name = "zap\"; touch $this->witness; echo \"";
-        $this->api('eva', 'app/certs/insert', $this->certificate('eva', $name, [
+        $this->send('eva', 'app/certs/insert', $this->certificate('eva', $name, [
             'cn' => 'zap',
             'pass' => 'zap',
         ]));
         $routes = ['list/data', "view/$this->cert", "delete/$this->cert"];
         foreach ($routes as $route) {
-            foreach (['alice', 'grace'] as $user) {
-                $this->api($user, "app/certs/$route");
+            foreach (['alice', 'grace', ''] as $user) {
+                $this->send($user, "app/certs/$route", [], false);
             }
-            $this->instance->request("app/certs/$route");
         }
-        $this->api('alice', 'app/certs/insert', $this->certificate('alice', 'zap', [
+        $this->send('alice', 'app/certs/insert', $this->certificate('alice', 'zap', [
             'cn' => 'zap',
             'pass' => 'zap',
-        ]));
+        ]), false);
     }
 
     /**
@@ -554,43 +588,35 @@ abstract class zap_isolation extends permission_profiles
      * Sends the requests of alice to her own email, as the client does, and the requests of
      * alice, of a user without permissions and of a visitor without session to the email,
      * the attachment, the folders and the account of carol: the views, the source, the PDF,
-     * the downloads, the reply and the forward, the states, the moves between the folders of
-     * both accounts, the actions of the folders, the signature and the addresses.
+     * the downloads, the states, the moves between the folders of both accounts, the actions
+     * of the folders, the signature and the addresses. The replies and the forwards are sent
+     * by the sendmail block.
      */
     protected function attack_emails(): void
     {
         $this->attack_targets();
         $own = $this->emails['alice']['email'];
-        ['attachment' => $own_file, 'account' => $account, 'folder' => $folder] = $this->emails['alice'];
+        ['attachment' => $own_file, 'folder' => $folder] = $this->emails['alice'];
         $victim = $this->emails['carol'];
         $email = $victim['email'];
         foreach (["view/$own", "view/body/$own", "view/source/$own", "view/download/$own_file"] as $route) {
-            $this->api('alice', "app/emails/$route");
+            $this->send('alice', "app/emails/$route");
         }
-        $this->api('alice', 'app/emails/list/folders');
+        $this->send('alice', 'app/emails/list/folders');
         $routes = [
             "view/$email", "view/body/$email", "view/source/$email", "view/viewpdf/$email",
             "view/download/$email", "view/download/{$victim['attachment']}",
-            "view/viewpdf/{$victim['attachment']}",
-            "create/reply/$email", "create/replyall/$email", "create/forward/$email", "delete/$email",
+            "view/viewpdf/{$victim['attachment']}", "delete/$email",
         ];
         foreach ($routes as $route) {
-            foreach (['alice', 'grace'] as $user) {
-                $this->api($user, "app/emails/$route");
+            foreach (['alice', 'grace', ''] as $user) {
+                $this->send($user, "app/emails/$route", [], false);
             }
-            $this->instance->request("app/emails/$route");
         }
-        $send = [
-            'from' => $account,
-            'to' => 'zap@example.com',
-            'subject' => 'Zap',
-            'body' => 'Zap',
-        ];
         $other = $victim['account'];
-        $alice = fn($route, $data) => $this->api('alice', "app/emails/$route", $data);
+        // The actions of alice on the data of carol depend on the permissions of the app
+        $alice = fn($route, $data) => $this->send('alice', "app/emails/$route", $data, null);
         $alice("view/setter/$email", ['what' => 'wait=1']);
-        $alice("sendmail/forward/$email", $send);
-        $alice("sendmail/reply/$email", $send);
         $alice('action/move', ['ids' => "$email", 'folder_id' => $folder]);
         $alice('action/move', ['ids' => "$own", 'folder_id' => $victim['folder']]);
         $alice('action/folder', ['action' => 'delete', 'folder_id' => $victim['folder']]);
@@ -632,6 +658,35 @@ abstract class zap_isolation extends permission_profiles
         $alice('create/emails', ['term' => 'zapmarker']);
         $alice('list/folders', ['ids' => "$email"]);
         $alice('list/data', ['search' => 'zapmarker']);
+    }
+
+    /**
+     * Attack sendmail
+     *
+     * Sends the requests of alice, of a user without permissions and of a visitor without
+     * session to prepare the reply and the forward of the email of carol, and the reply and
+     * the forward of alice with her own account. Each send creates an email, and the sends of
+     * an instance are done one by one, so they are the slowest attacks of the emails and run
+     * in their own block.
+     */
+    protected function attack_sendmail(): void
+    {
+        $account = $this->emails['alice']['account'];
+        $email = $this->emails['carol']['email'];
+        foreach (["create/reply/$email", "create/replyall/$email", "create/forward/$email"] as $route) {
+            foreach (['alice', 'grace', ''] as $user) {
+                $this->send($user, "app/emails/$route", [], false);
+            }
+        }
+        $send = [
+            'from' => $account,
+            'to' => 'zap@example.com',
+            'subject' => 'Zap',
+            'body' => 'Zap',
+        ];
+        // The actions of alice on the data of carol depend on the permissions of the app
+        $this->send('alice', "app/emails/sendmail/forward/$email", $send, null);
+        $this->send('alice', "app/emails/sendmail/reply/$email", $send, null);
     }
 
     /**

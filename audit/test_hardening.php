@@ -329,7 +329,7 @@ final class test_hardening extends permission_profiles
      * Security headers
      *
      * Checks that the answers, the errors and the authentication send the headers that
-     * prevent sniffing and framing.
+     * prevent sniffing, framing and the load by other sites.
      */
     public function test_security_headers(): void
     {
@@ -339,6 +339,7 @@ final class test_hardening extends permission_profiles
             $this->assertSame('nosniff', $headers['x-content-type-options'] ?? null, $route);
             $this->assertSame('SAMEORIGIN', $headers['x-frame-options'] ?? null, $route);
             $this->assertSame("frame-ancestors 'self'", $headers['content-security-policy'] ?? null, $route);
+            $this->assertSame('same-origin', $headers['cross-origin-resource-policy'] ?? null, $route);
         }
     }
 
@@ -431,9 +432,10 @@ final class test_hardening extends permission_profiles
     /**
      * List parameters
      *
-     * Sends the search, the order and the page of the lists of all the apps with values that
-     * try to break the SQL, and checks that each list answers its data without errors, that
-     * the order is always rebuilt with the allowed fields and that nothing is logged.
+     * Sends the search, the order, the page and the dates of the lists of all the apps with
+     * values that try to break the SQL or that are not strings, and checks that each list
+     * answers its data without errors, that the order is always rebuilt with the allowed
+     * fields and that nothing is logged.
      */
     public function test_list_parameters(): void
     {
@@ -456,7 +458,11 @@ final class test_hardening extends permission_profiles
             '1 desc',
             'id sideways',
         ];
-        $pages = [-1, '1 OR 1=1', 1000000];
+        // The last page is larger than the integers of PHP, as the attacks of ZAP send
+        $pages = [-1, '1 OR 1=1', 1000000, '62496860050220872586508432564027095820871955'];
+        $dates = ["2026-01-01' OR '1'='1", "'); DROP TABLE tbl_users -- ", '2026-13-45', 'tomorrow', '\\'];
+        // Values that are not strings, as arrays and booleans, sent where a string is expected
+        $types = [['x'], ['a', 'b'], ['key' => ['x']], true];
         // The DB stats app keeps its rows in its own database, its list must reach its SQL
         $this->create_dbstats();
         $json = $this->api('iris', 'app/dbstats/list/data', ['search' => 'check_user']);
@@ -473,6 +479,15 @@ final class test_hardening extends permission_profiles
             }
             foreach ($pages as $page) {
                 $cases[] = ['page' => $page];
+            }
+            foreach ($dates as $date) {
+                $cases[] = ['date1' => $date];
+                $cases[] = ['date2' => $date];
+            }
+            foreach ($types as $type) {
+                foreach (['search', 'order', 'date1', 'date2'] as $key) {
+                    $cases[] = [$key => $type];
+                }
             }
             foreach ($cases as $data) {
                 $context = "$route " . json_encode($data);

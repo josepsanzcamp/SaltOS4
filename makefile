@@ -256,6 +256,8 @@ ifeq ($(file), ) # default behaviour
 AUDIT_FILES =
 else ifeq ($(file), all) # file=all
 AUDIT_FILES =
+else ifeq ($(file), zap) # file=zap
+AUDIT_FILES = $(addprefix audit/test_zap_,$(addsuffix .php,passive active frontend records emails sendmail certs admin widgets))
 else ifeq ($(file), perms) # file=perms
 AUDIT_FILES = audit/test_profiles.php audit/test_groups.php audit/test_policy.php audit/test_sharing.php audit/test_resources.php
 else # file=xxx,yyy,zzz

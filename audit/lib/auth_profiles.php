@@ -102,4 +102,22 @@ abstract class auth_profiles extends permission_profiles
         $view = $this->instance->request("app/customers/view/$id", [], $token);
         $this->assertSame($owner, $view['data']['name']);
     }
+
+    /**
+     * Enable two-factor
+     *
+     * Registers the authenticator app of the user from its profile and returns the secret and
+     * the code used, that can not be used again.
+     *
+     * @token => the token of the session of the user
+     */
+    protected function enable_twofactor(string $token): array
+    {
+        $setup = $this->instance->request('auth/twofactor/setup', [], $token);
+        $this->assertSame('ok', $setup['status']);
+        $this->assertMatchesRegularExpression('/^[A-Z2-7]{16,}$/', $setup['secret']);
+        $enable = ['secret' => $setup['secret'], 'code' => $this->totp($setup['secret'])];
+        $this->assertSame('ok', $this->instance->request('auth/twofactor/enable', $enable, $token)['status']);
+        return [$setup['secret'], $enable['code']];
+    }
 }

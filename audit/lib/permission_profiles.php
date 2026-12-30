@@ -153,6 +153,24 @@ abstract class permission_profiles extends TestCase
     }
 
     /**
+     * TOTP
+     *
+     * Returns the code of the authenticator app for the secret, computed by oathtool (SHA1,
+     * 6 digits and periods of 30 seconds), so the audit does not depend on the code that it
+     * checks.
+     *
+     * @secret => the secret in base32
+     * @period => the offset in periods from the current one
+     */
+    protected function totp(string $secret, int $period = 0): string
+    {
+        $time = (intdiv(time(), 30) + $period) * 30;
+        $code = trim(audit_instance::command(['oathtool', '--totp', '--base32', "--now=@$time", $secret]));
+        $this->assertMatchesRegularExpression('/^\d{6}$/', $code, 'Code of oathtool');
+        return $code;
+    }
+
+    /**
      * Configure
      *
      * Sets a value of the private configuration, the baseline restores it in the next test.

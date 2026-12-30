@@ -18,8 +18,16 @@
     <testsuites>
         <testsuite name="audit">
             <directory prefix="test_" suffix=".php">../audit</directory>
-            <!-- Needs the image of OWASP ZAP and takes minutes, use make audit file=zap -->
-            <exclude>../audit/test_zap.php</exclude>
+            <!-- Need the image of OWASP ZAP and take minutes, use make audit file=zap -->
+            <exclude>../audit/test_zap_passive.php</exclude>
+            <exclude>../audit/test_zap_active.php</exclude>
+            <exclude>../audit/test_zap_frontend.php</exclude>
+            <exclude>../audit/test_zap_records.php</exclude>
+            <exclude>../audit/test_zap_emails.php</exclude>
+            <exclude>../audit/test_zap_sendmail.php</exclude>
+            <exclude>../audit/test_zap_certs.php</exclude>
+            <exclude>../audit/test_zap_admin.php</exclude>
+            <exclude>../audit/test_zap_widgets.php</exclude>
         </testsuite>
     </testsuites>
 </phpunit>
