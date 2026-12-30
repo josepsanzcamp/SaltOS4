@@ -1,5 +1,5 @@
 Api Documentation
-SaltOS 4.2 r3019
+SaltOS 4.2 r3031
 December 2026
 
 
@@ -3353,6 +3353,18 @@ is used for VARCHAR(X) that specify the size of the VARCHAR in the type2
 parameter.
 
 
++++Get field range+++
+
+```
+function get_field_range($type)
+```
+
+This function returns the minimum and the maximum values of the numeric types, with the
+ranges of MariaDB, smaller than the ranges of SQLite, so the values fit in both databases
+
+- @type => the type of the field, as INTEGER, BIGINT, FLOAT or DECIMAL(9,2)
+
+
 +++Has Engine+++
 
 ```
@@ -3871,6 +3883,56 @@ quotes, indended to be used for example in the construction of the where
 used by the search engine
 
 - @val => the string that you want to process
+
+
++++Strval protected+++
+
+```
+function strval_protected($x)
+```
+
+This function is a version of strval that never triggers an error, intended to be used
+with the data sent by the clients, that can contain arrays where a string is expected
+
+- @x => the input, generally a string, a null returns a void string, an array with only one
+      element returns the string of that element, and the other arrays return a void string
+
+
++++Intval protected+++
+
+```
+function intval_protected($x, $min = -2147483648, $max = 2147483647)
+```
+
+This function is a version of intval that never triggers an error, intended to be used
+with the data sent by the clients, and returns an integer inside the range, by default a
+signed integer of 32 bits as the INT of MariaDB, that fits in the integer fields of all the
+databases
+
+- @x   => the input, generally a string or a number, the numeric strings and the numbers out
+        of the range return the nearest limit, NAN and the other strings return the same as
+        intval, an array with only one element returns the integer of that element, and the
+        other arrays return zero
+- @min => the minimum integer returned
+- @max => the maximum integer returned
+
+
++++Floatval protected+++
+
+```
+function floatval_protected($x, $min = -3.4e38, $max = 3.4e38)
+```
+
+This function is a version of floatval that never triggers an error, intended to be used
+with the data sent by the clients, and returns a float inside the range, by default the
+range of the FLOAT of MariaDB, that fits in the float fields of all the databases
+
+- @x   => the input, generally a string or a number, the numbers out of the range return the
+        nearest limit, NAN returns zero, the strings return the same as floatval, an array
+        with only one element returns the float of that element, and the other arrays
+        return zero
+- @min => the minimum float returned
+- @max => the maximum float returned
 
 
 ++System helper module++
@@ -7876,6 +7938,21 @@ before the key was set
 - @text  => the text of the key, the server/cryptkey of the config when it is null
 
 
++++Password version hash+++
+
+```
+function password_version_hash($value, $text = null)
+```
+
+This function returns the hash of a password kept by the versions, a HMAC-SHA256 with a key
+derived from the server/cryptkey of the config, the same hash while the password does not
+change, the values of these fields are stored encrypted with the same key, so this hash
+does not need the cost of the hashes of the passwords of the users
+
+- @value => the value of the password
+- @text  => the text of the key, the server/cryptkey of the config when it is null
+
+
 +++Password decrypt row+++
 
 ```
@@ -9046,6 +9123,26 @@ This function returns an integer as response about the control action:
 
 
 As you can see, negative values denotes an error and positive values denotes a successfully situation
+
+
++++Version merge+++
+
+```
+function __version_merge($data, $diff)
+```
+
+This function applies the diff of a version to the state of the previous version and
+returns the new state, used by get_version to restore the versions and by make_version
+to update the cache of the last state
+
+- @data => the state of the previous version
+- @diff => the diff stored in the new version
+
+
+Notes:
+
+Each diff contains all the rows of the tables, the unchanged rows as empty arrays, so the
+rows that are not in the diff are deleted
 
 
 +++Get Version+++

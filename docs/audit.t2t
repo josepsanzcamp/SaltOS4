@@ -1,5 +1,5 @@
 Audit Test Documentation
-SaltOS 4.2 r3019
+SaltOS 4.2 r3031
 December 2026
 
 
@@ -69,6 +69,18 @@ Checks that the session can view the customer of the owner.
 
 - @token => the token of the session
 - @owner => the name of the profile that owns the customer
+
+
++++Enable two-factor+++
+
+```
+protected function enable_twofactor(string $token): array
+```
+
+Registers the authenticator app of the user from its profile and returns the secret and
+the code used, that can not be used again.
+
+- @token => the token of the session of the user
 
 
 ++Audit browser++
@@ -814,6 +826,20 @@ Sends the login of the user and returns the answer.
 - @password => the password, the password of the dataset by default
 
 
++++TOTP+++
+
+```
+protected function totp(string $secret, int $period = 0): string
+```
+
+Returns the code of the authenticator app for the secret, computed by oathtool (SHA1,
+6 digits and periods of 30 seconds), so the audit does not depend on the code that it
+checks.
+
+- @secret => the secret in base32
+- @period => the offset in periods from the current one
+
+
 +++Configure+++
 
 ```
@@ -1058,6 +1084,20 @@ proxy, so it records them, analyzes their answers with the passive rules and can
 them with the attacks of the active rules.
 
 
++++The rules whose alerts are returned with the word of the answer around their evidence+++
+
+```
+private const CONTEXT = ['10062'];
+```
+
+
++++The minutes of the active scan of each phase, and the lines of progress of the phases+++
+
+```
+private array $minutes = [];
+```
+
+
 +++Start+++
 
 ```
@@ -1103,17 +1143,75 @@ alerts of the site.
 - @site => the address of the audited site
 
 
++++Context+++
+
+```
+private function context(array $alert): string
+```
+
+Returns the hexadecimal words of the answer that contain the evidence of the alert,
+separated by spaces, as the hashes where a rule found a number.
+
+- @alert => the alert of ZAP, with its message and evidence
+
+
 +++Active+++
 
 ```
-public function active(string $site, string $progress): array
+public function active(string $site, string $progress, string $writes = ''): array
 ```
 
 Repeats the recorded requests of the site with the attacks of the active rules, writes
 the progress in the given file and returns the alerts of the site.
 
+With the pattern of the writes, the requests are attacked in two scans: first the
+requests that only read, while nothing changes the data that the rules compare between
+their attacks, and then the requests that write. Without it, one scan attacks all the
+requests.
+
 - @site     => the address of the audited site
 - @progress => the file where the progress is written
+- @writes   => the regular expression of the urls of the requests that write
+
+
++++Run scan+++
+
+```
+private function run_scan(string $site, string $progress, string $phase): void
+```
+
+Starts an active scan of the site with the current exclusions, writes its progress in
+the given file, after the last line of progress of the phases that already finished,
+and waits until it finishes.
+
+- @site     => the address of the audited site
+- @progress => the file where the progress is written
+- @phase    => the name of the scan shown in the progress
+
+
++++Scan ids+++
+
+```
+private function scan_ids(string $phase = ''): array
+```
+
+Returns the ids of the messages sent by the active scans, or only by the scan of the
+given phase.
+
+- @phase => the name of the scan, all, reads or writes, empty for all the scans
+
+
++++Sample+++
+
+```
+public function sample(string $phase, int $count): array
+```
+
+Returns the urls of a sample of the messages sent by the scan of the phase, taken at
+regular intervals from its first message to its last one.
+
+- @phase => the name of the scan, reads or writes
+- @count => the number of messages of the sample
 
 
 +++Messages+++
@@ -1125,7 +1223,7 @@ public function messages(callable $callback): int
 Calls the callback with each request and answer recorded by ZAP, the requests of the
 audit and the attacks of the active scan, and returns the number of messages. The
 messages are read by their ids in batches, from the first one to the last one of the
-active scan, because the pages of all the messages are slow with the offsets of a
+active scans, because the pages of all the messages are slow with the offsets of a
 long scan, and the scan also records messages of other types between its own ones.
 
 - @callback => the function that receives each message, as returned by ZAP
@@ -1138,6 +1236,16 @@ public function attacks(): int
 ```
 
 Returns the number of messages sent by the active scan, zero without active scan.
+
+
++++Phases+++
+
+```
+public function phases(): array
+```
+
+Returns the number of messages and the minutes of the active scan of each phase, as
+reads: 1000 attacks in 10 minutes, empty when the active scan has only one phase.
 
 
 +++Total+++
@@ -1292,6 +1400,23 @@ records, attachments, notes, versions, access log and uploads of carol, with the
 of carol and mixed with the ids of the own records of alice.
 
 
++++Send+++
+
+```
+protected function send(string $user, string $route, array $data = [], ?bool $allowed = true): array
+```
+
+Sends a request with the session of the user, or without session for an empty user,
+checks that the answer is valid for an allowed request, a rejection for a denied one,
+or not an internal error when it depends on the permissions, and returns the answer.
+
+- @user    => the name of the profile, empty for a visitor without session
+- @route   => the route of the request
+- @data    => the data of the request
+- @allowed => true when the request is allowed to the user, false when it is denied and
+            null when it depends on the permissions of the user
+
+
 +++Prepare widgets+++
 
 ```
@@ -1396,8 +1521,22 @@ protected function attack_emails(): void
 Sends the requests of alice to her own email, as the client does, and the requests of
 alice, of a user without permissions and of a visitor without session to the email,
 the attachment, the folders and the account of carol: the views, the source, the PDF,
-the downloads, the reply and the forward, the states, the moves between the folders of
-both accounts, the actions of the folders, the signature and the addresses.
+the downloads, the states, the moves between the folders of both accounts, the actions
+of the folders, the signature and the addresses. The replies and the forwards are sent
+by the sendmail block.
+
+
++++Attack sendmail+++
+
+```
+protected function attack_sendmail(): void
+```
+
+Sends the requests of alice, of a user without permissions and of a visitor without
+session to prepare the reply and the forward of the email of carol, and the reply and
+the forward of alice with her own account. Each send creates an email, and the sends of
+an instance are done one by one, so they are the slowest attacks of the emails and run
+in their own block.
 
 
 +++Attachment+++
@@ -1502,6 +1641,265 @@ Returns a new unique marker for the description, its base64 has no slash or plus
 it is found as is in the JSON of the downloads.
 
 - @what => the description of the marker
+
+
+++ZAP test++
+
+```
+lib/zap_test.php
+```
+
+This file contains the code shared by the tests of OWASP ZAP: the scans of the routes, the
+scan of the client, the blocks of the isolation between users, the accepted alerts and the
+summaries for humans. Each test of ZAP is a file of its own, audit/test_zap_NAME.php, so a
+failed part is fixed and repeated alone, with make audit file=zap_NAME.
+
+
++++Main class of the tests of ZAP+++
+
+```
+abstract class zap_test extends zap_isolation
+```
+
+The class uses the reference dataset of the permission profiles and the checks of the
+isolation between users.
+
+
++++Writes+++
+
+```
+private const WRITES = '.*/api/\\?/(auth/.*|upload/.*|app/[^/]+/(.*/)?'
+```
+
+The regular expression of the urls of the requests that write, the active scan attacks
+them after the requests that only read, so the data does not change while the rules
+compare the answers of their attacks: the authentication, that stores the attempts and
+the sessions, the uploads of the files, and the actions that create, update, delete,
+send, move, index or save the filters of the records.
+
+
++++Accepted alerts+++
+
+```
+private const ACCEPTED = [
+```
+
+The alerts of ZAP that are expected, with the reason of each one: the id of the rule,
+the risk that is accepted, the pattern of the urls where it is accepted, for the rules
+with several alerts the pattern of the name of the alert, for the rules that attack
+the parameters the pattern of the attacked parameters, and for the rules of the data
+in the answers the pattern of the word of the answer around the evidence. Each test
+keeps the entries that its alerts used, and the summary lists the entries that no test
+used.
+
+
++++The urls and the parameters of the alerts accepted by each entry of the accepted alerts+++
+
+```
+private array $used = [];
+```
+
+
++++Frontend+++
+
+```
+protected function frontend(): void
+```
+
+Requests the client as a browser does, the index, every static file of the web
+directory, a missing file and the directories, and checks that the passive and the
+active rules of ZAP only give the accepted alerts.
+
+
++++Isolation+++
+
+```
+protected function isolation(string $block): void
+```
+
+Starts ZAP, prepares the data of the block, sends its requests through ZAP, runs the
+active scan and checks the isolation and the alerts, the report, the log of ZAP and a
+summary for humans are kept in audit/reports.
+
+- @block => the name of the block
+
+
++++Summary+++
+
+```
+private function summary(string $block, string $engine, int $start, array $results, array $alerts): void
+```
+
+Writes the summary of a block of the isolation for humans: what was attacked, how
+many requests and attacks were sent, what was checked and what was found.
+
+- @block   => the name of the block
+- @engine  => the database engine
+- @start   => the time when the block started
+- @results => the results of the checks of the isolation
+- @alerts  => the new and the accepted alerts of ZAP
+
+
++++Header+++
+
+```
+private function header(string $name, string $engine, int $start): array
+```
+
+Returns the first lines of a summary: the test, the engine, the start, the time and the
+code of the run.
+
+- @name   => the name of the test
+- @engine => the database engine
+- @start  => the time when the test started
+
+
++++Alert lines+++
+
+```
+private function alert_lines(array $alerts): array
+```
+
+Returns the lines of a summary with the new and the accepted alerts of ZAP.
+
+- @alerts => the new and the accepted alerts of ZAP
+
+
++++Write summary+++
+
+```
+private function write_summary(
+```
+
+Writes the summary of a test in audit/reports/zap-NAME-ENGINE.txt, and joins the
+summaries of all the tests of the engine in audit/reports/zap-summary-ENGINE.txt.
+
+- @name   => the name of the test
+- @engine => the database engine
+- @lines  => the lines of the summary
+- @error  => the error that stopped the test, if any
+- @passed => if the checks passed
+
+
++++Scan+++
+
+```
+protected function scan(string $mode): array
+```
+
+Starts ZAP, sends the traffic through it, runs the scan and returns its alerts, the
+report and the log of ZAP are kept in audit/reports, out of the reach of the gc, to be
+reviewed.
+
+- @mode => passive or active
+
+
++++Check phases+++
+
+```
+private function check_phases(array $phases, bool $writes = true): void
+```
+
+Checks that the sample of the attacks of each phase of the active scan only contains
+urls of its phase, the requests that only read in the first scan and the requests
+that write in the second one. The attacks also change and encode the query, where the
+route is, so the urls are decoded and compared from their start, and some attacks
+replace the whole query, as the arguments of PHP-CGI, and can not be classified, at
+least half of the sample must keep its route. The scan of the writes is empty in the
+blocks without requests that write, as the widgets.
+
+- @phases => the urls of the sample of each phase, empty for the passive scan
+- @writes => true when the requests contain writes
+
+
++++Check alerts+++
+
+```
+protected function check_alerts(array $alerts): void
+```
+
+Checks that the alerts are only the accepted ones, with their risk and urls.
+
+- @alerts => the alerts of ZAP
+
+
++++Classify alerts+++
+
+```
+private function classify_alerts(array $alerts): array
+```
+
+Returns the new alerts, not accepted, and the number of urls of each accepted alert,
+and keeps the entries of the accepted alerts that were used.
+
+- @alerts => the alerts of ZAP
+
+
++++Seeds+++
+
+```
+private function seeds(): array
+```
+
+Gives to iris the permissions of the admin of a new installation and sends, out of ZAP,
+the requests of iris, grace and a visitor without session to every route of every app,
+with and without a record id, and returns the requests that ZAP must record: the routes
+that exist, without the requests that write, that the traffic sends with their own
+records. Checks that no request is an internal error and that every app has a valid
+request of iris, or of the visitor for the apps without session as the login.
+
+
++++Seed+++
+
+```
+private function seed(string $user, string $route, array $data): void
+```
+
+Sends a request with the session of the user, or without session for an empty user.
+
+- @user  => the name of the profile, empty for a visitor without session
+- @route => the route of the request
+- @data  => the data of the request
+
+
++++Traffic+++
+
+```
+private function traffic(string $twofactor, array $seeds): void
+```
+
+Sends the requests that ZAP records and analyzes: the requests of a visitor without
+session, the seeds of iris, grace and the visitor, the two-factor authentication, and
+the requests of alice that list, view, update and create customers, and of iris that
+delete a customer created for it, checking their answers.
+
+- @twofactor => the token of the session of hugo
+- @seeds     => the user, the route and the data of each seed
+
+
++++Prepare two-factor+++
+
+```
+private function prepare_twofactor(): string
+```
+
+Registers the authenticator app of hugo and opens a session with its code, out of ZAP,
+the valid logins do not pass through ZAP, and returns the token of the session. The
+login with the code is checked by test_twofactor.php.
+
+
++++Two-factor traffic+++
+
+```
+private function twofactor_traffic(string $token): void
+```
+
+Sends through ZAP the requests of the two-factor authentication that never open a
+session: the status and the disable of the profile, with the session of hugo, and a
+login with the valid password and a wrong code, so the attacks of the code reach its
+check without issuing tokens.
+
+- @token => the token of the session of hugo
 
 
 +Audit Code+
@@ -2429,7 +2827,7 @@ public function test_security_headers(): void
 ```
 
 Checks that the answers, the errors and the authentication send the headers that
-prevent sniffing and framing.
+prevent sniffing, framing and the load by other sites.
 
 
 +++Unknown requests+++
@@ -2471,9 +2869,10 @@ and that an internal error answers 500, both with the JSON of the error.
 public function test_list_parameters(): void
 ```
 
-Sends the search, the order and the page of the lists of all the apps with values that
-try to break the SQL, and checks that each list answers its data without errors, that
-the order is always rebuilt with the allowed fields and that nothing is logged.
+Sends the search, the order, the page and the dates of the lists of all the apps with
+values that try to break the SQL or that are not strings, and checks that each list
+answers its data without errors, that the order is always rebuilt with the allowed
+fields and that nothing is logged.
 
 
 +++Permission statuses+++
@@ -3153,36 +3552,279 @@ public function test_unknown_attachment(): void
 Checks that an attachment of another record or a missing one is ignored.
 
 
-++Audit ZAP++
+++Audit two-factor authentication++
 
 ```
-test_zap.php
+test_twofactor.php
 ```
 
-This test sends the requests of the audit through OWASP ZAP and checks its alerts, it is
-excluded from the default run because it needs the image of ZAP and takes several minutes,
-use make audit file=zap.
+This test checks the login with the code of the authenticator app, the registration and
+the disable from the profile, the registration forced by the configuration, and the reset
+and the history of the users app.
 
 
 +++Main class of this audit test+++
 
 ```
-final class test_zap extends zap_isolation
+final class test_twofactor extends auth_profiles
 ```
 
-The class uses the reference dataset of the permission profiles and the checks of the
-isolation between users.
+The class uses the helpers of the authentication profiles, the codes are computed with
+oathtool, each code can only be used once, so the login after the registration uses the
+code of the next period.
 
 
-+++Accepted alerts+++
++++Login with code+++
 
 ```
-private const ACCEPTED = [
+public function test_login_with_code(): void
 ```
 
-The alerts of ZAP that are expected, with the reason of each one: the id of the rule,
-the risk that is accepted, the pattern of the urls where it is accepted and, for the
-rules with several alerts, the pattern of the name of the alert.
+Checks that a user with the two-factor authentication only gets a session with a valid
+code, and that a code can not be used twice.
+
+
++++Profile disable+++
+
+```
+public function test_profile_disable(): void
+```
+
+Checks that the two-factor authentication can only be disabled from the profile with a
+valid code, and that the secret is kept as inactive.
+
+
++++Forced registration+++
+
+```
+public function test_forced_registration(): void
+```
+
+Checks that the configuration forces the registration in the next login of each user,
+that the registration needs a valid code of the offered secret, and that the profile
+and the users app can not disable it.
+
+
++++Reset and history+++
+
+```
+public function test_reset_and_history(): void
+```
+
+Checks that only a user with permissions on the users app can reset the two-factor
+authentication of another user and see its history, that the reset asks for a new
+registration, and that the versions of the user never contain the secret.
+
+
++++Code+++
+
+```
+private function code(string $user, string $code, string $secret = ''): array
+```
+
+Sends the login of the user with a code, and with the secret of the registration.
+
+- @user   => the name of the profile
+- @code   => the code of the authenticator app
+- @secret => the secret of the registration, empty when the user is registered
+
+
++++Wrong+++
+
+```
+private function wrong(string $secret): string
+```
+
+Returns a code that is not valid for the secret in the accepted periods.
+
+- @secret => the secret in base32
+
+
++++Flag+++
+
+```
+private function flag(string $user): int
+```
+
+Returns the switch of the two-factor authentication of the user.
+
+- @user => the name of the profile
+
+
++++Secrets+++
+
+```
+private function secrets(string $user): array
+```
+
+Returns the active field of the stored secrets of the user, the oldest first.
+
+- @user => the name of the profile
+
+
++++Users admin+++
+
+```
+private function users_admin(string $user): void
+```
+
+Gives to the user the permissions to list, view and edit all the users.
+
+- @user => the name of the profile
+
+
+++Audit ZAP active++
+
+```
+test_zap_active.php
+```
+
+This test of OWASP ZAP is excluded from the default run because it needs the image of ZAP,
+use make audit file=zap to run all the tests of ZAP or make audit file=zap_active to run it.
+
+
++++Main class of this audit test+++
+
+```
+final class test_zap_active extends zap_test
+```
+
+
++++Active scan+++
+
+```
+public function test_active_scan(): void
+```
+
+Sends the same requests than the passive scan, and repeats them with the attacks of
+the active rules of ZAP, as SQL injection, cross site scripting, command injection or
+path traversal, and checks that they only give the accepted alerts.
+
+
+++Audit ZAP admin++
+
+```
+test_zap_admin.php
+```
+
+This test of OWASP ZAP is excluded from the default run because it needs the image of ZAP,
+use make audit file=zap to run all the tests of ZAP or make audit file=zap_admin to run it.
+
+
++++Main class of this audit test+++
+
+```
+final class test_zap_admin extends zap_test
+```
+
+
++++Admin+++
+
+```
+public function test_admin(): void
+```
+
+Checks that the apps of the admin are denied to the other users, with the sessions,
+logins, filters, trash, push messages, cron, users and groups of carol, and that a
+user can not raise her permissions.
+
+
+++Audit ZAP certs++
+
+```
+test_zap_certs.php
+```
+
+This test of OWASP ZAP is excluded from the default run because it needs the image of ZAP,
+use make audit file=zap to run all the tests of ZAP or make audit file=zap_certs to run it.
+
+
++++Main class of this audit test+++
+
+```
+final class test_zap_certs extends zap_test
+```
+
+
++++Certs+++
+
+```
+public function test_certs(): void
+```
+
+Checks that the certificates, shared by the users with permissions, are denied to the
+other users, and that the name of a certificate never runs as a shell command.
+
+
+++Audit ZAP emails++
+
+```
+test_zap_emails.php
+```
+
+This test of OWASP ZAP is excluded from the default run because it needs the image of ZAP,
+use make audit file=zap to run all the tests of ZAP or make audit file=zap_emails to run it.
+
+
++++Main class of this audit test+++
+
+```
+final class test_zap_emails extends zap_test
+```
+
+
++++Emails+++
+
+```
+public function test_emails(): void
+```
+
+Checks the isolation of the email accounts, with their passwords, and of the emails,
+with their attachments, folders, moves, signatures and addresses, the replies and the
+forwards are checked by test_zap_sendmail.
+
+
+++Audit ZAP frontend++
+
+```
+test_zap_frontend.php
+```
+
+This test of OWASP ZAP is excluded from the default run because it needs the image of ZAP,
+use make audit file=zap to run all the tests of ZAP or make audit file=zap_frontend to run it.
+
+
++++Main class of this audit test+++
+
+```
+final class test_zap_frontend extends zap_test
+```
+
+
++++Frontend+++
+
+```
+public function test_frontend(): void
+```
+
+Requests the client as a browser does and checks the alerts of ZAP.
+
+
+++Audit ZAP passive++
+
+```
+test_zap_passive.php
+```
+
+This test of OWASP ZAP is excluded from the default run because it needs the image of ZAP,
+use make audit file=zap to run all the tests of ZAP or make audit file=zap_passive to run it.
+
+
++++Main class of this audit test+++
+
+```
+final class test_zap_passive extends zap_test
+```
 
 
 +++Passive scan+++
@@ -3197,26 +3839,21 @@ app, and of a sales user that creates and edits a customer, and checks that the 
 rules only give the accepted alerts.
 
 
-+++Active scan+++
+++Audit ZAP records++
 
 ```
-public function test_active_scan(): void
+test_zap_records.php
 ```
 
-Sends the same requests than the passive scan, and repeats them with the attacks of
-the active rules of ZAP, as SQL injection, cross site scripting, command injection or
-path traversal, and checks that they only give the accepted alerts.
+This test of OWASP ZAP is excluded from the default run because it needs the image of ZAP,
+use make audit file=zap to run all the tests of ZAP or make audit file=zap_records to run it.
 
 
-+++Frontend+++
++++Main class of this audit test+++
 
 ```
-public function test_frontend(): void
+final class test_zap_records extends zap_test
 ```
-
-Requests the client as a browser does, the index, every static file of the web
-directory, a missing file and the directories, and checks that the passive and the
-active rules of ZAP only give the accepted alerts.
 
 
 +++Records+++
@@ -3229,35 +3866,48 @@ Checks the isolation of the customers, a YAML app, and of the invoices, an app w
 its own XML, with their attachments, notes, versions, access log and uploads.
 
 
-+++Emails+++
+++Audit ZAP sendmail++
 
 ```
-public function test_emails(): void
+test_zap_sendmail.php
 ```
 
-Checks the isolation of the email accounts, with their passwords, and of the emails,
-with their attachments, folders, replies, forwards, moves, signatures and addresses.
+This test of OWASP ZAP is excluded from the default run because it needs the image of ZAP,
+use make audit file=zap to run all the tests of ZAP or make audit file=zap_sendmail to run it.
 
 
-+++Certs+++
-
-```
-public function test_certs(): void
-```
-
-Checks that the certificates, shared by the users with permissions, are denied to the
-other users, and that the name of a certificate never runs as a shell command.
-
-
-+++Admin+++
++++Main class of this audit test+++
 
 ```
-public function test_admin(): void
+final class test_zap_sendmail extends zap_test
 ```
 
-Checks that the apps of the admin are denied to the other users, with the sessions,
-logins, filters, trash, push messages, cron, users and groups of carol, and that a
-user can not raise her permissions.
+
++++Sendmail+++
+
+```
+public function test_sendmail(): void
+```
+
+Checks the isolation of the emails in their replies and forwards, the slowest attacks
+of the emails, because each send creates an email and the sends are done one by one.
+
+
+++Audit ZAP widgets++
+
+```
+test_zap_widgets.php
+```
+
+This test of OWASP ZAP is excluded from the default run because it needs the image of ZAP,
+use make audit file=zap to run all the tests of ZAP or make audit file=zap_widgets to run it.
+
+
++++Main class of this audit test+++
+
+```
+final class test_zap_widgets extends zap_test
+```
 
 
 +++Widgets+++
@@ -3269,120 +3919,6 @@ public function test_widgets(): void
 Checks the dashboard and the widgets of every app.
 
 
-+++Isolation+++
-
-```
-private function isolation(string $block): void
-```
-
-Starts ZAP, prepares the data of the block, sends its requests through ZAP, runs the
-active scan and checks the isolation and the alerts, the report, the log of ZAP and a
-summary for humans are kept in audit/reports.
-
-- @block => the name of the block
-
-
-+++Summary+++
-
-```
-private function summary(string $block, string $engine, int $start, array $results, array $alerts): void
-```
-
-Writes the summary of a block of the isolation for humans: what was attacked, how
-many requests and attacks were sent, what was checked and what was found.
-
-- @block   => the name of the block
-- @engine  => the database engine
-- @start   => the time when the block started
-- @results => the results of the checks of the isolation
-- @alerts  => the new and the accepted alerts of ZAP
-
-
-+++Header+++
-
-```
-private function header(string $name, string $engine, int $start): array
-```
-
-Returns the first lines of a summary: the test, the engine, the start, the time and the
-code of the run.
-
-- @name   => the name of the test
-- @engine => the database engine
-- @start  => the time when the test started
-
-
-+++Alert lines+++
-
-```
-private function alert_lines(array $alerts): array
-```
-
-Returns the lines of a summary with the new and the accepted alerts of ZAP.
-
-- @alerts => the new and the accepted alerts of ZAP
-
-
-+++Write summary+++
-
-```
-private function write_summary(
-```
-
-Writes the summary of a test in audit/reports/zap-NAME-ENGINE.txt, and joins the
-summaries of all the tests of the engine in audit/reports/zap-summary-ENGINE.txt.
-
-- @name   => the name of the test
-- @engine => the database engine
-- @lines  => the lines of the summary
-- @error  => the error that stopped the test, if any
-- @passed => if the checks passed
-
-
-+++Scan+++
-
-```
-private function scan(string $mode): array
-```
-
-Starts ZAP, sends the traffic through it, runs the scan and returns its alerts, the
-report and the log of ZAP are kept in audit/reports, out of the reach of the gc, to be
-reviewed.
-
-- @mode => passive or active
-
-
-+++Check alerts+++
-
-```
-private function check_alerts(array $alerts): void
-```
-
-Checks that the alerts are only the accepted ones, with their risk and urls.
-
-- @alerts => the alerts of ZAP
-
-
-+++Classify alerts+++
-
-```
-private function classify_alerts(array $alerts): array
-```
-
-Returns the new alerts, not accepted, and the number of urls of each accepted alert.
-
-- @alerts => the alerts of ZAP
-
-
-+++Traffic+++
-
-```
-private function traffic(): void
-```
-
-Sends the requests that ZAP records and analyzes.
-
-
 +Results+
 
 The results of the last runs of the tests kept when this document was generated. Each one
@@ -3391,8 +3927,8 @@ says when it was run and the code it ran on, the code of this document can be ne
 ++Audit of SaltOS (mariadb)++
 
 ```
-Run: 2026-12-27 23:55 UTC, 5 minutes of tests
-Code: SaltOS r3009 (466d5d04d) with local changes
+Run: 2026-12-30 01:35 CET, 3 minutes of tests
+Code: SaltOS r3030 (76ce46ee2) with local changes
 
   File                              Tests  Assertions  Result
   test_api.php                          3         125  PASSED
@@ -3409,8 +3945,8 @@ Code: SaltOS r3009 (466d5d04d) with local changes
   test_emails.php                       4          41  PASSED
   test_files.php                        1          18  PASSED
   test_groups.php                       1          38  PASSED
-  test_hardening.php                   16        2112  PASSED
-  test_integrity.php                    2          70  PASSED
+  test_hardening.php                   16        5166  PASSED
+  test_integrity.php                    2          73  PASSED
   test_invoices.php                     4         172  PASSED
   test_log.php                          3          46  PASSED
   test_newapp.php                       2          62  PASSED
@@ -3423,8 +3959,9 @@ Code: SaltOS r3009 (466d5d04d) with local changes
   test_sessions.php                     3          97  PASSED
   test_sharing.php                      1          36  PASSED
   test_tampering.php                    3          54  PASSED
+  test_twofactor.php                    4         187  PASSED
   test_browser.php (compact)            8         122  PASSED
-  Total                                96        4475
+  Total                               100        7719
 
 Result: PASSED
 ```
@@ -3432,8 +3969,8 @@ Result: PASSED
 ++Audit of SaltOS (sqlite)++
 
 ```
-Run: 2026-12-27 23:50 UTC, 4 minutes of tests
-Code: SaltOS r3009 (466d5d04d) with local changes
+Run: 2026-12-30 00:58 CET, 5 minutes of tests
+Code: SaltOS r3030 (76ce46ee2) with local changes
 
   File                              Tests  Assertions  Result
   test_api.php                          3         125  PASSED
@@ -3450,8 +3987,8 @@ Code: SaltOS r3009 (466d5d04d) with local changes
   test_emails.php                       4          41  PASSED
   test_files.php                        1          18  PASSED
   test_groups.php                       1          38  PASSED
-  test_hardening.php                   16        2112  PASSED
-  test_integrity.php                    2          70  PASSED
+  test_hardening.php                   16        5166  PASSED
+  test_integrity.php                    2          73  PASSED
   test_invoices.php                     4         172  PASSED
   test_log.php                          3          46  PASSED
   test_newapp.php                       2          62  PASSED
@@ -3464,8 +4001,9 @@ Code: SaltOS r3009 (466d5d04d) with local changes
   test_sessions.php                     3          97  PASSED
   test_sharing.php                      1          36  PASSED
   test_tampering.php                    3          54  PASSED
+  test_twofactor.php                    4         187  PASSED
   test_browser.php (compact)            8         122  PASSED
-  Total                                96        4475
+  Total                               100        7719
 
 Result: PASSED
 ```
@@ -3474,14 +4012,19 @@ Result: PASSED
 
 ```
 Tests
-  passive  PASSED, 2026-12-27 14:15 UTC, 0 minutes
-  active   PASSED, 2026-12-27 14:16 UTC, 6 minutes
-  frontend PASSED, 2026-12-27 14:22 UTC, 0 minutes
-  records  PASSED, 2026-12-27 14:23 UTC, 19 minutes
-  emails   PASSED, 2026-12-27 14:43 UTC, 33 minutes
-  certs    PASSED, 2026-12-27 15:17 UTC, 0 minutes
-  admin    PASSED, 2026-12-27 15:17 UTC, 1 minutes
-  widgets  PASSED, 2026-12-27 15:19 UTC, 0 minutes
+  passive  PASSED, 2026-12-30 00:39 UTC, 1 minutes
+  active   PASSED, 2026-12-30 00:40 UTC, 6 minutes
+  frontend PASSED, 2026-12-30 00:46 UTC, 0 minutes
+  records  PASSED, 2026-12-30 00:47 UTC, 4 minutes
+  emails   PASSED, 2026-12-30 00:52 UTC, 3 minutes
+  sendmail PASSED, 2026-12-30 06:02 UTC, 0 minutes
+  certs    PASSED, 2026-12-30 00:55 UTC, 1 minutes
+  admin    PASSED, 2026-12-30 00:56 UTC, 2 minutes
+  widgets  PASSED, 2026-12-30 00:59 UTC, 0 minutes
+
+Accepted alerts that no test used, to review
+  40014 Low ~/\?/app/~
+  10062 High ~/\?/~
 
 The scans of the routes send the requests of the audit to every route of every app
 through ZAP, and repeat them with the attacks of its active rules. The blocks of the
@@ -3490,96 +4033,118 @@ check that no answer contains a marker, no access is logged and no data changes.
 The details of each test follow, the reports of ZAP are in zap-NAME-ENGINE.html.
 
 ==========================================================================================
-ZAP audit: passive (mariadb), 2026-12-27 14:15 UTC, 0 minutes
+ZAP audit: passive (mariadb), 2026-12-30 00:39 UTC, 1 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
 
 Requests: a visitor without session, a user without permissions and the admin to every
 route of every app, with and without a record id, and a sales user with customers.
-Messages recorded by ZAP: 4465, 0 of them attacks of the active scan.
-
-Alerts of ZAP
-  New: 0. Accepted by design: 4.
-    accepted 10111 Informational: Authentication Request Identified (3 urls)
-    accepted 2 Low: Private IP Disclosure (5 urls)
-    accepted 10112 Informational: Session Management Response Identified (6 urls)
-    accepted 10024 Informational: Information Disclosure - Sensitive Information in URL
-      (122 urls)
-
-Result: PASSED
-
-==========================================================================================
-ZAP audit: active (mariadb), 2026-12-27 14:16 UTC, 6 minutes
-
-Requests: a visitor without session, a user without permissions and the admin to every
-route of every app, with and without a record id, and a sales user with customers.
-Messages recorded by ZAP: 542466, 523342 of them attacks of the active scan.
+Messages recorded by ZAP: 2937, 0 of them attacks of the active scan.
 
 Alerts of ZAP
   New: 0. Accepted by design: 6.
-    accepted 10111 Informational: Authentication Request Identified (3 urls)
+    accepted 10049 Informational: Non-Storable Content (991 urls)
+    accepted 10111 Informational: Authentication Request Identified (2 urls)
     accepted 2 Low: Private IP Disclosure (5 urls)
     accepted 10112 Informational: Session Management Response Identified (6 urls)
     accepted 10024 Informational: Information Disclosure - Sensitive Information in URL
-      (122 urls)
-    accepted 40014 Low: Cross Site Scripting Weakness (Persistent in JSON Response) (3
-      urls)
-    accepted 10104 Informational: User Agent Fuzzer (14604 urls)
+      (52 urls)
+    accepted 10099 Medium: Source Code Disclosure - SQL (1 urls)
 
 Result: PASSED
 
 ==========================================================================================
-ZAP audit: frontend (mariadb), 2026-12-27 14:22 UTC, 0 minutes
+ZAP audit: active (mariadb), 2026-12-30 00:40 UTC, 6 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
+
+Requests: a visitor without session, a user without permissions and the admin to every
+route of every app, with and without a record id, and a sales user with customers.
+Messages recorded by ZAP: 348648, 333415 of them attacks of the active scan.
+Phases of the active scan, reads: 328709 attacks in 4 minutes, writes: 4706 attacks in 0
+  minutes.
+
+Alerts of ZAP
+  New: 0. Accepted by design: 10.
+    accepted 10049 Informational: Non-Storable Content (991 urls)
+    accepted 10111 Informational: Authentication Request Identified (2 urls)
+    accepted 2 Low: Private IP Disclosure (5 urls)
+    accepted 10112 Informational: Session Management Response Identified (6 urls)
+    accepted 10024 Informational: Information Disclosure - Sensitive Information in URL
+      (52 urls)
+    accepted 10099 Medium: Source Code Disclosure - SQL (1 urls)
+    accepted 40018 High: SQL Injection (2 urls)
+    accepted 10104 Informational: User Agent Fuzzer (11796 urls)
+    accepted 43 High: Source Code Disclosure - File Inclusion (2 urls)
+    accepted 40038 Medium: Bypassing 403 (494 urls)
+
+Result: PASSED
+
+==========================================================================================
+ZAP audit: frontend (mariadb), 2026-12-30 00:46 UTC, 0 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
 
 Requests: the index, 224 static files of the public directory, a missing file
 and the directories, as a browser loads the client.
-Messages recorded by ZAP: 11464, 10169 of them attacks of the active scan.
+Messages recorded by ZAP: 30659, 29669 of them attacks of the active scan.
 
 Alerts of ZAP
-  New: 0. Accepted by design: 9.
+  New: 0. Accepted by design: 14.
+    accepted 10049 Informational: Non-Storable Content (3 urls)
     accepted 10055 Medium: CSP: style-src unsafe-inline (123 urls)
     accepted 10055 Medium: CSP: script-src unsafe-hashes (2 urls)
+    accepted 10049 Informational: Storable and Cacheable Content (217 urls)
     accepted 10109 Informational: Modern Web Application (3 urls)
+    accepted 90004 Low: Cross-Origin-Embedder-Policy Header Missing or Invalid (120 urls)
     accepted 10055 Medium: CSP: Failure to Define Directive with No Fallback (4 urls)
     accepted 10055 Medium: CSP: Wildcard Directive (4 urls)
     accepted 10055 Medium: CSP: script-src unsafe-inline (4 urls)
     accepted 10027 Informational: Information Disclosure - Suspicious Comments (3 urls)
     accepted 10096 Low: Timestamp Disclosure - Unix (145 urls)
+    accepted 10110 Low: Dangerous JS Functions (1 urls)
     accepted 10104 Informational: User Agent Fuzzer (1057 urls)
+    accepted 40038 Medium: Bypassing 403 (2 urls)
 
 Result: PASSED
 
 ==========================================================================================
-ZAP audit: records (mariadb), 2026-12-27 14:23 UTC, 19 minutes
+ZAP audit: records (mariadb), 2026-12-30 00:47 UTC, 4 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
 
 Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
-Messages recorded by ZAP: 27582, 26863 of them attacks of the active scan.
+Messages recorded by ZAP: 33080, 32383 of them attacks of the active scan.
+Phases of the active scan, reads: 11386 attacks in 0 minutes, writes: 20997 attacks in 4
+  minutes.
 
 Isolation
   Markers of the victim checked: 15 (customers record, customers field, customers file,
     customers file name, customers note, customers upload, customers upload name, invoices
     record, invoices field, invoices file, invoices file name, invoices note, invoices
     upload, invoices upload name, session of carol).
-  Answers to the attackers checked: 27582, with a marker: 0.
-  Access log entries of the attackers: 10058, on the data of the victim: 0.
+  Answers to the attackers checked: 33080, with a marker: 0.
+  Access log entries of the attackers: 12228, on the data of the victim: 0.
   Data of the victim unchanged: yes (customers record, customers control, customers
     versions, customers files, customers notes, customers foreign files, customers foreign
     notes, invoices record, invoices control, invoices versions, invoices files, invoices
     notes, invoices foreign files, invoices foreign notes, invoices lines, invoices taxes,
     uploads, contents).
-  Version chains checked: 8 records, 7186 versions, all valid.
+  Version chains checked: 8 records, 11864 versions, all valid.
 
 Alerts of ZAP
-  New: 0. Accepted by design: 2.
-    accepted 40014 Low: Cross Site Scripting Weakness (Persistent in JSON Response) (2
-      urls)
-    accepted 10104 Informational: User Agent Fuzzer (612 urls)
+  New: 0. Accepted by design: 4.
+    accepted 10049 Informational: Non-Storable Content (47 urls)
+    accepted 10104 Informational: User Agent Fuzzer (576 urls)
+    accepted 40038 Medium: Bypassing 403 (20 urls)
+    accepted 43 High: Source Code Disclosure - File Inclusion (4 urls)
 
 Result: PASSED
 
 ==========================================================================================
-ZAP audit: emails (mariadb), 2026-12-27 14:43 UTC, 33 minutes
+ZAP audit: emails (mariadb), 2026-12-30 00:52 UTC, 3 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
 
 Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
-Messages recorded by ZAP: 30603, 29785 of them attacks of the active scan.
+Messages recorded by ZAP: 33619, 32877 of them attacks of the active scan.
+Phases of the active scan, reads: 10892 attacks in 0 minutes, writes: 21985 attacks in 2
+  minutes.
 
 Isolation
   Markers of the victim checked: 16 (emails_accounts record, emails_accounts incoming
@@ -3587,82 +4152,40 @@ Isolation
     file, emails_accounts file name, emails_accounts note, emails_accounts upload,
     emails_accounts upload name, emails address, emails subject, emails body, emails
     attachment, emails attachment name, emails folder, session of carol).
-  Answers to the attackers checked: 30603, with a marker: 0.
-  Access log entries of the attackers: 4138, on the data of the victim: 0.
+  Answers to the attackers checked: 33619, with a marker: 0.
+  Access log entries of the attackers: 5054, on the data of the victim: 0.
   Data of the victim unchanged: yes (emails_accounts record, emails_accounts control,
     emails_accounts versions, emails_accounts files, emails_accounts notes,
     emails_accounts foreign files, emails_accounts foreign notes, emails, emails control,
     emails addresses, emails folders, uploads, contents).
-  Version chains checked: 2 records, 3317 versions, all valid.
+  Version chains checked: 2 records, 4880 versions, all valid.
 
 Alerts of ZAP
-  New: 0. Accepted by design: 3.
+  New: 0. Accepted by design: 5.
+    accepted 10049 Informational: Non-Storable Content (51 urls)
     accepted 2 Low: Private IP Disclosure (1 urls)
-    accepted 40014 Low: Cross Site Scripting Weakness (Persistent in JSON Response) (1
-      urls)
-    accepted 10104 Informational: User Agent Fuzzer (708 urls)
+    accepted 10104 Informational: User Agent Fuzzer (624 urls)
+    accepted 43 High: Source Code Disclosure - File Inclusion (5 urls)
+    accepted 40038 Medium: Bypassing 403 (19 urls)
 
 Result: PASSED
 
 ==========================================================================================
-ZAP audit: certs (mariadb), 2026-12-27 15:17 UTC, 0 minutes
-
-Victim: the certificates of eva, shared by the users with permissions. Attackers: alice
-  and grace, without permissions in the app, and a visitor.
-Messages recorded by ZAP: 5654, 5551 of them attacks of the active scan.
-
-Isolation
-  Markers of the victim checked: 4 (certs name, certs common name, certs password,
-    session of carol).
-  Answers to the attackers checked: 2511, with a marker: 0.
-  Access log entries of the attackers: 0, on the data of the victim: 0.
-  Data of the victim unchanged: yes (certs, uploads).
-  Shell syntax in the name of a certificate ran: no.
-
-Alerts of ZAP
-  New: 0. Accepted by design: 1.
-    accepted 10104 Informational: User Agent Fuzzer (84 urls)
-
-Result: PASSED
-
-==========================================================================================
-ZAP audit: admin (mariadb), 2026-12-27 15:17 UTC, 1 minutes
+ZAP audit: sendmail (mariadb), 2026-12-30 06:02 UTC, 0 minutes
+Code: SaltOS r3031 (57e30c3cf) with local changes
 
 Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
-Messages recorded by ZAP: 131193, 126449 of them attacks of the active scan.
+Messages recorded by ZAP: 3717, 3624 of them attacks of the active scan.
+Phases of the active scan, reads: 1184 attacks in 0 minutes, writes: 2440 attacks in 0
+  minutes.
 
 Isolation
-  Markers of the victim checked: 13 (admin user agent, second session of carol, admin
-    filter, admin trash, admin trash name, admin upload, admin upload name, admin push,
-    admin cron, admin user description, admin group description, admin password hash,
-    session of carol).
-  Answers to the attackers checked: 131193, with a marker: 0.
-  Access log entries of the attackers: 0, on the data of the victim: 0.
-  Data of the victim unchanged: yes (users, users perms, users passwords, users tokens,
-    users new, groups, groups perms, uploads, contents).
-
-Alerts of ZAP
-  New: 0. Accepted by design: 3.
-    accepted 10024 Informational: Information Disclosure - Sensitive Information in URL
-      (124 urls)
-    accepted 10111 Informational: Authentication Request Identified (3 urls)
-    accepted 10104 Informational: User Agent Fuzzer (3636 urls)
-
-Result: PASSED
-
-==========================================================================================
-ZAP audit: widgets (mariadb), 2026-12-27 15:19 UTC, 0 minutes
-
-Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
-Messages recorded by ZAP: 3117, 2933 of them attacks of the active scan.
-
-Isolation
-  Markers of the victim checked: 17 (emails_accounts record, emails_accounts incoming
+  Markers of the victim checked: 16 (emails_accounts record, emails_accounts incoming
     password, emails_accounts outgoing password, emails_accounts field, emails_accounts
     file, emails_accounts file name, emails_accounts note, emails_accounts upload,
     emails_accounts upload name, emails address, emails subject, emails body, emails
-    attachment, emails attachment name, emails folder, invoices record, session of carol).
-  Answers to the attackers checked: 3117, with a marker: 0.
+    attachment, emails attachment name, emails folder, session of carol).
+  Answers to the attackers checked: 3717, with a marker: 0.
   Access log entries of the attackers: 2, on the data of the victim: 0.
   Data of the victim unchanged: yes (emails_accounts record, emails_accounts control,
     emails_accounts versions, emails_accounts files, emails_accounts notes,
@@ -3671,7 +4194,96 @@ Isolation
   Version chains checked: 2 records, 4 versions, all valid.
 
 Alerts of ZAP
-  New: 0. Accepted by design: 1.
+  New: 0. Accepted by design: 3.
+    accepted 10049 Informational: Non-Storable Content (5 urls)
+    accepted 10104 Informational: User Agent Fuzzer (72 urls)
+    accepted 40038 Medium: Bypassing 403 (5 urls)
+
+Result: PASSED
+
+==========================================================================================
+ZAP audit: certs (mariadb), 2026-12-30 00:55 UTC, 1 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
+
+Victim: the certificates of eva, shared by the users with permissions. Attackers: alice
+  and grace, without permissions in the app, and a visitor.
+Messages recorded by ZAP: 6941, 6834 of them attacks of the active scan.
+Phases of the active scan, reads: 1435 attacks in 0 minutes, writes: 5399 attacks in 0
+  minutes.
+
+Isolation
+  Markers of the victim checked: 4 (certs name, certs common name, certs password,
+    session of carol).
+  Answers to the attackers checked: 3197, with a marker: 0.
+  Access log entries of the attackers: 0, on the data of the victim: 0.
+  Data of the victim unchanged: yes (certs, uploads).
+  Shell syntax in the name of a certificate ran: no.
+
+Alerts of ZAP
+  New: 0. Accepted by design: 4.
+    accepted 10049 Informational: Non-Storable Content (6 urls)
+    accepted 10104 Informational: User Agent Fuzzer (84 urls)
+    accepted 40038 Medium: Bypassing 403 (2 urls)
+    accepted 43 High: Source Code Disclosure - File Inclusion (2 urls)
+
+Result: PASSED
+
+==========================================================================================
+ZAP audit: admin (mariadb), 2026-12-30 00:56 UTC, 2 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
+
+Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
+Messages recorded by ZAP: 168088, 163030 of them attacks of the active scan.
+Phases of the active scan, reads: 120060 attacks in 1 minutes, writes: 42970 attacks in
+  0 minutes.
+
+Isolation
+  Markers of the victim checked: 13 (admin user agent, second session of carol, admin
+    filter, admin trash, admin trash name, admin upload, admin upload name, admin push,
+    admin cron, admin user description, admin group description, admin password hash,
+    session of carol).
+  Answers to the attackers checked: 168088, with a marker: 0.
+  Access log entries of the attackers: 0, on the data of the victim: 0.
+  Data of the victim unchanged: yes (users, users perms, users passwords, users tokens,
+    users new, groups, groups perms, uploads, contents).
+
+Alerts of ZAP
+  New: 0. Accepted by design: 5.
+    accepted 10024 Informational: Information Disclosure - Sensitive Information in URL
+      (130 urls)
+    accepted 10049 Informational: Non-Storable Content (561 urls)
+    accepted 10111 Informational: Authentication Request Identified (5 urls)
+    accepted 10104 Informational: User Agent Fuzzer (3636 urls)
+    accepted 40038 Medium: Bypassing 403 (298 urls)
+
+Result: PASSED
+
+==========================================================================================
+ZAP audit: widgets (mariadb), 2026-12-30 00:59 UTC, 0 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
+
+Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
+Messages recorded by ZAP: 3994, 3810 of them attacks of the active scan.
+Phases of the active scan, reads: 3810 attacks in 0 minutes, writes: 0 attacks in 0
+  minutes.
+
+Isolation
+  Markers of the victim checked: 17 (emails_accounts record, emails_accounts incoming
+    password, emails_accounts outgoing password, emails_accounts field, emails_accounts
+    file, emails_accounts file name, emails_accounts note, emails_accounts upload,
+    emails_accounts upload name, emails address, emails subject, emails body, emails
+    attachment, emails attachment name, emails folder, invoices record, session of carol).
+  Answers to the attackers checked: 3994, with a marker: 0.
+  Access log entries of the attackers: 2, on the data of the victim: 0.
+  Data of the victim unchanged: yes (emails_accounts record, emails_accounts control,
+    emails_accounts versions, emails_accounts files, emails_accounts notes,
+    emails_accounts foreign files, emails_accounts foreign notes, emails, emails control,
+    emails addresses, emails folders, uploads, contents).
+  Version chains checked: 2 records, 4 versions, all valid.
+
+Alerts of ZAP
+  New: 0. Accepted by design: 2.
+    accepted 10049 Informational: Non-Storable Content (12 urls)
     accepted 10104 Informational: User Agent Fuzzer (156 urls)
 
 Result: PASSED
@@ -3681,14 +4293,20 @@ Result: PASSED
 
 ```
 Tests
-  passive  PASSED, 2026-12-27 13:06 UTC, 0 minutes
-  active   PASSED, 2026-12-27 13:07 UTC, 10 minutes
-  frontend PASSED, 2026-12-27 13:17 UTC, 0 minutes
-  records  PASSED, 2026-12-27 13:18 UTC, 19 minutes
-  emails   PASSED, 2026-12-27 13:37 UTC, 34 minutes
-  certs    PASSED, 2026-12-27 14:11 UTC, 0 minutes
-  admin    PASSED, 2026-12-27 14:12 UTC, 2 minutes
-  widgets  PASSED, 2026-12-27 14:15 UTC, 0 minutes
+  passive  PASSED, 2026-12-30 00:04 UTC, 2 minutes
+  active   PASSED, 2026-12-30 00:06 UTC, 14 minutes
+  frontend PASSED, 2026-12-30 00:21 UTC, 0 minutes
+  records  PASSED, 2026-12-30 00:21 UTC, 4 minutes
+  emails   PASSED, 2026-12-30 00:26 UTC, 3 minutes
+  sendmail PASSED, 2026-12-30 06:01 UTC, 0 minutes
+  certs    PASSED, 2026-12-30 00:30 UTC, 1 minutes
+  admin    PASSED, 2026-12-30 00:31 UTC, 3 minutes
+  widgets  PASSED, 2026-12-30 00:34 UTC, 0 minutes
+
+Accepted alerts that no test used, to review
+  40014 Low ~/\?/app/~
+  40018 High ~/\?/app/configlog/list/data$~
+  10062 High ~/\?/~
 
 The scans of the routes send the requests of the audit to every route of every app
 through ZAP, and repeat them with the attacks of its active rules. The blocks of the
@@ -3697,96 +4315,117 @@ check that no answer contains a marker, no access is logged and no data changes.
 The details of each test follow, the reports of ZAP are in zap-NAME-ENGINE.html.
 
 ==========================================================================================
-ZAP audit: passive (sqlite), 2026-12-27 13:06 UTC, 0 minutes
+ZAP audit: passive (sqlite), 2026-12-30 00:04 UTC, 2 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
 
 Requests: a visitor without session, a user without permissions and the admin to every
 route of every app, with and without a record id, and a sales user with customers.
-Messages recorded by ZAP: 4466, 0 of them attacks of the active scan.
-
-Alerts of ZAP
-  New: 0. Accepted by design: 4.
-    accepted 10111 Informational: Authentication Request Identified (3 urls)
-    accepted 2 Low: Private IP Disclosure (5 urls)
-    accepted 10112 Informational: Session Management Response Identified (6 urls)
-    accepted 10024 Informational: Information Disclosure - Sensitive Information in URL
-      (122 urls)
-
-Result: PASSED
-
-==========================================================================================
-ZAP audit: active (sqlite), 2026-12-27 13:07 UTC, 10 minutes
-
-Requests: a visitor without session, a user without permissions and the admin to every
-route of every app, with and without a record id, and a sales user with customers.
-Messages recorded by ZAP: 542443, 523315 of them attacks of the active scan.
+Messages recorded by ZAP: 2936, 0 of them attacks of the active scan.
 
 Alerts of ZAP
   New: 0. Accepted by design: 6.
-    accepted 10111 Informational: Authentication Request Identified (3 urls)
+    accepted 10049 Informational: Non-Storable Content (991 urls)
+    accepted 10111 Informational: Authentication Request Identified (2 urls)
     accepted 2 Low: Private IP Disclosure (5 urls)
-    accepted 10112 Informational: Session Management Response Identified (6 urls)
     accepted 10024 Informational: Information Disclosure - Sensitive Information in URL
-      (122 urls)
-    accepted 40014 Low: Cross Site Scripting Weakness (Persistent in JSON Response) (3
-      urls)
-    accepted 10104 Informational: User Agent Fuzzer (14616 urls)
+      (52 urls)
+    accepted 10112 Informational: Session Management Response Identified (5 urls)
+    accepted 10099 Medium: Source Code Disclosure - SQL (1 urls)
 
 Result: PASSED
 
 ==========================================================================================
-ZAP audit: frontend (sqlite), 2026-12-27 13:17 UTC, 0 minutes
+ZAP audit: active (sqlite), 2026-12-30 00:06 UTC, 14 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
 
-Requests: the index, 224 static files of the public directory, a missing file
-and the directories, as a browser loads the client.
-Messages recorded by ZAP: 11463, 10169 of them attacks of the active scan.
+Requests: a visitor without session, a user without permissions and the admin to every
+route of every app, with and without a record id, and a sales user with customers.
+Messages recorded by ZAP: 348701, 333459 of them attacks of the active scan.
+Phases of the active scan, reads: 328753 attacks in 11 minutes, writes: 4706 attacks in
+  0 minutes.
 
 Alerts of ZAP
   New: 0. Accepted by design: 9.
+    accepted 10049 Informational: Non-Storable Content (991 urls)
+    accepted 10111 Informational: Authentication Request Identified (2 urls)
+    accepted 2 Low: Private IP Disclosure (5 urls)
+    accepted 10024 Informational: Information Disclosure - Sensitive Information in URL
+      (52 urls)
+    accepted 10112 Informational: Session Management Response Identified (5 urls)
+    accepted 10099 Medium: Source Code Disclosure - SQL (1 urls)
+    accepted 10104 Informational: User Agent Fuzzer (11808 urls)
+    accepted 43 High: Source Code Disclosure - File Inclusion (2 urls)
+    accepted 40038 Medium: Bypassing 403 (494 urls)
+
+Result: PASSED
+
+==========================================================================================
+ZAP audit: frontend (sqlite), 2026-12-30 00:21 UTC, 0 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
+
+Requests: the index, 224 static files of the public directory, a missing file
+and the directories, as a browser loads the client.
+Messages recorded by ZAP: 30659, 29669 of them attacks of the active scan.
+
+Alerts of ZAP
+  New: 0. Accepted by design: 14.
+    accepted 10049 Informational: Non-Storable Content (3 urls)
     accepted 10055 Medium: CSP: style-src unsafe-inline (123 urls)
     accepted 10055 Medium: CSP: script-src unsafe-hashes (2 urls)
     accepted 10109 Informational: Modern Web Application (3 urls)
+    accepted 10049 Informational: Storable and Cacheable Content (217 urls)
+    accepted 90004 Low: Cross-Origin-Embedder-Policy Header Missing or Invalid (120 urls)
     accepted 10055 Medium: CSP: Failure to Define Directive with No Fallback (4 urls)
     accepted 10055 Medium: CSP: Wildcard Directive (4 urls)
     accepted 10055 Medium: CSP: script-src unsafe-inline (4 urls)
     accepted 10027 Informational: Information Disclosure - Suspicious Comments (3 urls)
     accepted 10096 Low: Timestamp Disclosure - Unix (145 urls)
+    accepted 10110 Low: Dangerous JS Functions (1 urls)
     accepted 10104 Informational: User Agent Fuzzer (1057 urls)
+    accepted 40038 Medium: Bypassing 403 (2 urls)
 
 Result: PASSED
 
 ==========================================================================================
-ZAP audit: records (sqlite), 2026-12-27 13:18 UTC, 19 minutes
+ZAP audit: records (sqlite), 2026-12-30 00:21 UTC, 4 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
 
 Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
-Messages recorded by ZAP: 27582, 26863 of them attacks of the active scan.
+Messages recorded by ZAP: 33081, 32384 of them attacks of the active scan.
+Phases of the active scan, reads: 11388 attacks in 0 minutes, writes: 20996 attacks in 4
+  minutes.
 
 Isolation
   Markers of the victim checked: 15 (customers record, customers field, customers file,
     customers file name, customers note, customers upload, customers upload name, invoices
     record, invoices field, invoices file, invoices file name, invoices note, invoices
     upload, invoices upload name, session of carol).
-  Answers to the attackers checked: 27582, with a marker: 0.
-  Access log entries of the attackers: 10056, on the data of the victim: 0.
+  Answers to the attackers checked: 33081, with a marker: 0.
+  Access log entries of the attackers: 12226, on the data of the victim: 0.
   Data of the victim unchanged: yes (customers record, customers control, customers
     versions, customers files, customers notes, customers foreign files, customers foreign
     notes, invoices record, invoices control, invoices versions, invoices files, invoices
     notes, invoices foreign files, invoices foreign notes, invoices lines, invoices taxes,
     uploads, contents).
-  Version chains checked: 8 records, 7191 versions, all valid.
+  Version chains checked: 8 records, 11864 versions, all valid.
 
 Alerts of ZAP
-  New: 0. Accepted by design: 2.
-    accepted 40014 Low: Cross Site Scripting Weakness (Persistent in JSON Response) (2
-      urls)
-    accepted 10104 Informational: User Agent Fuzzer (612 urls)
+  New: 0. Accepted by design: 4.
+    accepted 10049 Informational: Non-Storable Content (47 urls)
+    accepted 10104 Informational: User Agent Fuzzer (576 urls)
+    accepted 40038 Medium: Bypassing 403 (20 urls)
+    accepted 43 High: Source Code Disclosure - File Inclusion (4 urls)
 
 Result: PASSED
 
 ==========================================================================================
-ZAP audit: emails (sqlite), 2026-12-27 13:37 UTC, 34 minutes
+ZAP audit: emails (sqlite), 2026-12-30 00:26 UTC, 3 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
 
 Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
-Messages recorded by ZAP: 30575, 29757 of them attacks of the active scan.
+Messages recorded by ZAP: 33609, 32866 of them attacks of the active scan.
+Phases of the active scan, reads: 10893 attacks in 0 minutes, writes: 21973 attacks in 2
+  minutes.
 
 Isolation
   Markers of the victim checked: 16 (emails_accounts record, emails_accounts incoming
@@ -3794,82 +4433,40 @@ Isolation
     file, emails_accounts file name, emails_accounts note, emails_accounts upload,
     emails_accounts upload name, emails address, emails subject, emails body, emails
     attachment, emails attachment name, emails folder, session of carol).
-  Answers to the attackers checked: 30575, with a marker: 0.
-  Access log entries of the attackers: 4152, on the data of the victim: 0.
+  Answers to the attackers checked: 33609, with a marker: 0.
+  Access log entries of the attackers: 5052, on the data of the victim: 0.
   Data of the victim unchanged: yes (emails_accounts record, emails_accounts control,
     emails_accounts versions, emails_accounts files, emails_accounts notes,
     emails_accounts foreign files, emails_accounts foreign notes, emails, emails control,
     emails addresses, emails folders, uploads, contents).
-  Version chains checked: 2 records, 3319 versions, all valid.
+  Version chains checked: 2 records, 4880 versions, all valid.
 
 Alerts of ZAP
-  New: 0. Accepted by design: 3.
+  New: 0. Accepted by design: 5.
+    accepted 10049 Informational: Non-Storable Content (51 urls)
     accepted 2 Low: Private IP Disclosure (1 urls)
-    accepted 40014 Low: Cross Site Scripting Weakness (Persistent in JSON Response) (1
-      urls)
-    accepted 10104 Informational: User Agent Fuzzer (708 urls)
+    accepted 10104 Informational: User Agent Fuzzer (624 urls)
+    accepted 43 High: Source Code Disclosure - File Inclusion (6 urls)
+    accepted 40038 Medium: Bypassing 403 (19 urls)
 
 Result: PASSED
 
 ==========================================================================================
-ZAP audit: certs (sqlite), 2026-12-27 14:11 UTC, 0 minutes
-
-Victim: the certificates of eva, shared by the users with permissions. Attackers: alice
-  and grace, without permissions in the app, and a visitor.
-Messages recorded by ZAP: 5651, 5548 of them attacks of the active scan.
-
-Isolation
-  Markers of the victim checked: 4 (certs name, certs common name, certs password,
-    session of carol).
-  Answers to the attackers checked: 2511, with a marker: 0.
-  Access log entries of the attackers: 0, on the data of the victim: 0.
-  Data of the victim unchanged: yes (certs, uploads).
-  Shell syntax in the name of a certificate ran: no.
-
-Alerts of ZAP
-  New: 0. Accepted by design: 1.
-    accepted 10104 Informational: User Agent Fuzzer (84 urls)
-
-Result: PASSED
-
-==========================================================================================
-ZAP audit: admin (sqlite), 2026-12-27 14:12 UTC, 2 minutes
+ZAP audit: sendmail (sqlite), 2026-12-30 06:01 UTC, 0 minutes
+Code: SaltOS r3031 (57e30c3cf) with local changes
 
 Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
-Messages recorded by ZAP: 131195, 126450 of them attacks of the active scan.
+Messages recorded by ZAP: 3716, 3624 of them attacks of the active scan.
+Phases of the active scan, reads: 1184 attacks in 0 minutes, writes: 2440 attacks in 0
+  minutes.
 
 Isolation
-  Markers of the victim checked: 13 (admin user agent, second session of carol, admin
-    filter, admin trash, admin trash name, admin upload, admin upload name, admin push,
-    admin cron, admin user description, admin group description, admin password hash,
-    session of carol).
-  Answers to the attackers checked: 131195, with a marker: 0.
-  Access log entries of the attackers: 0, on the data of the victim: 0.
-  Data of the victim unchanged: yes (users, users perms, users passwords, users tokens,
-    users new, groups, groups perms, uploads, contents).
-
-Alerts of ZAP
-  New: 0. Accepted by design: 3.
-    accepted 10024 Informational: Information Disclosure - Sensitive Information in URL
-      (124 urls)
-    accepted 10111 Informational: Authentication Request Identified (3 urls)
-    accepted 10104 Informational: User Agent Fuzzer (3636 urls)
-
-Result: PASSED
-
-==========================================================================================
-ZAP audit: widgets (sqlite), 2026-12-27 14:15 UTC, 0 minutes
-
-Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
-Messages recorded by ZAP: 3117, 2933 of them attacks of the active scan.
-
-Isolation
-  Markers of the victim checked: 17 (emails_accounts record, emails_accounts incoming
+  Markers of the victim checked: 16 (emails_accounts record, emails_accounts incoming
     password, emails_accounts outgoing password, emails_accounts field, emails_accounts
     file, emails_accounts file name, emails_accounts note, emails_accounts upload,
     emails_accounts upload name, emails address, emails subject, emails body, emails
-    attachment, emails attachment name, emails folder, invoices record, session of carol).
-  Answers to the attackers checked: 3117, with a marker: 0.
+    attachment, emails attachment name, emails folder, session of carol).
+  Answers to the attackers checked: 3716, with a marker: 0.
   Access log entries of the attackers: 2, on the data of the victim: 0.
   Data of the victim unchanged: yes (emails_accounts record, emails_accounts control,
     emails_accounts versions, emails_accounts files, emails_accounts notes,
@@ -3878,7 +4475,96 @@ Isolation
   Version chains checked: 2 records, 4 versions, all valid.
 
 Alerts of ZAP
-  New: 0. Accepted by design: 1.
+  New: 0. Accepted by design: 3.
+    accepted 10049 Informational: Non-Storable Content (5 urls)
+    accepted 10104 Informational: User Agent Fuzzer (72 urls)
+    accepted 40038 Medium: Bypassing 403 (5 urls)
+
+Result: PASSED
+
+==========================================================================================
+ZAP audit: certs (sqlite), 2026-12-30 00:30 UTC, 1 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
+
+Victim: the certificates of eva, shared by the users with permissions. Attackers: alice
+  and grace, without permissions in the app, and a visitor.
+Messages recorded by ZAP: 6939, 6832 of them attacks of the active scan.
+Phases of the active scan, reads: 1433 attacks in 0 minutes, writes: 5399 attacks in 0
+  minutes.
+
+Isolation
+  Markers of the victim checked: 4 (certs name, certs common name, certs password,
+    session of carol).
+  Answers to the attackers checked: 3196, with a marker: 0.
+  Access log entries of the attackers: 0, on the data of the victim: 0.
+  Data of the victim unchanged: yes (certs, uploads).
+  Shell syntax in the name of a certificate ran: no.
+
+Alerts of ZAP
+  New: 0. Accepted by design: 4.
+    accepted 10049 Informational: Non-Storable Content (6 urls)
+    accepted 10104 Informational: User Agent Fuzzer (84 urls)
+    accepted 40038 Medium: Bypassing 403 (2 urls)
+    accepted 43 High: Source Code Disclosure - File Inclusion (2 urls)
+
+Result: PASSED
+
+==========================================================================================
+ZAP audit: admin (sqlite), 2026-12-30 00:31 UTC, 3 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
+
+Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
+Messages recorded by ZAP: 168089, 163031 of them attacks of the active scan.
+Phases of the active scan, reads: 120061 attacks in 1 minutes, writes: 42970 attacks in
+  1 minutes.
+
+Isolation
+  Markers of the victim checked: 13 (admin user agent, second session of carol, admin
+    filter, admin trash, admin trash name, admin upload, admin upload name, admin push,
+    admin cron, admin user description, admin group description, admin password hash,
+    session of carol).
+  Answers to the attackers checked: 168089, with a marker: 0.
+  Access log entries of the attackers: 0, on the data of the victim: 0.
+  Data of the victim unchanged: yes (users, users perms, users passwords, users tokens,
+    users new, groups, groups perms, uploads, contents).
+
+Alerts of ZAP
+  New: 0. Accepted by design: 5.
+    accepted 10024 Informational: Information Disclosure - Sensitive Information in URL
+      (130 urls)
+    accepted 10049 Informational: Non-Storable Content (561 urls)
+    accepted 10111 Informational: Authentication Request Identified (5 urls)
+    accepted 10104 Informational: User Agent Fuzzer (3636 urls)
+    accepted 40038 Medium: Bypassing 403 (298 urls)
+
+Result: PASSED
+
+==========================================================================================
+ZAP audit: widgets (sqlite), 2026-12-30 00:34 UTC, 0 minutes
+Code: SaltOS r3030 (76ce46ee2) with local changes
+
+Victim: carol (sales_b). Attackers: alice (sales_a), grace (no permissions), visitor.
+Messages recorded by ZAP: 3994, 3810 of them attacks of the active scan.
+Phases of the active scan, reads: 3810 attacks in 0 minutes, writes: 0 attacks in 0
+  minutes.
+
+Isolation
+  Markers of the victim checked: 17 (emails_accounts record, emails_accounts incoming
+    password, emails_accounts outgoing password, emails_accounts field, emails_accounts
+    file, emails_accounts file name, emails_accounts note, emails_accounts upload,
+    emails_accounts upload name, emails address, emails subject, emails body, emails
+    attachment, emails attachment name, emails folder, invoices record, session of carol).
+  Answers to the attackers checked: 3994, with a marker: 0.
+  Access log entries of the attackers: 2, on the data of the victim: 0.
+  Data of the victim unchanged: yes (emails_accounts record, emails_accounts control,
+    emails_accounts versions, emails_accounts files, emails_accounts notes,
+    emails_accounts foreign files, emails_accounts foreign notes, emails, emails control,
+    emails addresses, emails folders, uploads, contents).
+  Version chains checked: 2 records, 4 versions, all valid.
+
+Alerts of ZAP
+  New: 0. Accepted by design: 2.
+    accepted 10049 Informational: Non-Storable Content (12 urls)
     accepted 10104 Informational: User Agent Fuzzer (156 urls)
 
 Result: PASSED

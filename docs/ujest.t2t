@@ -1,5 +1,5 @@
 Jest Test Documentation
-SaltOS 4.2 r3019
+SaltOS 4.2 r3031
 December 2026
 
 
@@ -3769,8 +3769,8 @@ says when it was run and the code it ran on, the code of this document can be ne
 ++Jest tests of SaltOS++
 
 ```
-Run: 2026-12-28 22:48 UTC, 2 minutes of tests
-Code: SaltOS r3019 (6c4e226ef) with local changes
+Run: 2026-12-30 06:44 CET, 2 minutes of tests
+Code: SaltOS r3031 (57e30c3cf)
 
   File                              Tests  Assertions  Result
   test_apps.js                          6           -  PASSED
@@ -3792,7 +3792,7 @@ Code: SaltOS r3019 (6c4e226ef) with local changes
   test_window.js                       13           -  PASSED
   Total                               486           -
 
-Line coverage: 81.31% (8456 of 10399 lines)
+Line coverage: 81.33% (8467 of 10410 lines)
 
 Result: PASSED
 ```

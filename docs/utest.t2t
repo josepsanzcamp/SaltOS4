@@ -1,5 +1,5 @@
 Phpunit Test Documentation
-SaltOS 4.2 r3019
+SaltOS 4.2 r3031
 December 2026
 
 
@@ -1066,6 +1066,16 @@ public function test_version(): void
 
 This test performs some tests to validate the correctness
 of the version functions
+
+
++++version cache test+++
+
+```
+public function test_version_cache(): void
+```
+
+This test checks that the row with ver_id -1 keeps the last state, the same state
+that get_version restores from all the versions, also after a del_version
 
 
 +++version passwords test+++
@@ -4824,8 +4834,8 @@ says when it was run and the code it ran on, the code of this document can be ne
 ++PHPUnit tests of SaltOS++
 
 ```
-Run: 2026-12-28 22:43 UTC, 3 minutes of tests
-Code: SaltOS r3019 (6c4e226ef) with local changes
+Run: 2026-12-30 06:41 CET, 3 minutes of tests
+Code: SaltOS r3031 (57e30c3cf)
 
   File                              Tests  Assertions  Result
   test_about.php                        1          18  PASSED
@@ -4842,7 +4852,7 @@ Code: SaltOS r3019 (6c4e226ef) with local changes
   test_color.php                        1          12  PASSED
   test_common.php                       3          58  PASSED
   test_config.php                       1          27  PASSED
-  test_control.php                      8          90  PASSED
+  test_control.php                      9         109  PASSED
   test_crm.php                          7         119  PASSED
   test_cron.php                         1          49  PASSED
   test_customers.php                    1          43  PASSED
@@ -4886,8 +4896,8 @@ Code: SaltOS r3019 (6c4e226ef) with local changes
   test_sales.php                        9         176  PASSED
   test_semaphore.php                    1          44  PASSED
   test_server.php                       1          13  PASSED
-  test_sql.php                          1          68  PASSED
-  test_strings.php                      1          31  PASSED
+  test_sql.php                          1          75  PASSED
+  test_strings.php                      1          94  PASSED
   test_strtr.php                        1           3  PASSED
   test_system.php                       1          56  PASSED
   test_tokens.php                       1          14  PASSED
@@ -4903,9 +4913,9 @@ Code: SaltOS r3019 (6c4e226ef) with local changes
   test_xml.php                          1          56  PASSED
   test_yaml.php                         1         353  PASSED
   test_zindex.php                       1           5  PASSED
-  Total                               197        5901
+  Total                               198        5990
 
-Line coverage: 96.33% (13569 of 14085 lines)
+Line coverage: 96.32% (13645 of 14165 lines)
 
 Result: PASSED
 ```
