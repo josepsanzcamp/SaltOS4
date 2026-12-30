@@ -50,8 +50,8 @@ $files = array_flip($files);
 $open = "/**\n";
 $close = " */\n";
 foreach ($files as $file => $temp) {
-    $excludes = ['.htaccess', '.min.', 'utest/files/', 'utest/php/', 'ujest/snaps/', 'ujest/diagrams/',
-        'audit/files/', 'audit/reports/', 'utest/reports/', 'ujest/reports/',
+    $excludes = ['.htaccess', 'Dockerfile', '.min.', 'utest/files/', 'utest/php/', 'ujest/snaps/',
+        'ujest/diagrams/', 'audit/files/', 'audit/reports/', 'utest/reports/', 'ujest/reports/',
     ];
     $found = false;
     foreach ($excludes as $exclude) {
@@ -72,7 +72,7 @@ foreach ($files as $file => $temp) {
         $pos3 = strpos($buffer, "\n", $pos2 + strlen($close));
         if ($pos2 === false || $pos3 === false) {
             echo "Internal error processing $file\n";
-            die();
+            exit(1);
         }
         $a = trim(substr($buffer, $pos2 + strlen($close), $pos3 - $pos2 - strlen($close)));
         if (substr($a, -5, 5) === ' => {') {
@@ -120,7 +120,7 @@ foreach ($files as $file => $temp) {
     array_shift($matches);
     if (!count($matches)) {
         echo "Internal error processing $file\n";
-        die();
+        exit(1);
     }
     $files[$file] = $matches;
 }
@@ -184,7 +184,7 @@ foreach ($files as $file => $contents) {
     } else {
         ob_clean();
         echo "Internal error processing $file\n";
-        die();
+        exit(1);
     }
     if (isset($map[$path2])) {
         $path2 = $map[$path2];

@@ -414,7 +414,9 @@ abstract class zap_test extends zap_isolation
         $flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR;
         $accepted = dirname(__DIR__) . "/reports/zap-$name-$engine.accepted";
         file_put_contents($accepted, json_encode($used, $flags));
-        $tests = ['passive', 'active', 'frontend', 'records', 'emails', 'certs', 'admin', 'widgets'];
+        $tests = [
+            'passive', 'active', 'frontend', 'records', 'emails', 'sendmail', 'certs', 'admin', 'widgets',
+        ];
         $parts = [];
         $results = [];
         $entries = [];
