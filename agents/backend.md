@@ -222,8 +222,9 @@ Supported authentication actions:
 - `auth/update`: Changes the password of the currently authenticated user.
 - `auth/renew`: Replaces an expired password using the login, expired password and confirmed new password.
 - `auth/twofactor/<action>`: Manages the two-factor authentication of the current user from the profile: `status`, `setup`, `enable` (`code` and `secret`) and `disable` (`code`).
+- `auth/sessions/<action>`: Manages the active sessions of the current user from the profile: `list` (the sessions with the `current` flag) and `close` (`ids`, the current session is only closed by the logout).
 
-Successful login, update and renewal issue a fresh token and revoke earlier active tokens for that user.
+Successful login, update and renewal issue a fresh token. A login keeps the earlier active tokens of the user up to `auth/maxsessions` in `xml/config.xml` (five by default), closing the oldest ones, so the user can work from several devices. The update and the renewal of the password revoke all the earlier active tokens of the user.
 Every attempt to login or to renew the password is stored in `tbl_users_logins` with its address, browser and status (`ok`, `ko`, `expired`, `blocked` or `twofactor`), and is never removed. Five failures of a login from the same address, or twenty from the same address, within fifteen minutes lock it until fifteen minutes after the last failure, and the locked attempts return `Too many attempts` without checking the password (`auth/loginattempts`, `auth/loginaddrattempts` and `auth/loginwindow` in `xml/config.xml`). A successful login resets the failures of its login and address. Disabling a user closes its active tokens.
 The client address is `REMOTE_ADDR`, the `X-Real-IP` header is only used when the request comes from an address of `server/trustedproxies`.
 The HTTP regression tests are in `audit/test_auth.php`, `audit/test_sessions.php` and `audit/test_hardening.php`.
@@ -309,7 +310,8 @@ Tokens are subject to expiration based on system configuration (`auth/tokenshort
 
 - After a period of inactivity, each `auth/check` renews the expiration up to the maximum lifetime of the token
 - On user logout
-- When the same user gets a new token (login, password update or password renew)
+- When the same user gets a new token beyond the `auth/maxsessions` limit (login), or changes the password (password update or password renew)
+- When the user closes them from the sessions of the profile
 - When the user has not an active password, for example because it has expired
 - When the user is out of its allowed time range or days
 - When an administrator deactivates them

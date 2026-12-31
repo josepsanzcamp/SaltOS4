@@ -167,4 +167,74 @@ final class test_web_tokens extends TestCase
         $this->assertSame($json2['status'], 'ko');
         $this->assertSame(count($json2), 3);
     }
+
+    #[testdox('sessions action')]
+    /**
+     * Sessions
+     *
+     * This function checks that a login keeps the previous sessions up to the auth/maxsessions
+     * of the config, closing the oldest ones, and the list and close actions of the sessions
+     * used by the profile, the current session can not be closed by the close action
+     */
+    public function test_sessions(): void
+    {
+        $tokens = [];
+        for ($i = 0; $i < 6; $i++) {
+            $json = test_web_helper('auth/login', [
+                'user' => 'admin',
+                'pass' => 'admin',
+            ], '', '');
+            $this->assertSame($json['status'], 'ok');
+            $tokens[] = $json['token'];
+        }
+
+        // The sixth login closes the first session and keeps the other five
+        $json = test_web_helper('auth/check', '', $tokens[0], '');
+        $this->assertSame($json['status'], 'ko');
+        for ($i = 1; $i < 6; $i++) {
+            $json = test_web_helper('auth/check', '', $tokens[$i], '');
+            $this->assertSame($json['status'], 'ok');
+        }
+
+        // The list starts with the current session
+        $json = test_web_helper('auth/sessions/list', '', $tokens[5], '');
+        $this->assertSame($json['status'], 'ok');
+        $this->assertSame(count($json['rows']), 5);
+        $this->assertSame(array_column($json['rows'], 'current'), [true, false, false, false, false]);
+        $ids = array_column($json['rows'], 'id');
+
+        // The close action closes the given sessions except the current one
+        $json = test_web_helper('auth/sessions/close', [
+            'ids' => [$ids[0], $ids[4]],
+        ], $tokens[5], '');
+        $this->assertSame($json['status'], 'ok');
+        $this->assertSame(count($json), 1);
+        $json = test_web_helper('auth/check', '', $tokens[1], '');
+        $this->assertSame($json['status'], 'ko');
+        $json = test_web_helper('auth/check', '', $tokens[5], '');
+        $this->assertSame($json['status'], 'ok');
+
+        // Close the others
+        $json = test_web_helper('auth/sessions/close', [
+            'ids' => implode(',', array_slice($ids, 1, 3)),
+        ], $tokens[5], '');
+        $this->assertSame($json['status'], 'ok');
+        $json = test_web_helper('auth/sessions/list', '', $tokens[5], '');
+        $this->assertSame($json['status'], 'ok');
+        $this->assertSame(count($json['rows']), 1);
+        $this->assertSame($json['rows'][0]['current'], true);
+
+        // Without session
+        $json = test_web_helper('auth/sessions/list', '', '', '');
+        $this->assertSame($json['status'], 'ko');
+        $this->assertSame(count($json), 3);
+        $json = test_web_helper('auth/sessions/close', [
+            'ids' => [$ids[0]],
+        ], '', '');
+        $this->assertSame($json['status'], 'ko');
+        $this->assertSame(count($json), 3);
+
+        $json = test_web_helper('auth/logout', '', $tokens[5], '');
+        $this->assertSame($json['status'], 'ok');
+    }
 }

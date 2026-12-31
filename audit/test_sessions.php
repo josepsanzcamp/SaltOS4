@@ -24,8 +24,8 @@ declare(strict_types=1);
 /**
  * Audit sessions
  *
- * This test checks the replacement of the tokens, the logout, the expiration and the refresh
- * of the sessions.
+ * This test checks the limit of the sessions of a user, the sessions of the profile, the logout,
+ * the expiration and the refresh of the sessions.
  */
 require_once __DIR__ . '/lib/auth_profiles.php';
 
@@ -37,12 +37,12 @@ require_once __DIR__ . '/lib/auth_profiles.php';
 final class test_sessions extends auth_profiles
 {
     /**
-     * Replacement and logout
+     * Limit and logout
      *
-     * Checks that a new token replaces the previous one and that the logout closes the
-     * session.
+     * Checks that a new login keeps the previous sessions up to the limit of five, closing the
+     * oldest one, and that the logout closes only its session.
      */
-    public function test_replacement_and_logout(): void
+    public function test_limit_and_logout(): void
     {
         $first = $this->session('alice', $this->login('alice'));
         $other = $this->session('carol', $this->login('carol'));
@@ -51,14 +51,58 @@ final class test_sessions extends auth_profiles
 
         $second = $this->session('alice', $this->login('alice'));
         $this->assertTrue($second !== $first);
+        $this->customer($first, 'alice');
+        $this->customer($second, 'alice');
+
+        $last = $second;
+        for ($i = 0; $i < 4; $i++) {
+            $last = $this->session('alice', $this->login('alice'));
+        }
         $this->closed($first);
+        $this->customer($second, 'alice');
+        $this->customer($last, 'alice');
+        $this->customer($other, 'carol');
+
+        $this->assertSame('ok', $this->instance->request('auth/logout', [], $last)['status']);
+        $this->closed($last);
+        $this->rejected($this->instance->request('auth/logout', [], $last));
+        $this->customer($second, 'alice');
+        $this->customer($other, 'carol');
+    }
+
+    /**
+     * Sessions of the profile
+     *
+     * Checks that the profile lists only the sessions of the user and closes the other ones,
+     * that the current session is not closed by this action and that a user can not close
+     * the sessions of another user.
+     */
+    public function test_profile_sessions(): void
+    {
+        $first = $this->session('alice', $this->login('alice'));
+        $second = $this->session('alice', $this->login('alice'));
+        $other = $this->session('carol', $this->login('carol'));
+
+        $list = $this->instance->request('auth/sessions/list', [], $second);
+        $this->assertSame('ok', $list['status']);
+        $this->assertCount(2, $list['rows']);
+        $this->assertSame([true, false], array_column($list['rows'], 'current'));
+        $ids = array_column($list['rows'], 'id');
+        $this->rejected($this->instance->request('auth/sessions/list'));
+
+        $close = $this->instance->request('auth/sessions/close', ['ids' => $ids], $other);
+        $this->assertSame('ok', $close['status']);
+        $this->customer($first, 'alice');
         $this->customer($second, 'alice');
         $this->customer($other, 'carol');
 
-        $this->assertSame('ok', $this->instance->request('auth/logout', [], $second)['status']);
-        $this->closed($second);
-        $this->rejected($this->instance->request('auth/logout', [], $second));
-        $this->customer($other, 'carol');
+        $close = $this->instance->request('auth/sessions/close', ['ids' => $ids], $second);
+        $this->assertSame('ok', $close['status']);
+        $this->closed($first);
+        $this->customer($second, 'alice');
+        $list = $this->instance->request('auth/sessions/list', [], $second);
+        $this->assertCount(1, $list['rows']);
+        $this->rejected($this->instance->request('auth/sessions/close', ['ids' => $ids]));
     }
 
     /**

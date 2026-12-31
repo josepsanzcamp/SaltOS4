@@ -78,3 +78,9 @@ max: Màx
 avg: Mitjana
 sum: Suma
 there_are_no_database_statistics_available: No hi ha estadístiques de base de dades disponibles
+active_sessions: Sessions actives
+close_this_session: Tancar aquesta sessió
+close_the_others: Tancar les altres
+close_the_other_active_sessions: Tancar les altres sessions actives
+sessions_closed: Sessions tancades
+browser: Navegador

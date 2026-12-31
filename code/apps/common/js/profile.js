@@ -48,6 +48,7 @@ saltos.profile.init = arg => {
     saltos.render.get_wrapper(document.getElementById('color_theme')).replaceChildren(theme);
     document.getElementById('lang').value = saltos.gettext.get();
     saltos.profile.__twofactor_status();
+    saltos.profile.__sessions_list();
 };
 
 /**
@@ -185,6 +186,145 @@ saltos.profile.twofactor = async () => {
 };
 
 /**
+ * Sessions list helper
+ *
+ * This method requests the active sessions of the user and paints them in a table, from the
+ * newest to the oldest, each session has the action to close it except the current one, that
+ * is closed by the logout, and the button to close the others is only enabled when there are
+ * other sessions
+ */
+saltos.profile.__sessions_list = async () => {
+    const response = await saltos.authenticate.sessions('list');
+    if (!response || response.status !== 'ok') {
+        return;
+    }
+    saltos.profile.__sessions_ids = [];
+    const data = response.rows.map(row => {
+        const current = saltos.core.eval_bool(row.current);
+        if (!current) {
+            saltos.profile.__sessions_ids.push(row.id);
+        }
+        return {
+            user_agent: saltos.profile.__sessions_agent(row.user_agent),
+            remote_addr: row.remote_addr,
+            created_at: row.created_at,
+            updated_at: row.updated_at,
+            expires_at: row.expires_at,
+            actions: {
+                close: {
+                    arg: current ? '' : row.id,
+                },
+            },
+        };
+    });
+    const table = saltos.gettext.render.field('table', {
+        id: 'sessions',
+        label: 'Active sessions',
+        header: {
+            user_agent: {
+                label: 'Browser',
+                nowrap: true,
+            },
+            remote_addr: {
+                label: 'Remote address',
+                nowrap: true,
+            },
+            created_at: {
+                label: 'Created',
+                nowrap: true,
+            },
+            updated_at: {
+                label: 'Updated',
+                nowrap: true,
+            },
+            expires_at: {
+                label: 'Expires',
+                nowrap: true,
+            },
+        },
+        data: data,
+        actions: {
+            close: {
+                icon: 'logout',
+                tooltip: 'Close this session',
+                onclick: id => saltos.profile.__sessions_close([id]),
+            },
+        },
+        dropdown: false,
+    });
+    saltos.render.get_wrapper(document.getElementById('sessions')).replaceChildren(table);
+    const button = document.getElementById('sessions_others');
+    button.saltos.set_disabled(!saltos.profile.__sessions_ids.length);
+};
+
+/**
+ * Sessions agent helper
+ *
+ * This method returns a summary of the user agent of a session with the name and the major
+ * version of the browser and the operating system, as Firefox 146 (Linux), the order of the
+ * checks matters because the user agents also contain the names of other browsers, and the
+ * user agents that are not detected, as the ones of the command line tools, are returned as is
+ *
+ * @agent => the user agent of the session
+ */
+saltos.profile.__sessions_agent = agent => {
+    const browsers = [
+        ['Edge', /Edg(?:e|A|iOS)?\/(\d+)/],
+        ['Opera', /OPR\/(\d+)/],
+        ['Samsung Internet', /SamsungBrowser\/(\d+)/],
+        ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/],
+        ['Chrome', /(?:Chrome|CriOS)\/(\d+)/],
+        ['Safari', /Version\/(\d+).*Safari\//],
+    ];
+    const systems = [
+        ['Android', /Android/],
+        ['iOS', /iPhone|iPad|iPod/],
+        ['Windows', /Windows/],
+        ['macOS', /Macintosh|Mac OS X/],
+        ['ChromeOS', /CrOS/],
+        ['Linux', /Linux/],
+    ];
+    const browser = browsers.find(item => item[1].test(agent));
+    if (!browser) {
+        return agent;
+    }
+    const system = systems.find(item => item[1].test(agent));
+    let result = browser[0] + ' ' + agent.match(browser[1])[1];
+    if (system) {
+        result += ' (' + system[0] + ')';
+    }
+    return result;
+};
+
+/**
+ * Sessions close helper
+ *
+ * This method closes the given sessions of the user and paints the active sessions again
+ *
+ * @ids => the ids of the sessions to close
+ */
+saltos.profile.__sessions_close = async ids => {
+    if (!ids.length) {
+        return;
+    }
+    const response = await saltos.authenticate.sessions('close', {ids: ids});
+    if (!response || response.status !== 'ok') {
+        return;
+    }
+    saltos.app.toast('Response', 'Sessions closed');
+    saltos.profile.__sessions_list();
+};
+
+/**
+ * Sessions others
+ *
+ * This method closes all the active sessions of the user except the current one
+ */
+saltos.profile.sessions_others = () => {
+    saltos.profile.__sessions_close(saltos.profile.__sessions_ids || []);
+};
+
+/**
  * Update authentication settings
  *
  * This method restores the previous state of the application if necessary,
@@ -233,3 +373,4 @@ saltos.actions.register('profile.twofactor_setup', () => saltos.profile.twofacto
 saltos.actions.register('profile.twofactor', () => saltos.profile.twofactor());
 saltos.actions.register('profile.twofactor_disable', () => saltos.profile.twofactor_disable());
 saltos.actions.register('profile.twofactor_cancel', () => saltos.profile.twofactor_cancel());
+saltos.actions.register('profile.sessions_others', () => saltos.profile.sessions_others());

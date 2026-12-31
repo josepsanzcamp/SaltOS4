@@ -74,7 +74,8 @@
  * the types are text (default), icon (the value is the name of the icon), boolean (the value
  * is 1 for true and other values for false, painted as a green check or a red cross), html
  * and link, the color attribute in the header specification contains the name of the data
- * field that contains the background color of the cell
+ * field that contains the background color of the cell, and the nowrap attribute paints the
+ * cells of the column without line breaks
  */
 saltos.material.__field.table = field => {
     saltos.core.check_params(field, ['type', 'id', 'checkbox', 'dropdown',
@@ -143,6 +144,9 @@ saltos.material.__field.table = field => {
                 th.append(val.label);
                 if ('align' in val) {
                     th.classList.add('text-' + val.align);
+                }
+                if ('nowrap' in val && saltos.core.eval_bool(val.nowrap)) {
+                    th.classList.add('text-nowrap');
                 }
                 if ('order' in val && saltos.core.eval_bool(val.order)) {
                     th.classList.add('text-nowrap');
@@ -337,6 +341,11 @@ saltos.material.__field.table = field => {
                 }
                 if (typeof iterator[key2] === 'object' && 'align' in iterator[key2]) {
                     td.classList.add('text-' + iterator[key2].align);
+                }
+                if (typeof iterator[key2] === 'object' && 'nowrap' in iterator[key2]) {
+                    if (saltos.core.eval_bool(iterator[key2].nowrap)) {
+                        td.classList.add('text-nowrap');
+                    }
                 }
                 if (typeof iterator[key2] === 'object' && 'color' in iterator[key2]) {
                     if (iterator[key2].color in val) {

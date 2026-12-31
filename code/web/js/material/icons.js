@@ -67,6 +67,7 @@ saltos.material.__icons = {
     'home':            'home',
     'key':             'key',
     'login':           'login',
+    'logout':          'logout',
     'mail':            'mail',
     'menu':            'menu',
     'move':            'open_with',

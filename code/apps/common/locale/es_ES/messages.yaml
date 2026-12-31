@@ -78,3 +78,9 @@ max: Máx
 avg: Media
 sum: Suma
 there_are_no_database_statistics_available: No hay estadísticas de base de datos disponibles
+active_sessions: Sesiones activas
+close_this_session: Cerrar esta sesión
+close_the_others: Cerrar las demás
+close_the_other_active_sessions: Cerrar las demás sesiones activas
+sessions_closed: Sesiones cerradas
+browser: Navegador

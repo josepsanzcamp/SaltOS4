@@ -77,6 +77,12 @@ switch (get_data('rest/1')) {
             get_data('json/secret')
         );
         break;
+    case 'sessions':
+        [$array, $extra] = authsessions(
+            get_data('rest/2'),
+            get_data('json/ids')
+        );
+        break;
     default:
         show_php_error(['phperror' => 'Unknown action']);
 }

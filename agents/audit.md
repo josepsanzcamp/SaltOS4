@@ -108,7 +108,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `hardening` | Failed login limits, login timing, client address, disabled users, anonymous reports, security headers, the search, order, page and dates of the lists, also with values that are not strings, and the HTTP status of the unknown, malformed and denied requests and of the internal errors |
 | `auth` | Login, disabled accounts, password update and expired password renewal |
 | `twofactor` | Login with the code of the authenticator app, reused codes, registration and disable from the profile, registration forced by the configuration, and reset and history of the users app |
-| `sessions` | Token replacement, logout, expiration and refresh |
+| `sessions` | Session limit, sessions of the profile, logout, expiration and refresh |
 | `files` | Removing one of two attachments and replacing a note |
 | `log` | Version authors, access log, list entries and attachment downloads |
 | `integrity` | Customer versions and ownership, and quotes that block a deletion |

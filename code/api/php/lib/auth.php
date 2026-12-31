@@ -84,7 +84,7 @@ function authtoken($user, $pass, $code = null, $secret = null)
             return [$array, []];
         }
         login_attempt($user, 'ok');
-        return [token_issue($user_id), []];
+        return [token_issue($user_id, get_config('auth/maxsessions')), []];
     }
 
     if (password_expired_check($user_id, $pass)) {
@@ -283,6 +283,60 @@ function authtwofactor($action, $code, $secret)
         'text' => 'Two-factor code error',
         'code' => __get_code_from_trace(),
     ], [], ];
+}
+
+/**
+ * Sessions action
+ *
+ * This function implements the actions used by the profile of the user to manage its own
+ * active sessions, all of them require a valid token
+ *
+ * @action => list or close
+ * @ids    => the list of ids of the sessions to close, used by close
+ *
+ * The list action returns the active sessions of the user, from the newest to the oldest,
+ * with the current flag in the session of the request, and the close action closes the
+ * given sessions of the user, except the current one, that is closed by the logout
+ *
+ * Returns an array with the answer and the extra options of output_handler_json
+ */
+function authsessions($action, $ids)
+{
+    $token_id = current_token();
+    $user_id = current_user();
+    if (!$token_id || !$user_id) {
+        return [[
+            'status' => 'ko',
+            'text' => 'Permission denied',
+            'code' => __get_code_from_trace(),
+        ], [], ];
+    }
+
+    if ($action === 'list') {
+        $query = 'SELECT id, created_at, IFNULL(updated_at, created_at) updated_at, expires_at,
+            remote_addr, user_agent FROM tbl_users_tokens
+            WHERE user_id = ? AND active = 1 ORDER BY id DESC';
+        $rows = execute_query_array($query, [$user_id]);
+        foreach ($rows as $key => $row) {
+            $rows[$key]['current'] = intval($row['id']) === $token_id;
+        }
+        return [[
+            'status' => 'ok',
+            'rows' => $rows,
+        ], [], ];
+    }
+
+    if ($action === 'close') {
+        $ids = check_ids_array($ids);
+        $ids = check_ids(array_diff($ids, [$token_id]));
+        $query = "UPDATE tbl_users_tokens SET active = 0 WHERE user_id = ? AND id IN ($ids)";
+        db_query($query, [$user_id]);
+        return [[
+            'status' => 'ok',
+        ], [], ];
+    }
+
+    show_php_error(['phperror' => 'Unknown action']);
 }
 
 /**
@@ -903,20 +957,20 @@ function password_check($user_id, $pass)
 /**
  * Token issue
  *
- * This function revokes any previous active tokens of the user_id and issues a new one,
+ * This function revokes the previous active tokens of the user_id and issues a new one,
  * this is the common final step shared by the login, update and renew workflows
  *
- * @user_id => the user_id to use in the issue task
+ * @user_id  => the user_id to use in the issue task
+ * @sessions => the active tokens that the user keeps, including the new one, the oldest
+ *              ones are revoked, by default 1 to revoke all the previous tokens
  */
-function token_issue($user_id)
+function token_issue($user_id, $sessions = 1)
 {
-    $query = prepare_update_query('tbl_users_tokens', [
-        'active' => 0,
-    ], [
-        'user_id' => $user_id,
-        'active' => 1,
-    ]);
-    db_query(...$query);
+    $query = 'SELECT id FROM tbl_users_tokens WHERE user_id = ? AND active = 1 ORDER BY id DESC';
+    $ids = execute_query_array($query, [$user_id]);
+    $ids = check_ids(array_slice($ids, max(intval($sessions) - 1, 0)));
+    $query = "UPDATE tbl_users_tokens SET active = 0 WHERE id IN ($ids)";
+    db_query($query);
 
     $created_at = current_datetime();
     $token = get_unique_token();

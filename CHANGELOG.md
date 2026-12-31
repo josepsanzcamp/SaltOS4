@@ -52,6 +52,8 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Two-factor authentication with the codes of any authenticator app (TOTP). Each user enables or disables it in the profile, the administrators enable, disable or reset it in the users app, and `auth/forcetwofactor` requires it to all the users. The user registers the app with a QR code in the profile or in the next login.
 - The users app can store the password already expired (Change the password in the next login), so the user sets a new one in the first login, and `auth/forcenewpass` does it with all the passwords set by the administrators.
 - The API and the recipes of the web servers send the `Cross-Origin-Resource-Policy` header, so other sites can not load the answers and the files, and the recipes also send `Cross-Origin-Opener-Policy` and a `Permissions-Policy` that only allows the fullscreen and the clipboard.
+- Several sessions per user: a login keeps the other sessions up to `auth/maxsessions` (5 by default) and closes the oldest. The profile lists the active sessions and closes the other ones.
+- The `nowrap` attribute of the columns of the table widget paints their cells without line breaks.
 
 ### Changed
 - The first start of the `saltos4server` image creates a clean installation without sample data, with `auth/forcenewpass` and `auth/forcetwofactor` enabled, so the first login of the admin asks for a new password and registers its authenticator app.

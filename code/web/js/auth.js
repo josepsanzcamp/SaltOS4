@@ -243,3 +243,34 @@ saltos.authenticate.twofactor = async (action, data = null) => {
     await saltos.app.ajax(args);
     return result;
 };
+
+/**
+ * Sessions function
+ *
+ * This function is intended to be used in the profile feature to allow the user to manage
+ * its own active sessions, using the actions list and close of the sessions action, the
+ * errors are shown and the response is returned to the caller.
+ *
+ * @action => list or close
+ * @data   => the ids of the sessions used by the close action, null for the list action
+ */
+saltos.authenticate.sessions = async (action, data = null) => {
+    let result = null;
+    const args = {
+        url: 'auth/sessions/' + action,
+        proxy: 'no',
+        success: response => {
+            result = response;
+            if (response.status === 'ok') {
+                return;
+            }
+            saltos.app.show_error(response);
+        },
+    };
+    // The actions without data are sent as GET requests, the API rejects an empty POST
+    if (data) {
+        args.data = data;
+    }
+    await saltos.app.ajax(args);
+    return result;
+};

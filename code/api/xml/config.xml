@@ -38,6 +38,7 @@
     <auth>
         <tokenshortexpires eval="true">86400*1</tokenshortexpires><!-- in seconds, one day -->
         <tokenlongexpires eval="true">86400*30</tokenlongexpires><!-- in seconds, around one month -->
+        <maxsessions>5</maxsessions><!-- active sessions of a user, a new login closes the oldest -->
         <passwordexpires eval="true">86400*365</passwordexpires><!-- in seconds, around one year -->
         <passwordminscore>50</passwordminscore><!-- min password strength score -->
         <forcenewpass>0</forcenewpass><!-- 1 to expire the passwords set by the administrators, the user sets a new one in the first login -->

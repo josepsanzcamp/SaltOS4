@@ -72,6 +72,15 @@
                 <button id="twofactor_cancel" onclick="profile.twofactor_cancel" label="Cancel" tooltip="Cancel and keep the current status" icon="close"/>
                 <button onclick="profile" label="Close" tooltip="Close this screen" icon="close"/>
             </row>
+            <hr/>
+            <row auto="true" type="form" col_size="12">
+                <div id="sessions"/>
+            </row>
+            <row auto="true" type="buttons" col_size="auto">
+                <div col_size="fill"/>
+                <button id="sessions_others" onclick="profile.sessions_others" label="Close the others" tooltip="Close the other active sessions" icon="logout"/>
+                <button onclick="profile" label="Close" tooltip="Close this screen" icon="close"/>
+            </row>
         </layout>
         <javascript>
             <action>profile.init</action>

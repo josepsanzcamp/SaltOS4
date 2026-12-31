@@ -102,7 +102,7 @@ The void color means the default color of the widget.
 
 The `icon` attribute of the widgets, the `icon` of the manifests and the icons returned by the backend (as the `header_icon` of the lists or the columns of type `icon` of the tables) use the neutral names of the icons vocabulary of SaltOS, each render maps these names to its own icons (`icons.js` of each render) and throws an error when a name is not found:
 
-`badge`, `bell`, `bookmark`, `bookmark-add`, `bookmark-check`, `bookmark-remove`, `bookmarks`, `box`, `boxes`, `bug`, `building`, `calendar`, `cart`, `chart`, `check`, `checklist`, `close`, `cloud`, `cloud-upload`, `collection`, `credit-card`, `document`, `double-left`, `double-right`, `external`, `file`, `filter`, `folder`, `folder-add`, `folder-move`, `folder-remove`, `forward`, `gear`, `group`, `hierarchy`, `history`, `home`, `key`, `login`, `mail`, `menu`, `move`, `paperclip`, `pdf`, `pencil`, `people`, `percent`, `person`, `person-add`, `plug`, `plus`, `question`, `receipt`, `reply`, `reply-all`, `save`, `search`, `sliders`, `tags`, `tools`, `trash`, `truck`, `verified`
+`badge`, `bell`, `bookmark`, `bookmark-add`, `bookmark-check`, `bookmark-remove`, `bookmarks`, `box`, `boxes`, `bug`, `building`, `calendar`, `cart`, `chart`, `check`, `checklist`, `close`, `cloud`, `cloud-upload`, `collection`, `credit-card`, `document`, `double-left`, `double-right`, `external`, `file`, `filter`, `folder`, `folder-add`, `folder-move`, `folder-remove`, `forward`, `gear`, `group`, `hierarchy`, `history`, `home`, `key`, `login`, `logout`, `mail`, `menu`, `move`, `paperclip`, `pdf`, `pencil`, `people`, `percent`, `person`, `person-add`, `plug`, `plus`, `question`, `receipt`, `reply`, `reply-all`, `save`, `search`, `sliders`, `tags`, `tools`, `trash`, `truck`, `verified`
 
 The names describe the drawing and not the action, for example `trash` is used by the delete buttons and by the app of the trash, a new icon must be added to the map of all the renders.
 
@@ -301,6 +301,7 @@ Some data returned by the backend has a meaning that the render must paint:
 
 - The `type` of a column in the header of a table can be `text` (default), `icon` (the value is the name of an icon), `boolean` (1 is true and other values are false), `html` and `link`.
 - The `color` of a column in the header of a table is the name of the data field that contains the background color of the cell.
+- The `nowrap` of a column in the header of a table paints its cells without line breaks.
 - Each item of a list can use `active`, `disabled` and `highlight` (for example, the unread emails), and the small texts and icons `header_text`, `header_icon`, `header_color`, `body_text`, `body_icon`, `body_color`, `footer_text`, `footer_icon` and `footer_color`.
 - The cells of a jspreadsheet can use `color`, `strong` (intense color), `wrap` (break the long words) and `readOnly`.
 - The names of the icons are the names of the icons vocabulary (see Icons), another render must map all of them to its own icons.
