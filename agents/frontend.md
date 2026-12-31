@@ -4,6 +4,7 @@ Frontend is a JavaScript SPA in the `web/` folder, the sources of the client, th
 
 - `index.html`: loader of the web client, it loads each css and js file, `make web` reads from it the files of the bundles
 - `proxy.js`: loader of the service worker, `make web` reads from it the files of the bundle `public/proxy.js`
+- `manifest.json`: manifest of the web app, with the name, the colors and the icons (`img/icon_*.png`, generated from `img/logo_blue.svg` with the recipe of `img/sanz.txt`), the browsers use it to install the client as an app, the render updates the `theme-color` meta of `index.html` with the color of the top bar of the current theme and mode
 - `web/js/`: client-side modules
 - `web/js/material/`: the render, see the Render Interface section
 - `web/lib/`: JS libraries
@@ -436,7 +437,7 @@ The build process must be executed from the project root using the Makefile. In 
 - `make web`:
   - Uses `webfiles.php` to read the css and js files of `web/index.html` and `web/proxy.js`, in their order, and joins them in the bundles of `public/` with `fixpath.php`, `sha384.php`, `uglifyjs`, `minify` and `csphash.php`.
   - Generates `public/index.html` from `web/index.html`, with one tag for each bundle, the hashes and integrity attributes and the policy with the hash of the minified inline script, and `public/html/ping.html` with its policy and the hash of its script.
-  - Uses `makepublic.php` to create `public/` with the link to the entry point of the API and one link for each public file: the png and svg images and the js, mjs, css, woff2 and gif files of the libraries of the web (except the js files of the bundle `lib/index.js`), and each js, mjs, js.map, css and html file of the apps (a js file is skipped when its min.js exists, and the composer `vendor` directories are skipped too) and one link for each file of the `files` directory of the tester app.
+  - Uses `makepublic.php` to create `public/` with the link to the entry point of the API and one link for each public file: the manifest of the web app, the png and svg images and the js, mjs, css, woff2 and gif files of the libraries of the web (except the js files of the bundle `lib/index.js`), and each js, mjs, js.map, css and html file of the apps (a js file is skipped when its min.js exists, and the composer `vendor` directories are skipped too) and one link for each file of the `files` directory of the tester app.
 
 - `make devel`:
   - Uses `makepublic.php --devel` to create `public/` with one link for each entry of `web/`, a link to the full `apps/` and the link to the entry point of the API, nothing is generated.
@@ -462,6 +463,7 @@ The generated `public/`, the only directory published by the web server:
 - `index.html`: minified loader of the bundles (production) or link to `web/index.html` (development)
 - `index.css`, `index.js`, `index.js.map`, `lib/index.css` and `lib/index.js`: bundles (production only)
 - `proxy.js` and `proxy.js.map`: combined service worker (production) or link to `web/proxy.js` (development)
+- `manifest.json`: link to `web/manifest.json`
 - `html/`, `img/` and `lib/`: links to the public files of `web/` (production) or to the full directories (development), with `css/` and `js/` only in development
 
 ### Comparison Table

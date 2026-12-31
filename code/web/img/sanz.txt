@@ -4,3 +4,12 @@ inkscape logo_saltos.svg \
     --export-background-opacity=0 \
     --export-filename=logo_saltos.png
 pngnq -e .png -f logo_saltos.png
+
+rsvg-convert -h 1024 logo_blue.svg -o /tmp/logo.png
+magick /tmp/logo.png -resize 640x640 -background white -gravity center -extent 1024x1024 /tmp/any.png
+magick /tmp/logo.png -resize 560x560 -background white -gravity center -extent 1024x1024 /tmp/mask.png
+magick /tmp/any.png -resize 192x192 icon_192.png
+magick /tmp/any.png -resize 512x512 icon_512.png
+magick /tmp/mask.png -resize 512x512 icon_maskable.png
+magick /tmp/any.png -resize 180x180 icon_apple.png
+rm /tmp/logo.png /tmp/any.png /tmp/mask.png

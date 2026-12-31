@@ -36,6 +36,26 @@ saltos.material.window_match_media = window.matchMedia('(prefers-color-scheme: d
  */
 saltos.material.set_data_mode = e => {
     document.documentElement.dataset.mdMode = e.matches ? 'dark' : '';
+    saltos.material.__theme_color();
+};
+
+/**
+ * Theme color helper
+ *
+ * This function sets the theme-color meta of the page to the background of the top bar of the
+ * current theme and mode, so the browsers and the installed app paint their bars with the same
+ * color, the meta of the page and the manifest contain the color of the default theme
+ */
+saltos.material.__theme_color = () => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+        return;
+    }
+    const style = getComputedStyle(document.documentElement);
+    const color = style.getPropertyValue('--md-sys-color-surface-container-low').trim();
+    if (color !== '') {
+        meta.setAttribute('content', color);
+    }
 };
 
 /**
@@ -138,6 +158,7 @@ saltos.material.set_theme = theme => {
         theme = 'blue';
     }
     document.documentElement.dataset.mdTheme = theme;
+    saltos.material.__theme_color();
     saltos.storage.setItem('saltos.render.theme', theme);
 };
 

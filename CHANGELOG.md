@@ -27,6 +27,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The selects of the forms only offer the records that the user can list, and the insert and the update reject the ids that the user can not list. Grant the `list` permission of the catalogs (company, taxes, payment methods, statuses, types, products and employees) to the users and groups that use them in their forms.
 - Run the setup after updating: `app_meetings.customer_id` gets its foreign key to the customers, and `app_leads.assigned_to` changes from text to an integer with a foreign key to the employees.
 - The recipes of the web servers send the `Cross-Origin-Resource-Policy`, `Cross-Origin-Opener-Policy` and `Permissions-Policy` headers. Add them to the configuration of the web server of each instance, as in `scripts/server.nginx.conf`.
+- The client has a manifest to install it as an app. Add the link `public/manifest.json` to each existing instance (`ln -s ../../code/public/manifest.json` inside its `public` directory), or run `scripts/migrate_instance.sh` again, otherwise the browsers do not offer the install.
 
 ### Added
 - Date filter in the search form of the lists: the `datefilter` key of the YAML apps (logs, meetings, purchases, work orders and employees) and the helpers of `datefilter.php` for the XML apps (quotes, invoices, files log and DB stats).
@@ -54,6 +55,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The API and the recipes of the web servers send the `Cross-Origin-Resource-Policy` header, so other sites can not load the answers and the files, and the recipes also send `Cross-Origin-Opener-Policy` and a `Permissions-Policy` that only allows the fullscreen and the clipboard.
 - Several sessions per user: a login keeps the other sessions up to `auth/maxsessions` (5 by default) and closes the oldest. The profile lists the active sessions and closes the other ones.
 - The `nowrap` attribute of the columns of the table widget paints their cells without line breaks.
+- The client can be installed as an app from the browsers (Chrome, Edge and Safari), with the manifest of the web app and the SaltOS icons. The bar of the browser follows the theme and the color mode.
 
 ### Changed
 - The first start of the `saltos4server` image creates a clean installation without sample data, with `auth/forcenewpass` and `auth/forcetwofactor` enabled, so the first login of the admin asks for a new password and registers its authenticator app.
