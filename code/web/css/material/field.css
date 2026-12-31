@@ -422,6 +422,62 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
     justify-content: flex-end;
 }
 
+/* In the phones the toolbars and the rows of buttons use one line with horizontal scroll, at
+   the right when they fit and from the start when they overflow: the fill cols are removed,
+   the fields of the toolbars use the rest of the line and the buttons only show their icons,
+   the labels stay for the screen readers. The fields of the forms of the sheets use all their
+   narrow width */
+
+@media (max-width: 599.98px) {
+    .row.md-toolbar,
+    .row.md-buttons {
+        flex-wrap: nowrap;
+        justify-content: safe flex-end;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .row.md-toolbar > *,
+    .row.md-buttons > * {
+        flex: 0 0 auto;
+    }
+
+    .row.md-toolbar > .col:has(> div:empty:only-child),
+    .row.md-buttons > .col:has(> div:empty:only-child) {
+        display: none;
+    }
+
+    .row.md-toolbar > :has(.md-field-box) {
+        flex: 1 0 150px;
+    }
+
+    .row.md-toolbar .md-btn:has(> .md-btn-label),
+    .row.md-buttons .md-btn:has(> .md-btn-label) {
+        min-width: 40px;
+        padding: 0 var(--md-space-2);
+    }
+
+    .row.md-toolbar .md-btn:has(> .md-btn-label) > .md-icon:first-child,
+    .row.md-buttons .md-btn:has(> .md-btn-label) > .md-icon:first-child {
+        margin-left: 0;
+    }
+
+    .row.md-toolbar .md-btn > .md-btn-label,
+    .row.md-buttons .md-btn > .md-btn-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .md-sheet-body .row > [class^="col-"]:not(.col-auto) {
+        width: 100%;
+    }
+}
+
 .md-toolbar .md-field-box > .md-field.md-outline,
 .md-toolbar .md-field-box > .md-select.md-outline {
     min-height: 40px;
