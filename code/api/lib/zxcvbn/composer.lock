@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "bjeavons/zxcvbn-php",
-            "version": "1.4.3",
+            "version": "1.4.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bjeavons/zxcvbn-php.git",
-                "reference": "f16651a1f6e304922b2c308f6f8907bf2ce67eed"
+                "reference": "babe18ff49b17df26bbdc3f04a29105d18bf7d21"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bjeavons/zxcvbn-php/zipball/f16651a1f6e304922b2c308f6f8907bf2ce67eed",
-                "reference": "f16651a1f6e304922b2c308f6f8907bf2ce67eed",
+                "url": "https://api.github.com/repos/bjeavons/zxcvbn-php/zipball/babe18ff49b17df26bbdc3f04a29105d18bf7d21",
+                "reference": "babe18ff49b17df26bbdc3f04a29105d18bf7d21",
                 "shasum": ""
             },
             "require": {
@@ -57,10 +57,10 @@
             ],
             "support": {
                 "issues": "https://github.com/bjeavons/zxcvbn-php/issues",
-                "source": "https://github.com/bjeavons/zxcvbn-php/tree/1.4.3"
+                "source": "https://github.com/bjeavons/zxcvbn-php/tree/1.4.5"
             },
-            "time": "2026-12-22T14:45:14+00:00",
-            "published-time": "2026-12-22T14:46:15+00:00"
+            "time": "2026-12-31T03:06:13+00:00",
+            "published-time": "2026-12-31T03:07:07+00:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
