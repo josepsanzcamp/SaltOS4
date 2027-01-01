@@ -479,7 +479,7 @@ make ujest       # Jest frontend tests
 SaltOS is licensed under the [MIT License](LICENSE.md).
 
 ```text
-Copyright (c) 2007-2026 Josep Sanz Campderrós
+Copyright (c) 2007-2027 Josep Sanz Campderrós
 ```
 
 SaltOS 4 versions prior to 4.1 were licensed under GPL-3.0. Starting with version 4.1, the project is licensed under MIT.

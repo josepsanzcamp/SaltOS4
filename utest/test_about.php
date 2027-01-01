@@ -8,7 +8,7 @@
  * |____/ \__,_|_|\__|\___/|____/   |_|
  *
  * SaltOS: Framework to develop Rich Internet Applications
- * Copyright (c) 2007-2026 Josep Sanz Campderrós
+ * Copyright (c) 2007-2027 Josep Sanz Campderrós
  * SPDX-License-Identifier: MIT
  * Licensed under the MIT License.
  * See the LICENSE file in the project root for full license information.
@@ -59,7 +59,7 @@ final class test_about extends TestCase
         $json = test_web_helper('about', [], '', '');
         $this->assertArrayHasKey('about', $json);
         $this->assertArrayHasKey('copyright', $json);
-        $this->assertSame($json['copyright'], 'Copyright (c) 2007-2026 Josep Sanz Campderrós');
+        $this->assertSame($json['copyright'], 'Copyright (c) 2007-2027 Josep Sanz Campderrós');
         $this->assertArrayHasKey('license', $json);
         $this->assertArrayHasKey('license_id', $json);
         $this->assertSame($json['license_id'], 'MIT');
@@ -75,7 +75,7 @@ final class test_about extends TestCase
         $this->assertStringContainsString('MIT License', implode(' ', $json['legal']));
 
         $json = test_web_helper('about/copyright', [], '', '');
-        $this->assertSame(json_decode($json), 'Copyright (c) 2007-2026 Josep Sanz Campderrós');
+        $this->assertSame(json_decode($json), 'Copyright (c) 2007-2027 Josep Sanz Campderrós');
 
         $json = test_web_helper('about/stats/total', [], '', '');
         $this->assertGreaterThan(0, json_decode($json));
