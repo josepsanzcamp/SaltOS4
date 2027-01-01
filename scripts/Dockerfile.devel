@@ -53,6 +53,7 @@ RUN apt update && apt install -y \
     php${PHP_VERSION}-yaml \
     php${PHP_VERSION}-zip \
     php${PHP_VERSION}-zstd \
+    php${PHP_VERSION}-brotli \
     && rm -rf /var/lib/apt/lists/*
 
 RUN sed -i 's/expose_php = On/expose_php = Off/' /etc/php/${PHP_VERSION}/cli/php.ini

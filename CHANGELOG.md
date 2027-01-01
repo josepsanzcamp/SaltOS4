@@ -56,6 +56,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Several sessions per user: a login keeps the other sessions up to `auth/maxsessions` (5 by default) and closes the oldest. The profile lists the active sessions and closes the other ones.
 - The `nowrap` attribute of the columns of the table widget paints their cells without line breaks.
 - The client can be installed as an app from the browsers (Chrome, Edge and Safari), with the manifest of the web app and the SaltOS icons. The bar of the browser follows the theme and the color mode.
+- The Docker images (`server`, `devel` and `demos`) install the PHP brotli extension, so the API compresses with brotli the answers to the browsers without zstd.
 
 ### Changed
 - The first start of the `saltos4server` image creates a clean installation without sample data, with `auth/forcenewpass` and `auth/forcetwofactor` enabled, so the first login of the admin asks for a new password and registers its authenticator app.
