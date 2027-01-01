@@ -16,7 +16,7 @@
 
 <root>
     <navbar id="navbar" append="header">
-        <brand eval="true">get_config('brand')</brand>
+        <brand eval="true">array_merge(get_config('brand'), ['image' => file_with_hash(get_config('brand/image'))])</brand>
         <items>
             <menu type="left">
                 <item label="Dashboard" icon="home" onclick="window.open" arg="app/dashboard">

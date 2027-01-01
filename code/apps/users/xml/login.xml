@@ -28,7 +28,7 @@
             <div id="screen" type="login">
                 <container id="login-box" auto="true" type="login" col_type="login">
                     <image col_type="login-image" color="none" type="login" shadow="none" rounded="large">
-                        <value eval="true">get_config('brand/image')</value>
+                        <value eval="true">file_with_hash(get_config('brand/image'))</value>
                         <alt eval="true">get_config('brand/alt')</alt>
                         <dimensions eval="true">get_config('brand/login')</dimensions>
                         <mask eval="true">get_config('brand/mask')</mask>
@@ -41,7 +41,7 @@
                 </container>
                 <container id="renew-box" auto="true" type="login none" col_type="login">
                     <image col_type="login-image" color="none" type="login" shadow="none" rounded="large">
-                        <value eval="true">get_config('brand/image')</value>
+                        <value eval="true">file_with_hash(get_config('brand/image'))</value>
                         <alt eval="true">get_config('brand/alt')</alt>
                         <dimensions eval="true">get_config('brand/login')</dimensions>
                         <mask eval="true">get_config('brand/mask')</mask>
@@ -55,7 +55,7 @@
                 </container>
                 <container id="twofactor-box" auto="true" type="login none" col_type="login">
                     <image col_type="login-image" color="none" type="login" shadow="none" rounded="large">
-                        <value eval="true">get_config('brand/image')</value>
+                        <value eval="true">file_with_hash(get_config('brand/image'))</value>
                         <alt eval="true">get_config('brand/alt')</alt>
                         <dimensions eval="true">get_config('brand/login')</dimensions>
                         <mask eval="true">get_config('brand/mask')</mask>

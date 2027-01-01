@@ -363,7 +363,7 @@ These capabilities allow external scripts to manage the state and behavior of th
 ### Storage and sessions
 
 - The `index.html` of `make web` sets a Content Security Policy, added by `scripts/csphash.php` (the sources of `web/` have no policy, so the development mode has no restrictions), that blocks plugins, other base urls and forms to other sites, and limits the requests and the images to the own origin, `blob:` and `data:`, so a script injected by an error could not send data to other sites. The scripts are limited to the files of the own origin (`script-src 'self'`) plus the hash of the inline script that selects the dark mode before the first paint, so an injected script or event handler is never executed, and `eval` is not allowed. The only inline event handler allowed is `return false`, by its hash with `'unsafe-hashes'`, used by jspreadsheet in the corner of its selection, harmless because it does nothing more. The styles are not limited because the widgets and the emails use inline styles.
-- `saltos.core.require()` loads the libraries and the files of the apps with tags (`script` with `src`, `script type="module"` or `link`), never with inline code. The files carry their sha384 hash as querystring in the format of the integrity attribute (`file.js?sha384-...`): the same value forces the browser to download the new versions and is used as `integrity` of the tag, so the browser checks the contents. The hashes are added by `scripts/sha384.php` to the `lib/` files named in the code and to the files of `index.html`, and by `file_with_hash()` to the files of the apps. When a file with hash fails, the client checks the version of the server and reloads the page if it was updated.
+- `saltos.core.require()` loads the libraries and the files of the apps with tags (`script` with `src`, `script type="module"` or `link`), never with inline code. The files carry their sha384 hash as querystring in the format of the integrity attribute (`file.js?sha384-...`): the same value forces the browser to download the new versions and is used as `integrity` of the tag, so the browser checks the contents. The hashes are added by `scripts/sha384.php` to the `lib/` files named in the code, to the files of `index.html` and to the fonts and images of the `url()` of the css bundles, and by `file_with_hash()` to the files of the apps. When a file with hash fails, the client checks the version of the server and reloads the page if it was updated.
 - The token is stored in the `localStorage` and sent in the `Authorization` header, never in the urls, and the server only accepts it from the address and the browser of the login.
 - The cached answers are stored with the id of the user in the key, so each user only receives its own answers, and they are kept after the logout on purpose: the next login of the same user starts with the data already cached. The logout only purges the queue of the user (`purge`). SaltOS expects to be used in a trusted computer, or at least in a user of the operating system that is not shared.
 - The browser isolates the `localStorage` and the cache by origin, not by path, so each instance must use its own origin (see the installation chapter).
@@ -421,7 +421,8 @@ The build process must be executed from the project root using the Makefile. In 
 - **Production Mode (`make web`)**:
   - Combines and minifies all JavaScript into `index.js` and the CSS of the render into `index.css`.
   - Combines the service worker proxy and the md5 library into `proxy.js`.
-  - Generates a minified `index.html` whose files use the sha384 hash as `integrity` and as cache busting querystring, and whose policy contains the hash of its inline script.
+  - Generates a minified `index.html` whose files use the sha384 hash as `integrity` and as cache busting querystring (the icons and the manifest only as querystring), and whose policy contains the hash of its inline script.
+  - Generates `manifest.json` with the sha384 hash of its icons as cache busting querystring.
   - Generates `public/` with the bundles, the link to the entry point of the API and links to the public files of the web and the apps only.
   - Loads minimal assets, optimized for performance and security.
 
@@ -437,7 +438,7 @@ The build process must be executed from the project root using the Makefile. In 
 - `make web`:
   - Uses `webfiles.php` to read the css and js files of `web/index.html` and `web/proxy.js`, in their order, and joins them in the bundles of `public/` with `fixpath.php`, `sha384.php`, `uglifyjs`, `minify` and `csphash.php`.
   - Generates `public/index.html` from `web/index.html`, with one tag for each bundle, the hashes and integrity attributes and the policy with the hash of the minified inline script, and `public/html/ping.html` with its policy and the hash of its script.
-  - Uses `makepublic.php` to create `public/` with the link to the entry point of the API and one link for each public file: the manifest of the web app, the png and svg images and the js, mjs, css, woff2 and gif files of the libraries of the web (except the js files of the bundle `lib/index.js`), and each js, mjs, js.map, css and html file of the apps (a js file is skipped when its min.js exists, and the composer `vendor` directories are skipped too) and one link for each file of the `files` directory of the tester app.
+  - Uses `makepublic.php` to create `public/` with the link to the entry point of the API and one link for each public file: the png and svg images and the js, mjs, css, woff2 and gif files of the libraries of the web (except the js files of the bundle `lib/index.js`), and each js, mjs, js.map, css and html file of the apps (a js file is skipped when its min.js exists, and the composer `vendor` directories are skipped too) and one link for each file of the `files` directory of the tester app.
 
 - `make devel`:
   - Uses `makepublic.php --devel` to create `public/` with one link for each entry of `web/`, a link to the full `apps/` and the link to the entry point of the API, nothing is generated.
@@ -463,7 +464,7 @@ The generated `public/`, the only directory published by the web server:
 - `index.html`: minified loader of the bundles (production) or link to `web/index.html` (development)
 - `index.css`, `index.js`, `index.js.map`, `lib/index.css` and `lib/index.js`: bundles (production only)
 - `proxy.js` and `proxy.js.map`: combined service worker (production) or link to `web/proxy.js` (development)
-- `manifest.json`: link to `web/manifest.json`
+- `manifest.json`: copy of `web/manifest.json` with the sha384 hash of its icons (production) or link to `web/manifest.json` (development)
 - `html/`, `img/` and `lib/`: links to the public files of `web/` (production) or to the full directories (development), with `css/` and `js/` only in development
 
 ### Comparison Table

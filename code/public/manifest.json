@@ -1,1 +1,29 @@
-../web/manifest.json
+{
+    "name": "SaltOS",
+    "short_name": "SaltOS",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#f8fafd",
+    "icons": [
+        {
+            "src": "img/icon_192.png?sha384-saHqL9UhSuGpITK6aRkENiu+1aoauE3sttVRsk1lhCkB6H4Q5L0pJpf5usqlvtAS",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "img/icon_512.png?sha384-159rwici0BBIr+GGwcDpFvpEFpR0DckCN7VygqE6tB3x17XpvBd4KpTFpeTv85Ha",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "img/icon_maskable.png?sha384-b02qmkx+HkYtziPoSGkx+H6vM2sjxZksXnwW6s7SXtLUeuBmb5x6hezkyq5dH+7b",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

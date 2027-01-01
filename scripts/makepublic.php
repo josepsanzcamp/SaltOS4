@@ -167,7 +167,8 @@ if (($argv[3] ?? '') === '--devel') {
     echo "apps\n";
     die();
 }
-$files = ["$web/manifest.json" => 'manifest.json'];
+// The manifest is written by make web with the hashes of its icons
+$files = [];
 foreach (public_files("$web/img", '~\.(png|svg)$~') as $file) {
     $files[$file] = substr($file, strlen($web) + 1);
 }

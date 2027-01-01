@@ -170,6 +170,11 @@ final class test_file extends TestCase
         $sha384 = 'sha384-' . base64_encode(hash_file('sha384', "../public/$minfile", true));
         $this->assertSame("$minfile?$sha384", file_with_hash($minfile));
 
+        // The files that are not local are returned without hash
+        $this->assertSame('', file_with_hash(''));
+        $this->assertSame('img/nada.png', file_with_hash('img/nada.png'));
+        $this->assertSame('https://example.com/logo.png', file_with_hash('https://example.com/logo.png'));
+
         $this->assertSame(false, file_get_contents_protected($file));
         $this->assertSame(false, file_get_contents_protected($file2));
 

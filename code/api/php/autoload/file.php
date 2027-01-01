@@ -470,10 +470,19 @@ function fsockopen_protected($hostname, $port, &$errno = 0, &$errstr = '', $time
  * browser receives, the one of the public directory when it exists
  *
  * @file => the file that you want to add the hash querystring argument
+ *
+ * Notes:
+ *
+ * The file is returned without hash when it is not a local file, as an url, a data
+ * uri or an empty value, for example the brand image of the config of an instance
  */
 function file_with_hash($file)
 {
-    return $file . '?sha384-' . base64_encode(hash_file('sha384', __public_file($file), true));
+    $public = __public_file($file);
+    if (!is_file($public)) {
+        return $file;
+    }
+    return $file . '?sha384-' . base64_encode(hash_file('sha384', $public, true));
 }
 
 /**

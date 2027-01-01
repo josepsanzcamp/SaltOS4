@@ -58,9 +58,10 @@ web: clean
 
 	cat $(addprefix code/web/,$(CSS_LIB)) | \
 	php scripts/fixpath.php fonts/AtkinsonHyperlegible atkinson/fonts/AtkinsonHyperlegible | \
-	php scripts/fixpath.php fonts/symbols symbols/fonts/symbols > code/public/lib/index.css
+	php scripts/fixpath.php fonts/symbols symbols/fonts/symbols | \
+	php scripts/sha384.php css lib > code/public/lib/index.css
 
-	cat $(addprefix code/web/,$(CSS_APP)) | minify --css > code/public/index.css
+	cat $(addprefix code/web/,$(CSS_APP)) | minify --css | php scripts/sha384.php css > code/public/index.css
 
 	cat $(addprefix code/web/,$(JS_LIB)) > code/public/lib/index.js
 
@@ -74,6 +75,7 @@ web: clean
 		-o ../../public/index.js \
 		--source-map "filename='code/public/index.js.map',root='code/web/',url='index.js.map'"
 	rm -r code/web/.js
+	php scripts/sha384.php < code/web/manifest.json > code/public/manifest.json
 	$(WEBFILES) index code/web/index.html | php scripts/sha384.php | minify --html | php scripts/csphash.php index > code/public/index.html
 	mkdir -p code/public/html
 	minify --html < code/web/html/ping.html | php scripts/csphash.php ping > code/public/html/ping.html
