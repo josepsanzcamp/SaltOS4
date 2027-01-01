@@ -96,6 +96,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - `make web` writes the minified js files and the help pages of the apps as files of the public directory instead of links, minifies the help pages and the ping page, and `file_with_min()` and `file_with_hash()` use the files of the public directory.
 - The versions keep a cache of the last state of each record, in a row with `ver_id` -1, so a new version no longer restores all the previous versions. The writes of records with many files, notes or lines are several times faster.
 - The toolbars and the rows of buttons that do not fit in one line use one line with horizontal scroll and only show the icons of the buttons, at any width, and keep their labels when they fit. In the phones the forms of the panels use one column. The rows of type `buttons` get the `md-buttons` class.
+- Clearer icons for the reset button of the search forms and for the Send/Receive, Source and Mark buttons of the emails app.
 
 ### Removed
 - `scripts/makeapps.php` and `scripts/debug.php`, replaced by `scripts/makepublic.php` and `scripts/webfiles.php`.

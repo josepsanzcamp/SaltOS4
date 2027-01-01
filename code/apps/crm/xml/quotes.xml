@@ -54,7 +54,7 @@
                         <button label="Download" tooltip="To download the quote" icon="save" onclick="download_checkbox"/>
                     </menu>
                 </dropdown>
-                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
+                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="filter-off"/>
             </row>
             <div id="filter" type="panel" title="Search form">
                 <!-- Begin of the search form -->
@@ -76,7 +76,7 @@
                     <row auto="true" type="buttons" col_size="auto">
                         <div col_size="fill"/>
                         <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
-                        <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
+                        <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="filter-off"/>
                         <button onclick="filter" label="Close" tooltip="To close this search form" icon="close"/>
                     </row>
                 </div>

@@ -31,6 +31,7 @@ close e5cd
 cloud f15c
 cloud_off e2c1
 cloud_upload e2c3
+code e86f
 collections_bookmark e431
 content_copy e14d
 contrast eb37
@@ -49,6 +50,7 @@ event e878
 expand_less e5ce
 expand_more e5cf
 filter_alt ef4f
+filter_alt_off eb32
 filter_list e152
 folder e2c7
 folder_off eb83

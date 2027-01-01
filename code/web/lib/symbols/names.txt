@@ -31,6 +31,7 @@ close
 cloud
 cloud_off
 cloud_upload
+code
 collections_bookmark
 content_copy
 contrast
@@ -49,6 +50,7 @@ event
 expand_less
 expand_more
 filter_alt
+filter_alt_off
 filter_list
 folder
 folder_off

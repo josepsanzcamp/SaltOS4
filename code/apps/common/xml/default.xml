@@ -51,7 +51,7 @@
                         <button label="Download" tooltip="To download the pdf" icon="save" onclick="download_checkbox"/>
                     </menu>
                 </dropdown>
-                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
+                <button onclick="reset" label="Reset" tooltip="To reset the search filter" icon="filter-off"/>
             </row>
             <div eval="true">xmlfile2array('apps/common/xml/filter.xml')['div']</div>
             <row auto="true" type="flush" col_size="12">

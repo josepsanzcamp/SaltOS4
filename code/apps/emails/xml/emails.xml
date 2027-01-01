@@ -48,14 +48,14 @@
                 <text placeholder="Search" tooltip="To search in all contents" id="search" accesskey="ctrl+shift+f" autofocus="true" rounded="pill"
                     onenter="copy_search" arg="search_extra" onchange="copy"/>
                 <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
-                <button onclick="emails.reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
+                <button onclick="emails.reset" label="Reset" tooltip="To reset the search filter" icon="filter-off"/>
                 <dropdown label="PDF" icon="pdf" tooltip="PDF options">
                     <menu>
                         <button label="View" tooltip="To see the email" icon="search" onclick="viewpdf_checkbox"/>
                         <button label="Download" tooltip="To download the email" icon="save" onclick="download_checkbox"/>
                     </menu>
                 </dropdown>
-                <button onclick="emails.server" label="Send/Receive" tooltip="To send and receive emails" icon="mail"/>
+                <button onclick="emails.server" label="Send/Receive" tooltip="To send and receive emails" icon="sync"/>
                 <button onclick="emails.move1" label="Move" tooltip="To move the selected emails to another folder" icon="folder-move"/>
                 <button onclick="emails.delete1" color="danger" label="Delete" tooltip="To delete the selected emails" icon="trash" accesskey="ctrl+delete"/>
                 <button onclick="window.open" arg="app/emails_accounts" tooltip="To manage emails accounts" icon="gear"/>
@@ -103,7 +103,7 @@
                     <row auto="true" type="buttons" col_size="auto">
                         <div col_size="fill"/>
                         <button onclick="search" label="Search" tooltip="To search in all contents" icon="search"/>
-                        <button onclick="emails.reset" label="Reset" tooltip="To reset the search filter" icon="close"/>
+                        <button onclick="emails.reset" label="Reset" tooltip="To reset the search filter" icon="filter-off"/>
                         <button onclick="filter" label="Close" tooltip="To close this search form" icon="close"/>
                     </row>
                 </div>
@@ -392,14 +392,14 @@
                 </table>
             </row>
             <row auto="true" type="buttons" col_size="auto">
-                <button onclick="emails.source" label="Source" tooltip="To see the source of this email" icon="document"/>
+                <button onclick="emails.source" label="Source" tooltip="To see the source of this email" icon="code"/>
                 <dropdown label="PDF" icon="pdf" tooltip="PDF options">
                     <menu>
                         <button onclick="viewpdf" label="View" tooltip="To see the email" icon="search"/>
                         <button onclick="download" label="Download" tooltip="To download the email" icon="save"/>
                     </menu>
                 </dropdown>
-                <dropdown label="Mark" icon="bookmark" tooltip="Mark options">
+                <dropdown label="Mark" icon="label" tooltip="Mark options">
                     <menu>
                         <button id="new1" onclick="emails.setter" arg="new=1" color="success" label="New" tooltip="To mark this email as new" icon="verified"/>
                         <button id="new0" onclick="emails.setter" arg="new=0" color="success" label="No new" tooltip="To unmark this email as new" icon="verified"/>
