@@ -408,7 +408,7 @@
                     </menu>
                 </dropdown>
                 <div col_size="fill"/>
-                <dropdown id="reply" onclick="emails.reply" label="Reply" tooltip="To reply this email" icon="reply" split="true">
+                <dropdown id="reply" onclick="emails.reply" label="Reply" tooltip="To reply this email" icon="reply" split="true" keeplabel="true">
                     <menu>
                         <button onclick="emails.replyall" label="Reply all" tooltip="To reply all this email" icon="reply-all"/>
                         <button onclick="emails.forward" label="Forward" tooltip="To forward this email" icon="forward"/>

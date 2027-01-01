@@ -97,6 +97,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The versions keep a cache of the last state of each record, in a row with `ver_id` -1, so a new version no longer restores all the previous versions. The writes of records with many files, notes or lines are several times faster.
 - The toolbars and the rows of buttons that do not fit in one line use one line with horizontal scroll and only show the icons of the buttons, at any width, and keep their labels when they fit. In the phones the forms of the panels use one column. The rows of type `buttons` get the `md-buttons` class.
 - Clearer icons for the reset button of the search forms and for the Send/Receive, Source and Mark buttons of the emails app.
+- The buttons and the dropdowns accept `keeplabel` to keep their label when the toolbar or the row of buttons only shows the icons, used by the Reply button of the emails.
 - The fonts and the images of the css, the icons and the manifest of the web app and the brand image carry the sha384 hash of their contents as querystring, so the browsers download their new versions without clearing the cache.
 
 ### Removed

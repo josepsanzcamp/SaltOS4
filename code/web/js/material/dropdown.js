@@ -38,6 +38,8 @@
  * @accesskey => the key used as accesskey parameter
  * @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
  * @menu      => with this option, you can specify an array with the contents of the dropdown menu
+ * @keeplabel => keeps the label of the main button visible when the toolbar or the row of buttons
+ *               only shows the icons because it does not fit in one line
  *
  * @label     => label of the menu
  * @icon      => icon of the menu
@@ -58,7 +60,8 @@
  */
 saltos.material.__field.dropdown = field => {
     saltos.core.check_params(field, ['id', 'class', 'disabled', 'label', 'onclick', 'split',
-                                     'tooltip', 'icon', 'accesskey', 'color', 'shadow', 'rounded']);
+                                     'tooltip', 'icon', 'accesskey', 'color', 'shadow', 'rounded',
+                                     'keeplabel']);
     saltos.core.check_params(field, ['menu'], []);
     // Check for main attributes
     let disabled = '';
@@ -108,6 +111,9 @@ saltos.material.__field.dropdown = field => {
     main.setAttribute('data-md-accesskey', field.accesskey);
     main.setAttribute('data-md-title', field.tooltip);
     main.querySelector('.md-btn-label').append(field.label);
+    if (saltos.core.eval_bool(field.keeplabel)) {
+        main.classList.add('md-btn-keep');
+    }
     // Add the icon and tooltip
     if (field.icon !== '') {
         obj.querySelector('button').prepend(saltos.material.icon(field.icon));

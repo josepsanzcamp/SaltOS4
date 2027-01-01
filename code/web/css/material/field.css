@@ -426,7 +426,8 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
    horizontal scroll, at the right when they fit and from the start when they overflow: the
    fill cols are removed, the fields of the toolbars use the rest of the line and the buttons
    only show their icons, the labels stay for the screen readers. The render measures the row
-   with the md-nowrap class and adds the md-icons class only when the labels do not fit */
+   with the md-nowrap class and adds the md-icons class only when the labels do not fit, the
+   buttons with the md-btn-keep class (keeplabel) always show their labels */
 
 .row.md-nowrap {
     flex-wrap: nowrap;
@@ -447,16 +448,16 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
     flex: 1 0 150px;
 }
 
-.row.md-icons .md-btn:has(> .md-btn-label) {
+.row.md-icons .md-btn:not(.md-btn-keep):has(> .md-btn-label) {
     min-width: 40px;
     padding: 0 var(--md-space-2);
 }
 
-.row.md-icons .md-btn:has(> .md-btn-label) > .md-icon:first-child {
+.row.md-icons .md-btn:not(.md-btn-keep):has(> .md-btn-label) > .md-icon:first-child {
     margin-left: 0;
 }
 
-.row.md-icons .md-btn > .md-btn-label {
+.row.md-icons .md-btn:not(.md-btn-keep) > .md-btn-label {
     position: absolute;
     width: 1px;
     height: 1px;

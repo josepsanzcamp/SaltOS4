@@ -21,7 +21,7 @@
  * This file contains useful functions related to the Material widgets, allow to create widgets and
  * other plugins such as plots or rich editors
  *
- * @button      => id, type, DS, AF, AK, label, onclick, tooltip, color, autoclose
+ * @button      => id, type, DS, AF, AK, label, onclick, tooltip, color, autoclose, keeplabel
  * @link        => id, DS, AK, value, onclick, tooltip, label, color
  */
 
@@ -58,6 +58,8 @@ saltos.material.__field.button = field => {
  * @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
  * @addbr     => this special feature adds a void label with a new line tag to align the button with
  *               the other elements that are label+widget
+ * @keeplabel => keeps the label visible when the toolbar or the row of buttons only shows the
+ *               icons because it does not fit in one line
  *
  * Notes:
  *
@@ -67,7 +69,7 @@ saltos.material.__field.button = field => {
 saltos.material.__button_helper = field => {
     saltos.core.check_params(field, ['class', 'id', 'disabled', 'autofocus', 'autoclose',
                                      'onclick', 'tooltip', 'icon', 'label', 'accesskey',
-                                     'color', 'addbr', 'shadow', 'rounded']);
+                                     'color', 'addbr', 'shadow', 'rounded', 'keeplabel']);
     let disabled = '';
     if (saltos.core.eval_bool(field.disabled)) {
         disabled = 'disabled';
@@ -103,9 +105,13 @@ saltos.material.__button_helper = field => {
     if (field.class.includes('md-btn-')) {
         variant = '';
     }
+    let keep = '';
+    if (saltos.core.eval_bool(field.keeplabel)) {
+        keep = 'md-btn-keep';
+    }
     const obj = saltos.core.html(`
         <div class="md-btn-wrap ${width} ${height}">
-            <button type="button" id="${field.id}" class="md-btn ${variant} ${rounded} ${field.class}"
+            <button type="button" id="${field.id}" class="md-btn ${variant} ${rounded} ${keep} ${field.class}"
                 ${disabled} ${autofocus} ${autoclose}><span class="md-btn-label"></span></button>
         </div>
     `);
