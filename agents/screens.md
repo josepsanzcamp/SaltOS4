@@ -156,7 +156,7 @@ When the user closes a category shown as a dialog, the render clicks the element
 
 If the window is not wide enough for the screens with more than one column (less than 1200 pixels in the current render), the render automatically uses type1, regardless of the layout configured by the app. This improves usability on mobile devices by simplifying the workflow and avoiding cluttered interfaces.
 
-In the phones (less than 600 pixels in the current render), the rows of type `toolbar`, `toolbar-top` and `buttons` use one line with horizontal scroll: the buttons only show their icons, with the label kept for the screen readers, the `fill` cols are removed, the fields of the toolbars use the rest of the line, and the row stays at the right when it fits and starts at the left when it overflows. The fields of the forms of the panels use all their width. The apps need no changes, but the icons of the buttons of these rows must be clear without their labels.
+When a row of type `toolbar`, `toolbar-top` or `buttons` does not fit in one line with the labels of its buttons, at any width, the render uses one line with horizontal scroll: the buttons only show their icons, with the label kept for the screen readers, the `fill` cols are removed, the fields of the toolbars use the rest of the line, and the row stays at the right when it fits and starts at the left when it overflows. The render measures the row each time its width changes, so a row that fits keeps its labels, also in the phones. In the phones (less than 600 pixels in the current render), the fields of the forms of the panels use all their width. The apps need no changes, but the icons of the buttons of these rows must be clear without their labels.
 
 ## Actions of the Screens
 

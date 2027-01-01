@@ -265,7 +265,53 @@ saltos.material.__field.row = field => {
     }
     field.class = types[field.type];
     field.style = '';
-    return saltos.material.__div_helper(field);
+    const obj = saltos.material.__div_helper(field);
+    if (['toolbar', 'toolbar-top', 'buttons'].includes(field.type)) {
+        saltos.material.__fit_row(obj);
+    }
+    return obj;
+};
+
+/**
+ * Fit row helper
+ *
+ * This function keeps the toolbars and the rows of buttons in one line when they do not fit:
+ * each time the width of the row changes, the row is measured in one line with the labels, if
+ * it fits the row returns to its original layout, otherwise the buttons only show their icons
+ * and the row scrolls when it still overflows.
+ *
+ * @obj => the row element
+ *
+ * Notes:
+ *
+ * The measure is done in the next animation frame, outside the callback of the observer, to
+ * prevent the loop error of the observer when the classes change the height of the row, and
+ * the changes of height are ignored because they come from the classes added here.
+ */
+saltos.material.__fit_row = obj => {
+    let width = 0;
+    const observer = new ResizeObserver(() => {
+        window.requestAnimationFrame(() => {
+            if (obj.clientWidth == width) {
+                return;
+            }
+            width = obj.clientWidth;
+            if (!width) {
+                return;
+            }
+            obj.classList.remove('md-icons');
+            obj.classList.add('md-nowrap');
+            if (obj.scrollWidth > obj.clientWidth + 1) {
+                obj.classList.add('md-icons');
+            } else {
+                obj.classList.remove('md-nowrap');
+            }
+        });
+    });
+    observer.observe(obj);
+    saltos.core.on_destroy(obj, () => {
+        observer.disconnect();
+    });
 };
 
 /**
