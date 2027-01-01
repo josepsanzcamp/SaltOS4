@@ -371,11 +371,11 @@
                         ["label"=>"Confidential","value"=>3],
                     ]</rows>
                 </select>
-                <switch id="state_sent" label="Sent" col_size="sm:3 md:2 lg:2"/>
-                <switch id="state_new" label="New" col_size="sm:3 md:2 lg:2" color="success"/>
-                <switch id="state_reply" label="Reply" col_size="sm:3 md:2 lg:2"/>
-                <switch id="state_forward" label="Forward" col_size="sm:3 md:2 lg:2"/>
-                <switch id="state_wait" label="Wait" col_size="sm:3 md:2 lg:2"/>
+                <switch id="state_sent" label="Sent" col_size="xs:6 sm:3 md:2 lg:2"/>
+                <switch id="state_new" label="New" col_size="xs:6 sm:3 md:2 lg:2" color="success"/>
+                <switch id="state_reply" label="Reply" col_size="xs:6 sm:3 md:2 lg:2"/>
+                <switch id="state_forward" label="Forward" col_size="xs:6 sm:3 md:2 lg:2"/>
+                <switch id="state_wait" label="Wait" col_size="xs:6 sm:3 md:2 lg:2"/>
                 <switch id="state_crt" label="Request confirmation of receipt" col_size="sm:9 md:4 lg:4"/>
                 <text id="state_error" label="Error" color="danger"/>
                 <text id="subject" label="Subject"/>

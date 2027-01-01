@@ -99,6 +99,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Clearer icons for the reset button of the search forms and for the Send/Receive, Source and Mark buttons of the emails app.
 - The buttons and the dropdowns accept `keeplabel` to keep their label when the toolbar or the row of buttons only shows the icons, used by the Reply button of the emails.
 - The toolbars and the rows of buttons that scroll fade the sides that have hidden buttons.
+- The short switches of the invoices, the emails, the emails accounts, the company, the payment methods and the taxes are shown two per line in the phones.
 - The fonts and the images of the css, the icons and the manifest of the web app and the brand image carry the sha384 hash of their contents as querystring, so the browsers download their new versions without clearing the cache.
 
 ### Removed

@@ -35,6 +35,10 @@ attr:
     name:
         required: true
         autofocus: true
+    active:
+        col_size: xs:6 md:6
+    default:
+        col_size: xs:6 md:6
     description:
         col_size: 12
         height: 5em

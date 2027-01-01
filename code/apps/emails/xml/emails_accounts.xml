@@ -205,11 +205,11 @@
         </select>
         <integer id="junk_days" label="Days" col_size="2"/>
         <div col_type="newline"/>
-        <switch id="email_disabled" label="Disabled"/>
-        <switch id="email_privated" label="Privated"/>
-        <switch id="email_default" label="Default"/>
-        <switch id="email_addmetocc" label="Add me to CC"/>
-        <switch id="email_crt" label="Confirm reading to"/>
+        <switch id="email_disabled" label="Disabled" col_size="xs:6 md:4"/>
+        <switch id="email_privated" label="Privated" col_size="xs:6 md:4"/>
+        <switch id="email_default" label="Default" col_size="xs:6 md:4"/>
+        <switch id="email_addmetocc" label="Add me to CC" col_size="xs:6 md:4"/>
+        <switch id="email_crt" label="Confirm reading to" col_size="xs:6 md:4"/>
     </_form>
 
     <_data require="php/lib/log.php,php/lib/password.php" eval="true">make_log_bypass(get_data('route/app'), get_data('route/node'), password_decrypt_row(app2table(get_data('route/app')), execute_query('

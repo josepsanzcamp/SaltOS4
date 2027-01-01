@@ -45,6 +45,10 @@ attr:
     name:
         required: true
         autofocus: true
+    active:
+        col_size: xs:6 md:6
+    default:
+        col_size: xs:6 md:6
     type:
         value: 0
         col_size: 3

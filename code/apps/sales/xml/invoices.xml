@@ -213,8 +213,8 @@
                     SELECT '' label, '0' value UNION
                     SELECT name label, id value FROM app_invoices_status")</rows>
         </select>
-        <switch id="is_closed" label="Closed" col_size="3"/>
-        <switch id="is_paid" label="Paid" col_size="3"/>
+        <switch id="is_closed" label="Closed" col_size="xs:6 md:3"/>
+        <switch id="is_paid" label="Paid" col_size="xs:6 md:3"/>
 
         <text id="proforma_code" label="Proforma" col_size="3" disabled="true"/>
         <date id="proforma_date" label="Date" col_size="3" disabled="true"/>
