@@ -427,7 +427,9 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
    fill cols are removed, the fields of the toolbars use the rest of the line and the buttons
    only show their icons, the labels stay for the screen readers. The render measures the row
    with the md-nowrap class and adds the md-icons class only when the labels do not fit, the
-   buttons with the md-btn-keep class (keeplabel) always show their labels */
+   buttons with the md-btn-keep class (keeplabel) always show their labels, and the sides of
+   the row that have hidden buttons fade with the md-fade-start and md-fade-end classes, along
+   40px with a curve that keeps the outer third almost transparent */
 
 .row.md-nowrap {
     flex-wrap: nowrap;
@@ -455,6 +457,24 @@ div:has(> .md-label + .md-field-box [aria-invalid="true"]) > .md-label {
 
 .row.md-icons .md-btn:not(.md-btn-keep):has(> .md-btn-label) > .md-icon:first-child {
     margin-left: 0;
+}
+
+.row.md-nowrap {
+    --md-fade-start: transparent, rgb(0 0 0 / 12%) 13px, rgb(0 0 0 / 55%) 27px, #000 40px;
+    --md-fade-end: #000 calc(100% - 40px), rgb(0 0 0 / 55%) calc(100% - 27px),
+        rgb(0 0 0 / 12%) calc(100% - 13px), transparent;
+}
+
+.row.md-nowrap.md-fade-start {
+    mask-image: linear-gradient(to right, var(--md-fade-start));
+}
+
+.row.md-nowrap.md-fade-end {
+    mask-image: linear-gradient(to right, var(--md-fade-end));
+}
+
+.row.md-nowrap.md-fade-start.md-fade-end {
+    mask-image: linear-gradient(to right, var(--md-fade-start), var(--md-fade-end));
 }
 
 .row.md-icons .md-btn:not(.md-btn-keep) > .md-btn-label {

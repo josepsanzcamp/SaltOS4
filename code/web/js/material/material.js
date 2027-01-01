@@ -278,7 +278,7 @@ saltos.material.__field.row = field => {
  * This function keeps the toolbars and the rows of buttons in one line when they do not fit:
  * each time the width of the row changes, the row is measured in one line with the labels, if
  * it fits the row returns to its original layout, otherwise the buttons only show their icons
- * and the row scrolls when it still overflows.
+ * and the row scrolls when it still overflows, fading the sides that have hidden buttons.
  *
  * @obj => the row element
  *
@@ -290,6 +290,12 @@ saltos.material.__field.row = field => {
  */
 saltos.material.__fit_row = obj => {
     let width = 0;
+    const fade = () => {
+        const max = obj.scrollWidth - obj.clientWidth;
+        obj.classList.toggle('md-fade-start', obj.scrollLeft > 1);
+        obj.classList.toggle('md-fade-end', obj.scrollLeft < max - 1);
+    };
+    obj.addEventListener('scroll', fade, {passive: true});
     const observer = new ResizeObserver(() => {
         window.requestAnimationFrame(() => {
             if (obj.clientWidth == width) {
@@ -306,6 +312,7 @@ saltos.material.__fit_row = obj => {
             } else {
                 obj.classList.remove('md-nowrap');
             }
+            fade();
         });
     });
     observer.observe(obj);
