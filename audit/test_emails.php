@@ -218,14 +218,17 @@ final class test_emails extends permission_profiles
             }
         }
         try {
-            for ($i = 0; $i < 50; $i++) {
+            $ready = false;
+            for ($i = 0; $i < 50 && !$ready; $i++) {
                 try {
                     $this->instance->exec(['php', '-r', "exit(@fsockopen('127.0.0.1', $port) ? 0 : 1);"]);
-                    break;
+                    $ready = true;
                 } catch (RuntimeException) {
                     usleep(100000);
                 }
             }
+            // Without the server the images would never be recorded and the checks would pass
+            $this->assertTrue($ready, 'Image server started');
             // The images of an email are urls of its sender, the server must not reach itself,
             // the link local addresses or the private networks that are not allowed.
             $images = [
