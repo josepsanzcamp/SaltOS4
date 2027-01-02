@@ -85,6 +85,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The view screens show the fields as readonly instead of disabled, and the disabled fields are dimmed like in Material Design 3.
 - The help of each app is an HTML page with its diagrams embedded, painted with the theme and the mode of the user, instead of a PDF.
 - The PDFs of the documentation are no longer stored in the repository. They are published at https://www.saltos.org/docs/ and `make docs` generates them.
+- `make docs` keeps the documents whose only changes are the revision and the date, and skips the PDFs and the help pages that are up to date. `force=1` generates all of them.
 - The developer manual is generated from the `agents/*.md` files, one per topic, and `AGENTS.md` is the index that the AI agents read first.
 - The screens use the same spaces everywhere, the contents start just below the top bar, the logo is aligned with the drawer labels and the active item of the open drawer is one pill.
 - The brand of the login uses all the width of the box and the brand of the top bar keeps its proportions. `brand/mask` chooses between the theme color and the original colors of the image, and an invalid size throws an error.

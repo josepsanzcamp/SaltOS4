@@ -142,46 +142,56 @@ endif
 # DOCS PART
 ################################################################################
 
+# The previous documents are saved as .old, makepdf.php keeps them when only their revision and
+# date changed and skips the PDF when it is up to date, force=1 generates all of them
+docs: export SALTOS_DOCS_FORCE := $(force)
 docs:
 ifeq ($(file),)
 	$(MAKE) docs file=api,web,apps,utest,ujest,audit,devel,locale,user
 else
 ifneq (,$(findstring api,$(file)))
+	cp -p docs/api.t2t docs/api.t2t.old
 	php scripts/maket2t.php docs/api.t2t code/api/php
 	php scripts/makepdf.php docs/api.t2t
 #~ 	php scripts/makehtml.php docs/api.t2t
 endif
 ifneq (,$(findstring web,$(file)))
 	php scripts/jest_tester.php
+	cp -p docs/web.t2t docs/web.t2t.old
 	php scripts/maket2t.php docs/web.t2t code/web/js
 	php scripts/imagest2t.php docs/web.t2t /tmp/tester.json
 	php scripts/makepdf.php docs/web.t2t
 #~ 	php scripts/makehtml.php docs/web.t2t
 endif
 ifneq (,$(findstring apps,$(file)))
+	cp -p docs/apps.t2t docs/apps.t2t.old
 	php scripts/maket2t.php docs/apps.t2t code/apps/*/{php,js}
 	php scripts/makepdf.php docs/apps.t2t
 #~ 	php scripts/makehtml.php docs/apps.t2t
 endif
 ifneq (,$(findstring utest,$(file)))
+	cp -p docs/utest.t2t docs/utest.t2t.old
 	php scripts/maket2t.php docs/utest.t2t utest/
 	php scripts/makeresults.php docs/utest.t2t $(wildcard utest/reports/utest-summary.txt)
 	php scripts/makepdf.php docs/utest.t2t
 #~ 	php scripts/makehtml.php docs/utest.t2t
 endif
 ifneq (,$(findstring ujest,$(file)))
+	cp -p docs/ujest.t2t docs/ujest.t2t.old
 	php scripts/maket2t.php docs/ujest.t2t ujest/
 	php scripts/makeresults.php docs/ujest.t2t $(wildcard ujest/reports/ujest-summary.txt)
 	php scripts/makepdf.php docs/ujest.t2t
 #~ 	php scripts/makehtml.php docs/ujest.t2t
 endif
 ifneq (,$(findstring audit,$(file)))
+	cp -p docs/audit.t2t docs/audit.t2t.old
 	php scripts/maket2t.php docs/audit.t2t audit/
 	php scripts/makeresults.php docs/audit.t2t $(wildcard audit/reports/audit-summary-*.txt audit/reports/zap-summary-*.txt)
 	php scripts/makepdf.php docs/audit.t2t
 #~ 	php scripts/makehtml.php docs/audit.t2t
 endif
 ifneq (,$(findstring devel,$(file)))
+	cp -p docs/devel.t2t docs/devel.t2t.old
 	php scripts/makedevel.php docs/devel.t2t
 	php scripts/makepdf.php docs/devel.t2t
 #~ 	php scripts/makehtml.php docs/devel.t2t
@@ -190,7 +200,15 @@ ifneq (,$(findstring locale,$(file)))
 	php scripts/makelocale.php
 endif
 ifneq (,$(findstring user,$(file)))
-	php scripts/makeuser.php
+	cp -p docs/user_ca_es.t2t docs/user_ca_es.t2t.old
+	php scripts/makeuser.php docs/user_ca_es.t2t
+	php scripts/makepdf.php docs/user_ca_es.t2t
+	cp -p docs/user_en_us.t2t docs/user_en_us.t2t.old
+	php scripts/makeuser.php docs/user_en_us.t2t
+	php scripts/makepdf.php docs/user_en_us.t2t
+	cp -p docs/user_es_es.t2t docs/user_es_es.t2t.old
+	php scripts/makeuser.php docs/user_es_es.t2t
+	php scripts/makepdf.php docs/user_es_es.t2t
 endif
 endif
 

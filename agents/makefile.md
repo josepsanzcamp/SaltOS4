@@ -31,6 +31,9 @@ Examples:
 - `make docs` → generates everything
 - `make docs file=api` → generates only API documentation
 - `make docs file=api,web` → generates both API and web documentation
+- `make docs force=1` → generates every PDF and help page, even the ones that are up to date
+
+A document that only changes its revision and its date (the second and third lines) keeps its previous version, so the `.t2t` files only change with their contents. The PDF is skipped when it is newer than its `.t2t`, its images and `makepdf.php`, or generated when it does not exist. The previous document is saved as `docs/*.t2t.old` before generating it and `makepdf.php` removes it.
 
 Supported sections:
 
@@ -306,8 +309,8 @@ This section describes the purpose of each file in the `scripts/` directory, gro
 - `sha384.php`: Adds the sha384 hash as querystring (`?sha384-...`) to the files of the generated HTML, filling too their Subresource Integrity (SRI) attribute, and to the `lib/` files named in the JavaScript code, used by `saltos.core.require()` as cache busting and as integrity of the tag. The links to the icons and to the manifest of the HTML, the `img/` files named in the JavaScript code and the icons of `manifest.json` only get the querystring, as cache busting. With the `css` argument (and the optional directory of the css inside `public/`) it also adds the hash to the `url()` of the local files of the css bundles, the fonts and the images, only as cache busting, so a new font or image changes the hash of its bundle.
 - `csphash.php`: Adds the content security policy of `index.html` or of the ping page to the generated HTML, with the sha384 hash of each inline script in its `script-src` directive, used after the minify because the hash depends on the exact contents. The sources of `web/` have no policy, so the development mode has no restrictions.
 - `maket2t.php`: Scans a source directory and extracts `/** ... */` documentation comments from each file to generate a `.t2t` documentation file.
-- `makehtml.php`: Converts a help `.t2t` file into an HTML page using `txt2tags`, with the svg diagrams embedded as svg code.
-- `makepdf.php`: Converts a `.t2t` documentation file into a `.pdf` using LaTeX, the `.svg` diagrams are converted to vectorial `.pdf` files using `rsvg-convert`.
+- `makehtml.php`: Converts a help `.t2t` file into an HTML page using `txt2tags`, with the svg diagrams embedded as svg code. The page keeps in its head the md5 of its help, its header and its diagrams, and it is not generated again while that hash does not change, unless `force=1`.
+- `makepdf.php`: Converts a `.t2t` documentation file into a `.pdf` using LaTeX, the `.svg` diagrams are converted to vectorial `.pdf` files using `rsvg-convert`. It keeps the previous `.t2t.old` when only the revision and the date changed and skips the PDF when it is up to date, unless `force=1`.
 - `imagest2t.php`: Processes image resources for inclusion in `.t2t` documentation outputs.
 - `testsummary.php`: Writes the summary of a full run of the tests from its JUnit files, with the time, the code (`rNNNN` and the hash), the tests and assertions of each file and the line coverage when there is one: `audit/reports/audit-summary-ENGINE.txt` of `make audit`, `utest/reports/utest-summary.txt` of `make utest file=all` and `ujest/reports/ujest-summary.txt` of `make ujest file=all`, from the JSON file of Jest and the coverage summary of nyc.
 - `makeresults.php`: Adds the Results chapter at the end of a `.t2t` document with the summaries of the last runs of the tests, used by `make docs file=audit` with the summaries of `audit/reports` and by `make docs file=utest` and `file=ujest` with the ones of `utest/reports` and `ujest/reports`.

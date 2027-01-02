@@ -139,6 +139,21 @@ $temp = array_shift($argv);
 $outdir = dirname($temp);
 $outfile = basename($temp);
 
+// The previous document, saved as .old by make docs, is kept when only its revision and its
+// date changed, so the document only changes with its contents
+if (file_exists("$temp.old")) {
+    $contents = function ($file) {
+        $lines = explode("\n", file_get_contents($file));
+        unset($lines[1], $lines[2]);
+        return $lines;
+    };
+    if ($contents("$temp.old") === $contents($temp)) {
+        rename("$temp.old", $temp);
+    } else {
+        unlink("$temp.old");
+    }
+}
+
 // Prepare the directory to work
 if (!file_exists($outdir)) {
     mkdir($outdir);
@@ -159,6 +174,20 @@ if (strpos($outfile, '_es_es') !== false) {
 
 // PDF Section
 $file = str_replace('.t2t', '', $outfile);
+// The PDF is only generated when it is older than the document, its images or this script,
+// or when make docs runs with force=1
+if (!getenv('SALTOS_DOCS_FORCE') && file_exists("$file.pdf")) {
+    $inputs = [$outfile, __FILE__, __DIR__ . '/makepdf.tex'];
+    foreach (explode("\n", file_get_contents($outfile)) as $line) {
+        if (preg_match('~^\[([^\s\]]+\.(png|svg|jpg|webp))\]$~', $line, $match)) {
+            $inputs[] = $match[1];
+        }
+    }
+    $times = array_map(fn($input) => file_exists($input) ? filemtime($input) : PHP_INT_MAX, $inputs);
+    if (max($times) <= filemtime("$file.pdf")) {
+        die();
+    }
+}
 $toc = '--toc';
 if ($is_locale) {
     $toc = '';

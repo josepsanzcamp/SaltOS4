@@ -25,6 +25,13 @@ function ob_passthru($cmd)
     return ob_get_clean();
 }
 
+// Prepare the file to generate
+if (!isset($argv)) {
+    die();
+}
+array_shift($argv);
+$output = array_shift($argv);
+
 // Prepare all structure by lang, group and app
 $files = glob('code/apps/*/locale/*/*.t2t');
 $array = [];
@@ -60,56 +67,61 @@ $orders = [
     'users',
     'common',
 ];
-foreach ($array as $lang => $groups) {
-    $temp = [];
-    foreach ($orders as $order) {
-        $temp[$order] = $groups[$order];
-        unset($array[$lang][$order]);
+// The lang of the manual is the one of its file name, as en_US for docs/user_en_us.t2t
+$lang = '';
+foreach (array_keys($array) as $key) {
+    if (strtolower("user_$key.t2t") === basename($output)) {
+        $lang = $key;
     }
-    if (count($array[$lang])) {
-        echo "Internal error!!!\n";
-        die();
-    }
-    $array[$lang] = $temp;
-    unset($temp);
 }
+if ($lang === '') {
+    echo "Unknown lang!!!\n";
+    exit(1);
+}
+$groups = $array[$lang];
+$temp = [];
+foreach ($orders as $order) {
+    $temp[$order] = $groups[$order];
+    unset($groups[$order]);
+}
+if (count($groups)) {
+    echo "Internal error!!!\n";
+    die();
+}
+$groups = $temp;
+unset($temp);
 
-// To do the real user manual t2t file, pdf and html
+// To do the real user manual t2t file
 $titles = [
     'en_US' => 'User Manual',
     'ca_ES' => 'Manual d\'usuari',
     'es_ES' => 'Manual de usuario',
 ];
-foreach ($array as $lang => $groups) {
-    $output = strtolower("docs/user_$lang.t2t");
-    $rev = intval(ob_passthru('git rev-list HEAD --count'));
-    $date = date('F Y');
-    $header = implode("\n", [
-        $titles[$lang],
-        "SaltOS 4.2 r$rev",
-        $date,
-        '',
-        '',
-        '',
-    ]);
-    file_put_contents($output, $header);
-    foreach ($groups as $group => $apps) {
-        foreach ($apps as $app) {
-            $file = "code/apps/$group/locale/$lang/$app";
-            $buffer = file_get_contents($file);
-            $buffer = explode("\n", $buffer);
-            foreach ($buffer as $key => $val) {
-                if (substr($val, 0, 1) === '=' && substr($val, -1, 1) === '=') {
-                    $buffer[$key] = str_replace('=', '+', $val);
-                }
-                if (substr($val, 0, 1) === '[' && substr($val, -1, 1) === ']') {
-                    $buffer[$key] = str_replace('../../../../../ujest', '../ujest', $val);
-                }
+$rev = intval(ob_passthru('git rev-list HEAD --count'));
+$date = date('F Y');
+$header = implode("\n", [
+    $titles[$lang],
+    "SaltOS 4.2 r$rev",
+    $date,
+    '',
+    '',
+    '',
+]);
+file_put_contents($output, $header);
+foreach ($groups as $group => $apps) {
+    foreach ($apps as $app) {
+        $file = "code/apps/$group/locale/$lang/$app";
+        $buffer = file_get_contents($file);
+        $buffer = explode("\n", $buffer);
+        foreach ($buffer as $key => $val) {
+            if (substr($val, 0, 1) === '=' && substr($val, -1, 1) === '=') {
+                $buffer[$key] = str_replace('=', '+', $val);
             }
-            $buffer = implode("\n", $buffer);
-            file_put_contents($output, $buffer, FILE_APPEND);
+            if (substr($val, 0, 1) === '[' && substr($val, -1, 1) === ']') {
+                $buffer[$key] = str_replace('../../../../../ujest', '../ujest', $val);
+            }
         }
+        $buffer = implode("\n", $buffer);
+        file_put_contents($output, $buffer, FILE_APPEND);
     }
-    ob_passthru("php scripts/makepdf.php $output");
-    //~ ob_passthru("php scripts/makehtml.php $output");
 }
