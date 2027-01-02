@@ -50,9 +50,9 @@ Requirements:
   authenticator app.
 - Browser: the built frontend in `code/public`, Node.js, npm, Puppeteer, Chromium at
   `/usr/bin/chromium` and the OpenSSL command.
-- ZAP: Docker and the `saltos4-zap` image, the official image of ZAP with its beta rules, built
-  once with `docker build -t saltos4-zap -f audit/Dockerfile.zap audit`. Build it again to update
-  ZAP and its rules.
+- ZAP: Docker and the `saltos4-zap` image, the official image of ZAP with its beta and alpha
+  rules, built once with `docker build -t saltos4-zap -f audit/Dockerfile.zap audit`. Build it
+  again to update ZAP and its rules.
 
 ## How it works
 
@@ -105,7 +105,7 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | `cron` | Logins with shell syntax in the tasks launched for all the users |
 | `conversions` | PostScript and SVG files with the extension of an image in the conversion to text, skipped without `convert` and `tesseract` |
 | `emails` | Local files requested by the HTML of an email in its PDF, remote images of the server or its network, and sending in English |
-| `hardening` | Failed login limits, login timing, client address, disabled users, anonymous reports, security headers, the search, order, page and dates of the lists, also with values that are not strings, and the HTTP status of the unknown, malformed and denied requests and of the internal errors |
+| `hardening` | Failed login limits, login timing, client address, user agents and languages with SQL and markup, disabled users, anonymous reports, security headers, the search, order, page and dates of the lists, also with values that are not strings, and the HTTP status of the unknown, malformed and denied requests and of the internal errors |
 | `auth` | Login, disabled accounts, password update and expired password renewal |
 | `twofactor` | Login with the code of the authenticator app, reused codes, registration and disable from the profile, registration forced by the configuration, and reset and history of the users app |
 | `sessions` | Session limit, sessions of the profile, logout, expiration and refresh |
@@ -323,14 +323,25 @@ without session, a user without permissions and a user with the permissions of t
 request every route of every app, with and without a record id, and only the requests that
 exist and do not write are kept: no request may be an internal error, and every app must have
 a valid request. The kept requests pass through ZAP as a proxy, with a sales user that lists,
-views, edits and creates customers, the admin that deletes a customer created for it, and the
+views, edits and creates customers, the admin that deletes a customer created for it, the
 two-factor authentication without valid logins: its status, its disable and a login with a
-wrong code. The answers of these requests are checked. ZAP analyzes the answers with its passive
+wrong code, and the writes of the apps with their own queries by users with the permission: a
+quote, a user and a group created for the scan, a saved filter and the change of the own
+password. The answers of these requests are checked. ZAP analyzes the answers with its passive
 rules, as the security headers, the cookies, the errors and the information disclosed, and the
 active scan repeats the recorded requests with the attacks of its active rules, as SQL
 injection, cross site scripting, command injection or path traversal. The rule of the DOM based
 cross site scripting is disabled, because it opens each answer in a browser and the answers of
-the API are JSON that the client paints as text.
+the API are JSON that the client paints as text. Of the alpha rules of the image, only the time
+based SQL injection of SQLite is enabled, the other database engines have their time based rules
+in the release rules.
+
+The attacks have two limits. The route of the API lives in the query string without a value, as
+`?/app/customers/view/1`, and ZAP only appends its payloads to it, so the segments and the ids of
+the route are not attacked one by one: the fields of the requests are. And the rule of the stored
+cross site scripting sends no attack, because the answers of the API are JSON and not pages where
+ZAP can find its stored values: the stored markup is checked by the `browser` test, that paints it
+in the client.
 
 The active scan runs in two phases: first it attacks the requests that only read, and then the
 requests that write, as the authentication, the uploads and the actions that create, update,
@@ -338,18 +349,19 @@ delete, send, move, index or save the filters of the records, listed by the `WRI
 `audit/lib/zap_test.php`. So the records created by an attack never change the answers that the
 rules of the injections compare. After the scan, a sample of 500 attacks of each phase, kept in
 `audit/reports/zap-NAME-ENGINE.phases`, is checked: every attack of the first phase reads and
-every attack of the second one writes.
+every attack of the second one writes. After the active scan and the isolation tests, the
+sessions of the recorded requests are checked out of ZAP: they must still be valid, because a
+revoked session answers 401 to the rest of the attacks and the checks would pass without testing
+anything.
 
 Every scan fails with any alert, except the ones listed with their reason, risk and urls in the
 `ACCEPTED` constant of `audit/lib/zap_test.php`: the names of the routes of the tokens log and the
-passwords contain the words token and pass, ZAP identifies the login request and its token, the
-requests that create a user or change its password and the name of the node of the expire password
-switch, the answers change with other user agents because the token is bound to the browser of the
-login, and because nginx redirects `/api` to `/api/` with the port of the container, the data stored
-with a script is returned as is in the JSON of the apps, with low risk, because the client paints it
-as text, as the browser test checks, and the logins log, the tokens log and the source of an email,
-with its `X-Originating-IP` header, show the private address of the gateway of the container, as
-they show the addresses of the clients of an intranet. In the client, the help pages keep their
+passwords contain the words token and pass, ZAP identifies the login request, the token of the
+login and of the change of the own password, the requests that create a user or change its
+password and the name of the node of the expire password switch, the answers change with other user agents because the token is bound to the browser of the
+login, and because nginx redirects `/api` to `/api/` with the port of the container, and the logins
+log, the tokens log and the source of an email, with its `X-Originating-IP` header, show the private
+address of the gateway of the container, as they show the addresses of the clients of an intranet. In the client, the help pages keep their
 styles inline, the pages of nginx for the directories and the missing files have only the policy of
 its headers and are padded for Internet Explorer, the index allows its inline handlers by their
 hashes and the inline styles of the libraries and of the bodies of the emails, and the comments and
@@ -358,13 +370,18 @@ uploaded files can contain a run of digits that looks like the number of a credi
 alert is only accepted when every copy of the number in the answer is inside a hash. The rule of the
 source code included by a file name compares the answers to an empty value and to a random one, that
 differ by design in the uploads and the signature of the emails, that return the data they receive,
-and in the search and the order of the lists. The answers of the API forbid their storage and the
+in the search and the order of the lists, and in the numbers of the lines of a quote, where an empty
+value is accepted and a text is rejected. The answers of the API forbid their storage and the
 static files can be stored, the minified libraries contain calls to `eval` that the policy of the
 index blocks, the root answers the index with the rewrite headers of other proxies, the tester app
 shows an example of SQL, and the client sends the `Cross-Origin-Resource-Policy` and
 `Cross-Origin-Opener-Policy` headers but not the `Cross-Origin-Embedder-Policy`, that would block
 the frames of the client. An entry can also be limited to the attacked parameters, as the lists of
-the config log. Each test keeps the entries that its alerts used in
+the config log, whose pages change between two requests because each list saves its filter in the
+same table, and the parameters of all the lists for the time based rule of SQLite, that only
+compares times: the search escapes each word inside a `LIKE`, and a search with
+`randomblob(100000000)` answers as fast as a plain one, while the function alone takes half a
+second. Each test keeps the entries that its alerts used in
 `audit/reports/zap-NAME-ENGINE.accepted`, and the summary of the engine lists the entries that no
 test used, to review or remove them.
 

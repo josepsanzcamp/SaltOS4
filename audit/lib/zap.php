@@ -182,8 +182,15 @@ final class audit_zap
         $this->finished = '';
         $this->passive($site);
         // The rule of the DOM based cross site scripting opens each answer in a browser, the
-        // answers of the API are JSON and never run in a browser, as the client paints them
-        $this->api('ascan/action/disableScanners', ['ids' => '40026']);
+        // answers of the API are JSON and never run in a browser, as the client paints them,
+        // and of the alpha rules only the time based SQL injection of SQLite (40024) is used
+        $ids = ['40026'];
+        foreach ($this->api('ascan/view/scanners')['scanners'] as $scanner) {
+            if ($scanner['quality'] === 'alpha' && $scanner['id'] !== '40024') {
+                $ids[] = $scanner['id'];
+            }
+        }
+        $this->api('ascan/action/disableScanners', ['ids' => implode(',', $ids)]);
         if ($writes === '') {
             $this->run_scan($site, $progress, 'all');
             return $this->passive($site);

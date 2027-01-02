@@ -190,6 +190,36 @@ final class test_hardening extends permission_profiles
     }
 
     /**
+     * Injected headers
+     *
+     * Checks that a user agent and a language with SQL and markup are stored as text in the
+     * logins log and in the session, and do not change other data, because ZAP only attacks
+     * the query string and the data of the requests.
+     */
+    public function test_injected_headers(): void
+    {
+        $agent = "Audit' OR '1'='1'; DROP TABLE tbl_users; -- <script>alert(1)</script>";
+        $headers = ["User-Agent: $agent", "Accept-Language: es_ES' OR '1'='1"];
+        $users = $this->db->query('SELECT COUNT(*) FROM tbl_users')->fetchColumn();
+        $wrong = ['user' => 'test_alice', 'pass' => 'wrong'];
+        $response = $this->instance->request('auth/login', $wrong, '', $headers);
+        $this->assertSame('Permission denied', $response['text']);
+        $login = ['user' => 'test_alice', 'pass' => $this->password];
+        $response = $this->instance->request('auth/login', $login, '', $headers);
+        $this->assertSame('ok', $response['status']);
+        $check = $this->instance->request('auth/check', [], $response['token'], $headers);
+        $this->assertSame('ok', $check['status']);
+        $attempts = array_slice($this->attempts(), -2);
+        $this->assertSame([$agent, $agent], array_column($attempts, 'user_agent'));
+        $this->assertSame(['ko', 'ok'], array_column($attempts, 'status'));
+        $query = $this->db->prepare('SELECT user_agent FROM tbl_users_tokens WHERE token = ?');
+        $query->execute([$response['token']]);
+        $this->assertSame($agent, $query->fetchColumn());
+        $query->closeCursor();
+        $this->assertSame($users, $this->db->query('SELECT COUNT(*) FROM tbl_users')->fetchColumn());
+    }
+
+    /**
      * Logins log
      *
      * Checks that the attempts can only be read with permission and can not be changed by

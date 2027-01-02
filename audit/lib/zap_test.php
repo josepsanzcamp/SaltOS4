@@ -71,15 +71,15 @@ abstract class zap_test extends zap_isolation
         [10024, 'Informational', '~/\?/app/(tokenslog|users)/~'],
         // ZAP identifies the request of the login, the screen of the passwords of the users and
         // the requests that create a user or change its password, with the login and the new
-        // password in their data, and the token of the answer of the login, and the name of the
-        // node of the expire password switch, the nodes that start with an underscore are not
-        // actions and the API answers that they are not found
+        // password in their data, the token of the answers of the login and of the change of the
+        // own password, and the name of the node of the expire password switch, the nodes that
+        // start with an underscore are not actions and the API answers that they are not found
         [
             10111,
             'Informational',
             '~/\?/(auth/login|app/users/(_(passwords|expirepass)(/\d+)?|insert|update/\d+))$~',
         ],
-        [10112, 'Informational', '~/\?/(auth/login|app/tokenslog/.*)$~'],
+        [10112, 'Informational', '~/\?/(auth/(login|update)|app/tokenslog/.*)$~'],
         // ZAP repeats the requests with other user agents and the answers change, because the
         // token is bound to the user agent of the login and is rejected from other browsers,
         // and nginx redirects the directory of the API to its slash with the port 80 of the
@@ -87,11 +87,6 @@ abstract class zap_test extends zap_isolation
         // errors and redirects for Internet Explorer, as the answers to the directories and the
         // missing files of the client
         [10104, 'Informational', '~(/\?/|/api$|/[^./]*/?$|/missing\.html$)~'],
-        // The API returns the stored data as is in the lists, the data and the screens of every
-        // app, the escape depends on where it is painted, the JSON is never sniffed as HTML, and
-        // the client paints the data as text with a policy that blocks the inline scripts, as
-        // the widgets text and the stored markup cases of test_browser.php check
-        [40014, 'Low', '~/\?/app/~'],
         // The logins log and the tokens log show the address of each access to the admins, and
         // the source of an email shows to its owner the X-Originating-IP header with the address
         // of the client that sent it, the tests reach the server through the private gateway of
@@ -122,6 +117,11 @@ abstract class zap_test extends zap_isolation
         // its pages change between two requests of the active scan, the order is rebuilt by
         // check_order with the allowed fields, as the lists case of test_hardening.php checks
         [40018, 'High', '~/\?/app/configlog/list/data$~', '~~', '~^(search|order|page|date1|date2)$~'],
+        // The time based rule of SQLite only compares the times of the answers, the search of
+        // the lists escapes each word inside a LIKE, a search with randomblob(100000000) answers
+        // in the same time as a plain one while the function alone takes half a second, and the
+        // peaks of the times under the load of the scan give its alerts in random lists
+        [40024, 'High', '~/\?/app/\w+/list/data$~', '~~', '~^(search|order|page|date1|date2)$~'],
         // The answers of the uploads and the files of the records contain the md5 hashes of the
         // names and the contents of the files, random hexadecimal words, and a run of digits of
         // a hash can look like the number of a credit card
@@ -143,10 +143,13 @@ abstract class zap_test extends zap_isolation
         // id, its name and its error, the id is only compared with the uploads table and never
         // used as a path, an empty search lists all the records and a random one none, and the
         // answer of a list returns the order that it applied, the default one for a random order,
-        // and the signature of an email returns its body and its cc with the new account
+        // and the signature of an email returns its body and its cc with the new account, and
+        // the update of a quote accepts an empty number of its lines and totals and rejects a
+        // text
         [43, 'High', '~/\?/upload/(addfile|delfile)$~', '~~', '~^(id|name|error)$~'],
         [43, 'High', '~/\?/app/\w+/list/data$~', '~~', '~^(search|order)$~'],
         [43, 'High', '~/\?/app/emails/create/signature$~', '~~', '~^(body|cc)$~'],
+        [43, 'High', '~/\?/app/quotes/update/\d+$~', '~~', '~^(lines|totals)\[\d+\]\[\d+\]$~'],
         // The screen of the tester app, the demo of the widgets, shows an example of SQL in its
         // codemirror widget
         [10099, 'Medium', '~/\?/app/tester/main$~'],
@@ -199,6 +202,7 @@ abstract class zap_test extends zap_isolation
             file_put_contents(str_replace('.html', '.log', $report), $zap->log());
             $messages = $zap->total($site);
             $attacks = $zap->attacks();
+            $this->assertGreaterThan(0, $attacks, 'Attacks of the active scan');
         } catch (Throwable $e) {
             $header = $this->header('frontend', $engine, $start);
             $this->write_summary('frontend', $engine, $header, $e->getMessage());
@@ -251,6 +255,7 @@ abstract class zap_test extends zap_isolation
             $this->instance->set_proxy('');
             $progress = str_replace('.html', '.progress', $report);
             $alerts = $zap->active($this->instance->site(), $progress, self::WRITES);
+            $this->check_sessions(['iris', 'grace', 'alice', 'eva']);
             $phases = ['reads' => $zap->sample('reads', 500), 'writes' => $zap->sample('writes', 500)];
             file_put_contents($report, $zap->report());
             file_put_contents(str_replace('.html', '.log', $report), $zap->log());
@@ -268,6 +273,28 @@ abstract class zap_test extends zap_isolation
         $this->summary($block, $engine, $start, $results, $alerts);
         $this->assert_isolation($results);
         $this->assertSame([], $alerts['new']);
+    }
+
+    /**
+     * Check sessions
+     *
+     * Checks out of ZAP that the sessions of the recorded requests are still valid after the
+     * attacks, because a revoked session answers 401 to the rest of the attacks, and the checks
+     * would pass without testing anything.
+     *
+     * @users     => the names of the profiles
+     * @twofactor => the token of the session of hugo, if it was used
+     */
+    private function check_sessions(array $users, string $twofactor = ''): void
+    {
+        foreach ($users as $user) {
+            $status = $this->api($user, 'auth/check')['status'] ?? null;
+            $this->assertSame('ok', $status, "Session of $user");
+        }
+        if ($twofactor !== '') {
+            $status = $this->instance->request('auth/check', [], $twofactor)['status'] ?? null;
+            $this->assertSame('ok', $status, 'Session of hugo');
+        }
     }
 
     /**
@@ -496,6 +523,8 @@ abstract class zap_test extends zap_isolation
                 : $zap->passive($this->instance->site());
             $phases = [];
             if ($mode === 'active') {
+                $this->instance->set_proxy('');
+                $this->check_sessions(['iris', 'grace', 'alice'], $twofactor);
                 $phases = ['reads' => $zap->sample('reads', 500), 'writes' => $zap->sample('writes', 500)];
                 // The sample is kept to review the attacks of each phase
                 $flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR;
@@ -720,7 +749,7 @@ abstract class zap_test extends zap_isolation
         $this->assertSame([$id], $ids, 'List of alice');
         $this->assertSame('alice', $this->request('alice', "view/$id")['data']['name'] ?? null);
         $update = $this->request('alice', "update/$id", ['name' => 'Alice <b>bold</b>']);
-        $this->assertSame('ok', $update['status'] ?? null, 'Update of alice');
+        $this->assertSame('ok', $update['status'] ?? null, 'Update of alice ');
         $insert = $this->request('alice', 'insert', ['active' => 1, 'name' => 'Zap', 'code' => 'ZAP']);
         $this->assertSame('ok', $insert['status'] ?? null, 'Insert of alice');
         // The deletes of the active scan repeat the delete of a customer created for it
@@ -729,6 +758,67 @@ abstract class zap_test extends zap_isolation
         $this->assertSame('ok', $created['status'] ?? null, 'Insert of iris');
         $delete = $this->request('iris', "delete/{$created['created_id']}");
         $this->assertSame('ok', $delete['status'] ?? null, 'Delete of iris');
+        $this->writes_traffic();
+    }
+
+    /**
+     * Writes traffic
+     *
+     * Sends the writes of the apps with their own queries with users that have the permission,
+     * so the active scan attacks them with a valid session: a quote of alice, a user and a
+     * group created by iris for the scan, a saved filter of alice and the change of the own
+     * password of frank, that the other requests do not use.
+     */
+    protected function writes_traffic(): void
+    {
+        foreach (['create', 'list|group', 'view|group', 'edit|group'] as $perm) {
+            $this->permission('sales_a', $perm, true, 'quotes');
+        }
+        $quote = $this->api('alice', 'app/quotes/insert', [
+            'company_id' => $this->create_company(),
+            'customer_id' => $this->customers['alice'],
+            'customer_name' => 'alice',
+            'customer_code' => 'ZAP',
+        ]);
+        $this->assertSame('ok', $quote['status'] ?? null, 'Insert of the quote');
+        $update = $this->api('alice', "app/quotes/update/{$quote['created_id']}", [
+            'lines' => [['Maintenance', '3', '50', '0', '21', '', '150']],
+            'taxes' => [['Tax', 'IVA', '150', '31.5']],
+            'totals' => [[150, 31.5, 0, 181.5]],
+        ]);
+        $this->assertSame('ok', $update['status'] ?? null, 'Update of the quote ');
+        $password = 'Zap-' . bin2hex(random_bytes(8));
+        $user = $this->api('iris', 'app/users/insert', [
+            'active' => 1,
+            'login' => 'zap_user',
+            'name' => 'Zap user',
+            'group_id' => $this->groups['sales_b'],
+            'description' => 'Zap',
+            'newpass' => $password,
+            'renewpass' => $password,
+        ]);
+        $this->assertSame('ok', $user['status'] ?? null, 'Insert of the user ');
+        $update = $this->api('iris', "app/users/update/{$user['created_id']}", ['name' => 'Zap user 2']);
+        $this->assertSame('ok', $update['status'] ?? null, 'Update of the user ');
+        $group = $this->api('iris', 'app/groups/insert', [
+            'active' => 1,
+            'code' => 'zap_group',
+            'name' => 'Zap group',
+            'description' => 'Zap',
+        ]);
+        $this->assertSame('ok', $group['status'] ?? null, 'Insert of the group ');
+        $update = $this->api('iris', "app/groups/update/{$group['created_id']}", ['name' => 'Zap group 2']);
+        $this->assertSame('ok', $update['status'] ?? null, 'Update of the group ');
+        $filter = ['name' => 'zap', 'val' => json_encode(['city' => 'Vic'], JSON_THROW_ON_ERROR)];
+        $this->request('alice', 'list/filter', $filter);
+        $this->assertSame(200, $this->instance->status(), 'Filter of alice');
+        $password = 'Zap-' . bin2hex(random_bytes(8));
+        $renew = $this->api('frank', 'auth/update', [
+            'oldpass' => $this->password,
+            'newpass' => $password,
+            'renewpass' => $password,
+        ]);
+        $this->assertSame('ok', $renew['status'] ?? null, 'Password of frank ');
     }
 
     /**

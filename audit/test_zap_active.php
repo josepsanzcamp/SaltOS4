@@ -45,10 +45,6 @@ final class test_zap_active extends zap_test
     public function test_active_scan(): void
     {
         $alerts = $this->scan('active');
-        foreach (['iris', 'alice'] as $user) {
-            $status = $this->api($user, 'auth/check')['status'] ?? null;
-            $this->assertSame('ok', $status, "Session of $user");
-        }
         $this->check_alerts($alerts);
     }
 }
