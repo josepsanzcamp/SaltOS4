@@ -1,6 +1,6 @@
 Phpunit Test Documentation
-SaltOS 4.2 r3031
-December 2026
+SaltOS 4.2 r3053
+January 2027
 
 
 
@@ -4693,6 +4693,17 @@ This function execute the checktoken rest request, and must to get the
 json with the ko about the invalid token that you are trying to check
 
 
++++Sessions+++
+
+```
+public function test_sessions(): void
+```
+
+This function checks that a login keeps the previous sessions up to the auth/maxsessions
+of the config, closing the oldest ones, and the list and close actions of the sessions
+used by the profile, the current session can not be closed by the close action
+
+
 ++Test XML++
 
 ```
@@ -4834,8 +4845,8 @@ says when it was run and the code it ran on, the code of this document can be ne
 ++PHPUnit tests of SaltOS++
 
 ```
-Run: 2026-12-30 06:41 CET, 3 minutes of tests
-Code: SaltOS r3031 (57e30c3cf)
+Run: 2027-01-02 06:38 CET, 2 minutes of tests
+Code: SaltOS r3049 (f99126c9e) with local changes
 
   File                              Tests  Assertions  Result
   test_about.php                        1          18  PASSED
@@ -4865,7 +4876,7 @@ Code: SaltOS r3031 (57e30c3cf)
   test_error.php                        1          24  PASSED
   test_exec.php                         1           7  PASSED
   test_export.php                      10          62  PASSED
-  test_file.php                         1          67  PASSED
+  test_file.php                         1          70  PASSED
   test_files.php                        3          73  PASSED
   test_gc.php                           3          24  PASSED
   test_gdlib.php                        1          14  PASSED
@@ -4886,7 +4897,7 @@ Code: SaltOS r3031 (57e30c3cf)
   test_memory.php                       1           9  PASSED
   test_mime.php                         1          15  PASSED
   test_nssdb.php                        3         183  PASSED
-  test_output.php                       2          34  PASSED
+  test_output.php                       2          24  PASSED
   test_password.php                     3          22  PASSED
   test_pdf.php                          1          40  PASSED
   test_perms.php                        3          68  PASSED
@@ -4909,13 +4920,13 @@ Code: SaltOS r3031 (57e30c3cf)
   test_version.php                      1          12  PASSED
   test_web_customers.php                8          39  PASSED
   test_web_invoices.php                 8          52  PASSED
-  test_web_tokens.php                   4          27  PASSED
+  test_web_tokens.php                   5          55  PASSED
   test_xml.php                          1          56  PASSED
   test_yaml.php                         1         353  PASSED
   test_zindex.php                       1           5  PASSED
-  Total                               198        5990
+  Total                               199        6011
 
-Line coverage: 96.32% (13645 of 14165 lines)
+Line coverage: 96.31% (13646 of 14168 lines)
 
 Result: PASSED
 ```

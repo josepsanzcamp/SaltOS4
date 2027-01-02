@@ -1,6 +1,6 @@
 Devel Documentation
-SaltOS 4.2 r3031
-December 2026
+SaltOS 4.2 r3053
+January 2027
 
 
 
@@ -710,9 +710,10 @@ Supported authentication actions:
 - ``auth/update``: Changes the password of the currently authenticated user.
 - ``auth/renew``: Replaces an expired password using the login, expired password and confirmed new password.
 - ``auth/twofactor/<action>``: Manages the two-factor authentication of the current user from the profile: ``status``, ``setup``, ``enable`` (``code`` and ``secret``) and ``disable`` (``code``).
+- ``auth/sessions/<action>``: Manages the active sessions of the current user from the profile: ``list`` (the sessions with the ``current`` flag) and ``close`` (``ids``, the current session is only closed by the logout).
 
 
-Successful login, update and renewal issue a fresh token and revoke earlier active tokens for that user.
+Successful login, update and renewal issue a fresh token. A login keeps the earlier active tokens of the user up to ``auth/maxsessions`` in ``xml/config.xml`` (five by default), closing the oldest ones, so the user can work from several devices. The update and the renewal of the password revoke all the earlier active tokens of the user.
 Every attempt to login or to renew the password is stored in ``tbl_users_logins`` with its address, browser and status (``ok``, ``ko``, ``expired``, ``blocked`` or ``twofactor``), and is never removed. Five failures of a login from the same address, or twenty from the same address, within fifteen minutes lock it until fifteen minutes after the last failure, and the locked attempts return ``Too many attempts`` without checking the password (``auth/loginattempts``, ``auth/loginaddrattempts`` and ``auth/loginwindow`` in ``xml/config.xml``). A successful login resets the failures of its login and address. Disabling a user closes its active tokens.
 The client address is ``REMOTE_ADDR``, the ``X-Real-IP`` header is only used when the request comes from an address of ``server/trustedproxies``.
 The HTTP regression tests are in ``audit/test_auth.php``, ``audit/test_sessions.php`` and ``audit/test_hardening.php``.
@@ -800,7 +801,8 @@ Tokens are subject to expiration based on system configuration (``auth/tokenshor
 
 - After a period of inactivity, each ``auth/check`` renews the expiration up to the maximum lifetime of the token
 - On user logout
-- When the same user gets a new token (login, password update or password renew)
+- When the same user gets a new token beyond the ``auth/maxsessions`` limit (login), or changes the password (password update or password renew)
+- When the user closes them from the sessions of the profile
 - When the user has not an active password, for example because it has expired
 - When the user is out of its allowed time range or days
 - When an administrator deactivates them
@@ -844,6 +846,7 @@ Frontend is a JavaScript SPA in the ``web/`` folder, the sources of the client, 
 
 - ``index.html``: loader of the web client, it loads each css and js file, ``make web`` reads from it the files of the bundles
 - ``proxy.js``: loader of the service worker, ``make web`` reads from it the files of the bundle ``public/proxy.js``
+- ``manifest.json``: manifest of the web app, with the name, the colors and the icons (``img/icon_*.png``, generated from ``img/logo_blue.svg`` with the recipe of ``img/sanz.txt``), the browsers use it to install the client as an app, the render updates the ``theme-color`` meta of ``index.html`` with the color of the top bar of the current theme and mode
 - ``web/js/``: client-side modules
 - ``web/js/material/``: the render, see the Render Interface section
 - ``web/lib/``: JS libraries
@@ -1214,7 +1217,7 @@ These capabilities allow external scripts to manage the state and behavior of th
 +++Storage and sessions+++
 
 - The ``index.html`` of ``make web`` sets a Content Security Policy, added by ``scripts/csphash.php`` (the sources of ``web/`` have no policy, so the development mode has no restrictions), that blocks plugins, other base urls and forms to other sites, and limits the requests and the images to the own origin, ``blob:`` and ``data:``, so a script injected by an error could not send data to other sites. The scripts are limited to the files of the own origin (``script-src 'self'``) plus the hash of the inline script that selects the dark mode before the first paint, so an injected script or event handler is never executed, and ``eval`` is not allowed. The only inline event handler allowed is ``return false``, by its hash with ``'unsafe-hashes'``, used by jspreadsheet in the corner of its selection, harmless because it does nothing more. The styles are not limited because the widgets and the emails use inline styles.
-- ``saltos.core.require()`` loads the libraries and the files of the apps with tags (``script`` with ``src``, ``script type="module"`` or ``link``), never with inline code. The files carry their sha384 hash as querystring in the format of the integrity attribute (``file.js?sha384-...``): the same value forces the browser to download the new versions and is used as ``integrity`` of the tag, so the browser checks the contents. The hashes are added by ``scripts/sha384.php`` to the ``lib/`` files named in the code and to the files of ``index.html``, and by ``file_with_hash()`` to the files of the apps. When a file with hash fails, the client checks the version of the server and reloads the page if it was updated.
+- ``saltos.core.require()`` loads the libraries and the files of the apps with tags (``script`` with ``src``, ``script type="module"`` or ``link``), never with inline code. The files carry their sha384 hash as querystring in the format of the integrity attribute (``file.js?sha384-...``): the same value forces the browser to download the new versions and is used as ``integrity`` of the tag, so the browser checks the contents. The hashes are added by ``scripts/sha384.php`` to the ``lib/`` files named in the code, to the files of ``index.html`` and to the fonts and images of the ``url()`` of the css bundles, and by ``file_with_hash()`` to the files of the apps. When a file with hash fails, the client checks the version of the server and reloads the page if it was updated.
 - The token is stored in the ``localStorage`` and sent in the ``Authorization`` header, never in the urls, and the server only accepts it from the address and the browser of the login.
 - The cached answers are stored with the id of the user in the key, so each user only receives its own answers, and they are kept after the logout on purpose: the next login of the same user starts with the data already cached. The logout only purges the queue of the user (``purge``). SaltOS expects to be used in a trusted computer, or at least in a user of the operating system that is not shared.
 - The browser isolates the ``localStorage`` and the cache by origin, not by path, so each instance must use its own origin (see the installation chapter).
@@ -1276,7 +1279,8 @@ The build process must be executed from the project root using the Makefile. In 
 - **Production Mode (``make web``)**:
   - Combines and minifies all JavaScript into ``index.js`` and the CSS of the render into ``index.css``.
   - Combines the service worker proxy and the md5 library into ``proxy.js``.
-  - Generates a minified ``index.html`` whose files use the sha384 hash as ``integrity`` and as cache busting querystring, and whose policy contains the hash of its inline script.
+  - Generates a minified ``index.html`` whose files use the sha384 hash as ``integrity`` and as cache busting querystring (the icons and the manifest only as querystring), and whose policy contains the hash of its inline script.
+  - Generates ``manifest.json`` with the sha384 hash of its icons as cache busting querystring.
   - Generates ``public/`` with the bundles, the link to the entry point of the API and links to the public files of the web and the apps only.
   - Loads minimal assets, optimized for performance and security.
 
@@ -1321,6 +1325,7 @@ The generated ``public/``, the only directory published by the web server:
 - ``index.html``: minified loader of the bundles (production) or link to ``web/index.html`` (development)
 - ``index.css``, ``index.js``, ``index.js.map``, ``lib/index.css`` and ``lib/index.js``: bundles (production only)
 - ``proxy.js`` and ``proxy.js.map``: combined service worker (production) or link to ``web/proxy.js`` (development)
+- ``manifest.json``: copy of ``web/manifest.json`` with the sha384 hash of its icons (production) or link to ``web/manifest.json`` (development)
 - ``html/``, ``img/`` and ``lib/``: links to the public files of ``web/`` (production) or to the full directories (development), with ``css/`` and ``js/`` only in development
 
 
@@ -2167,9 +2172,9 @@ The void color means the default color of the widget.
 
 The ``icon`` attribute of the widgets, the ``icon`` of the manifests and the icons returned by the backend (as the ``header_icon`` of the lists or the columns of type ``icon`` of the tables) use the neutral names of the icons vocabulary of SaltOS, each render maps these names to its own icons (``icons.js`` of each render) and throws an error when a name is not found:
 
-``badge``, ``bell``, ``bookmark``, ``bookmark-add``, ``bookmark-check``, ``bookmark-remove``, ``bookmarks``, ``box``, ``boxes``, ``bug``, ``building``, ``calendar``, ``cart``, ``chart``, ``check``, ``checklist``, ``close``, ``cloud``, ``cloud-upload``, ``collection``, ``credit-card``, ``document``, ``double-left``, ``double-right``, ``external``, ``file``, ``filter``, ``folder``, ``folder-add``, ``folder-move``, ``folder-remove``, ``forward``, ``gear``, ``group``, ``hierarchy``, ``history``, ``home``, ``key``, ``login``, ``mail``, ``menu``, ``move``, ``paperclip``, ``pdf``, ``pencil``, ``people``, ``percent``, ``person``, ``person-add``, ``plug``, ``plus``, ``question``, ``receipt``, ``reply``, ``reply-all``, ``save``, ``search``, ``sliders``, ``tags``, ``tools``, ``trash``, ``truck``, ``verified``
+``badge``, ``bell``, ``bookmark``, ``bookmark-add``, ``bookmark-check``, ``bookmark-remove``, ``bookmarks``, ``box``, ``boxes``, ``bug``, ``building``, ``calendar``, ``cart``, ``chart``, ``check``, ``checklist``, ``close``, ``cloud``, ``cloud-upload``, ``code``, ``collection``, ``credit-card``, ``document``, ``double-left``, ``double-right``, ``external``, ``file``, ``filter``, ``filter-off``, ``folder``, ``folder-add``, ``folder-move``, ``folder-remove``, ``forward``, ``gear``, ``group``, ``hierarchy``, ``history``, ``home``, ``key``, ``label``, ``login``, ``logout``, ``mail``, ``menu``, ``move``, ``paperclip``, ``pdf``, ``pencil``, ``people``, ``percent``, ``person``, ``person-add``, ``plug``, ``plus``, ``question``, ``receipt``, ``reply``, ``reply-all``, ``save``, ``search``, ``sliders``, ``sync``, ``tags``, ``tools``, ``trash``, ``truck``, ``verified``
 
-The names describe the drawing and not the action, for example ``trash`` is used by the delete buttons and by the app of the trash, a new icon must be added to the map of all the renders.
+The names describe the drawing and not the action, for example ``trash`` is used by the delete buttons and by the app of the trash, a new icon must be added to the map of all the renders. In the Material render, a new symbol must also be added to ``web/lib/symbols/names.txt``, the subset of the font rebuilt with its ``sanz.txt``, and its codepoint (from ``codepoints.txt``) added to the symbols table of ``icons.js``.
 
 ++Available Layouts++
 
@@ -2219,6 +2224,8 @@ When the user closes a category shown as a dialog, the render clicks the element
 +++Mobile adaptation+++
 
 If the window is not wide enough for the screens with more than one column (less than 1200 pixels in the current render), the render automatically uses type1, regardless of the layout configured by the app. This improves usability on mobile devices by simplifying the workflow and avoiding cluttered interfaces.
+
+When a row of type ``toolbar``, ``toolbar-top`` or ``buttons`` does not fit in one line with the labels of its buttons, at any width, the render uses one line with horizontal scroll: the buttons only show their icons, with the label kept for the screen readers, the ``fill`` cols are removed, the fields of the toolbars use the rest of the line, and the row stays at the right when it fits and starts at the left when it overflows, with the sides that have hidden buttons faded. The render measures the row each time its width changes, so a row that fits keeps its labels, also in the phones. In the phones (less than 600 pixels in the current render), the fields of the forms of the panels use all their width. The apps need no changes, but the icons of the buttons of these rows must be clear without their labels. A button or a dropdown with ``keeplabel="true"`` keeps its label when the row only shows the icons, for the main action of a screen or a button whose icon needs its label, as the ``Reply`` of the emails.
 
 ++Actions of the Screens++
 
@@ -2363,6 +2370,7 @@ Some data returned by the backend has a meaning that the render must paint:
 
 - The ``type`` of a column in the header of a table can be ``text`` (default), ``icon`` (the value is the name of an icon), ``boolean`` (1 is true and other values are false), ``html`` and ``link``.
 - The ``color`` of a column in the header of a table is the name of the data field that contains the background color of the cell.
+- The ``nowrap`` of a column in the header of a table paints its cells without line breaks.
 - Each item of a list can use ``active``, ``disabled`` and ``highlight`` (for example, the unread emails), and the small texts and icons ``header_text``, ``header_icon``, ``header_color``, ``body_text``, ``body_icon``, ``body_color``, ``footer_text``, ``footer_icon`` and ``footer_color``.
 - The cells of a jspreadsheet can use ``color``, ``strong`` (intense color), ``wrap`` (break the long words) and ``readOnly``.
 - The names of the icons are the names of the icons vocabulary (see Icons), another render must map all of them to its own icons.
@@ -2729,7 +2737,10 @@ Examples:
 - ``make docs`` → generates everything
 - ``make docs file=api`` → generates only API documentation
 - ``make docs file=api,web`` → generates both API and web documentation
+- ``make docs force=1`` → generates every PDF and help page, even the ones that are up to date
 
+
+A document that only changes its revision and its date (the second and third lines) keeps its previous version, so the ``.t2t`` files only change with their contents. The PDF is skipped when it is newer than its ``.t2t``, its images and ``makepdf.php``, or generated when it does not exist. The previous document is saved as ``docs/*.t2t.old`` before generating it and ``makepdf.php`` removes it.
 
 Supported sections:
 
@@ -3012,11 +3023,11 @@ This section describes the purpose of each file in the ``scripts/`` directory, g
 
 - ``webfiles.php``: Reads the css and js files of ``web/index.html`` and ``web/proxy.js`` for the bundles of ``make web``, in their order, and generates the minified loader of the bundles from ``web/index.html``.
 - ``fixpath.php``: Adjusts file paths in generated HTML/JS/CSS files to match the deployment structure.
-- ``sha384.php``: Adds the sha384 hash as querystring (``?sha384-...``) to the files of the generated HTML, filling too their Subresource Integrity (SRI) attribute, and to the ``lib/`` files named in the JavaScript code, used by ``saltos.core.require()`` as cache busting and as integrity of the tag.
+- ``sha384.php``: Adds the sha384 hash as querystring (``?sha384-...``) to the files of the generated HTML, filling too their Subresource Integrity (SRI) attribute, and to the ``lib/`` files named in the JavaScript code, used by ``saltos.core.require()`` as cache busting and as integrity of the tag. The links to the icons and to the manifest of the HTML, the ``img/`` files named in the JavaScript code and the icons of ``manifest.json`` only get the querystring, as cache busting. With the ``css`` argument (and the optional directory of the css inside ``public/``) it also adds the hash to the ``url()`` of the local files of the css bundles, the fonts and the images, only as cache busting, so a new font or image changes the hash of its bundle.
 - ``csphash.php``: Adds the content security policy of ``index.html`` or of the ping page to the generated HTML, with the sha384 hash of each inline script in its ``script-src`` directive, used after the minify because the hash depends on the exact contents. The sources of ``web/`` have no policy, so the development mode has no restrictions.
 - ``maket2t.php``: Scans a source directory and extracts ``/** ... */`` documentation comments from each file to generate a ``.t2t`` documentation file.
-- ``makehtml.php``: Converts a help ``.t2t`` file into an HTML page using ``txt2tags``, with the svg diagrams embedded as svg code.
-- ``makepdf.php``: Converts a ``.t2t`` documentation file into a ``.pdf`` using LaTeX, the ``.svg`` diagrams are converted to vectorial ``.pdf`` files using ``rsvg-convert``.
+- ``makehtml.php``: Converts a help ``.t2t`` file into an HTML page using ``txt2tags``, with the svg diagrams embedded as svg code. The page keeps in its head the md5 of its help, its header and its diagrams, and it is not generated again while that hash does not change, unless ``force=1``.
+- ``makepdf.php``: Converts a ``.t2t`` documentation file into a ``.pdf`` using LaTeX, the ``.svg`` diagrams are converted to vectorial ``.pdf`` files using ``rsvg-convert``. It keeps the previous ``.t2t.old`` when only the revision and the date changed and skips the PDF when it is up to date, unless ``force=1``.
 - ``imagest2t.php``: Processes image resources for inclusion in ``.t2t`` documentation outputs.
 - ``testsummary.php``: Writes the summary of a full run of the tests from its JUnit files, with the time, the code (``rNNNN`` and the hash), the tests and assertions of each file and the line coverage when there is one: ``audit/reports/audit-summary-ENGINE.txt`` of ``make audit``, ``utest/reports/utest-summary.txt`` of ``make utest file=all`` and ``ujest/reports/ujest-summary.txt`` of ``make ujest file=all``, from the JSON file of Jest and the coverage summary of nyc.
 - ``makeresults.php``: Adds the Results chapter at the end of a ``.t2t`` document with the summaries of the last runs of the tests, used by ``make docs file=audit`` with the summaries of ``audit/reports`` and by ``make docs file=utest`` and ``file=ujest`` with the ones of ``utest/reports`` and ``ujest/reports``.
@@ -3145,9 +3156,9 @@ Requirements:
   authenticator app.
 - Browser: the built frontend in ``code/public``, Node.js, npm, Puppeteer, Chromium at
   ``/usr/bin/chromium`` and the OpenSSL command.
-- ZAP: Docker and the ``saltos4-zap`` image, the official image of ZAP with its beta rules, built
-  once with ``docker build -t saltos4-zap -f audit/Dockerfile.zap audit``. Build it again to update
-  ZAP and its rules.
+- ZAP: Docker and the ``saltos4-zap`` image, the official image of ZAP with its beta and alpha
+  rules, built once with ``docker build -t saltos4-zap -f audit/Dockerfile.zap audit``. Build it
+  again to update ZAP and its rules.
 
 
 ++How it works++
@@ -3199,10 +3210,10 @@ fresh HTTP sessions and keeps the state that its own scenario needs to observe.
 | ``cron`` | Logins with shell syntax in the tasks launched for all the users |
 | ``conversions`` | PostScript and SVG files with the extension of an image in the conversion to text, skipped without ``convert`` and ``tesseract`` |
 | ``emails`` | Local files requested by the HTML of an email in its PDF, remote images of the server or its network, and sending in English |
-| ``hardening`` | Failed login limits, login timing, client address, disabled users, anonymous reports, security headers, the search, order, page and dates of the lists, also with values that are not strings, and the HTTP status of the unknown, malformed and denied requests and of the internal errors |
+| ``hardening`` | Failed login limits, login timing, client address, user agents and languages with SQL and markup, disabled users, anonymous reports, security headers, the search, order, page and dates of the lists, also with values that are not strings, and the HTTP status of the unknown, malformed and denied requests and of the internal errors |
 | ``auth`` | Login, disabled accounts, password update and expired password renewal |
 | ``twofactor`` | Login with the code of the authenticator app, reused codes, registration and disable from the profile, registration forced by the configuration, and reset and history of the users app |
-| ``sessions`` | Token replacement, logout, expiration and refresh |
+| ``sessions`` | Session limit, sessions of the profile, logout, expiration and refresh |
 | ``files`` | Removing one of two attachments and replacing a note |
 | ``log`` | Version authors, access log, list entries and attachment downloads |
 | ``integrity`` | Customer versions and ownership, and quotes that block a deletion |
@@ -3417,14 +3428,25 @@ without session, a user without permissions and a user with the permissions of t
 request every route of every app, with and without a record id, and only the requests that
 exist and do not write are kept: no request may be an internal error, and every app must have
 a valid request. The kept requests pass through ZAP as a proxy, with a sales user that lists,
-views, edits and creates customers, the admin that deletes a customer created for it, and the
+views, edits and creates customers, the admin that deletes a customer created for it, the
 two-factor authentication without valid logins: its status, its disable and a login with a
-wrong code. The answers of these requests are checked. ZAP analyzes the answers with its passive
+wrong code, and the writes of the apps with their own queries by users with the permission: a
+quote, a user and a group created for the scan, a saved filter and the change of the own
+password. The answers of these requests are checked. ZAP analyzes the answers with its passive
 rules, as the security headers, the cookies, the errors and the information disclosed, and the
 active scan repeats the recorded requests with the attacks of its active rules, as SQL
 injection, cross site scripting, command injection or path traversal. The rule of the DOM based
 cross site scripting is disabled, because it opens each answer in a browser and the answers of
-the API are JSON that the client paints as text.
+the API are JSON that the client paints as text. Of the alpha rules of the image, only the time
+based SQL injection of SQLite is enabled, the other database engines have their time based rules
+in the release rules.
+
+The attacks have two limits. The route of the API lives in the query string without a value, as
+``?/app/customers/view/1``, and ZAP only appends its payloads to it, so the segments and the ids of
+the route are not attacked one by one: the fields of the requests are. And the rule of the stored
+cross site scripting sends no attack, because the answers of the API are JSON and not pages where
+ZAP can find its stored values: the stored markup is checked by the ``browser`` test, that paints it
+in the client.
 
 The active scan runs in two phases: first it attacks the requests that only read, and then the
 requests that write, as the authentication, the uploads and the actions that create, update,
@@ -3432,18 +3454,19 @@ delete, send, move, index or save the filters of the records, listed by the ``WR
 ``audit/lib/zap_test.php``. So the records created by an attack never change the answers that the
 rules of the injections compare. After the scan, a sample of 500 attacks of each phase, kept in
 ``audit/reports/zap-NAME-ENGINE.phases``, is checked: every attack of the first phase reads and
-every attack of the second one writes.
+every attack of the second one writes. After the active scan and the isolation tests, the
+sessions of the recorded requests are checked out of ZAP: they must still be valid, because a
+revoked session answers 401 to the rest of the attacks and the checks would pass without testing
+anything.
 
 Every scan fails with any alert, except the ones listed with their reason, risk and urls in the
 ``ACCEPTED`` constant of ``audit/lib/zap_test.php``: the names of the routes of the tokens log and the
-passwords contain the words token and pass, ZAP identifies the login request and its token, the
-requests that create a user or change its password and the name of the node of the expire password
-switch, the answers change with other user agents because the token is bound to the browser of the
-login, and because nginx redirects ``/api`` to ``/api/`` with the port of the container, the data stored
-with a script is returned as is in the JSON of the apps, with low risk, because the client paints it
-as text, as the browser test checks, and the logins log, the tokens log and the source of an email,
-with its ``X-Originating-IP`` header, show the private address of the gateway of the container, as
-they show the addresses of the clients of an intranet. In the client, the help pages keep their
+passwords contain the words token and pass, ZAP identifies the login request, the token of the
+login and of the change of the own password, the requests that create a user or change its
+password and the name of the node of the expire password switch, the answers change with other user agents because the token is bound to the browser of the
+login, and because nginx redirects ``/api`` to ``/api/`` with the port of the container, and the logins
+log, the tokens log and the source of an email, with its ``X-Originating-IP`` header, show the private
+address of the gateway of the container, as they show the addresses of the clients of an intranet. In the client, the help pages keep their
 styles inline, the pages of nginx for the directories and the missing files have only the policy of
 its headers and are padded for Internet Explorer, the index allows its inline handlers by their
 hashes and the inline styles of the libraries and of the bodies of the emails, and the comments and
@@ -3452,13 +3475,18 @@ uploaded files can contain a run of digits that looks like the number of a credi
 alert is only accepted when every copy of the number in the answer is inside a hash. The rule of the
 source code included by a file name compares the answers to an empty value and to a random one, that
 differ by design in the uploads and the signature of the emails, that return the data they receive,
-and in the search and the order of the lists. The answers of the API forbid their storage and the
+in the search and the order of the lists, and in the numbers of the lines of a quote, where an empty
+value is accepted and a text is rejected. The answers of the API forbid their storage and the
 static files can be stored, the minified libraries contain calls to ``eval`` that the policy of the
 index blocks, the root answers the index with the rewrite headers of other proxies, the tester app
 shows an example of SQL, and the client sends the ``Cross-Origin-Resource-Policy`` and
 ``Cross-Origin-Opener-Policy`` headers but not the ``Cross-Origin-Embedder-Policy``, that would block
 the frames of the client. An entry can also be limited to the attacked parameters, as the lists of
-the config log. Each test keeps the entries that its alerts used in
+the config log, whose pages change between two requests because each list saves its filter in the
+same table, and the parameters of all the lists for the time based rule of SQLite, that only
+compares times: the search escapes each word inside a ``LIKE``, and a search with
+``randomblob(100000000)`` answers as fast as a plain one, while the function alone takes half a
+second. Each test keeps the entries that its alerts used in
 ``audit/reports/zap-NAME-ENGINE.accepted``, and the summary of the engine lists the entries that no
 test used, to review or remove them.
 

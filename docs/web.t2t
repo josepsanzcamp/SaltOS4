@@ -1,6 +1,6 @@
 Web Client Documentation
-SaltOS 4.2 r3031
-December 2026
+SaltOS 4.2 r3053
+January 2027
 
 
 
@@ -478,6 +478,20 @@ the twofactor action, the errors are shown and the response is returned to the c
 - @action => status, setup, enable or disable
 - @data   => the code and the secret used by the enable and disable actions, null for
            the status and setup actions
+
+
++++Sessions function+++
+
+```
+saltos.authenticate.sessions = async (action, data = null)
+```
+
+This function is intended to be used in the profile feature to allow the user to manage
+its own active sessions, using the actions list and close of the sessions action, the
+errors are shown and the response is returned to the caller.
+
+- @action => list or close
+- @data   => the ids of the sessions used by the close action, null for the list action
 
 
 ++Backup & Autosave helper module++
@@ -2608,7 +2622,7 @@ web/js/material/button.js
 This file contains useful functions related to the Material widgets, allow to create widgets and
 other plugins such as plots or rich editors
 
-- @button      => id, type, DS, AF, AK, label, onclick, tooltip, color, autoclose
+- @button      => id, type, DS, AF, AK, label, onclick, tooltip, color, autoclose, keeplabel
 - @link        => id, DS, AK, value, onclick, tooltip, label, color
 
 
@@ -2649,6 +2663,8 @@ of the widgets using the class argument, you can pass the follow arguments:
 - @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
 - @addbr     => this special feature adds a void label with a new line tag to align the button with
               the other elements that are label+widget
+- @keeplabel => keeps the label visible when the toolbar or the row of buttons only shows the
+              icons because it does not fit in one line
 
 
 Notes:
@@ -2871,6 +2887,8 @@ This function returns a dropdown object, you can pass the follow arguments:
 - @accesskey => the key used as accesskey parameter
 - @color     => the color of the widget (primary, secondary, success, danger, warning, info, none)
 - @menu      => with this option, you can specify an array with the contents of the dropdown menu
+- @keeplabel => keeps the label of the main button visible when the toolbar or the row of buttons
+              only shows the icons because it does not fit in one line
 
 
 - @label     => label of the menu
@@ -3879,6 +3897,27 @@ the type argument.
 
 
 The class and style arguments are not allowed, an error is thrown if they are found.
+
+
++++Fit row helper+++
+
+```
+saltos.material.__fit_row = obj
+```
+
+This function keeps the toolbars and the rows of buttons in one line when they do not fit:
+each time the width of the row changes, the row is measured in one line with the labels, if
+it fits the row returns to its original layout, otherwise the buttons only show their icons
+and the row scrolls when it still overflows, fading the sides that have hidden buttons.
+
+- @obj => the row element
+
+
+Notes:
+
+The measure is done in the next animation frame, outside the callback of the observer, to
+prevent the loop error of the observer when the classes change the height of the row, and
+the changes of height are ignored because they come from the classes added here.
 
 
 +++Col constructor helper+++
@@ -5293,7 +5332,8 @@ to identify if you want to use a column with some special type as for example, t
 the types are text (default), icon (the value is the name of the icon), boolean (the value
 is 1 for true and other values for false, painted as a green check or a red cross), html
 and link, the color attribute in the header specification contains the name of the data
-field that contains the background color of the cell
+field that contains the background color of the cell, and the nowrap attribute paints the
+cells of the column without line breaks
 
 
 +++Table link+++
@@ -5538,6 +5578,17 @@ saltos.material.set_data_mode = e
 ```
 
 Set the color mode for the render and its widgets.
+
+
++++Theme color helper+++
+
+```
+saltos.material.__theme_color = ()
+```
+
+This function sets the theme-color meta of the page to the background of the top bar of the
+current theme and mode, so the browsers and the installed app paint their bars with the same
+color, the meta of the page and the manifest contain the color of the default theme
 
 
 +++Check color mode+++
@@ -5798,7 +5849,8 @@ and responsiveness in degraded network conditions:
 - If the Service Worker goes inactive (e.g., tab closed or app unused),
   the timeout resets back to 30 seconds on reactivation.
 - The system does not disable the browser’s own HTTP cache:
-  if a request is served from memory/disk cache, it is treated as valid.
+  if a request is served from memory/disk cache, it is treated as valid,
+  except the page (index.html), that is always revalidated.
 - No persistent storage is used; the timeout decays and recovers naturally
   through the Service Worker lifecycle.
 

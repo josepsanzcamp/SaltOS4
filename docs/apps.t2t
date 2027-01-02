@@ -1,6 +1,6 @@
 Applications Documentation
-SaltOS 4.2 r3031
-December 2026
+SaltOS 4.2 r3053
+January 2027
 
 
 
@@ -342,6 +342,52 @@ saltos.profile.twofactor = async ()
 This method sends the code of the authenticator app, to confirm the new secret when the
 mode is enable, or to disable the two-factor authentication when the mode is disable, and
 shows the new status on success
+
+
++++Sessions list helper+++
+
+```
+saltos.profile.__sessions_list = async ()
+```
+
+This method requests the active sessions of the user and paints them in a table, from the
+newest to the oldest, each session has the action to close it except the current one, that
+is closed by the logout, and the button to close the others is only enabled when there are
+other sessions
+
+
++++Sessions agent helper+++
+
+```
+saltos.profile.__sessions_agent = agent
+```
+
+This method returns a summary of the user agent of a session with the name and the major
+version of the browser and the operating system, as Firefox 146 (Linux), the order of the
+checks matters because the user agents also contain the names of other browsers, and the
+user agents that are not detected, as the ones of the command line tools, are returned as is
+
+- @agent => the user agent of the session
+
+
++++Sessions close helper+++
+
+```
+saltos.profile.__sessions_close = async ids
+```
+
+This method closes the given sessions of the user and paints the active sessions again
+
+- @ids => the ids of the sessions to close
+
+
++++Sessions others+++
+
+```
+saltos.profile.sessions_others = ()
+```
+
+This method closes all the active sessions of the user except the current one
 
 
 +++Update authentication settings+++

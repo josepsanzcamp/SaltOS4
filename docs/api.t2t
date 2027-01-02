@@ -1,6 +1,6 @@
 Api Documentation
-SaltOS 4.2 r3031
-December 2026
+SaltOS 4.2 r3053
+January 2027
 
 
 
@@ -2136,6 +2136,12 @@ browser receives, the one of the public directory when it exists
 - @file => the file that you want to add the hash querystring argument
 
 
+Notes:
+
+The file is returned without hash when it is not a local file, as an url, a data
+uri or an empty value, for example the brand image of the config of an instance
+
+
 +++File with min+++
 
 ```
@@ -2736,7 +2742,7 @@ Notes:
 api/php/autoload/output.php
 ```
 
-This fie contains useful functions related to the output of the SaltOS, allow to send contents to
+This file contains useful functions related to the output of the SaltOS, allow to send contents to
 the clients using the specified format and configuration, useful to return contents, too implement
 a specific output for the json format that is the most format used by the new SaltOS
 
@@ -2750,14 +2756,23 @@ function output_handler($array)
 This function is intended to send data to the output channel, and can have
 the follow arguments:
 
-- @array  => array with the follow pairs of key val
-- @file   => file that contains the contents that you want to send
-- @data   => contents that you want to send to the output channel
-- @type   => content type header used
-- @cache  => boolean to enable the cache usage, includes the etag algorithm
-- @name   => the filename used in the content disposition attachment header
-- @extra  => headers that you can add to the transfer
-- @status => the http status of the answer, 200 by default
+- @array    => array with the follow pairs of key val
+- @data     => contents that you want to send to the output channel
+- @type     => content type header used
+- @status   => the http status of the answer, 200 by default
+- @compress => boolean to compress the data, true by default, the images are already compressed
+
+
++++Output encodings helper+++
+
+```
+function __output_encodings($header)
+```
+
+This function returns the names of the encodings accepted by the client, reading the
+Accept-Encoding header as a list, and removing the encodings with a zero quality, as gzip;q=0
+
+- @header => The contents of the Accept-Encoding header
 
 
 +++Output status helper+++
@@ -5842,6 +5857,26 @@ Returns an array with the answer and the extra options of output_handler_json, a
 429 status of the blocked logins
 
 
++++Sessions action+++
+
+```
+function authsessions($action, $ids)
+```
+
+This function implements the actions used by the profile of the user to manage its own
+active sessions, all of them require a valid token
+
+- @action => list or close
+- @ids    => the list of ids of the sessions to close, used by close
+
+
+The list action returns the active sessions of the user, from the newest to the oldest,
+with the current flag in the session of the request, and the close action closes the
+given sessions of the user, except the current one, that is closed by the logout
+
+Returns an array with the answer and the extra options of output_handler_json
+
+
 +++Deauthentication token action+++
 
 ```
@@ -6145,13 +6180,15 @@ This function checks that the given password matches the active password of the 
 +++Token issue+++
 
 ```
-function token_issue($user_id)
+function token_issue($user_id, $sessions = 1)
 ```
 
-This function revokes any previous active tokens of the user_id and issues a new one,
+This function revokes the previous active tokens of the user_id and issues a new one,
 this is the common final step shared by the login, update and renew workflows
 
-- @user_id => the user_id to use in the issue task
+- @user_id  => the user_id to use in the issue task
+- @sessions => the active tokens that the user keeps, including the new one, the oldest
+             ones are revoked, by default 1 to revoke all the previous tokens
 
 
 ++Barcode helper module++
