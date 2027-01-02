@@ -28,6 +28,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - Run the setup after updating: `app_meetings.customer_id` gets its foreign key to the customers, and `app_leads.assigned_to` changes from text to an integer with a foreign key to the employees.
 - The recipes of the web servers send the `Cross-Origin-Resource-Policy`, `Cross-Origin-Opener-Policy` and `Permissions-Policy` headers. Add them to the configuration of the web server of each instance, as in `scripts/server.nginx.conf`.
 - The client has a manifest to install it as an app. Add the link `public/manifest.json` to each existing instance (`ln -s ../../code/public/manifest.json` inside its `public` directory), or run `scripts/migrate_instance.sh` again, otherwise the browsers do not offer the install.
+- The recipes of the web servers send `Cache-Control: no-cache` for the `index.html`, so the browsers never load an old client after an update. Add it to the configuration of the web server of each instance, as in `scripts/server.nginx.conf`.
 
 ### Added
 - Date filter in the search form of the lists: the `datefilter` key of the YAML apps (logs, meetings, purchases, work orders and employees) and the helpers of `datefilter.php` for the XML apps (quotes, invoices, files log and DB stats).
@@ -175,6 +176,7 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The lists answered an internal error, and wrote it in the log of PHP, when the search, the order or the dates of the request were arrays instead of texts. The new `strval_protected()` reads these values without errors.
 - The lists, the inserts, the updates and the actions of the emails answered an internal error, and wrote it in the log of PHP, when a number of the request was too big, as a huge page, or a text or a date was an array. The new `intval_protected()` and `floatval_protected()` limit the numbers to the range of each field of the database, the same in SQLite and MariaDB.
 - The spreadsheets with defined rows, as the matrix of permissions of the users and the groups, lost their last row when it was empty, so the form saw a change that the user did not make and, going back and forward in the history, the restored data failed with a JavaScript error.
+- After an update, the browser could open the old index.html from its cache, with the old code, even when the proxy asked the network. The proxy and the recipes of the web servers now always revalidate the page.
 
 ## [4.2] - 2026-11-13
 

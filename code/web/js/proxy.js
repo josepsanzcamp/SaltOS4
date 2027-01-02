@@ -128,7 +128,8 @@ let timeout = timeout_max;
  * - If the Service Worker goes inactive (e.g., tab closed or app unused),
  *   the timeout resets back to 30 seconds on reactivation.
  * - The system does not disable the browser’s own HTTP cache:
- *   if a request is served from memory/disk cache, it is treated as valid.
+ *   if a request is served from memory/disk cache, it is treated as valid,
+ *   except the page (index.html), that is always revalidated.
  * - No persistent storage is used; the timeout decays and recovers naturally
  *   through the Service Worker lifecycle.
  *
@@ -168,7 +169,12 @@ const proxy = async request => {
                 try {
                     const controller = new AbortController();
                     const timer = setTimeout(() => controller.abort(), timeout);
-                    const response = await fetch(request.clone(), {signal: controller.signal});
+                    const options = {signal: controller.signal};
+                    // The page (index.html) has no hash, so it is always revalidated
+                    if (request.destination === 'document') {
+                        options.cache = 'no-cache';
+                    }
+                    const response = await fetch(request.clone(), options);
                     clearTimeout(timer);
                     // The errors of the API contain JSON and are answers of the server, as the
                     // 404 of the unknown requests, so they replace the cache instead of using it
