@@ -29,8 +29,8 @@ pcov_start();
 program_handlers();
 init_timer();
 
-set_server('HTTP_ACCEPT_ENCODING', 'gzip');
+set_server('HTTP_ACCEPT_ENCODING', 'gzip;q=1.0, br;q=0');
 output_handler([
-    'file' => '../../utest/files/numbers.json',
-    'cache' => true,
+    'data' => file_get_contents('../../utest/files/numbers.json'),
+    'type' => 'application/json',
 ]);

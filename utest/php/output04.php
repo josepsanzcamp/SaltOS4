@@ -31,6 +31,6 @@ init_timer();
 
 set_server('HTTP_ACCEPT_ENCODING', 'none');
 output_handler([
-    'file' => '../../utest/files/numbers.json',
-    'cache' => true,
+    'data' => file_get_contents('../../utest/files/numbers.json'),
+    'type' => 'application/json',
 ]);

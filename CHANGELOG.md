@@ -102,12 +102,14 @@ git commit count), as shown in the About dialog (`SaltOS v4.1 rN`).
 - The toolbars and the rows of buttons that scroll fade the sides that have hidden buttons.
 - The short switches of the invoices, the emails, the emails accounts, the company, the payment methods and the taxes are shown two per line in the phones.
 - The fonts and the images of the css, the icons and the manifest of the web app and the brand image carry the sha384 hash of their contents as querystring, so the browsers download their new versions without clearing the cache.
+- The answers of the API only send `Cache-Control: no-store` as cache header, do not compress the images and respect the encodings refused by the client.
 
 ### Removed
 - `scripts/makeapps.php` and `scripts/debug.php`, replaced by `scripts/makepublic.php` and `scripts/webfiles.php`.
 - The gallery, card, accordion, tabs, pills and vpills widgets and the collapse option of the buttons, not used by any app, and the venobox, masonry and imagesloaded libraries. The rating widget of the tester is now only an example in the developer docs.
 - The opacity suffix of the colors (`primary-75`), only used by the colors of the apps in the manifests, and its support in the buttons and in the navbar.
 - The Bootstrap render and the bootstrap, bootstrap icons and themes libraries.
+- The `file`, `cache`, `name` and `extra` options of `output_handler()` and its ETag, not used since the API only sends dynamic contents and the web server sends the static files.
 
 ### Fixed
 - Saving a user from its screen answered an internal error, because the empty sheet of the permissions had more columns than the permissions, the empty sheet uses the size of its columns and rows now.

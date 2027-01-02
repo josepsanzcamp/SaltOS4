@@ -56,17 +56,13 @@ final class test_output extends TestCase
      */
     public function test_output(): void
     {
-        test_external_exec('php/output01.php', '', '');
         test_external_exec('php/output02.php', '', '');
         test_external_exec('php/output03.php', '', '');
         test_external_exec('php/output04.php', '', '');
-        test_external_exec('php/output05.php', '', '');
-        test_external_exec('php/output06.php', '', '');
-        test_external_exec('php/output07.php', 'phperror.log', 'file nada not found');
         test_external_exec('php/output08.php', 'phperror.log', 'output_handler requires type parameter');
-        test_external_exec('php/output09.php', 'phperror.log', 'output_handler requires cache parameter');
         test_external_exec('php/output10.php', '', '');
         test_external_exec('php/output11.php', '', '');
+        test_external_exec('php/output12.php', '', '');
     }
 
     #[testdox('colorize functions')]

@@ -19,7 +19,7 @@ declare(strict_types=1);
 /**
  * Output helper module
  *
- * This fie contains useful functions related to the output of the SaltOS, allow to send contents to
+ * This file contains useful functions related to the output of the SaltOS, allow to send contents to
  * the clients using the specified format and configuration, useful to return contents, too implement
  * a specific output for the json format that is the most format used by the new SaltOS
  */
@@ -30,40 +30,20 @@ declare(strict_types=1);
  * This function is intended to send data to the output channel, and can have
  * the follow arguments:
  *
- * @array  => array with the follow pairs of key val
- * @file   => file that contains the contents that you want to send
- * @data   => contents that you want to send to the output channel
- * @type   => content type header used
- * @cache  => boolean to enable the cache usage, includes the etag algorithm
- * @name   => the filename used in the content disposition attachment header
- * @extra  => headers that you can add to the transfer
- * @status => the http status of the answer, 200 by default
+ * @array    => array with the follow pairs of key val
+ * @data     => contents that you want to send to the output channel
+ * @type     => content type header used
+ * @status   => the http status of the answer, 200 by default
+ * @compress => boolean to compress the data, true by default, the images are already compressed
  */
 function output_handler($array)
 {
-    $file = isset($array['file']) ? $array['file'] : '';
     $data = isset($array['data']) ? $array['data'] : '';
     $type = isset($array['type']) ? $array['type'] : '';
-    $cache = isset($array['cache']) ? $array['cache'] : '';
-    $name = isset($array['name']) ? $array['name'] : '';
-    $extra = isset($array['extra']) ? $array['extra'] : [];
     $status = isset($array['status']) ? $array['status'] : 200;
-    if ($file !== '') {
-        if (!file_exists($file) || !is_file($file)) {
-            show_php_error(['phperror' => "file $file not found"]);
-        }
-        if ($data === '' && filesize($file) < memory_get_free(true) / 3) {
-            $data = file_get_contents($file);
-        }
-        if ($type === '') {
-            $type = saltos_content_type($file);
-        }
-    }
+    $compress = isset($array['compress']) ? $array['compress'] : true;
     if ($type === '') {
         show_php_error(['phperror' => 'output_handler requires the type parameter']);
-    }
-    if ($cache === '') {
-        show_php_error(['phperror' => 'output_handler requires the cache parameter']);
     }
     __output_status($status);
     __output_header('X-About: ' . get_name_version_revision());
@@ -73,80 +53,62 @@ function output_handler($array)
     __output_header('X-Frame-Options: SAMEORIGIN');
     __output_header("Content-Security-Policy: frame-ancestors 'self'");
     __output_header('Cross-Origin-Resource-Policy: same-origin');
-    $hash2 = '';
-    if ($cache) {
-        $hash1 = get_server('HTTP_IF_NONE_MATCH');
-        if ($file !== '' && $data === '') {
-            $hash2 = md5_file($file);
-        } else {
-            $hash2 = md5($data);
-        }
-        if ($hash1 === $hash2) {
-            __output_status(304);
-            pcov_stop();
-            // @codeCoverageIgnoreStart
-            die();
-            // @codeCoverageIgnoreEnd
-        }
+    $accept = [];
+    if ($compress) {
+        $accept = __output_encodings(get_server('HTTP_ACCEPT_ENCODING'));
     }
-    if ($file !== '' && $data === '') {
-        __output_header('Content-Encoding: identity');
-    } else {
-        $encoding = strval(get_server('HTTP_ACCEPT_ENCODING'));
-        if (stripos($encoding, 'zstd') !== false && function_exists('zstd_compress')) {
-            __output_header('Content-Encoding: zstd');
-            $data = zstd_compress($data, 1);
-        } elseif (stripos($encoding, 'br') !== false && function_exists('brotli_compress')) {
-            __output_header('Content-Encoding: br');
-            $data = brotli_compress($data, 1);
-        } elseif (stripos($encoding, 'gzip') !== false && function_exists('gzencode')) {
-            __output_header('Content-Encoding: gzip');
-            $data = gzencode($data, 1);
-        } elseif (stripos($encoding, 'deflate') !== false && function_exists('gzdeflate')) {
-            __output_header('Content-Encoding: deflate');
-            $data = gzdeflate($data, 1);
-        } else {
-            __output_header('Content-Encoding: identity');
-        }
+    if (in_array('zstd', $accept, true) && function_exists('zstd_compress')) {
+        __output_header('Content-Encoding: zstd');
         __output_header('Vary: Accept-Encoding');
+        $data = zstd_compress($data, 1);
+    } elseif (in_array('br', $accept, true) && function_exists('brotli_compress')) {
+        __output_header('Content-Encoding: br');
+        __output_header('Vary: Accept-Encoding');
+        $data = brotli_compress($data, 1);
+    } elseif (in_array('gzip', $accept, true) && function_exists('gzencode')) {
+        __output_header('Content-Encoding: gzip');
+        __output_header('Vary: Accept-Encoding');
+        $data = gzencode($data, 1);
+    } elseif (in_array('deflate', $accept, true) && function_exists('gzdeflate')) {
+        __output_header('Content-Encoding: deflate');
+        __output_header('Vary: Accept-Encoding');
+        $data = gzdeflate($data, 1);
     }
-    if ($file !== '' && $data === '') {
-        $size = filesize($file);
-    } else {
-        $size = strlen($data);
-    }
-    if ($cache) {
-        __output_header(
-            'Expires: ' . gmdate('D, d M Y H:i:s', time() + get_config('server/cachetimeout')) . ' GMT'
-        );
-        __output_header('Cache-Control: max-age=' . get_config('server/cachetimeout') . ', no-transform');
-        __output_header('Pragma: public');
-        __output_header("ETag: $hash2");
-    } else {
-        __output_header('Expires: -1');
-        __output_header(
-            'Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0, no-transform'
-        );
-        __output_header('Pragma: no-cache');
-    }
+    // The answers are dynamic, so the browsers and the proxies never store or transform them
+    __output_header('Cache-Control: no-store, no-transform');
     __output_header("Content-Type: $type");
-    __output_header("Content-Length: $size");
-    if ($name !== '') {
-        __output_header("Content-disposition: attachment; filename=\"$name\"");
-    }
-    foreach ($extra as $temp) {
-        __output_header($temp, false);
-    }
-    __output_header('Connection: keep-alive, close');
-    if ($file !== '' && $data === '') {
-        readfile($file);
-    } else {
-        echo $data;
-    }
+    __output_header('Content-Length: ' . strlen($data));
+    echo $data;
     pcov_stop();
     // @codeCoverageIgnoreStart
     die();
     // @codeCoverageIgnoreEnd
+}
+
+/**
+ * Output encodings helper
+ *
+ * This function returns the names of the encodings accepted by the client, reading the
+ * Accept-Encoding header as a list, and removing the encodings with a zero quality, as gzip;q=0
+ *
+ * @header => The contents of the Accept-Encoding header
+ */
+function __output_encodings($header)
+{
+    $accept = [];
+    foreach (explode(',', strtolower(strval($header))) as $item) {
+        $item = array_map('trim', explode(';', $item));
+        $quality = 1;
+        foreach (array_slice($item, 1) as $param) {
+            if (str_starts_with($param, 'q=')) {
+                $quality = floatval(substr($param, 2));
+            }
+        }
+        if ($item[0] !== '' && $quality > 0) {
+            $accept[] = $item[0];
+        }
+    }
+    return $accept;
 }
 
 /**
@@ -214,7 +176,6 @@ function output_handler_json($array, $extra = [])
     $output = [
         'data' => $data,
         'type' => 'application/json',
-        'cache' => false,
     ];
     if (isset($extra['status'])) {
         $output['status'] = $extra['status'];

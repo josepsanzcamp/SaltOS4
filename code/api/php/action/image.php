@@ -218,7 +218,7 @@ if ($format === 'png') {
     output_handler([
         'data' => $image,
         'type' => 'image/png',
-        'cache' => false,
+        'compress' => false,
     ]);
 }
 // Dump json
